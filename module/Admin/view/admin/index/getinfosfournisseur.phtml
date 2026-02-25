@@ -1,0 +1,18 @@
+<?php if (count($infosFournisseur)>0):?>
+	<div class="row">
+	
+	<div class="col-md-3">
+			<?php if ($infosFournisseur['pathLogoFrs']):?>
+			<img style="padding-bottom: 5px;max-width: 100px;max-height: 58px;"
+				src="<?php echo $this->basePath(base64_decode($infosFournisseur['pathLogoFrs'])) ?>"
+				alt="Logo FRS">
+			<?php endif;?>
+		</div>
+		
+	<div class="col-md-9">
+			<p style="margin-bottom: 0px;">
+				<strong><?=$infosFournisseur['nameFrs'];?></strong>
+			<p>
+	</div>
+	</div>
+<?php endif;?>

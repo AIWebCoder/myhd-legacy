@@ -1,0 +1,43 @@
+{
+    "name": "Basic",
+    "js": [
+        {
+            "path": "/touch/sencha-touch-all-debug.js"
+        },
+        {
+            "path": "/touch/touch-scheduler-all-debug.js"
+        },
+        {
+            "path": "/touch/examples/zooming/zooming.js",
+            "update": "delta"
+        }
+    ],
+    "css": [
+        {
+            "path": "/touch/sencha-touch.css",
+            "update": "delta"
+        },
+        {
+            "path": "/touch/resources/css/touch-scheduler-all.css",
+            "update": "delta"
+        },
+        {
+            "path": "/touch/examples/zooming/zooming.css",
+            "update": "delta"
+        }
+    ],
+    "appCache": {
+        "cache": [
+            "/cache_touch"
+        ],
+        "network": [
+            "*"
+        ],
+        "fallback": []
+    },
+    "extras": [
+        "resources/images",
+        "resources/icons",
+        "resources/loading"
+    ],
+}

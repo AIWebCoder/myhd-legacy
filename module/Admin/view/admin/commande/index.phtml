@@ -1,0 +1,1545 @@
+<?php
+$title = 'Gestion des commandes';
+$this->headTitle($title);
+?>
+<?php
+
+echo $this->headLink()
+    ->prependStylesheet($this->basePath('ressources_myhd/assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.css'))
+    ->prependStylesheet($this->basePath('ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.css'))
+    ->prependStylesheet($this->basePath('ressources_myhd/assets/global/plugins/fancybox/source/jquery.fancybox.css'))
+    ->prependStylesheet($this->basePath('ressources_myhd/assets/global/plugins/select2/select2.css'))
+    ->prependStylesheet($this->basePath('ressources_myhd/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.css'))
+    ->prependStylesheet($this->basePath('ressources_myhd/assets/global/plugins/bootstrap-datepicker/css/bootstrap-datepicker3.min.css'))
+    ->prependStylesheet($this->basePath('ressources_myhd/css/style.css'));
+?>
+<div class="row">
+	<div class="col-md-12">
+		<div class="panel panel-ehcg">
+			<div class="panel-heading">
+				<h3 class="panel-title">
+					<i style="color: #3C3C3B;" class="fa fa-chevron-right"></i> Gestion
+					des commandes
+				</h3>
+			</div>
+			<div class="panel-body">
+
+				<div class="row">
+					<div class="col-md-12">
+						<div class="panel panel-default">
+							<div class="panel-body">
+								
+								<!-- Liste des BAT en retard -->
+								<?php if (isset($loggedUser) && in_array($loggedUser->getRankuser (),array(3,5,6))):?>	
+								<div class="row" style="margin-bottom: 10px;">
+									<div class="col-md-8">
+										<a type="button" title="Afficher les BATs des dossiers qui n'ont toujours pas été validés malgré plusieurs relances." class="btn btn-warning btn-sm tooltips btn-srch" onclick="SHOW_ALL_BAT_RETARD();"> <i class="fa fa-warning"></i> Afficher la liste des BATs non validés</a>
+										<form id="form_wtp" style="display: none;"><span class="pull-right">Cde WTP <input type="checkbox" class="checkboxes wtp" name="wtp" value="1" /> Uniquement <input type="checkbox" name="only_wtp" class="checkboxes wtp" value="1" /></span></form>
+										
+									</div>
+									<div class="col-md-4"><select id="SELECT_CURRENCIES" class="form-control input-sm"></select></div>
+								</div>
+								<?php endif;?>
+								<!--  -->
+								
+								
+								<div class="row">
+
+
+									<div class="col-md-6" style="margin-bottom: 0px;"></div>
+
+									<!-- FILTRE -->
+
+									<div class="col-md-12">
+
+
+
+										<div class="panel-group accordion" id="accordion3">
+											<div class="panel panel-default">
+												<div class="panel-heading" style="height: 40px;">
+													<div class="col-md-2"
+														style="border-right: 2px solid #eee; height: 100%;">
+														<span class="panel-title"> <a id="BTN_ACCORDION_FILTRE_AVANCE"
+															class="accordion-toggle accordion-toggle-styled collapsed"
+															data-toggle="collapse"
+															style="color: #428bca;"
+															data-parent="#accordion3" href="#collapse_3_1"><i
+																class="fa fa-filter"></i> Filtre avancé </a>
+														</span>
+													</div>
+													<div class="col-md-4 warning"
+														style="height: 100%;">
+
+														<form id="form_search_commandes" style="padding-top: 5px;">
+															<div class="input-group">
+																<div class="input-cont">
+																	<input
+																		placeholder="Rechercher par code, raison social, contact,code client,nom client ..."
+																		name="search_value" class="form-control input-sm search-int"
+																		type="text" required="required">
+																</div>
+																<span class="input-group-btn">
+																	<button type="submit" class="btn yellow-crusta btn-sm search-devis">
+																		<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search bi-svg" viewBox="0 0 16 16">
+																			<path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
+																		</svg>
+																		Rechercher &nbsp; 
+																	</button>
+																</span>
+															</div>
+														</form>
+													</div>
+													<div class="col-md-6"
+														style="padding: 5px 40px; height: 40px;">
+
+														<!-- 											<a type="button" class="btn btn-primary btn-sm" 
+																onclick="genererBL()" > <i
+				<!-- 												class="fa fa-info"></i> Générer un BL -->
+														<!-- 											</a>  -->
+  <?php if (isset($loggedUser) && ($loggedUser->getRankuser () == 3 || $loggedUser->getRankuser () == 6 )  ):?>
+        
+        		<a title="Gestion des états BATs et status des commandes"
+															class="accordion-toggle accordion-toggle-styled collapsed btn btn-success btn-sm pull-right tooltips"
+															data-toggle="collapse"
+															style="margin-left: 5px;"
+															data-parent="#accordion3" href="#collapse_3_3"><i
+																class="fa fa-gears"></i> </a>
+  <?php endif;?>	
+  <?php if (isset($loggedUser) && $loggedUser->getRankuser () != 0 ):?>
+														<a title="Générer le Bon de préparation" type="button" class="btn btn-primary btn-sm pull-right tooltips"
+															onclick="genererBonpreparation()"> <i class="fa fa-list"></i>
+															Générer le Bon de préparation
+														</a> 
+	<?php endif;?>													
+														<a type="button" class="btn btn-warning btn-sm pull-right tooltips"
+															href="#MODAL_AIDE_COLOR" data-toggle="modal"
+															title="Aide couleurs BAT"> <i
+															class="fa fa-question-circle"></i> AIDE
+														</a>
+													<?php if (isset($loggedUser) && in_array($loggedUser->getRankuser (),array(3,5,6))):?>	
+													<button type="button" onclick="EXPORT_LIST_JOBS(0);" title="Exporter la liste des commandes" class="btn btn-warning btn-sm tooltips btn-srch1">
+																<i class="fa fa-cloud-download"></i> Exporter
+													</button>
+													<?php endif;?>
+													
+													<!-- Export des commandes encours pour frs -->
+													<?php if (isset($loggedUser) && in_array($loggedUser->getRankuser (),array(11))):?>	
+													<button type="button" onclick="EXPORT_LIST_JOBS_FRS(<?=$loggedUser->getIdfksupplier();?>);" title="Exporter la liste des commandes encours" class="btn btn-success btn-sm tooltips">
+																<i class="fa fa-cloud-download"></i> Exporter les commandes encours
+													</button>
+													<?php endif;?>
+													<!-- End -->
+													
+													</div>
+												</div>
+												
+												<div id="collapse_3_3" class="panel-collapse collapse">
+    												
+                            						<div class="panel-body">
+                            									<div class="col-md-4  form-group">
+                            										<label class="col-md-4 control-label">État du BAT :</label>
+                            											<div class="col-md-5">
+                            												<select name="CMD_ETAT_BAT" id="CMD_ETAT_BAT"
+    																			class="select2me" style="width: 100%;"
+    																			class="form-control">
+    																			<option value="0">--- État du BAT ---</option>
+																			</select>
+                            											</div>
+                            											<div class="col-md-3">
+                            											<button type="button" onclick="change_etat(0,'bat')" class="btn btn-success btn-sm"> <i class="fa fa-edit"></i> Modifier</button>
+                            											</div>
+                            									</div>
+                            								
+                            									<div class="col-md-4  form-group">
+                            											<label class="col-md-4 control-label">Statut Commande :</label>
+                            												<div class="col-md-5">
+                                												<select class="select2me" name="CMD_ETAT_COMMANDE"
+    																			style="width: 100%;" id="CMD_ETAT_COMMANDE"
+    																			class="form-control">
+    																			<option value="0">--- État de la commande ---</option>
+    																		     </select>
+                            												</div>
+                            												<div class="col-md-3">
+                            												<button type="button" onclick="change_etat(0,'cmd')" class="btn btn-success btn-sm"> <i class="fa fa-edit"></i> Modifier</button>
+                            												</div>
+                            									</div>
+                            									<div>
+                                									<a type="button" onclick="ADCommande(0)" style="display: none;" class="col-md-4 btn purple btn-sm pull-right">
+                                                                    	 <i class="fa fa-check"> </i> Supprimer
+                                                                    </a>
+                            									</div>
+                            								
+                            							</div>				
+                            							
+												</div>
+												<div id="collapse_3_1" class="panel-collapse collapse">
+													<div class="panel-body">
+														<form id="form_filter_commandes">
+															<input type="hidden" name="TYPE_OPERATION" value="filtre">
+
+															<div class="row">
+																<div class="col-md-4">
+																	<div class="form-group">
+																		<!-- 		<label class="col-md-4 control-label">N° commande :</label>
+																			<div class="col-md-8"> -->
+																		<input name="FILTER_NUM_COMMANDE"
+																			placeholder="N° commande" class="form-control"
+																			value="" type="text">
+
+																	</div>
+																	<div class="form-group">
+
+																		<div
+																			class="input-group input-sm date-picker input-daterange"
+																			data-date-format="dd-mm-yyyy">
+																			<span style="cursor: pointer;"
+																				class="input-group-addon">Livraison du</span>
+																			<input type="text" class="form-control" value="<?php //echo date("d-m-Y", strtotime('monday this week')) ?>"
+																				name="FILTRE_DATE_EXP_DU" id="FILTRE_DATE_EXP_DU"
+																				autocomplete="off"> <span class="input-group-addon">
+																				Au </span> <input type="text" autocomplete="off"
+																				class="form-control" name="FILTRE_DATE_EXP_AU"  value="<?php //echo date("d-m-Y", strtotime('friday this week')) ?>"
+																				id="FILTRE_DATE_EXP_AU">
+																		</div>
+																		<!-- 	<label class="col-md-4 control-label">Date validation
+																			commande Du :</label>
+																		<div class="col-md-8"><div class=" date-picker input-daterange"
+																				data-date="" data-date-format="yyyy-mm-dd">
+																				<div class="row">
+																					<div class="col-md-12">
+																						<div class="col-md-5">
+																							<input value="" class="form-control "
+																								name="FILTRE_DATE_DU" id="FILTRE_DATE_DU"
+																								type="text">
+																						</div>
+																						<div class="col-md-2">Au :</div>
+																						<div class="col-md-5">
+																							<input value="" class="form-control"
+																								name="FILTRE_DATE_AU" id="FILTRE_DATE_AU"
+																								type="text">
+																						</div>
+
+																					</div>
+																				</div>
+																			</div> -->
+																	</div>
+																	<div class="form-group">
+
+																		<div
+																			class="input-group input-sm date-picker input-daterange"
+																			data-date-format="dd-mm-yyyy">
+																			<span style="cursor: pointer;"
+																				class="input-group-addon">Création du</span>
+																			<input type="text" class="form-control" value="<?php //echo date("d-m-Y", strtotime('monday this week')) ?>"
+																				name="FILTRE_DATE_DU" id="FILTRE_DATE_DU"
+																				autocomplete="off"> <span class="input-group-addon">
+																				Au </span> <input type="text" autocomplete="off"
+																				class="form-control" name="FILTRE_DATE_AU"  value="<?php //echo date("d-m-Y", strtotime('friday this week')) ?>"
+																				id="FILTRE_DATE_AU">
+																		</div>
+																		
+																	</div>
+
+																</div>
+																<div class="col-md-4">
+                <?php if (isset($loggedUser) && $loggedUser->getRankuser () != 0 ):?>
+                					<?php  if($loggedUser->getRankuser () != 11):?>
+                													<div class="form-group">
+																		<select name="FILTER_CODE_FOURNISSEUR"
+																			style="width: 100%;" class="select2me"
+																			id="FILTER_CODE_FOURNISSEUR">
+																			<option selected value="">--- Choisissez un
+																				fournisseur ---</option>
+																		</select>
+																	</div>
+																	<div class="form-group">
+																			<div class="form-group">
+																				<select name="FILTER_COMMERCIAL" id="SELECT_REPRESENTATIVE" class="form-control input-sm"></select>
+																			</div>
+																	</div>
+																
+           							<?php endif;?>
+           						
+                													<!-- 	<div class="form-group">
+																			
+                															<label class="col-md-4 control-label">Client :</label>
+                															<div class="col-md-8">
+                																
+                																<select name="FILTER_CLIENT" style="width: 100%;"
+																					class="select2me"
+																					 id="FILTER_CLIENT" >
+
+																				</select>	
+                															</div>
+                															-->
+																	<div class="form-group">
+
+																		<input type="hidden" id="FILTER_CLIENT"
+																			name="FILTER_CLIENT" class="form-control ">
+																	</div>
+																	<?php  if($loggedUser->getRankuser () != 0):?>
+																	<div class="form-inline" role="form" style="display: inline-flex;padding-top: 15px;">
+									           							<span class="" style="display: inherit;margin-left: 50px;">
+															 				<div class="md-radio" style="padding-right: 20px;">
+																		         <input type="radio" class="md-radiobtn" name="retardExpedition" id="radio_type3" value="" checked="">
+																		         <label for="radio_type3"> <span></span> <span class="check"></span> <span class="box"></span>Tous</label>
+																		    </div>
+															 				<div class="md-radio" style="padding-right: 20px;">
+																		         <input type="radio" class="md-radiobtn" name="retardExpedition" id="radio_type1" value="1">
+																		         <label for="radio_type1"> <span></span> <span class="check"></span> <span class="box"></span>Dossier en retard d'expédition</label>
+																		    </div>
+															<!--			    <div class="md-radio" style="padding-right: 20px;">
+																		         <input type="radio" class="md-radiobtn" name="priseEnCharge" id="radio_type2" value="1">
+																		         <label for="radio_type2"> <span></span> <span class="check"></span> <span class="box"></span>Traités non expédiés</label>
+																		    </div> -->
+																	    </span>
+																    </div>
+                	      <?php endif;?>							<?php endif;?>					
+                												</div>
+																<div class="col-md-4">
+																	<?php  if($loggedUser->getRankuser () != 11):?>
+																	<div class="form-group">
+																		<!--  	<label class="col-md-4 control-label">Etat BAT :</label>
+																		<div class="col-md-8">-->
+
+																		<select name="FILTER_ETAT_BAT" id="FILTER_ETAT_BAT" class="form-control input-sm">
+																			<option value="0">--- État du BAT ---</option>
+																		</select>
+																	</div>
+																	<?php endif;?>
+																	<div class="form-group">
+																		<select name="FILTER_ETAT_COMMANDE[]" id="FILTER_ETAT_COMMANDE" multiple="" style="height: 140px;"
+																			class="form-control input-sm">
+																		</select>
+																	</div>
+
+																	<div class="form-group">
+																		<button id="BTN_SUBMIT_FILTRE_AVANCE" type="submit" class="btn btn-sm blue pull-right">
+																			<i class="fa fa-filter"></i> Filtrer <span
+																				id="id_block_filter_laoder"></span>
+																		</button>
+																		<?php  if($loggedUser->getRankuser () != 11 && $loggedUser->getRankuser () != 0):?>
+																		<span class="pull-right" style="padding-right: 50px;color: #8a6d3b">
+																			<input type="checkbox" name="plafond" class="form-control" value="1" checked="" /> <b>Plafond à 200</b>
+																		</span>
+																		<?php endif;?>
+																	</div>
+																</div>
+															</div>
+
+
+
+
+
+														</form>
+													</div>
+												</div>
+											</div>
+
+
+
+										</div>
+
+									</div>
+
+									<!-- END FILTRE -->
+								</div>
+
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div>
+				
+				</div>
+
+				<div class="row">
+					<div class="col-md-12">
+
+						<table class="table table-striped table-bordered table-hover"
+							id="table_commandes">
+							<thead>
+								<tr>
+								  
+									<th class="table-checkbox"><input type="checkbox"
+										class="group-checkable"
+										data-set="#table_commandes .checkboxes" /></th>
+									<th style="display: none;"></th>
+									<th>Previsu</th>
+									<th>Date</th>
+									<th>N°</th>
+									<th>N° Devis</th>
+									<th>Libelle</th>
+									<?php if (isset($loggedUser) && ($loggedUser->getRankuser () != 0)):?>
+									<th>FAB</th>
+									<th>Prix</th>
+									<!--  
+									<th>Prix Comm</th>
+									<th>Prix pao</th>
+									<th>Prix Frs</th>
+									-->
+									<th>Client</th>
+									<th>Réf</th>
+									<?php if ($loggedUser->getRankuser () != 11):?>
+									<th>Frs</th>
+									<th>Infos</th>
+									<?php endif;?>
+									<th>BL</th>
+									<?php endif;?>
+									<th style="width: 150px">Infos Cmd</th>
+									<th>Action</th>
+								</tr>
+							</thead>
+							<tbody>
+							</tbody>
+						</table>
+					</div>
+				</div>
+
+
+			</div>
+		</div>
+	</div>
+</div>
+
+
+<!-- Modal loading -->
+<div class="modal fade bs-modal-sm" id="modal_loading" tabindex="-1"
+	data-backdrop="static" role="basic" aria-hidden="true">
+	<div class="modal-dialog modal-sm">
+		<div id="modal_loading_body"
+			class="modal-content loading-message loading-message-boxed"></div>
+	</div>
+</div>
+<!--  End loading -->
+
+<!-- MODAL aide color -->
+<div class="modal fade" id="MODAL_AIDE_COLOR" tabindex="-1" role="basic"
+	aria-hidden="true">
+	<div class="modal-dialog modal-lg">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal"
+					aria-hidden="true"></button>
+				<h4 class="modal-title">
+					<i class="fa fa-plus-circle"></i> AIDE COULEURS
+				</h4>
+			</div>
+
+			<div class="modal-body" id="BODY_MODAL_AIDE_COLOR">
+				<ul class="list-group">
+					<li class="list-group-item "><b>Aide: Couleurs statut du Commande</b>
+					</li>
+					<li class="list-group-item">
+					<div>
+						<span class="badge badge-primary">Apprendre en charge</span>
+						<span class="badge badge-success">En cours</span> 
+						<span class="badge badge-info">En production</span>
+						<span class="badge badge-warning">Expédié</span>
+						<span class="badge badge-default">Livré</span> 
+						<span class="badge badge-danger">Terminé</span>
+						
+						</div>
+					</li>
+					<li class="list-group-item"><b>Aide: Couleurs état du BAT</b>
+					</li>
+					<li class="list-group-item">
+					<div>
+						<span class="badge badge-primary">En attente d'élement</span> 
+						<span class="badge badge-warning">Bat envoyé</span>
+						<span class="badge badge-success">Bat validé</span> 
+						<span class="badge badge-danger">Bat retour</span> 
+					</div>	
+						<!-- span class="label label-end">Bat en cours</span></li-->
+
+				</ul>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-xs default"
+					data-dismiss="modal">
+					<i class="fa fa-times"></i> Fermer
+				</button>
+
+			</div>
+
+		</div>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+</div>
+
+
+<!-- /.modal -->
+<div class="modal fade bs-modal-lg" id="large_discussion" tabindex="-1"
+	role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-lg">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal"
+					aria-hidden="true"></button>
+				<h4 class="modal-title">
+					<i class="fa fa-comments-o"></i> Discussion
+				</h4>
+			</div>
+			<div class="modal-body">
+				<div id="comments_history"></div>
+				<div id="CHAT_FORM" class="chat-form"></div>
+			</div>
+			<!--  
+			<div class="modal-footer">
+				<button type="button" class="btn default btn-sm"
+					data-dismiss="modal">
+					<i class="fa fa-times"></i> Fermer
+				</button>
+			</div>-->
+		</div>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+</div>
+<!-- /.modal -->
+
+<!-- /.modal  -->
+<div class="modal fade bs-modal-lg" id="modal_bon_preparation"
+	tabindex="-1" role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-lg">
+		<div class="modal-content">
+			<!-- 			<form id="FORM_ADD_ADRESSE"> -->
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal"
+					aria-hidden="true"></button>
+				<h3 class="modal-title">
+					<i class="fa fa-truck"></i> Générer Bon de préparation - Mode de
+					regroupement
+				</h3>
+			</div>
+			<div class="modal-body">
+				<div class="row">
+					<div class="col-md-12" id="modal_bon_preparation_body"></div>
+				</div>
+			</div>
+			<div class="modal-footer">
+				<button type="button" data-dismiss="modal"
+					class="btn btn-default btn-sm">
+					<i class="fa fa-times"></i> Fermer
+				</button>
+			</div>
+			<!-- 			</form> -->
+		</div>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+</div>
+<!-- /.modal -->
+
+<!-- MODAL NOTIFICATIONS -->
+		<!-- /.modal add offre de prix-->
+		<div class="modal fade bs-modal-lg" id="modal_bats"
+			tabindex="-1" role="dialog" aria-hidden="true">
+			<div class="modal-dialog modal-lg" style="width: 60%;">
+				<div class="modal-content" id="modal_bats_content"></div>
+				<!-- /.modal-content -->
+			</div>
+			<!-- /.modal-dialog -->
+		</div>
+<!-- END NOTIFICATIONS -->
+
+<?php
+echo $this->headScript()
+    ->prependFile($this->basePath('ressources_myhd/assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.js'))
+    ->prependFile($this->basePath('ressources_myhd/assets/global/plugins/select2/select2_locale_fr.js'))
+    ->prependFile($this->basePath('ressources_myhd/assets/global/plugins/select2/select2.min.js'))
+    ->
+prependFile($this->basePath('ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.js'))
+    ->prependFile($this->basePath('ressources_myhd/assets/global/plugins/bootbox/bootbox.min.js'))
+    ->prependFile($this->basePath('ressources_myhd/assets/global/plugins/fancybox/source/jquery.fancybox.pack.js'))
+    ->prependFile($this->basePath('ressources_myhd/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.js'))
+    ->prependFile($this->basePath('ressources_myhd/assets/global/plugins/datatables/media/js/jquery.dataTables.min.js'))
+    ->prependFile($this->basePath('ressources_myhd/assets/global/plugins/bootstrap-datepicker/locales/bootstrap-datepicker.fr.min.js'))
+    ->prependFile($this->basePath('ressources_myhd/assets/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js'))
+    ->prependFile($this->basePath('js/localization_js_validation/messages_fr.js'))
+    ->prependFile($this->basePath('ressources_myhd/assets/global/plugins/jquery-validation/js/jquery.validate.min.js'));
+?>
+
+<script type="text/javascript">
+	$('li').removeClass('open');
+	$('#menu_admin_commandes').addClass('active-wtp');
+
+	$("a.fancybox-button").fancybox();
+	$('.date-picker').datepicker({
+		language: 'fr',
+	    autoclose: true
+	  });
+
+	
+	var table = $('#table_commandes');
+
+    // begin first table
+    table.dataTable({
+
+        // Internationalisation. For more info refer to http://datatables.net/manual/i18n
+        "language": {
+        	"processing":"Traitement en cours...",
+            "aria": {
+                "sortAscending": ": activer pour trier la colonne par ordre croissant",
+                "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+            },
+            "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+            "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+            "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+            "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+            "infoPostFix":    "",
+            "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+            "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+            "search": "Filtrer&nbsp;:",
+            "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+            "paginate": {
+                "previous":"Pr&eacute;c&eacute;dent",
+                "next": "Suivant",
+                "last": "Dernier",
+                "first": "Premier"
+            }
+		},
+		"ajax": {
+			    "url": "/sourcedatatablecommandes", // ajax source
+		},	
+		"bStateSave": true, //
+		 "processing": true,
+		 "ordering":true,
+        "bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+        "lengthMenu": [
+            [5,10, 15, 20, -1],
+            [5,10, 15, 20, "All"] // change per page values here
+        ],
+        // set the initial value
+        "pageLength": 10,            
+        "pagingType": "bootstrap_full_number",
+        "columnDefs": [{  // set default column settings
+            'orderable': false,
+            'targets': [0]
+        }, {
+            "searchable": false,
+            "targets": [0]
+        },{  // set default column settings
+            'orderable': false,
+            "visible": false,
+            'targets': [1]
+        }, {
+            "searchable": false,
+            "targets": [1]
+        }],
+        "order": [
+  	//	        [4, "desc"]
+  		    ],
+        "drawCallback": function( settings ) {
+      		$('[data-toggle="tooltip"]').tooltip();
+      		$('.popovers').popover();        	
+  		},
+  		"createdRow": function (row, data, index) {
+			 $(row).addClass(data[1]);
+		 },
+  		"fnInitComplete" : function(settings, json){ 
+      		$('[data-toggle="tooltip"]').tooltip();
+      		$('.popovers').popover();
+
+      		<?php if ($typeSession=='BAT' && $paramSession=='FILTRE' && $valeurSession>0):?>
+		    	execFiltre('FILTER_ETAT_BAT','<?=$valeurSession;?>');
+ 		   	<?php endif;?>
+
+ 		   <?php if ($typeSession=='JOB' && $paramSession=='FILTRE' && $valeurSession>0):?>
+	    		execFiltre('FILTER_ETAT_COMMANDE','<?=$valeurSession;?>');
+		   	<?php endif;?>
+   
+  		}
+    });
+
+    var tableWrapper = jQuery('#table_commandes_wrapper');
+
+    table.find('.group-checkable').change(function () {
+        var set = jQuery(this).attr("data-set");
+        var checked = jQuery(this).is(":checked");
+        jQuery(set).each(function () {
+            if (checked) {
+                $(this).attr("checked", true);
+                $(this).parents('tr').addClass("active");
+            } else {
+                $(this).attr("checked", false);
+                $(this).parents('tr').removeClass("active");
+            }
+        });
+        jQuery.uniform.update(set);
+    });
+
+    table.on('change', 'tbody tr .checkboxes', function () {
+        $(this).parents('tr').toggleClass("active");
+    });
+
+    tableWrapper.find('.dataTables_length select').addClass("form-control input-xsmall input-inline"); // modify table per page dropdown
+
+  
+    function reload_datatable_commandes(){
+  	  //table.api().ajax.url( "/sourcedatatablecommandes").load();
+  	  table.DataTable().ajax.reload();
+  	}
+
+    $("#form_search_commandes").submit(function(event){
+        $("#id_block_icone_search").html('<i class="fa fa-spinner fa-spin"></i>');			
+		$('#form_search_commandes').attr('action', "/sourcedatatablecommandes");	  								
+			var formData = $(this).serializeArray();
+			$.ajax({			        
+	        type : "POST",
+	        dataType: 'json',
+	        data:  formData,
+	        url: $(this).attr("action"),
+	        success : function(response) {
+	        		$("#id_block_icone_search").html('<i class="m-icon-swapright m-icon-white"></i>');
+	        	//console.log(response.aaData.length);
+		        	if (response.aaData.length==0) {
+		        		$('#table_commandes').dataTable().fnClearTable();
+		        		
+		        		return 0;
+		        	}  	    
+	        		$('#table_commandes').dataTable().fnClearTable();
+					$("#table_commandes").dataTable().fnAddData(response.aaData, true);
+					
+	   	        	},
+	   	     error : function(){
+	   	    		$("#id_block_icone_search").html('<i class="m-icon-swapright m-icon-white"></i>');
+	   	        		$('#table_commandes').dataTable().fnClearTable();
+	   	        	}
+	            
+			});
+			return false;
+		});
+	$('.wtp').click(function(){						
+		var formData = $("#form_wtp").serializeArray();
+		$.ajax({			        
+	        type : "POST",
+	        dataType: 'json',
+	        data:  formData,
+	        url: "/sourcedatatablecommandes",
+	        success : function(response) {
+	        	if (response.aaData.length==0) {
+		        	$('#table_commandes').dataTable().fnClearTable();
+		        	return 0;
+		        }  	    
+	        	$('#table_commandes').dataTable().fnClearTable();
+				$("#table_commandes").dataTable().fnAddData(response.aaData, true);
+					
+	   	    },
+	   	    error : function(){
+   	        	$('#table_commandes').dataTable().fnClearTable();
+   	        }
+            
+		});
+				
+	});
+    $("#form_filter_commandes").submit(function(event){
+        $("#id_block_filter_laoder").html("<i style='font-size:20px;' class='fa fa-spinner fa-spin'></i>");			
+		$('#form_filter_commandes').attr('action', "/sourcedatatablecommandes");	  								
+			var formData = $(this).serializeArray();
+			$.ajax({			        
+	        type : "POST",
+	        dataType: 'json',
+	        data:  formData,
+	        url: $(this).attr("action"),
+	        success : function(response) {
+	        		$("#id_block_filter_laoder").html('');
+	        	//console.log(response.aaData.length);
+		        	if (response.aaData.length==0) {
+		        		$('#table_commandes').dataTable().fnClearTable();
+		        		
+		        		return 0;
+		        	}  	    
+	        		$('#table_commandes').dataTable().fnClearTable();
+					$("#table_commandes").dataTable().fnAddData(response.aaData, true);
+					
+	   	        	},
+	   	     error : function(){
+	   	    		$("#id_block_filter_laoder").html('');
+	   	        		$('#table_commandes').dataTable().fnClearTable();
+	   	        	}
+	            
+			});
+			return false;
+		});
+
+    function ACTIVATION(id){
+		var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+		var TableauIdProcess = new Array();
+		var j = 0;
+		if(id>0){
+			TableauIdProcess[0]=id;
+		}else{	
+			table.$('input[class="checkboxes"]').each(function(){
+			var checked = jQuery(this).is(":checked");
+			if(checked){
+				TableauIdProcess[j] = jQuery(this).val();
+				j++;
+			}
+			});
+		}
+			
+			if(TableauIdProcess.length<1){
+				bootbox.dialog({
+			                title: "<i class='fa fa-warning'></i> Avertissement",
+			                message: 'Attention aucune ligne n\'est sélectionnée',
+			                buttons: {
+			                    CANCEL: {
+			                        label: "<i class='fa fa-times'></i> Ok"
+			                    }
+			                }
+			            });
+			}else{
+				bootbox.confirm("Voulez vous vraiment activer/désactiver la sélection ?", function(result) {
+					if(result==true){
+							$('#modal_loading_body').html(loader_modal_html);
+							$('#modal_loading').modal('show');
+							$.ajax({
+					        url : "/activation_supplier",
+					        type: 'POST',
+					        dataType: 'json',
+					        data: {selection:TableauIdProcess},
+					        success : function(response){
+					        	 $('#modal_loading').modal('hide'); 
+					        	 if(response.success==true){
+					        		 reload_datatable_commandes();
+					        		toastr.success('Activation/désactivation avec succès', 'Succès');
+					        	 }else if(response.success==false){
+					        		 reload_datatable_commandes();
+					        		toastr.error('Erreur activation', 'Erreur');
+					        	 }
+					           }
+				    		});
+					}
+				});
+			}
+	}
+//IMPORTER UN FICHIER XLS
+	   var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+       var formxls = $('#FORM_IMPORT_SUPPLIERS');
+	   var error2 = $('.alert-danger', formxls);
+	   var success2 = $('.alert-success', formxls);
+		
+	   formxls.validate({
+	       errorElement: 'span', //default input error message container
+	       errorClass: 'help-block help-block-error', // default input error message class
+	       focusInvalid: false, // do not focus the last invalid input
+	       ignore: "",  // validate all fields including form hidden input
+	       messages: {
+	    	   FILE_XLS_SUPPLIER: { required: "Merci de sélectionner un fichier" }
+	       },
+	       rules: {
+	    	   FILE_XLS_SUPPLIER: {
+	               required: true,
+	           }
+	       },
+
+	       invalidHandler: function (event, validator) { //display error alert on form submit              
+	           success2.hide();
+	           error2.show();
+	           Metronic.scrollTo(error2, -200);
+	       },
+
+	       highlight: function (element) { // hightlight error inputs
+	           $(element)
+	               .closest('.form-group').addClass('has-error'); // set error class to the control group
+	       },
+
+	       unhighlight: function (element) { // revert the change done by hightlight
+	           $(element)
+	               .closest('.form-group').removeClass('has-error'); // set error class to the control group
+	       },
+
+	       success: function (label) {
+	           label
+	               .closest('.form-group').removeClass('has-error'); // set success class to the control group
+	       },
+
+	       submitHandler: function (form) {
+	           //success1.show();
+	           error2.hide();
+	           
+	            $(form).attr('action', "/import_suppliers");
+				$('#modal_loading_body').html(loader_modal_html);
+				$('#modal_loading').modal('show');
+			
+				var $form    = $(form),
+		        formData = new FormData(),
+		        params   = $form.serializeArray(),
+		        files    = $form.find('[name="FILE_XLS_SUPPLIER"]')[0].files;
+				
+			    $.each(files, function(i, file) {
+			        formData.append('UPLOADED_FILES', file);
+			    });
+			
+			    $.each(params, function(i, val) {
+			        formData.append(val.name, val.value);
+			    });
+
+				$.ajax({			
+			        url: $(form).attr("action"),          
+			        type : "POST",
+			        data:  formData,
+			        mimeType: "multipart/form-data",
+			        async: false,
+			        cache: false,
+			        contentType: false,
+			        processData: false,
+			        dataType: 'json',
+			        success : function(json) {
+			        	//var json=jQuery.parseJSON(data);
+			        	if(json.success==true){
+		   	        		$('#modal_loading').modal('hide');   	   	    
+		   	        		reload_datatable_commandes();
+		   	        		$('#BTN_SUPPR_FILE_XLS_SUPPLIER').click();
+			        		toastr.success('Import terminé avec succès', 'Succès');
+		   	   	        	}
+			         }
+					});			     			
+	 			return false;
+	           
+	       }
+	   });
+
+	   //EXPORTER LA SELECTION FOURNISSEURS
+	     function EXPORT(id){     	   
+	     		var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+	     		var TableauIdProcess = new Array();
+	     		var j = 0;
+	     		if(id>0){
+	     			TableauIdProcess[0]=id;
+	     		}else{	
+	     			table.$('input[class="checkboxes"]').each(function(){
+	     			var checked = jQuery(this).is(":checked");
+	     			if(checked){
+	     				TableauIdProcess[j] = jQuery(this).val();
+	     				j++;
+	     			}
+	     			});
+	     		}
+	     		
+	     		if(TableauIdProcess.length<1){
+	     			bootbox.dialog({
+	     		                title: "<i class='fa fa-warning'></i> Avertissement",
+	     		                message: 'Attention aucune ligne n\'est sélectionnée',
+	     		                buttons: {
+	     		                    CANCEL: {
+	     		                        label: "<i class='fa fa-times'></i> Ok"
+	     		                    }
+	     		                }
+	     		            });
+	     		}else{
+	     			bootbox.confirm("Voulez vous vraiment exporter les fournisseurs sélectionnées ?", function(result) {
+	     				if(result==true){
+	      					//console.log(TableauIdProcess);
+	      					//return false;
+	      						$('#modal_loading_body').html(loader_modal_html);
+	     						$('#modal_loading').modal('show');
+	     						$.ajax({
+	     					        url : "/export_suppliers",
+	     					        type: 'POST',
+	     					        dataType: 'json',
+	     					        data: {selection:TableauIdProcess},
+	     					        success : function(data){
+	     					        	 $('#modal_loading').modal('hide'); 
+	     					        }
+	     			    		}).done(function(data){
+	     			    	     var $a = $("<a>");
+	     			    	     $a.attr("href",data.file);
+	     			    	     $("body").append($a);
+	     			    	     $a.attr("download","export_fournisseurs.xls");
+	     			    	     $a[0].click();
+	     			    	     $a.remove();
+	     			    	 }); 
+	     				}
+	     			});
+	     		}
+	     }
+	     /**
+		 	 * Les function charger le filtre
+		 	 */
+	     getFournisseur();
+	     function getFournisseur(){
+	     	var select1 = $('#FILTER_CODE_FOURNISSEUR');
+	     	$.ajax({
+	             url: '/get_fournisseurs_filtre',
+	             dataType: 'json',
+	             success: function(json) {
+	        //    	 select1.append('<option value="0" selected >Veuillez sélectionner un fournisseur</option>');
+	                 $.each(json, function(index, value) {
+	                 	var selected='';
+	                 	select1.append('<option '+selected+' value='+ index +'>'+ value +'</option>');
+	                 });
+	             }
+	         }).done(function( data ) {
+	         	
+	         });
+	     }
+	     /*	
+	     getCustomers();
+	     function getCustomers(){
+	     	var select = $('#FILTER_CLIENT');
+	     	$.ajax({
+	             url: '/get_customers_filtre',
+	             dataType: 'json',
+	             success: function(json) {
+	            	 select.append('<option value="0" selected >Veuillez sélectionner un client</option>');
+	                 $.each(json, function(index, value) {
+	                 	var selected='';
+	                 	select.append('<option '+selected+' value='+ index +'>'+ value +'</option>');
+	                 });
+	             }
+	         }).done(function( data ) {
+	         	
+	         });
+	     }	
+	     */
+	     var FILTER_CLIENTSelect=$("#FILTER_CLIENT").select2({
+	    	 	language: "fr",
+	    	    placeholder: "--- Choisissez un client ---",
+	    	    minimumInputLength: 1,
+	    	    ajax: { // instead of writing the function to execute the request we use Select2's convenient helper
+	    	        url: "/get_customers_filtre",
+	    	        dataType: 'json',
+	    	        data: function (term, page) {
+	    	            return {
+	    	                q: term, // search term
+	    	                page_limit: 10
+	    	            };
+	    	        },
+	    	        results: function (data, page) { // parse the results into the format expected by Select2.
+	    	            // since we are using custom formatting functions we do not need to alter remote JSON data
+	    	            return {
+	    	                results: data.results,
+	    	                pagination: {
+	    	                    more: (page) < data.total_count
+	    	                }
+	    	            };
+	    	        }
+	    	    },
+	    	    initSelection: function (element, callback) {
+	    	    	
+	    	    },
+	    	});
+	 	 getEtatBat();
+	 	 function getEtatBat(){
+	 			var filter_etat_bat = $('#FILTER_ETAT_BAT');
+	 			var cmd_etat_bat = $('#CMD_ETAT_BAT');
+	 			$.ajax({
+	 		        url: '/getetatbat',
+	 		        dataType: 'json',
+	 		        success: function(json) {
+	 //		        	filter_etat_bat.append('<option value="0">Veuillez sélectionner un état du BAT</option>');
+	 		            $.each(json, function(index, value) {
+	 		            	var selected='';
+//	  		                if(index == '"'+idEnseigne+'"'){
+	 		                  
+//	  		                    selected = 'selected';
+	 		                 
+//	  		                }
+	 		                filter_etat_bat.append('<option value='+ index +' '+selected+' >'+ value +'</option>');
+	 		               cmd_etat_bat.append('<option value='+ index +' '+selected+' >'+ value +'</option>');
+	 		            });
+	 		        }
+	 		    }).done(function(data){
+	 		    	
+		 		});
+	 	}
+	 	 getEtatcommande();
+	 	function getEtatcommande(){
+	 			var filter_etat_commande = $('#FILTER_ETAT_COMMANDE');
+	 			var cmd_etat_commande = $('#CMD_ETAT_COMMANDE');
+	 			
+	 			$.ajax({
+	 		        url: '/getetatcommande',
+	 		        dataType: 'json',
+	 		        success: function(json) {
+	 //		        	filter_etat_commande.append('<option value="0">Veuillez sélectionner un état de la commande</option>');
+	 		            $.each(json, function(index, value) {
+	 		            	var selected='';
+//	  		                if(index == '"'+idEnseigne+'"'){
+	 		                  
+//	  		                    selected = 'selected';
+	 		                 
+//	  		                }
+	 		            	filter_etat_commande.append('<option value='+ index +' '+selected+' >'+ value +'</option>');
+	 		            	cmd_etat_commande.append('<option value='+ index +' '+selected+' >'+ value +'</option>');
+	 		            });
+	 		        }
+	 		    }).done(function(data){
+	 		    	<?php if ($typeSession=='JOB' && $paramSession=='FILTRE' && $valeurSession>0):?>
+	 		    	execFiltre('FILTER_ETAT_COMMANDE','<?=$valeurSession;?>');
+		 		   	<?php endif;?>
+		 		});
+	 	}
+
+	 	//Bon
+	 	function genererBL() {
+// 	/modal_bon_livraison_body
+	
+}
+function genererBonpreparation() {
+	var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+	var TableauIdProcess = new Array();
+	var j = 0;
+
+
+	
+			table.$('input[class="checkboxes"]').each(function(){
+			var checked = jQuery(this).is(":checked");
+			if(checked){
+				TableauIdProcess[j] = jQuery(this).val();
+				//tabstrbon=tabstrbon+jQuery(this).val()+"__";
+				j++;
+			}
+			});
+
+
+	if(TableauIdProcess.length<1){
+		bootbox.dialog({
+	                title: "<i class='fa fa-warning'></i> Avertissement",
+	                message: 'Attention aucune commande n\'est sélectionnée',
+	                buttons: {
+	                    CANCEL: {
+	                        label: "<i class='fa fa-times'></i> Ok"
+	                    }
+	                }
+	            });
+	}else{
+		$('#modal_bon_preparation_body').html(loader_modal_html);
+		$('#modal_bon_preparation').modal('show');
+		$.ajax({
+			url : "/get_bon_preparation",
+			success : function(data){
+				$('#modal_bon_preparation_body').html(data);
+			}
+		});
+	}
+	
+	
+}
+
+function ADCommande(id){
+	var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+	var TableauIdProcess = new Array();
+	var j = 0;
+
+
+	
+			table.$('input[class="checkboxes"]').each(function(){
+			var checked = jQuery(this).is(":checked");
+			if(checked){
+				TableauIdProcess[j] = jQuery(this).val();
+				//tabstrbon=tabstrbon+jQuery(this).val()+"__";
+				j++;
+			}
+			});
+
+
+	if(TableauIdProcess.length<1){
+		bootbox.dialog({
+	                title: "<i class='fa fa-warning'></i> Avertissement",
+	                message: 'Attention aucune commande n\'est sélectionnée',
+	                buttons: {
+	                    CANCEL: {
+	                        label: "<i class='fa fa-times'></i> Ok"
+	                    }
+	                }
+	            });
+	}else{
+		bootbox.confirm("Voulez vous vraiment Activer ou désactiver la commande ?", function(result) {
+			if(result==true){
+					//console.log(TableauIdProcess);
+						$('#modal_loading_body').html(loader_modal_html);
+					$('#modal_loading').modal('show');
+					$.ajax({
+				        url : "/activate_commande",
+				        type: 'POST',
+				        dataType: 'json',
+				        data: {selection:TableauIdProcess},
+				        success : function(response){
+				        	 $('#modal_loading').modal('hide'); 
+				        	 if(response.success==true){
+				        		 table.DataTable().ajax.reload();
+				        		toastr.success('Activer ou désactiver avec succès', 'Succès');
+				        	 }
+				        }
+		    		}); 
+			}
+		});
+	}
+	
+	
+}
+//change etat
+	function change_etat(id,type){
+  	//var table=$('#commande_tab');
+			var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+			var TableauIdProcess = new Array();
+		var etatbat=$('#CMD_ETAT_BAT').val();
+		var etatcmd=$('#CMD_ETAT_COMMANDE').val();
+			var j = 0;
+			
+		if(id>0){
+			TableauIdProcess[0]=id;
+		}else{	
+   			table.$('input[class="checkboxes"]').each(function(){
+   			var checked = jQuery(this).is(":checked");
+   			if(checked){
+   				TableauIdProcess[j] = jQuery(this).val();
+   				j++;
+   			}
+   			});
+		}
+
+			if((etatbat>0 && type=="bat") ||(etatcmd >0 && type=="cmd" )){
+    			if(TableauIdProcess.length<1){
+    				bootbox.dialog({
+    			                title: "<i class='fa fa-warning'></i> Avertissement",
+    			                message: 'Attention aucune ligne n\'est sélectionnée',
+    			                buttons: {
+    			                    CANCEL: {
+    			                        label: "<i class='fa fa-times'></i> Ok"
+    			                    }
+    			                }
+    			            });
+    			}else{
+    				if(type=="cmd"){
+    					$msg="Voulez-vous changer l'état des commandes sélectionnées ?";
+    				}else{
+    					$msg="Voulez-vous changer l'état de Bat des commandes sélectionnées ?";
+    				}
+    				bootbox.confirm($msg, function(result) {
+    					if(result==true){   	   					
+    	   						$('#modal_loading_body').html(loader_modal_html);
+    							$('#modal_loading').modal('show');
+    							$.ajax({
+       					        url : "/change_etat_commande",
+       					        type: 'POST',
+       					        dataType: 'json',
+       					        data: {selection:TableauIdProcess,type:type,etatbat:etatbat,etatcmd:etatcmd},
+       					        success : function(response){
+       					        	 $('#modal_loading').modal('hide'); 
+       					        	 if(response.success==true){
+       					        		table.DataTable().ajax.reload();
+       					        		toastr.success('L\'état des commandes a été changé avec succés', 'Succés');
+       					        	 }
+       					        }
+    				    		}); 
+    					}
+    				});
+    			}
+			}else{
+				bootbox.dialog({
+	                title: "<i class='fa fa-warning'></i> Avertissement",
+	                message: 'Veuillez sélectionner un état !',
+	                buttons: {
+	                    CANCEL: {
+	                        label: "<i class='fa fa-times'></i> Ok"
+	                    }
+	                }
+	            });
+			}
+}
+
+	function priseencharge(idjob,etat){
+		$('#modal_loading_body').html(loader_modal_html);
+		$('#modal_loading').modal('show');
+		$.ajax({
+	        url : "/priseencharge_commande",
+	        type: 'POST',
+	        dataType: 'json',
+	        data: {idjob:idjob,etat:etat},
+	        success : function(response){
+	        	
+	        	 if(response.success==true){
+	        		 reload_datatable_commandes();
+	        		 $('#modal_loading').modal('hide');
+	 		         toastr.success('Demande(s) effectué avec succès', 'Succès');
+	 		        
+	         	 }
+	        	 if(response.success==false){
+	        		 toastr.error('Erreur de traitement', 'Erreur');
+	        	 }
+	        	
+	        }
+			}).done(function(data){
+	 			});
+
+		
+	}
+	getRepresentatives();
+	function getRepresentatives(){
+		var select = $('#SELECT_REPRESENTATIVE');
+		$.ajax({
+	        url: '/get_representatives',
+	        dataType: 'json',
+	        success: function(json) {
+	        	select.empty();
+	        	select.html('<option  value="TOUT">-- Tout les commerciaux --</option>');
+	            $.each(json, function(index, value) {
+	            	var selected='';
+	            	select.append('<option '+selected+' value='+ index +'>'+ value +'</option>');
+	            });
+	        }
+	    });
+	}
+	function execFiltre(id,valeur){
+		$('#BTN_ACCORDION_FILTRE_AVANCE').click();
+		$("#"+id).val(valeur);
+		$('#BTN_SUBMIT_FILTRE_AVANCE').click();
+	}
+
+	function SHOW_ALL_BAT_RETARD(){
+		var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+		$('#modal_bats_content').html(loader_modal_html);
+		$('#modal_bats').modal('show');
+		$.ajax({
+			url : "/bats_job_view",
+			success : function(data){
+				$('#modal_bats_content').html(data);
+			}
+		});
+	}
+
+	//EXPORTER LA SELECTION COMMANDE
+	function EXPORT_LIST_JOBS(id){     	   
+			var TableauIdProcess = new Array();
+			var j = 0;
+			if(id>0){
+				TableauIdProcess[0]=id;
+			}else{	
+				table.$('input[class="checkboxes"]').each(function(){
+				var checked = jQuery(this).is(":checked");
+				if(checked){
+					TableauIdProcess[j] = jQuery(this).val();
+					j++;
+				}
+				});
+			}
+			
+			if(TableauIdProcess.length<1){
+				bootbox.dialog({
+			                title: "<i class='fa fa-warning'></i> Avertissement",
+			                message: 'Attention aucune ligne n\'est sélectionnée',
+			                buttons: {
+			                    CANCEL: {
+			                        label: "<i class='fa fa-times'></i> Ok"
+			                    }
+			                }
+			            });
+			}else{
+				
+				var msg="Veuillez sélectionner les champs à exporter : ";
+				
+				var htmlMessageAction='<div class="row"><div class="col-md-12">'+
+					'<div class="form-group form-md-checkboxes">'+
+					'<div class="md-checkbox-list">'+
+					'<div class="md-checkbox"><input type="checkbox" id="checkbox0" value="0" checked="checked" class="md-check checkbox_export"><label for="checkbox0"><span></span><span class="check"></span><span class="box"></span>ID </label></div>'+
+					'<div class="md-checkbox"><input type="checkbox" id="checkbox1" value="1" checked="checked" class="md-check checkbox_export"><label for="checkbox1"><span></span><span class="check"></span><span class="box"></span>N° COMMANDE </label></div>'+
+					'<div class="md-checkbox"><input type="checkbox" id="checkbox11" value="11" checked="checked" class="md-check checkbox_export"><label for="checkbox11"><span></span><span class="check"></span><span class="box"></span>N° DEVIS </label></div>'+
+					'<div class="md-checkbox"><input type="checkbox" id="checkbox2" value="2" class="md-check checkbox_export"><label for="checkbox2"><span></span><span class="check"></span><span class="box"></span>DATE CREATION </label></div>'+
+					'<div class="md-checkbox"><input type="checkbox" id="checkbox3" value="3" checked="checked" class="md-check checkbox_export"><label for="checkbox3"><span></span><span class="check"></span><span class="box"></span>CLIENT </label></div>'+
+					'<div class="md-checkbox"><input type="checkbox" id="checkbox3" value="16" checked="checked" class="md-check checkbox_export"><label for="checkbox16"><span></span><span class="check"></span><span class="box"></span>CONTACT </label></div>'+
+					'<div class="md-checkbox"><input type="checkbox" id="checkbox3" value="17" checked="checked" class="md-check checkbox_export"><label for="checkbox17"><span></span><span class="check"></span><span class="box"></span>TEL </label></div>'+
+					'<div class="md-checkbox"><input type="checkbox" id="checkbox4" value="4" checked="checked" class="md-check checkbox_export"><label for="checkbox4"><span></span><span class="check"></span><span class="box"></span>TITRE </label></div>'+
+					'<div class="md-checkbox"><input type="checkbox" id="checkbox5" value="5" checked="checked" class="md-check checkbox_export"><label for="checkbox5"><span></span><span class="check"></span><span class="box"></span>QUANTITE </label></div>'+
+					'<div class="md-checkbox"><input type="checkbox" id="checkbox6" value="6" checked="checked" class="md-check checkbox_export"><label for="checkbox6"><span></span><span class="check"></span><span class="box"></span>STATUS COMMANDE </label></div>'+
+					'<div class="md-checkbox"><input type="checkbox" id="checkbox7" value="7"  class="md-check checkbox_export"><label for="checkbox7"><span></span><span class="check"></span><span class="box"></span>FOURNISSEUR </label></div>'+
+					'<div class="md-checkbox"><input type="checkbox" id="checkbox8" value="8" checked="checked" class="md-check checkbox_export"><label for="checkbox8"><span></span><span class="check"></span><span class="box"></span>PRIX PROPOSE </label></div>'+
+					'<div class="md-checkbox"><input type="checkbox" id="checkbox9" value="9" class="md-check checkbox_export"><label for="checkbox9"><span></span><span class="check"></span><span class="box"></span>PRIX PAO </label></div>'+
+					'<div class="md-checkbox"><input type="checkbox" id="checkbox10" value="10" class="md-check checkbox_export"><label for="checkbox10"><span></span><span class="check"></span><span class="box"></span>PRIX ACHAT </label></div>'+
+					'<div class="md-checkbox"><input type="checkbox" id="checkbox12" value="12" checked="checked" class="md-check checkbox_export"><label for="checkbox12"><span></span><span class="check"></span><span class="box"></span>CHIFFRE D\'AFFAIRE MYHD </label></div>'+
+					'<div class="md-checkbox"><input type="checkbox" id="checkbox13" value="13" class="md-check checkbox_export"><label for="checkbox13"><span></span><span class="check"></span><span class="box"></span>DEVISEUR </label></div>'+
+					'<div class="md-checkbox"><input type="checkbox" id="checkbox14" value="14" checked="checked" class="md-check checkbox_export"><label for="checkbox14"><span></span><span class="check"></span><span class="box"></span>CHARGE D\'AFFAIRE </label></div>'+
+					'<div class="md-checkbox"><input type="checkbox" id="checkbox15" value="15" checked="checked" class="md-check checkbox_export"><label for="checkbox15"><span></span><span class="check"></span><span class="box"></span>ETAT BAT </label></div>'+
+					'<div class="md-checkbox"><input type="checkbox" id="checkbox18" value="18" checked="checked" class="md-check checkbox_export"><label for="checkbox18"><span></span><span class="check"></span><span class="box"></span>DATE VALIDATION BAT </label></div>'+
+					'<div class="md-checkbox"><input type="checkbox" id="checkbox19" value="19" checked="checked" class="md-check checkbox_export"><label for="checkbox19"><span></span><span class="check"></span><span class="box"></span>DATE EXPEDITION PREVISIONNELLE</label></div>'+
+					'<div class="md-checkbox"><input type="checkbox" id="checkbox20" value="20" checked="checked" class="md-check checkbox_export"><label for="checkbox20"><span></span><span class="check"></span><span class="box"></span>DATE EXPEDITION REELLE</label></div>'+
+					'</div></div></div></div>';
+				bootbox.dialog({
+			        title: msg,
+			        message:htmlMessageAction,
+			        buttons: {
+			        	CONFIRM: {
+			                label: "<i class='fa fa-check'></i> Confirmer",
+			                className: "btn-success",
+			                callback: function () {
+
+			                	var TableauIdsChamps = new Array();
+			            		var j = 0;
+			                	$('.checkbox_export').each(function(index){
+			            			var check = $( this ).is(":checked");
+			            			if(check){
+			            				TableauIdsChamps[j] = $( this ).val();
+			            				j++;
+			            			}
+			            		});
+								//console.log(TableauIdsChamps);
+			            		//return false;
+			            		
+			                	if(TableauIdsChamps.length<2){
+			            			bootbox.dialog({
+			            		                title: "<i class='fa fa-warning'></i> Avertissement",
+			            		                message: 'Attention ! Veuillez sélectionner au moins 2 champs pour exporter les commandes.',
+			            		                buttons: {
+			            		                    CANCEL: {
+			            		                        label: "<i class='fa fa-times'></i> Ok"
+			            		                    }
+			            		                }
+			            		            });
+			            		}else{
+				                	Metronic.setAssetsPath("/ressources_myhd/assets/");
+							    	Metronic.blockUI({
+							    		message: 'Veuillez patienter...',
+							    		boxed: true
+							    	});
+									$.ajax({
+								        url : "/sourcedatatablecommandes",
+								        type: 'POST',
+								        dataType: 'json',
+								        data: {EXPORT:1,selection:TableauIdProcess,champsSelection:TableauIdsChamps},
+								        success : function(data){
+								        	Metronic.unblockUI(); 
+								        }
+						    		}).done(function(data){
+						    		Metronic.unblockUI();
+						    	     var $a = $("<a>");
+						    	     $a.attr("href",data.file);
+						    	     $("body").append($a);
+
+						    	  // Return today's date and time
+						    	     var currentTime = new Date();
+
+						    	     // returns the month (from 0 to 11)
+						    	     var month = currentTime.getMonth() + 1;
+
+						    	     // returns the day of the month (from 1 to 31)
+						    	     var day = currentTime.getDate();
+
+						    	     // returns the year (four digits)
+						    	     var year = currentTime.getFullYear();
+						    	     
+						    	     $a.attr("download","export_list_commandes_"+day+month+year+".xls");
+						    	     
+						    	     $a[0].click();
+						    	     $a.remove();
+						    	 });
+			            		}
+			                    
+			                }
+			            },
+			            CANCEL: {
+			                label: "<i class='fa fa-times'></i> Annuler"
+			            }
+			        }
+			    });
+
+				
+				
+			}
+	}
+
+	/**
+	* Exporter les commandes encours d'un fournisseur
+	*/
+	function EXPORT_LIST_JOBS_FRS(idFrs){
+		if(idFrs<1){
+			bootbox.dialog({
+		                title: "<i class='fa fa-warning'></i> Erreur",
+		                message: 'Impossible d\'exporter les commandes encours',
+		                buttons: {
+		                    CANCEL: {
+		                        label: "<i class='fa fa-times'></i> Ok"
+		                    }
+		                }
+		            });
+		}else{
+				Metronic.setAssetsPath("/ressources_myhd/assets/");
+		    	Metronic.blockUI({
+		    		message: 'Veuillez patienter...',
+		    		boxed: true
+		    	});
+				$.ajax({
+			        url : "/sourcedatatablecommandes",
+			        type: 'POST',
+			        dataType: 'json',
+			        data: {EXPORT:1,IDFRS:idFrs},
+			        success : function(data){
+			        	Metronic.unblockUI(); 
+			        }
+				}).done(function(data){
+				Metronic.unblockUI();
+			     var $a = $("<a>");
+			     $a.attr("href",data.file);
+			     $("body").append($a);
+		
+			  // Return today's date and time
+			     var currentTime = new Date();
+		
+			     // returns the month (from 0 to 11)
+			     var month = currentTime.getMonth() + 1;
+		
+			     // returns the day of the month (from 1 to 31)
+			     var day = currentTime.getDate();
+		
+			     // returns the year (four digits)
+			     var year = currentTime.getFullYear();
+			     
+			     $a.attr("download","export_list_commandes_"+day+month+year+".xls");
+			     
+			     $a[0].click();
+			     $a.remove();
+			 });
+		} 
+	}
+//Currency
+getCurrencies(0);
+function getCurrencies(idCurrency){
+	var select = $('#SELECT_CURRENCIES');
+	$.ajax({
+        url: '/get_currencies',
+        dataType: 'json',
+        success: function(json) {
+        	select.empty();
+			select.append('<option value="" disabled selected>Choisir votre devise</option>');
+            $.each(json, function(index, value) {
+            	var selected='';
+            	var code="";
+
+            	if(idCurrency>0){
+            		code=idCurrency;
+            	}
+            	
+            	if('"'+code+'"'==index){
+            		selected='selected="selected"';
+            	}
+            	select.append('<option '+selected+' value='+ index +'>'+ value +'</option>');
+            });
+        }
+    });
+}
+$( "#SELECT_CURRENCIES" ).change(function() {
+	  var idCurrency = $(this).find("option:selected").val();
+	  $.ajax({			        
+        type : "POST",
+        dataType: 'json',
+        data:  {idCurrency:idCurrency},
+        url: '/sourcedatatablecommandes',
+        success : function(response) {
+	        	if (response.aaData.length==0) {
+	        		$('#table_commandes').dataTable().fnClearTable();
+	        		return 0;
+	        	}  	    
+        		$('#table_commandes').dataTable().fnClearTable();
+				$("#table_commandes").dataTable().fnAddData(response.aaData, true);
+   	        	},
+   	     error : function(){
+   	        		$('#table_commandes').dataTable().fnClearTable();
+   	        	}
+            
+		});
+});
+</script>

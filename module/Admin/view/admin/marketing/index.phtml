@@ -1,0 +1,628 @@
+<?php
+$title = 'Liste des taches | HD DIGITAL';
+$this->headTitle ( $title );
+?>
+<?php
+
+echo $this->headLink ()->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-datepicker/css/bootstrap-datepicker3.min.css' ) )
+	->prependStylesheet( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-daterangepicker/daterangepicker-bs3.css' ) )
+	->prependStylesheet( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-datetimepicker/css/bootstrap-datetimepicker.min.css' ) )
+	->prependStylesheet($this->basePath('ressources_myhd/assets/global/plugins/select2/select2.css'))
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-modal/css/bootstrap-modal-bs3patch.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-modal/css/bootstrap-modal.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jstree/dist/themes/default/style.min.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/fullcalendar/fullcalendar.min.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.css' ) )
+	->prependStylesheet ( $this->basePath('ressources_myhd/css/style.css'))
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/css/myhdstyle.css' ));
+?>
+<style>
+tr > td.details2 {
+	background-color: transparent !important;
+}
+</style>
+
+<div class="row">
+	<div class="col-md-12">
+		<div class="panel panel-warning">
+			<div class="panel-heading" style="">
+				<h4 class="panel-title ">
+					<a id="BTN_ACCORDION_FILTRE_AVANCE" class="accordion-toggle accordion-toggle-styled collapsed" data-toggle="collapse" style="color: #3C3C3B"
+						data-parent="#accordion" href="#collapse"><i
+						class="fa fa-vk"></i> Marketing </a>
+				</h4>
+			</div>
+			<div class="panel-body">
+				<div class="row">
+					<div class="col-md-12">
+						<div class="fileinput fileinput-new"
+							data-provides="fileinput">
+							<div class="input-group input-large">
+								<div class="form-control uneditable-input input-fixed"
+									style="" data-trigger="fileinput">
+									<i class="fa fa-file fileinput-exists"></i>&nbsp; <span
+										class="fileinput-filename" id="filename"> </span>
+								</div>
+								<span class="input-group-addon btn btn-file alert-success">
+									<span class="fileinput-new"> <i class="fa fa-file-excel-o"></i>
+										Affecter la liste client à une campagne
+								</span> <span class="fileinput-exists"> <i
+										class="fa fa-retweet"></i>
+								</span> <input type="file" name="..." id="filexls">
+								</span> <a href="javascript:;"
+									class="input-group-addon btn red fileinput-exists"
+									data-dismiss="fileinput"> <i class="fa fa-trash"></i>
+								</a> <span
+									class="input-group-addon btn green btn-file fileinput-exists">
+									&nbsp;<span id="btn_file_import_xls"
+									class="fileinput-exists" onclick="dataImport()"> Importer </span>
+							</div>
+						</div><span class="" id="block_import_xls"></span>
+						<a title="Créer une tâche" class="btn btn-xs btn-primary pull-right" onclick="createCampagne()" style="margin-left: 5px;"><i class="fa fa-plus-circle"></i> Campagne</a> 
+						
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-md-12">
+						<table
+							class="table table-striped table-hover"
+							id="table_campagnes">
+							<thead>
+								<tr>
+									<th class="table-checkbox"><!-- <input type="checkbox"
+												class="group-checkable"
+												data-set="#table_campagnes .checkboxes" /> --></th>
+									<th></th>
+									<th>Campagne</th>
+									<th>Type</th>
+									<th>Statut</th>
+									<th>Date planification</th>
+									<th>Nb destinataires</th>
+									<th>Nb intéressés</th>
+									<th>Nb taches</th>
+									<th width="150">Actions</th>
+								</tr>
+							</thead>
+							<tbody id="datatable_body">
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<div id="modal_campagne" class="modal modal2 fade bs-modal-lg" tabindex="-1" data-backdrop="static" data-keyboard="false" style="width:60%">
+	<form id="CAMPAGNE_FORM" action="">
+		<div class="modal-header" style="padding: 10px 15px;">
+			<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+			<h4 style="margin: 0px">Création d'une campagne</h4>
+		</div>
+		<div class="modal-body" id="">
+			<div class="row">
+				<div class="col-md-12">
+					<div class="form-group form-md-line-input has-info form-md-floating-label col-md-5">
+						<div class="input-group left-addon">
+							<span class="input-group-addon"> <i class="fa fa-envelope"></i>
+							</span> <input name="Campagne" type="text" class="form-control input-sm" id="Phone" value="" required=""> <label
+								for="form_control_1">Campagne</label>
+						</div>
+					</div>
+					<div class="form-group form-md-line-input has-info form-md-floating-label  col-md-2">
+						<div class="input-group left-addon">
+							<span class="input-group-addon"> <i class="fa fa-stumbleupon-circle"></i>
+							</span>
+							<select id="Type" class="form-control edited" name="Type">
+								<option value=""></option>
+								<option value="Emailing" selected>Emailing</option>
+							</select>
+							<label for="form_control_1">Type</label>
+						</div>
+					</div>
+					<div class="form-group form-md-line-input has-info form-md-floating-label  col-md-2">
+						<div class="input-group left-addon">
+							<span class="input-group-addon"> <i class="fa fa-stumbleupon-circle"></i>
+							</span>
+							<select id="Statut" class="form-control edited" name="Statut">
+								<option value=""></option>
+								<option value="Encours" selected>Encours</option>
+							</select>
+							<label for="form_control_1">Statut</label>
+						</div>
+					</div>
+					<div class="form-group form-md-line-input has-info form-md-floating-label col-md-3">
+						<div class="input-group date form_datetime"> Date planification
+							<input type="text" size="20" class="form-control" autocomplete="off" name="DatePlanification" id="DatePlanification" value="" required="">
+							<span class="input-group-btn">
+							<button class="btn default date-set" type="button"><i class="fa fa-calendar"></i></button>
+							</span>
+						</div>
+					</div>
+				</div>
+				<div id="modal_loading_body4" class="col-md-4 pull-right"></div>
+			</div>
+		</div>
+		<div class="modal-footer" style="padding: 8px 15px;">
+			<button type="button" data-dismiss="modal" class="btn btn-default btn-xs">Annuler</button>
+			<button id="btn-save3" type="submit" class="btn blue btn-xs pull-right">Enregistrer</button>
+		</div>
+	</form>
+</div>
+<div id="modal_link_campagne" class="modal modal2 fade bs-modal-lg" tabindex="-1" data-backdrop="static" data-keyboard="false" style="width:60%">
+	<form id="LINK_FORM" action="">
+		<div class="modal-header" style="padding: 10px 15px;">
+			<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+			<h4 style="margin: 0px">Ajout du lien à la campagne</h4>
+		</div>
+		<input type="hidden" id="idMarkLink" name="ID_CAMPAGNE" value="0">
+		<div class="modal-body" id="">
+			<div class="row">
+				<div class="col-md-12">
+					<div class="form-group form-md-line-input has-info form-md-floating-label col-md-4">
+						<div class="input-group left-addon">
+							<span class="input-group-addon"> <i class="fa fa-envelope"></i>
+							</span> <input name="Name" type="text" class="form-control input-sm" id="Name" value=""> <label
+								for="form_control_1">Nom du lien</label>
+						</div>
+					</div>
+					<div class="form-group form-md-line-input has-info form-md-floating-label col-md-8">
+						<div class="input-group left-addon">
+							<span class="input-group-addon"> <i class="fa fa-envelope"></i>
+							</span> <input name="Link" type="text" class="form-control input-sm" id="Link" value=""> <label
+								for="form_control_1">Lien</label>
+						</div>
+					</div>
+				</div>
+				<div id="modal_loading_body5" class="col-md-4 pull-right"></div>
+			</div>
+		</div>
+		<div class="modal-footer" style="padding: 8px 15px;">
+			<button type="button" data-dismiss="modal" class="btn btn-default btn-xs">Annuler</button>
+			<button id="btn-save" type="submit" class="btn blue btn-xs pull-right">Enregistrer</button>
+		</div>
+	</form>
+</div>
+
+<div id="modal_content_mail" class="modal modal2 fade bs-modal-lg" tabindex="-1" data-backdrop="static" data-keyboard="false" style="width:80%">
+	
+	<div class="modal-header" style="padding: 10px 15px;">
+		<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+		<h4 style="margin: 0px">Ajout du contenu</h4>
+	</div>
+	<div class="modal-body" id="modal_body">
+		<div class="panel panel-default">
+			<div class="panel-body">
+				<div class="col-md-4">
+					<div class="form-group">
+						<label class="control-label">Template email :</label>
+						<select id="SELECT_TEMPLATE_MAIL" name="SELECT_TEMPLATE_MAIL" class="form-control">
+						</select>
+					</div>
+				</div>
+				<div class="col-md-4">
+					<div class="form-group" style="display: none;">
+						<label class="control-label">Import template :</label><br>
+						<div class="fileinput fileinput-new pull-right"
+							data-provides="fileinput">
+							<div class="input-group input-large">
+								<div class="form-control uneditable-input input-sm input-fixed" style=""
+									data-trigger="fileinput">
+									<i class="fa fa-file fileinput-exists"></i>&nbsp; <span
+										class="fileinput-filename" id="templateFilename"> </span>
+								</div>
+								<span class="input-group-addon btn btn-file alert-success"> <span
+									class="fileinput-new"> <i class="fa fa-file-excel-o"></i>
+										Importer
+								</span> <span class="fileinput-exists"> <i class="fa fa-retweet"></i>
+								</span> <input type="file" name="..." id="templateFile">
+								</span> <a href="javascript:;"
+									class="input-group-addon btn red fileinput-exists"
+									data-dismiss="fileinput"> <i class="fa fa-trash"></i>
+								</a> <span
+									class="input-group-addon btn green btn-file fileinput-exists">
+									&nbsp;<span id="" class="fileinput-exists"
+									onclick="importTemplate()"> Importer </span>
+									
+							
+							</div>
+							
+						</div>
+					</div>
+				</div>
+				<div class="col-md-4">
+					<form id="FORM_TEST_MAIL" action="">
+					<label class="control-label">Recevoir un email de test :</label>
+						<div class="input-group">
+							<div class="input-cont">
+								<input
+									placeholder="Email de test"
+									name="mail_test" id="mail_test" class="form-control input-sm"
+									type="text" required="required">
+							</div>
+							<span class="input-group-btn">
+								<button type="submit" class="btn btn-sm btn-success" title="Générer les factures pour la sélection">
+									<span id="id_block_icone_search"><i class="fa fa-list"></i></span>
+									Envoyer un email de test
+								</button>
+							</span>
+						</div>
+					</form>
+				</div>
+				<div class="col-md-12">
+					<div class="form-group" id="form_template_mail">
+						<div class="note note-info"><i class="fa fa-info-circle"></i> Veuillez sélectionner une template</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div id="modal_loading_body3" class="modal-content loading-message loading-message-boxed col-md-12 note note-success">
+
+	</div>
+	<div class="modal-footer" style="padding: 8px 15px;">
+		<button type="button" data-dismiss="modal" class="btn btn-default btn-xs">Fermer</button>
+	<!-- 	<button id="btn-save" type="submit" class="btn blue btn-xs">Enregistrer</button> -->
+	</div>
+	
+</div>
+<div class="modal fade bs-modal-lg" id="modal_detail" tabindex="-1"
+	role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-lg" style="width: 80%;">
+		<div class="modal-content" id="content_detail"></div>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+</div>
+<!-- Modal loading -->
+<div class="modal fade " id="modal_loading" tabindex="-1"
+	data-backdrop="static" role="basic" aria-hidden="true">
+	<div class="modal-dialog">
+		<div id="modal_loading_body2"
+			class="modal-content loading-message loading-message-boxed"></div>
+	</div>
+</div>
+<!--  End loading -->
+<?php
+echo $this->headScript ()->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootbox/bootbox.min.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-modal/js/bootstrap-modal.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-modal/js/bootstrap-modalmanager.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/media/js/jquery.dataTables.min.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jquery-validation/js/jquery.validate.min.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/ckeditor/ckeditor.js' ) )
+->prependFile ($this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-datetimepicker/js/bootstrap-datetimepicker.min.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.js' ) )
+;
+
+?>
+<script type="text/javascript">
+
+$('li').removeClass('open');
+$('#menu_admin_crm').addClass('active-wtp');
+$('#modal_loading_body3').hide();
+$(".form_datetime").datetimepicker({
+//	minDate: dateToday,
+	startDate: new Date(),
+    autoclose: true,
+    isRTL: Metronic.isRTL(),
+    format: "dd-mm-yyyy hh:ii",
+    pickerPosition: (Metronic.isRTL() ? "bottom-right" : "bottom-left")
+});
+var table_campagnes = $('#table_campagnes');
+//begin first table
+var oTable = table_campagnes.dataTable({
+		"language": {
+	             "processing":"Traitement en cours...",
+	             "aria": {
+	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+	             },
+	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+	             "infoPostFix":    "",
+	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+	             "search": "Filtrer&nbsp;:",
+	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+	             "paginate": {
+	                 "previous":"Pr&eacute;c&eacute;dent",
+	                 "next": "Suivant",
+	                 "last": "Dernier",
+	                 "first": "Premier"
+	             }
+			},
+	    "ajax": {
+			"url": "/dt_campagne", // ajax source
+	     },		
+	  	"processing": true,
+	//  	"ordering":false,
+		"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+		"lengthMenu": [
+			 [5, 15, 20, -1],
+			 [5, 15, 20, "All"] // change per page values here
+		],
+		"columnDefs": [{  // set default column settings
+			 'orderable': false,
+			 'targets': [0]
+			}, {
+			 "searchable": false,
+			 "targets": [0]
+		},
+		 {
+           "targets": [ 1 ],
+           "visible": false,
+           "searchable": false
+       }],
+		//set the initial value
+		"pageLength": 15,            
+		"pagingType": "bootstrap_full_number",
+		"order": [
+	  		//        [7, "asc"],[8, "asc"]
+	  		    ]
+});
+$("#CAMPAGNE_FORM").submit(function(event){
+    $("#modal_loading_body4").html('<i class="fa fa-spinner fa-spin"></i> Traitement en cours ...');			
+	$('#CAMPAGNE_FORM').attr('action', "/set_mark_action/addCampagne");	  								
+	var formData = $(this).serializeArray();
+	$.ajax({			        
+        type : "POST",
+        dataType: 'json',
+        data:  formData,
+        url: $(this).attr("action"),
+        success : function(response) {
+        	$("#modal_loading_body4").html(response.message);
+        	oTable.DataTable().ajax.reload();
+        	setTimeout(function(){
+        		$('#modal_campagne').modal('hide');
+    		 }, 3000);
+   		 
+   	     },
+   	     error : function(){
+   	//    		$("#id_block_icone_search").html('<i class="m-icon-swapright m-icon-white"></i>');
+   	     }
+	});
+	return false;
+});
+$("#LINK_FORM").submit(function(event){
+    $("#modal_loading_body5").html('<i class="fa fa-spinner fa-spin"></i> Traitement en cours ...');			
+	$('#LINK_FORM').attr('action', "/set_mark_action/addLink");	  								
+	var formData = $(this).serializeArray();
+	$.ajax({			        
+        type : "POST",
+        dataType: 'json',
+        data:  formData,
+        url: $(this).attr("action"),
+        success : function(response) {
+        	$("#modal_loading_body5").html(response.message);
+        	oTable.DataTable().ajax.reload();
+        	setTimeout(function(){
+        		$('#modal_link_campagne').modal('hide');
+    		 }, 3000);
+   		 
+   	     },
+   	     error : function(){
+   	//    		$("#id_block_icone_search").html('<i class="m-icon-swapright m-icon-white"></i>');
+   	     }
+	});
+	return false;
+});
+$("#FORM_TEST_MAIL").submit(function(event){
+    $("#BLOCK_MSG_FORM").html('<center><i class="fa fa-spinner fa-spin"></i> Envoi en cours ...</center>');			
+	$('#FORM_TEST_MAIL').attr('action', "/set_mark_action/lancerCampagne/"+idCampagne+"/mail");	  								
+	var formData = $(this).serializeArray();
+	$.ajax({			        
+        type : "POST",
+        dataType: 'json',
+        data:  formData,
+        url: $(this).attr("action"),
+        success : function(response) {
+        	$("#BLOCK_MSG_FORM").html(response.message);
+   	     },
+   	     error : function(){
+   	//    		$("#id_block_icone_search").html('<i class="m-icon-swapright m-icon-white"></i>');
+   	     }
+	});
+	return false;
+});
+$('#table_campagnes').on('click', ' tbody td .row-details', function () {
+	
+    var nTr = $(this).parents('tr')[0];
+    if (oTable.fnIsOpen(nTr)) {
+
+        /* This row is already open - close it */
+        $(this).addClass("row-details-close").removeClass("row-details-open");
+        oTable.fnClose(nTr);
+		
+    } else {
+        /* Open this row 
+        var idFacture=this.id;*/
+  //      alert(this.id);
+		getCustomerCampagne(this.id);
+        $(this).addClass("row-details-open").removeClass("row-details-close");
+        oTable.fnOpen(nTr, fnFormatDetails(oTable, nTr), 'details details2');
+    }
+});
+function fnFormatDetails(oTable, nTr) {
+   var aData = oTable.fnGetData(nTr);
+   var sOut = '<div id="table_customer_' + aData[1] + '" class="table_customer"></div>';
+   return sOut;
+}
+function getCustomerCampagne(id){
+	$('.table_customer').html('');
+	 $.ajax({
+        url: '/info_campagne/list/'+id,
+        success: function(data) {
+        	$('#table_customer_'+id).html(data);
+        }
+    });
+}
+function createCampagne(){
+	$("#modal_loading_body4").html('');
+	$('#modal_campagne').modal('show');
+}
+function getTemplateEmail(){
+
+	var SELECT_TEMPLATE_MAIL = $('#SELECT_TEMPLATE_MAIL');
+	$.ajax({
+        url: '/get_templat_email/0',
+        dataType: 'json',
+        success: function(json) {
+        	SELECT_TEMPLATE_MAIL.html('<option value="0">Veuillez sélectionner une template</option>');
+            $.each(json, function(index, value) {
+               if(value.includes("marketing"))
+            	SELECT_TEMPLATE_MAIL.append('<option value='+ index +'>'+ value +'</option>');
+            });
+        }
+    });
+}
+var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ... Veuillez patienter cette opération peut prendre quelques minutes de plus</center>";
+var idCampagne = 0;
+function editContentMail(id){
+	idCampagne=id;
+	getTemplateEmail();
+	getformtemplate(0,id);
+	$('#modal_content_mail').modal('show');
+}
+function addLink(id){
+	$("#modal_loading_body5").html('');
+	$('#idMarkLink').val(id);
+	$('#modal_link_campagne').modal('show');
+}
+$('#SELECT_TEMPLATE_MAIL').change(function() {
+	
+	var loader_file = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Chargement template en cours ...</center>";
+	$('#loader_chargement_file').html(loader_file);
+	var template =$('#SELECT_TEMPLATE_MAIL').val();
+
+	if(template!=0){
+	   getformtemplate(template,idCampagne);
+	}else{
+	   	CKEDITOR.instances.editor_tpl_mail.insertHtml( '');
+		$('#loader_chargement_file').html(''); 
+	}
+});
+function getformtemplate(id,idMark){
+	var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+	
+			$('#form_template_mail').html(loader_modal_html);
+			
+				$.ajax({
+					url : "/get_form_marketing_template/"+id+"/"+idMark,
+					success : function(data){
+						$('#form_template_mail').html(data);
+					}
+				});
+		
+	
+
+}
+$('#btn-send').click(function(){
+	$('#btn-save2').click();
+});
+function setActionCampagne(id){
+//	$('#btn-save').show();
+//	$('#btn-send').hide();
+//	$('#modal_loading_body').hide();
+//	if(type==0)
+		 type='lancerCampagne';
+	bootbox.confirm("Voulez-vous vraiment lancer cette campagne ?", function(result) {
+		if(result==true){
+			$('#modal_loading_body2').html(loader_modal_html);
+			$('#modal_loading').modal('show');
+			$.ajax({
+		        url: '/set_mark_action/'+type+'/'+id,
+		        success: function(response) {
+		        	$('#modal_loading_body2').html("<center style='color:#444868;'> Traitement terminé</center>");
+		        	setTimeout(function(){
+		        		$('#modal_loading').modal('hide');
+	        		 }, 3000);
+		    //    	$('#modal_loading').modal('hide');
+		 //       	$('#modal_transmission').modal('show');
+		        }
+		    });
+		}
+	});
+}
+function importTemplate(){
+	var data = new FormData();
+	$.each($('#templateFile')[0].files, function(i, file) {
+	    data.append('file', file);
+	});
+	$("#BLOCK_MSG_FORM").html('<center><i class="fa fa-spinner fa-spin"></i> Traitement en cours ...</center>');	
+	$.ajax({
+	    url: '/set_mark_action/addImgTemplate/'+idCampagne,
+	    data: data,
+		mimeType:"multipart/form-data",
+	    cache: false,
+	    contentType: false,
+	    processData: false,
+	    dataType: 'json',
+	    type: 'POST',
+	    success: function(data){
+	    	getformtemplate(0,idCampagne);
+	    	if(data.success){
+			    	$('#BLOCK_MSG_FORM').html(data.message);
+	    	}else{
+			    	$('#BLOCK_MSG_FORM').html('');
+	    	}
+	    	$('.fileinput').fileinput('clear');
+	    }
+	});
+}
+function dataImport(){
+	var data = new FormData();
+	var extensionsValides=new Array('xls','xlsx');
+
+	$.each($('#filexls')[0].files, function(i, file) {
+	    data.append('file', file);
+	});
+	var TableauIdProcess = new Array();
+	var j = 0;
+	table_campagnes.$('input[class="checkboxes"]').each(function(){
+		var checked = jQuery(this).is(":checked");
+		if(checked){
+			TableauIdProcess[j] = jQuery(this).val();
+			j++;
+		}
+	});
+	data.append('data', TableauIdProcess);
+	if(TableauIdProcess.length<1){
+		bootbox.dialog({
+	                title: "<i class='fa fa-warning'></i> Avertissement",
+	                message: 'Attention aucune ligne n\'est sélectionnée',
+	                buttons: {CANCEL: {label: "<i class='fa fa-times'></i> Ok"}}
+	            });
+		if(TableauIdProcess.length>1)
+    		$(elem).html("<i class='fa fa-check'></i> Terminer");
+	}else{
+		if($('#filexls').val()){
+				$('#block_import_xls').html("<i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...");
+				$.ajax({
+				    url: '/set_mark_action/importMarkClients',
+				    data: data,
+					mimeType:"multipart/form-data",
+				    cache: false,
+				    contentType: false,
+				    processData: false,
+				    dataType: 'json',
+				    type: 'POST',
+				    success: function(data){
+				    	oTable.DataTable().ajax.reload();
+				    	if(data.success){
+	 				    	$('#block_import_xls').html(data.message);
+				    	}else{
+	 				    	$('#block_import_xls').html('');
+				    	}
+				    	$('.fileinput').fileinput('clear');
+				    }
+				});
+			
+		}
+	}
+}
+</script>

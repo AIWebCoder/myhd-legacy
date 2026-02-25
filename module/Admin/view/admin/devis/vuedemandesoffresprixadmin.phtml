@@ -1,0 +1,615 @@
+<?php
+$title = 'Liste des demandes de prix fournisseurs | Admin HD DIGITAL';
+$this->headTitle ( $title );
+?>
+<?php
+echo $this->headLink ()
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/css/myhdstyle.css' ) );
+?>
+
+<div class="row">
+	<div class="col-md-12">
+		<div class="panel panel-ehcg">
+			<div class="panel-heading">
+				<h3 class="panel-title">
+					<i style="color: #3C3C3B;" class="fa fa-chevron-right"></i> Liste
+					des demandes de prix fournisseurs
+				</h3>
+			</div>
+			<div class="panel-body">
+				<div class="row">
+					<div class="col-md-12">
+						<div class="panel panel-default">
+							<div class="panel-body">
+
+								<div class="row">
+									<div class="col-md-6">
+										<form id="form_search_devis" style="margin-bottom: 5px;"
+											class="alert alert-warning alert-borderless">
+											<div class="input-group">
+												<div class="input-cont">
+													<input
+														placeholder="Rechercher par n° devis, quantité, code client, nom client ..."
+														name="search_value" class="form-control input-sm search-int"
+														type="text" required="required">
+												</div>
+												<span class="input-group-btn">
+													<button type="submit" class="btn yellow-crusta btn-sm search-devis">
+														<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search bi-svg" viewBox="0 0 16 16">
+  															<path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
+														</svg>
+														Rechercher &nbsp; 
+													</button>
+												</span>
+											</div>
+										</form>
+									</div>
+									<div class="col-md-6">
+										<div class="alert alert-warning alert-borderless">
+											<div class="table-toolbar" style="margin-bottom: 0px;">
+												<div class="row">
+													<div class="col-md-12">
+														<div class="btn-group pull-right">
+																<a href="/index_catalogue" id="" title="Ajouter un nouveau devis" 
+																class="btn btn-success btn-sm tooltips btn-nw"><i class="fa fa-plus"></i>
+																Nouveau devis </a>
+																<button type="button" onclick="reload_table_demandes_offres_prix();" 
+																class="btn btn-info btn-sm tooltips btn-srch1">
+																<i class="fa fa-refresh"></i> Actualiser</button>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+
+								<!-- FILTRE AVANCE -->
+								<div class="row">
+									<div class="col-md-12">
+										<div class="alert alert-warning">
+											<div style="margin-bottom: 0px;"
+												class="panel-group accordion" id="accordion3">
+												<div class="panel panel-default">
+													<div class="panel-heading">
+														<h4 class="panel-title">
+															<a
+																class="accordion-toggle accordion-toggle-styled collapsed"
+																data-toggle="collapse" data-parent="#accordion3"
+																style="color: #1d1600;" href="#collapse_3_1"
+																aria-expanded="false"><i class="fa fa-filter"></i>
+																Filtre avancé </a>
+														</h4>
+													</div>
+													<div id="collapse_3_1" class="panel-collapse collapse"
+														aria-expanded="false" style="height: 0px;">
+														<div class="panel-body">
+															<form id="form_filter_devis">
+																<div class="row">
+																	<input type="hidden" name="IS_FILTRE_AVANCE" value="1">
+																	<div class="col-md-3 demande">
+																		<div class="form-group">
+																			<div
+																				class="input-group input-sm date-picker input-daterange"
+																				data-date-format="dd-mm-yyyy">
+																				<span style="cursor: pointer;"
+																					class="input-group-addon">Date du</span> <input
+																					type="text" class="form-control filtre-group"
+																					name="FILTRE_DATE_DU" id="creation_from"
+																					autocomplete="off"> <span class="input-group-addon">
+																					Au </span> <input type="text" autocomplete="off"
+																					class="form-control filtre-group"
+																					name="FILTRE_DATE_AU" id="creation_to">
+																			</div>
+																		</div>
+																	</div>
+																	<div class="col-md-2">
+																		<input type="hidden" id="FILTER_CLIENT"
+																			name="FILTER_CLIENT"
+																			class="form-control filtre-group">
+																	</div>
+																	<div class="col-md-2">
+																		<div class="form-group">
+																			<select name="FILTER_ID_FOURNISSEUR"
+																				style="width: 100%;" class="select2me filtre-group"
+																				id="FILTER_ID_FOURNISSEUR">
+																				<option selected value="">--- Choisissez un
+																					fournisseur ---</option>
+																			</select>
+																		</div>
+																	</div>
+																	<div class="col-md-2">
+																		<div class="form-group">
+																			<div class="md-checkbox">
+																				<input type="checkbox" id="checkbox6" value="1"
+																					name="FILTER_SANS_OFFRE" class="md-check"> <label
+																					for="checkbox6"> <span></span> <span class="check"></span>
+																					<span class="box"></span> Sans offres
+																				</label>
+																			</div>
+																		</div>
+																	</div>
+																	<div class="col-md-3">
+																		<div class="form-group">
+																			<label>Etat demande : (Choix multiple)</label> <select
+																				name="FILTER_SELECT_STATUS_RFQ[]" multiple=""
+																				class="form-control filtre-group">
+																				<option value="Annulée">Annulée</option>
+																				<option value="Envoyé">Envoyé</option>
+																				<option value="Répondu">Répondu</option>
+																				<option value="Terminé">Terminé</option>
+																			</select>
+																		</div>
+																	</div>
+																</div>
+																<div class="row">
+																	<div class="col-md-12">
+																		<div class="form-group">
+
+																			<button type="submit" style="margin-left: 2px;"
+																				class="btn blue btn-xs pull-right">
+																				<i class="fa fa-filter"></i> Filtrer <span
+																					id="id_block_filter_laoder"></span>
+																			</button>
+																			<button type="reset" onclick='RESET_FILTRE();'
+																				class="btn red btn-xs pull-right">
+																				<i class="fa fa-times"></i> Réinitialiser
+																			</button>
+																		</div>
+																	</div>
+																</div>
+															</form>
+														</div>
+													</div>
+												</div>
+
+											</div>
+										</div>
+									</div>
+								</div>
+
+								<div class="row">
+									<div class="col-md-12">
+										<div class="panel panel-default">
+											<div class="panel-body">
+												<table
+													class="table table-striped table-bordered table-hover"
+													id="table_demandes_offres_prix">
+													<thead>
+														<tr>
+															<!--  
+															<th class="table-checkbox"><input type="checkbox"
+																class="group-checkable"
+																data-set="#table_demandes_offres_prix .checkboxes" /></th>
+																-->
+															<th>N° devis</th>
+															<th>Client</th>
+															<th>Date demande</th>
+															<th>N° demande</th>
+															<th>Fournisseur</th>
+															<th>Etat demande</th>
+															<th>Offre de prix (&euro;)</th>
+															<th>Livraison</th>
+															<th>Date offre</th>
+															<th>Etat offre</th>
+															<!--<th>Action</th>-->
+														</tr>
+													</thead>
+													<tbody>
+													</tbody>
+												</table>
+											</div>
+										</div>
+									</div>
+								</div>
+
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal fade bs-modal-lg" id="modal_offres_history"
+	tabindex="-1" role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-lg" style="width: 60%;">
+		<div class="modal-content" id="modal_content_offres_history">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal"
+					aria-hidden="true"></button>
+				<h4 class="modal-title">
+					<i class="fa fa-search"></i> Historique des offres de prix
+				</h4>
+			</div>
+			<div class="modal-body">
+				<table class="table table-striped table-bordered table-hover"
+					id="table_history_offres_prix">
+					<thead>
+						<tr>
+							<th>N°</th>
+							<th>Date offre</th>
+							<th>Prix (&euro;)</th>
+							<th>Livraison</th>
+							<th>Référence</th>
+							<th>Etat</th>
+						</tr>
+					</thead>
+					<tbody>
+					</tbody>
+				</table>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn default btn-sm"
+					data-dismiss="modal">
+					<i class="fa fa-times"></i> Fermer
+				</button>
+			</div>
+		</div>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+</div>
+
+<!-- /.modal -->
+<div class="modal fade bs-modal-lg" id="large_discussion" tabindex="-1"
+	role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-lg">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal"
+					aria-hidden="true"></button>
+				<h4 class="modal-title">
+					<i class="fa fa-comments-o"></i> Discussion
+				</h4>
+			</div>
+			<div class="modal-body">
+				<div id="comments_history"></div>
+				<div id="CHAT_FORM" class="chat-form"></div>
+			</div>
+			<!--  
+			<div class="modal-footer">
+				<button type="button" class="btn default btn-sm"
+					data-dismiss="modal">
+					<i class="fa fa-times"></i> Fermer
+				</button>
+			</div>-->
+		</div>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+</div>
+<!-- /.modal -->
+
+<?php
+echo $this->headScript ()->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootbox/bootbox.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/media/js/jquery.dataTables.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2_locale_fr.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2.min.js' ) )->prependFile ( $this->basePath ( 'js/localization_js_validation/messages_fr.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jquery-validation/js/jquery.validate.min.js' ) );
+?>
+<script type="text/javascript">
+$('li').removeClass('open');
+$('#menu_admin_devis').addClass('active-wtp');
+
+$('.date-picker').datepicker({
+	language: 'fr',
+    autoclose: true
+});
+
+var loader_html = "<div class='loading-message loading-message-boxed'><center><i style='font-size:20px;color:#444868' class='fa fa-spinner fa-spin'></i> Traitement en cours ...veuillez patientez</center></div>";
+var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+
+
+var table_demandes_offres_prix = $('#table_demandes_offres_prix');
+var urlDT='/sdt_Demandes_Offres_Prix_Admin';
+//begin first table
+table_demandes_offres_prix.dataTable({
+"language": {
+	             "processing":"Traitement en cours...",
+	             "aria": {
+	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+	             },
+	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+	             "infoPostFix":    "",
+	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+	             "search": "Filtrer&nbsp;:",
+	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+	             "paginate": {
+	                 "previous":"Pr&eacute;c&eacute;dent",
+	                 "next": "Suivant",
+	                 "last": "Dernier",
+	                 "first": "Premier"
+	             }
+			},
+	    "ajax": {
+			"url": urlDT, // ajax source
+	     },		
+	  	"processing": true,
+	  	"ordering":false,
+		"bStateSave": true, // save datatable state(pagination, sort, etc) in cookie.
+		"lengthMenu": [
+		 [5, 15, 20, -1],
+		 [5, 15, 20, "All"] // change per page values here
+		],
+		//set the initial value
+		"pageLength": 15,            
+		"pagingType": "bootstrap_full_number",
+		"columnDefs": [{  // set default column settings
+		 'orderable': false,
+		 'targets': [0]
+		}, {
+		 "searchable": false,
+		 "targets": [0]
+		}],
+		"drawCallback": function( settings ) {
+      	$('[data-toggle="tooltip"]').tooltip();       	
+  	},
+  	"fnInitComplete" : function(settings, json){ 
+      	$('[data-toggle="tooltip"]').tooltip();        
+  	}
+});
+
+var tableWrapper = jQuery('#table_demandes_offres_prix_wrapper');
+
+table_demandes_offres_prix.find('.group-checkable').change(function () {
+var set = jQuery(this).attr("data-set");
+var checked = jQuery(this).is(":checked");
+jQuery(set).each(function () {
+if (checked) {
+   $(this).attr("checked", true);
+   $(this).parents('tr').addClass("active");
+} else {
+   $(this).attr("checked", false);
+   $(this).parents('tr').removeClass("active");
+}
+});
+jQuery.uniform.update(set);
+});
+
+table_demandes_offres_prix.on('change', 'tbody tr .checkboxes', function () {
+$(this).parents('tr').toggleClass("active");
+});
+
+tableWrapper.find('.dataTables_length select').addClass("form-control input-xsmall input-inline");
+
+function reload_table_demandes_offres_prix(){
+	table_demandes_offres_prix.api().ajax.url( urlDT).load();
+}
+
+function GET_OFFRE_HISTORY(idSupplier,idRfq){
+	$('#modal_offres_history').modal('show');
+	reload_table_history_offres_prix(idSupplier,idRfq);
+}
+
+var table_history_offres_prix = $('#table_history_offres_prix');
+//begin first table
+table_history_offres_prix.dataTable({
+//Internationalisation. For more info refer to http://datatables.net/manual/i18n
+"language": {
+	             "processing":"Traitement en cours...",
+	             "aria": {
+	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+	             },
+	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+	             "infoPostFix":    "",
+	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+	             "search": "Filtrer&nbsp;:",
+	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+	             "paginate": {
+	                 "previous":"Pr&eacute;c&eacute;dent",
+	                 "next": "Suivant",
+	                 "last": "Dernier",
+	                 "first": "Premier"
+	             }
+			},	
+	  	"processing": true,
+	  	"ordering":false,
+		"bStateSave": true, // save datatable state(pagination, sort, etc) in cookie.
+		"lengthMenu": [
+		 [5, 15, 20, -1],
+		 [5, 15, 20, "All"] // change per page values here
+		],
+		//set the initial value
+		"pageLength": 15,            
+		"pagingType": "bootstrap_full_number",
+		"columnDefs": [{  // set default column settings
+		 'orderable': false,
+		 'targets': [0]
+		}, {
+		 "searchable": false,
+		 "targets": [0]
+		}],
+		"drawCallback": function( settings ) {
+      	$('[data-toggle="tooltip"]').tooltip();       	
+  	},
+  	"fnInitComplete" : function(settings, json){ 
+      	$('[data-toggle="tooltip"]').tooltip();        
+  	}
+});
+function reload_table_history_offres_prix(idSupplier,idRfq){
+	table_history_offres_prix.api().ajax.url( "/source_datatable_history_offres_prix/"+idSupplier+'/'+idRfq).load();
+}
+
+function SHOW_CHATS(idOffrePrix,idRfq,idDevis){
+	$('#large_discussion').modal('show');
+	get_comments(idOffrePrix);
+	get_form_chat(idOffrePrix,idRfq,idDevis);
+	
+}
+function get_form_chat(idOffrePrix,idRfq,idDevis){
+	//Charger le formulaire	d'ajout
+	$('#CHAT_FORM').html(loader_modal_html);
+	$.ajax({
+			url : '/get_form_new_msg/'+idOffrePrix+'/'+idRfq+'/'+idDevis,
+			 success : function(data){
+			 	$('#CHAT_FORM').html(data);
+			 }
+		});
+}
+function get_comments(idOffrePrix){
+	var loader_block = "<div class='loading-message loading-message-boxed'><center><i style='font-size:20px;color:#1abc9c' class='fa fa-spinner fa-spin'></i> Chargement en cours ...Veuillez patienter</center></div>";
+	$('#comments_history').html(loader_block);
+	$.ajax({
+			type : "POST",
+			url : '/get_comments_discussion/'+idOffrePrix,
+			 success : function(data){
+			 	$('#comments_history').html(data);
+			 }
+		});
+}
+
+$("#form_search_devis").submit(function(event){
+    $("#id_block_icone_search").html('<i class="fa fa-spinner fa-spin"></i>');			
+	$('#form_search_devis').attr('action', urlDT);	  								
+		var formData = $(this).serializeArray();
+		$.ajax({			        
+        type : "POST",
+        dataType: 'json',
+        data:  formData,
+        url: $(this).attr("action"),
+        success : function(response) {
+        		$("#id_block_icone_search").html('<i class="m-icon-swapright m-icon-white"></i>');
+	        	if (response.aaData.length==0) {
+	        		$('#table_demandes_offres_prix').dataTable().fnClearTable();
+	        		return 0;
+	        	}  	    
+        		$('#table_demandes_offres_prix').dataTable().fnClearTable();
+				$("#table_demandes_offres_prix").dataTable().fnAddData(response.aaData, true);
+				
+   	        	},
+   	     error : function(){
+   	    			$("#id_block_icone_search").html('<i class="m-icon-swapright m-icon-white"></i>');
+   	        		$('#table_demandes_offres_prix').dataTable().fnClearTable();
+   	        	}
+            
+		});
+		return false;
+	});
+getFournisseur();
+function getFournisseur(){
+	var select1 = $('#FILTER_ID_FOURNISSEUR');
+	$.ajax({
+        url: '/get_fournisseurs_filtre',
+        dataType: 'json',
+        success: function(json) {
+   //    	 select1.append('<option value="0" selected >Veuillez sélectionner un fournisseur</option>');
+            $.each(json, function(index, value) {
+            	var selected='';
+            	select1.append('<option '+selected+' value='+ index +'>'+ value +'</option>');
+            });
+        }
+    }).done(function( data ) {
+    	
+    });
+}
+var FILTER_CLIENTSelect=$("#FILTER_CLIENT").select2({
+ 	language: "fr",
+    placeholder: "--- Choisissez un client ---",
+    minimumInputLength: 1,
+    ajax: { // instead of writing the function to execute the request we use Select2's convenient helper
+        url: "/get_customers_filtre",
+        dataType: 'json',
+        data: function (term, page) {
+            return {
+                q: term, // search term
+                page_limit: 10
+            };
+        },
+        results: function (data, page) { // parse the results into the format expected by Select2.
+            // since we are using custom formatting functions we do not need to alter remote JSON data
+            return {
+                results: data.results,
+                pagination: {
+                    more: (page) < data.total_count
+                }
+            };
+        }
+    },
+    initSelection: function (element, callback) {
+    	
+    },
+});
+
+//JQUERY VALIDATION FORM FILTRE
+var form2 = $('#form_filter_devis');
+var error2 = $('.alert-danger', form2);
+var success2 = $('.alert-success', form2);
+	
+form2.validate({
+    errorElement: 'span', //default input error message container
+    errorClass: 'help-block help-block-error', // default input error message class
+    //focusInvalid: false, // do not focus the last invalid input
+    ignore: "",  // validate all fields including form hidden input
+    messages: {
+    },
+    rules: {
+    },
+    
+    invalidHandler: function (event, validator) { //display error alert on form submit              
+        success2.hide();
+        error2.show();
+        Metronic.scrollTo(error2, -200);
+    },
+
+    highlight: function (element) { // hightlight error inputs
+        $(element)
+            .closest('.form-group').addClass('has-error'); // set error class to the control group
+    },
+
+    unhighlight: function (element) { // revert the change done by hightlight
+        $(element)
+            .closest('.form-group').removeClass('has-error'); // set error class to the control group
+    },
+
+    success: function (label) {
+        label
+            .closest('.form-group').removeClass('has-error'); // set success class to the control group
+    },
+
+    submitHandler: function (form) {
+        //return false;
+        error2.hide();
+        	$("#id_block_filter_laoder").html("<i style='font-size:20px;' class='fa fa-spinner fa-spin'></i>");	
+       		$(form).attr('action', urlDT);
+			var formData = $(form).serializeArray();
+			$.ajax({			
+		        url: $(form).attr("action"),          
+		        type : "POST",
+		        dataType:'json',
+		        data:  formData,
+		        success : function(response) {	 
+		        		$("#id_block_filter_laoder").html('');
+			        	if (response.aaData.length==0) {
+			        		$('#table_demandes_offres_prix').dataTable().fnClearTable();
+			        		return 0;
+			        	}  	    
+		        		$('#table_demandes_offres_prix').dataTable().fnClearTable();
+						$("#table_demandes_offres_prix").dataTable().fnAddData(response.aaData, true);
+		         },
+		        error:function(err){
+		        	$("#id_block_filter_laoder").html('');
+   	        		$('#table_demandes_offres_prix').dataTable().fnClearTable();
+			    }
+				});
+ 			
+			return false;
+        
+    }
+});
+function RESET_FILTRE(){
+	$("#FILTER_CLIENT").select2("val", "");
+	$("#FILTER_ID_FOURNISSEUR").select2("val", "");
+}
+</script>

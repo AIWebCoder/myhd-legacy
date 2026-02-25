@@ -1,0 +1,98 @@
+<div class="panel panel-ehcg">
+	<div class="panel-body">
+		<div class="row">
+			<div class="col-md-12">
+				<input type="hidden" name="DEVIS_ELEMENT[<?= $number ?>][ID]" value="<?= ($e == null) ? 0 : $e->getId(); ?>">
+
+				<div class="row">
+					<div class="col-md-4">
+						<div class="form-group">
+							<label class="">Titre : </label> <input type="text" required="required" onkeyup="METTREAJOUR_TIRE_TAB_ELEMENT(<?= $number ?>);" name="DEVIS_ELEMENT[<?= $number ?>][TITRE]" id="INPUT_TITRE_<?= $number ?>" class="form-control input-sm my-titre" value="<?php if ($e == null) : ?>Elément <?= $number ?><?php else : ?><?= htmlspecialchars($e->getElementtitle()); ?><?php endif; ?>">
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="form-group">
+							<label>Format : <a data-toggle="tooltip" title="Attention merci de préciser ici le format ouvert et le format fermé si besoin, ainsi que l'unité de mesure. Ex : Ouvert 21x29,7 cm / Fermé 210 x 147mm" style="cursor: pointer;color:#1d1600;"><i class="fa fa-info-circle"></i></a> </label> <input type="text" required="required" name="DEVIS_ELEMENT[<?= $number ?>][FORMAT]" id="format" class="form-control input-sm" value="<?php if ($e == null) : ?><?php else : ?><?= htmlspecialchars($e->getTxtformat()); ?><?php endif; ?>">
+						</div>
+					</div>
+					<script>
+						const formatElement = document.getElementById('format');
+						formatElement.addEventListener('focusin', function() {
+							var notallowed = [
+								'GOODIES', 'Masques', 'DIGITAL', 'Site internet', 'Gestions des reseaux sociaux',
+								'Referencement', 'Content marketing', 'Gestion de la reputation', 'Social wall', 'Realité augmentée',
+								'Développement informatique', 'Contrat de maintenance', 'CREATION GRAPHIQUE', 'Video motion design',
+								'Comunication visuelle', 'Maquetteage et exe', 'Visuel graphique', 'Location de Position'
+							];
+
+							var mytitre = document.querySelector('.my-titre').value.trim();
+							console.log(mytitre);
+
+							if(notallowed.includes(mytitre)){
+								document.getElementById('format').setAttribute('autocomplete', 'off');
+							} else {
+								document.getElementById('format').removeAttribute('autocomplete');
+							}
+						});
+
+					</script>
+					<div class="col-md-4">
+						<div class="form-group">
+							<label>Impression : </label> <input type="text" required="required" name="DEVIS_ELEMENT[<?= $number ?>][IMPRESSION]" class="form-control input-sm" value="<?php if ($e == null) : ?><?php else : ?><?= htmlspecialchars($e->getTxtprint()); ?><?php endif; ?>">
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-md-6">
+						<input type="hidden" id="INPUT_HIDDEN_IDSUPPORT_<?= $number ?>" value="<?php if ($e == null) : ?><?php else : ?><?= htmlspecialchars($e->getTxtsupport()); ?><?php endif; ?>">
+						<div class="form-group">
+							<label>Support: </label> <select name="DEVIS_ELEMENT[<?= $number ?>][SUPPORT]" id="SELECT_PAPERS_<?= $number ?>" class="form-control input-sm CLASS_SELECT_PAPERS_ELEMENT select2me">
+
+							</select>
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="row" style="display: none;" id="BLOCK_AUTRE_SUPPORT_<?= $number ?>">
+							<div class="col-md-12">
+								<div class="form-group">
+									<label>Autre support : </label> <input type="text" name="DEVIS_ELEMENT[<?= $number ?>][AUTRE_SUPPORT]" class="form-control input-sm" value="<?php if ($e == null) : ?><?php else : ?><?= htmlspecialchars($e->getTxtautresupport()); ?><?php endif; ?>">
+								</div>
+							</div>
+						</div>
+
+						<div class="form-group" id="BLOCK_GRAMMAGE_SUPPORT_<?= $number ?>">
+							<input type="hidden" id="INPUT_HIDDEN_IDGRAMMAGE_<?= $number ?>" value="<?php if ($e == null) : ?><?php else : ?><?= htmlspecialchars($e->getTxtgrammage()); ?><?php endif; ?>">
+							<label>Grammage: </label> <select name="DEVIS_ELEMENT[<?= $number ?>][GRAMMAGE]" id="SELECT_PAPERS_<?= $number ?>_GRAMMAGES" class="form-control input-sm">
+
+							</select>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-md-4">
+						<div class="form-group">
+							<label>Façonnage : </label>
+							<textarea class="form-control input-sm" name="DEVIS_ELEMENT[<?= $number ?>][FACONNAGE]" rows="3"><?php if ($e == null) : ?><?php else : ?><?= htmlspecialchars($e->getTxtfaconnage()); ?><?php endif; ?></textarea>
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="form-group">
+							<label>Finition : </label>
+							<textarea class="form-control input-sm" name="DEVIS_ELEMENT[<?= $number ?>][FINITION]" rows="3"><?php if ($e == null) : ?><?php else : ?><?= htmlspecialchars($e->getTxtfinition()); ?><?php endif; ?></textarea>
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="form-group">
+							<label>Description : <a data-toggle="tooltip" title="attention merci de préciser ici les informations de nombre de pages et de numérotations si besoin, ainsi que tout élément utile à la comprehension technique du produit. EX : 36 pages - Numérotation à partir de 2330 par pas de 2" style="cursor: pointer;color:#1d1600;"><i class="fa fa-info-circle"></i></a></label>
+							<textarea class="form-control input-sm" placeholder="attention merci de préciser ici les informations de nombre de pages et de numérotations si besoin, ainsi que tout élément utile à la comprehension technique du produit. EX : 36 pages - Numérotation à partir de 2330 par pas de 2" name="DEVIS_ELEMENT[<?= $number ?>][DESC]" rows="3"><?php if ($e == null) : ?><?php else : ?><?= htmlspecialchars($e->getTxtelementdescription()); ?><?php endif; ?></textarea>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+	</div>
+</div>
+<script type="text/javascript">
+	$("#SELECT_PAPERS_<?= $number ?>").select2();
+</script>

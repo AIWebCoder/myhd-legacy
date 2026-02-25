@@ -1,0 +1,635 @@
+<?php
+$title = 'Liste des commerciaux | Admin HD DIGITAL';
+$this->headTitle ( $title );
+?>
+<?php
+
+echo $this->headLink ()
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/plupload/theme/default.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.css' ) )
+	->prependStylesheet($this->basePath('ressources_myhd/css/style.css'));
+?>
+
+
+
+<style>
+.page-content {
+	background: #F1F3FA;
+}
+
+.ft-size-18 {
+	font-size: 18px !important;
+}
+</style>
+
+
+
+		<div class="row">
+			<div class="col-md-6">
+				<div class="portlet light ">
+					<div class="portlet-title">
+						<div class="caption">
+							<span class="caption-subject font-purple-intense bold"><i
+								class="icon-users font-purple-intense bold ft-size-18"></i>
+								Listes des commerciaux</span>
+						</div>
+						<div class="actions"></div>
+						<div class="tools">
+							<a style="cursor: pointer;"
+								onclick="reload_table_representatives();" class="reload"
+								data-original-title="" title="Rafraichir"> </a>
+						</div>
+					</div>
+					<div class="portlet-body" id="porlet-body-representatives">
+						<div class="row">
+							<div class="col-md-8">
+								<form id="form_search_representatives" style=""
+									class="alert alert-warning alert-borderless">
+									<div class="input-group">
+										<div class="input-cont">
+											<input
+												placeholder="Rechercher par code commerciale, nom, email ..."
+												name="search_value" class="form-control input-sm search-int"
+												type="text" required="required">
+										</div>
+										<span class="input-group-btn">
+											<button type="submit" class="btn yellow-crusta btn-sm search-devis">
+												<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search bi-svg" viewBox="0 0 16 16">
+													<path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
+												</svg>
+												Rechercher &nbsp; 
+											</button>
+										</span>
+									</div>
+								</form>
+							</div>
+							<div class="col-md-4">
+								<div class="alert alert-warning alert-borderless">
+									<button type="button" data-toggle="tooltip" onclick="GET_EDIT_REP(0)" title="Ajouter un commerciale" class="btn btn-xs blue btn-srch1"><i class="fa fa-plus"></i> Nouveau</button>
+									<button type="button" data-toggle="tooltip" onclick="DLR(0)" title="Supprimer la sélection" class="btn btn-xs red ref-btn"><i class="fa fa-trash-o"></i> Supprimer</button>
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-md-12">
+								<table class="table table-striped table-hover"
+									id="table_representatives">
+									<thead>
+										<tr>
+											<th class="table-checkbox"><input type="checkbox"
+												class="group-checkable"
+												data-set="#table_representatives .checkboxes" /></th>
+											<th>N°</th>
+											<th>Nom</th>
+											<th>Email</th>
+											<th>Action</th>
+										</tr>
+									</thead>
+									<tbody>
+									</tbody>
+								</table>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-6">
+				<div class="portlet light ">
+					<div class="portlet-title">
+						<div class="caption">
+							<span class="caption-subject font-purple-intense bold"><i
+								class="icon-users font-purple-intense bold ft-size-18"></i>
+								Gestion des équipes commerciales</span>
+						</div>
+						<div class="actions"></div>
+						<div class="tools">
+							<a style="cursor: pointer;"
+								onclick="reload_table_teams();" class="reload"
+								data-original-title="" title="Rafraichir"> </a>
+						</div>
+					</div>
+					<div class="portlet-body" id="porlet-body-team">
+						<div class="row">
+							<div class="col-md-8">
+								<form id="form_search_teams" style=""
+									class="alert alert-warning alert-borderless">
+									<div class="input-group">
+										<div class="input-cont">
+											<input
+												placeholder="Rechercher par équipe ..."
+												name="search_value" class="form-control input-sm search-int"
+												type="text" required="required">
+										</div>
+										<span class="input-group-btn">
+											<button type="submit" class="btn yellow-crusta btn-sm search-devis">
+												<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search bi-svg" viewBox="0 0 16 16">
+													<path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
+												</svg>
+												Rechercher &nbsp; 
+											</button>
+										</span>
+									</div>
+								</form>
+							</div>
+							<div class="col-md-4">
+								<div class="alert alert-warning alert-borderless">
+									<button type="button" data-toggle="tooltip" onclick="GET_EDIT_TEAM(0)" title="Ajouter une équipe" class="btn btn-xs blue btn-srch1"><i class="fa fa-plus"></i> Nouveau</button>
+									<button type="button" data-toggle="tooltip" onclick="DL_TEAM(0)" title="Supprimer la sélection" class="btn btn-xs red ref-btn"><i class="fa fa-trash-o"></i> Supprimer</button>
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-md-12">
+								<table class="table table-striped table-hover"
+									id="table_teams">
+									<thead>
+										<tr>
+											<th width="10"></th>
+											<th class="table-checkbox"><input type="checkbox"
+												class="group-checkable"
+												data-set="#table_teams .checkboxes" /></th>
+											<th>ID</th>
+											<th>Nom</th>
+											<th>Action</th>
+										</tr>
+									</thead>
+									<tbody>
+									</tbody>
+								</table>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+
+<div class="modal fade bs-modal-lg" id="modal_details" tabindex="-1"
+	role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-lg" style="width: 60%;">
+		<form id="FORM_REP">
+			<div class="modal-content" id="modal_details_content"></div>
+		</form>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+</div>
+
+<div class="modal fade bs-modal-lg" id="modal_team" tabindex="-1"
+	role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-lg" style="width: 40%;">
+		<form id="FORM_TEAM">
+			<div class="modal-content" id="modal_team_content"></div>
+		</form>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+</div>
+
+<div class="modal fade bs-modal-lg" id="modal_users_team" tabindex="-1"
+	role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-lg" style="width: 40%;">
+		<form id="FORM_USERS_TEAM">
+			<div class="modal-content" id="modal_users_team_content"></div>
+		</form>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+</div>
+
+<?php
+echo $this->headScript ()->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootbox/bootbox.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/media/js/jquery.dataTables.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2_locale_fr.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2.min.js' ) )->prependFile ( $this->basePath ( 'js/localization_js_validation/messages_fr.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jquery-validation/js/jquery.validate.min.js' ) );
+?>
+<script type="text/javascript">
+$('li').removeClass('open');
+$('#menu_admin_configs').addClass('active-wtp');
+
+var loader_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Chargement en cours ...</center>";
+
+var url='/sdt_representatives';
+var table_representatives = $('#table_representatives');
+table_representatives.dataTable({
+"language": {
+	             "processing":"Traitement en cours...",
+	             "aria": {
+	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+	             },
+	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+	             "infoPostFix":    "",
+	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+	             "search": "Filtrer&nbsp;:",
+	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+	             "paginate": {
+	                 "previous":"Pr&eacute;c&eacute;dent",
+	                 "next": "Suivant",
+	                 "last": "Dernier",
+	                 "first": "Premier"
+	             }
+			},
+	    "ajax": {
+			"url": url,
+	     },		
+	  	"processing": true,
+	  	"ordering":false,
+		"bStateSave": true,
+		"lengthMenu": [
+		 [5, 15, 20, -1],
+		 [5, 15, 20, "All"]
+		],
+		"pageLength": 15,            
+		"pagingType": "bootstrap_full_number",
+		"columnDefs": [{
+		 'orderable': false,
+		 'targets': [0]
+		}, {
+		 "searchable": false,
+		 "targets": [0]
+		}],
+		"drawCallback": function( settings ) {
+    		$('[data-toggle="tooltip"]').tooltip();
+    		$('.popovers').popover();        	
+		},
+		"fnInitComplete" : function(settings, json){ 
+    		$('[data-toggle="tooltip"]').tooltip();
+    		$('.popovers').popover();    		         
+		}
+});
+
+var tableWrapper = jQuery('#table_representatives_wrapper');
+
+table_representatives.find('.group-checkable').change(function () {
+var set = jQuery(this).attr("data-set");
+var checked = jQuery(this).is(":checked");
+jQuery(set).each(function () {
+if (checked) {
+ $(this).attr("checked", true);
+ $(this).parents('tr').addClass("active");
+} else {
+ $(this).attr("checked", false);
+ $(this).parents('tr').removeClass("active");
+}
+});
+jQuery.uniform.update(set);
+});
+
+table_representatives.on('change', 'tbody tr .checkboxes', function () {
+$(this).parents('tr').toggleClass("active");
+});
+
+tableWrapper.find('.dataTables_length select').addClass("form-control input-xsmall input-inline");
+
+function reload_table_representatives(){
+	table_representatives.api().ajax.url( url).load();
+}
+
+$("#form_search_representatives").submit(function(event){
+		Metronic.setAssetsPath("/ressources_myhd/assets/");
+		Metronic.blockUI({
+			target: '#porlet-body-representatives',
+			message: 'Veuillez patienter...',
+			boxed: true
+		}); 								
+		var formData = $(this).serializeArray();
+		$.ajax({			        
+        type : "POST",
+        dataType: 'json',
+        data:  formData,
+        url: url,
+        success : function(response) {
+	        	if (response.aaData.length==0) {
+	        		$('#table_representatives').dataTable().fnClearTable();
+	        		return 0;
+	        	}  	    
+        		$('#table_representatives').dataTable().fnClearTable();
+				$("#table_representatives").dataTable().fnAddData(response.aaData, true);
+				
+   	        	},
+   	     error : function(){
+   	        		$('#table_representatives').dataTable().fnClearTable();
+   	        	}
+            
+		}).done(function( data ) {Metronic.unblockUI('#porlet-body-representatives');});
+		return false;
+	});
+
+function GET_EDIT_REP(id){
+
+	$('#modal_details').modal('show');
+	$('#modal_details_content').html(loader_html);
+	
+	$.ajax({
+		url : "/form_representative/"+id,
+		success : function(data){
+			$('#modal_details_content').html(data);
+		}
+	}).done(function( data ) {});
+}
+
+function DLR(id){
+	var TableauIdProcess = new Array();
+	var j = 0;
+	
+	if(id>0){
+		TableauIdProcess[0]=id;
+	}else{	
+		table_representatives.$('input[class="checkboxes"]').each(function(){
+		var checked = jQuery(this).is(":checked");
+		if(checked){
+			TableauIdProcess[j] = jQuery(this).val();
+			j++;
+		}
+		});
+	}
+	
+	if(TableauIdProcess.length<1){
+		bootbox.dialog({
+	                title: "<i class='fa fa-warning'></i> Avertissement",
+	                message: 'Attention aucune ligne n\'est sélectionnée',
+	                buttons: {
+	                    CANCEL: {
+	                        label: "<i class='fa fa-times'></i> Ok"
+	                    }
+	                }
+	            });
+	}else{
+		bootbox.confirm('<div class="alert alert-warning"><i class="fa fa-warning"></i> Voulez vous vraiment supprimer le(s) representative(s) sélectionnée(s) ? Attention ! La suppression du commerciale supprime ses identifiants de connexion MYHD !</div>', function(result) {
+			if(result==true){
+					Metronic.setAssetsPath("/ressources_myhd/assets/");
+				   	Metronic.blockUI({
+				   		message: 'Veuillez patienter...',
+				   		boxed: true
+				   	});
+					$.ajax({
+			        url : "/delete_rep",
+			        type: 'POST',
+			        dataType: 'json',
+			        data: {selection:TableauIdProcess},
+			        success : function(data){
+
+			        	 if(data.success==true){
+			        		 reload_table_representatives();
+			        		toastr.success('Suppression avec succès', 'Succès');
+			        	 }else if(data.success==false){
+			        		toastr.error('Erreur de suppression', 'Erreur');
+			        	 }
+			        	 
+			        }
+		    		}).done(function( data ) {Metronic.unblockUI();});
+			}
+		});
+	}
+}
+/*
+* Tableau des équpes
+*/
+var urlTeam='/sdt_teams';
+var table_teams = $('#table_teams');
+var oTable = table_teams.dataTable({
+		"language": {
+	             "processing":"Traitement en cours...",
+	             "aria": {
+	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+	             },
+	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+	             "infoPostFix":    "",
+	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+	             "search": "Filtrer&nbsp;:",
+	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+	             "paginate": {
+	                 "previous":"Pr&eacute;c&eacute;dent",
+	                 "next": "Suivant",
+	                 "last": "Dernier",
+	                 "first": "Premier"
+	             }
+			},
+	    "ajax": {
+			"url": urlTeam,
+	     },		
+	  	"processing": true,
+	  	"ordering":false,
+		"bStateSave": true,
+		"lengthMenu": [
+		 [5, 15, 20, -1],
+		 [5, 15, 20, "All"]
+		],
+		"pageLength": 15,            
+		"pagingType": "bootstrap_full_number",
+		"columnDefs": [{
+		 'orderable': false,
+		 'targets': [0]
+		}, {
+		 "searchable": false,
+		 "targets": [0]
+		}],
+		"drawCallback": function( settings ) {
+    		$('[data-toggle="tooltip"]').tooltip();
+    		$('.popovers').popover();        	
+		},
+		"fnInitComplete" : function(settings, json){ 
+    		$('[data-toggle="tooltip"]').tooltip();
+    		$('.popovers').popover();    		         
+		}
+});
+
+var tableWrapper = jQuery('#table_teams_wrapper');
+
+table_teams.find('.group-checkable').change(function () {
+var set = jQuery(this).attr("data-set");
+var checked = jQuery(this).is(":checked");
+jQuery(set).each(function () {
+if (checked) {
+ $(this).attr("checked", true);
+ $(this).parents('tr').addClass("active");
+} else {
+ $(this).attr("checked", false);
+ $(this).parents('tr').removeClass("active");
+}
+});
+jQuery.uniform.update(set);
+});
+
+table_teams.on('change', 'tbody tr .checkboxes', function () {
+$(this).parents('tr').toggleClass("active");
+});
+
+table_teams.on('click', ' tbody td .row-details', function () {
+	
+	  var nTr = $(this).parents('tr')[0];
+	  if (oTable.fnIsOpen(nTr)) {
+	      /* This row is already open - close it */
+	      $(this).addClass("row-details-close").removeClass("row-details-open");
+	      oTable.fnClose(nTr);
+			
+	  } else {
+	      /* Open this row */
+	      //var idClient=this.id;
+	      //alert(idClient);
+		  getListReps(this.id);
+	      $(this).addClass("row-details-open").removeClass("row-details-close");
+	      oTable.fnOpen(nTr, fnFormatDetails(oTable, nTr), 'details details2');
+	  }
+});
+
+function fnFormatDetails(oTable, nTr) {
+    var aData = oTable.fnGetData(nTr);
+    var sOut = '<div id="row_dt_' + aData[2] + '"></div>';
+    return sOut;
+}
+function getListReps(idTeam){
+	 $.ajax({
+	        url: '/get_list_reps/'+idTeam,
+	        success: function(data) {
+				setTimeout(
+					() => {$('#row_dt_'+idTeam).html(data);}
+					, 500);
+	        }
+	    }).done(function(){});
+}
+
+tableWrapper.find('.dataTables_length select').addClass("form-control input-xsmall input-inline");
+
+function reload_table_teams(){
+	table_teams.api().ajax.url( urlTeam).load();
+}
+function GET_EDIT_TEAM(id){
+	$('#modal_team').modal('show');
+	$('#modal_team_content').html(loader_html);
+	$.ajax({
+		url : "/form_team/"+id,
+		success : function(data){
+			$('#modal_team_content').html(data);
+		}
+	}).done(function( data ) {});
+}
+function DL_TEAM(id){
+	var TableauIdProcess = new Array();
+	var j = 0;
+	
+	if(id>0){
+		TableauIdProcess[0]=id;
+	}else{	
+		table_teams.$('input[class="checkboxes"]').each(function(){
+		var checked = jQuery(this).is(":checked");
+		if(checked){
+			TableauIdProcess[j] = jQuery(this).val();
+			j++;
+		}
+		});
+	}
+	
+	if(TableauIdProcess.length<1){
+		bootbox.dialog({
+	                title: "<i class='fa fa-warning'></i> Avertissement",
+	                message: 'Attention aucune ligne n\'est sélectionnée',
+	                buttons: {
+	                    CANCEL: {
+	                        label: "<i class='fa fa-times'></i> Ok"
+	                    }
+	                }
+	            });
+	}else{
+		bootbox.confirm('<div class="alert alert-warning"><i class="fa fa-warning"></i> Voulez vous vraiment supprimer le(s) équipe(s) sélectionnée(s) ? Attention ! La suppression d\'une équipe supprime tous les membres !</div>', function(result) {
+			if(result==true){
+					Metronic.setAssetsPath("/ressources_myhd/assets/");
+				   	Metronic.blockUI({
+				   		message: 'Veuillez patienter...',
+				   		boxed: true
+				   	});
+					$.ajax({
+			        url : "/delete_team",
+			        type: 'POST',
+			        dataType: 'json',
+			        data: {selection:TableauIdProcess},
+			        success : function(data){
+
+			        	 if(data.success==true){
+			        		reload_table_teams();
+			        		toastr.success('Suppression avec succès', 'Succès');
+			        	 }else if(data.success==false){
+			        		toastr.error('Erreur de suppression', 'Erreur');
+			        	 }
+			        	 
+			        }
+		    		}).done(function( data ) {Metronic.unblockUI();});
+			}
+		});
+	}
+}
+//Affectation
+function ADD_USER_TEAM(id){
+	$('#modal_users_team').modal('show');
+	$('#modal_users_team_content').html(loader_html);
+	$.ajax({
+		url : "/form_add_to_team/"+id,
+		success : function(data){
+			$('#modal_users_team_content').html(data);
+		}
+	}).done(function( data ) {});
+}
+function DL_MEMBER_FROM_TEAM(id){
+	var TableauIdProcess = new Array();
+	var j = 0;
+	
+	if(id>0){
+		TableauIdProcess[0]=id;
+	}else{	
+		table_list_reps.$('input[class="checkboxes"]').each(function(){
+		var checked = jQuery(this).is(":checked");
+		if(checked){
+			TableauIdProcess[j] = jQuery(this).val();
+			j++;
+		}
+		});
+	}
+	
+	if(TableauIdProcess.length<1){
+		bootbox.dialog({
+	                title: "<i class='fa fa-warning'></i> Avertissement",
+	                message: 'Attention aucune ligne n\'est sélectionnée',
+	                buttons: {
+	                    CANCEL: {
+	                        label: "<i class='fa fa-times'></i> Ok"
+	                    }
+	                }
+	            });
+	}else{
+		bootbox.confirm('<div class="alert alert-warning"><i class="fa fa-warning"></i> Voulez vous vraiment supprimer le(s) membre(s) de l\'équipe(s) sélectionnée(s) ?</div>', function(result) {
+			if(result==true){
+					Metronic.setAssetsPath("/ressources_myhd/assets/");
+				   	Metronic.blockUI({
+				   		message: 'Veuillez patienter...',
+				   		boxed: true
+				   	});
+					$.ajax({
+			        url : "/delete_member_from_team",
+			        type: 'POST',
+			        dataType: 'json',
+			        data: {selection:TableauIdProcess},
+			        success : function(data){
+
+			        	 if(data.success==true){
+			        		reload_table_list_reps();
+			        		toastr.success('Suppression avec succès', 'Succès');
+			        	 }else if(data.success==false){
+			        		toastr.error('Erreur de suppression', 'Erreur');
+			        	 }
+			        	 
+			        }
+		    		}).done(function( data ) {Metronic.unblockUI();});
+			}
+		});
+	}
+}
+</script>

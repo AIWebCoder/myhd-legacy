@@ -1,0 +1,457 @@
+<?php
+$title ='Mon profil | Admin HD DIGITAL';
+$this->headTitle ( $title );
+?>
+<?php
+echo $this->headLink ()
+->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.css' ) )
+->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.css' ) )
+->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/admin/pages/css/profile.css' ) );
+?>	
+<div class="row">
+	<div class="col-md-12">
+		<div class="panel panel-ehcg">
+			<div class="panel-heading">
+				<h3 class="panel-title">
+					<i style="color: #fdc300;" class="fa fa-chevron-right"></i> Mon
+					profil
+				</h3>
+			</div>
+			<div class="panel-body">
+				<!-- BEGIN PAGE CONTENT-->
+				<div class="row margin-top-20">
+					<div class="col-md-12">
+						<!-- BEGIN PROFILE SIDEBAR -->
+						<div class="profile-sidebar">
+							<!-- PORTLET MAIN -->
+							<div class="portlet light profile-sidebar-portlet">
+								<!-- SIDEBAR USERPIC -->
+								<div class="profile-userpic">
+									<img
+										src="<?=($loggedUser==null)?'img/avatar_defaut.jpg':($loggedUser->getUseravatarpath())?base64_decode($loggedUser->getUseravatarpath()):'img/avatar_defaut.jpg';?>"
+										class="img-responsive" alt="">
+								</div>
+								<!-- END SIDEBAR USERPIC -->
+								<!-- SIDEBAR USER TITLE -->
+								<div class="profile-usertitle">
+									<div class="profile-usertitle-name"><?=($loggedUser==null)?'':$loggedUser->getFirstnameuser().' '.$loggedUser->getLastnameuser();?></div>
+									<div class="profile-usertitle-job"><?=($loggedUser==null)?'':$loggedUser->getLoginuser();?></div>
+								</div>
+								<!-- END SIDEBAR USER TITLE -->
+								<!-- SIDEBAR BUTTONS 
+								<div class="profile-userbuttons">
+									<button type="button" class="btn btn-circle green-haze btn-sm">Follow</button>
+									<button type="button" class="btn btn-circle btn-danger btn-sm">Message</button>
+								</div>-->
+								<!-- END SIDEBAR BUTTONS -->
+								<!-- SIDEBAR MENU -->
+								<!-- END MENU -->
+							</div>
+							<!-- END PORTLET MAIN -->
+							<div class="portlet light">
+								<div>
+									<p class="profile-desc-text"> Date d'inscription: <?=($loggedUser->getDateregisteruser()>0)?date('d/m/Y', $loggedUser->getDateregisteruser()).' &agrave; '.date('H:i:s', $loggedUser->getDateregisteruser()):'--';?></p>
+									<p class="profile-desc-text"> Dernière connexion : <?=($loggedUser->getDatelastloginuser()>0)?date('d/m/Y', $loggedUser->getDatelastloginuser()).' &agrave; '.date('H:i:s', $loggedUser->getDatelastloginuser()):'--';?></p>
+								</div>
+							</div>
+						</div>
+						<!-- END BEGIN PROFILE SIDEBAR -->
+						<!-- BEGIN PROFILE CONTENT -->
+						<div class="profile-content">
+							<div class="row">
+								<div class="col-md-12">
+									<div class="portlet light">
+										<div class="portlet-title tabbable-line">
+											<div class="caption caption-md">
+												<i class="icon-globe theme-font hide"></i> <span
+													class="caption-subject font-blue-madison bold uppercase"></span>
+											</div>
+											<ul class="nav nav-tabs">
+												<li class="active"><a href="#tab_1_1" data-toggle="tab">Informations</a></li>
+												<li><a href="#tab_1_2" data-toggle="tab">Changer avatar</a></li>
+												<li><a href="#tab_1_3" data-toggle="tab">Changer mot de
+														passe</a></li>
+											</ul>
+										</div>
+										<div class="portlet-body">
+											<div class="tab-content">
+												<!-- PERSONAL INFO TAB -->
+												<div class="tab-pane active" id="tab_1_1">
+													<form role="form" id="FORM_INFOS_USER">
+														<input type="hidden" name="USER_ID" value="<?=($loggedUser==null)?0:$loggedUser->getIduser();?>">	
+														<div class="form-group">
+															<label>Civilité :</label> <select name="CIVILITE"
+																class="form-control input-sm">
+																<option
+																	<?=($loggedUser==null)?'': ($loggedUser->getGenderuser()=='M')?'selected="selected"':'';?>>M</option>
+																<option
+																	<?=($loggedUser==null)?'': ($loggedUser->getGenderuser()=='Mme')?'selected="selected"':'';?>>Mme</option>
+																<option
+																	<?=($loggedUser==null)?'': ($loggedUser->getGenderuser()=='Mlle')?'selected="selected"':'';?>>Mlle</option>
+															</select>
+														</div>
+
+														<div class="form-group">
+															<label>Prénom : </label> <input type="text"
+																name="FIRSTNAME" class="form-control input-sm"
+																value="<?=($loggedUser==null)?'':$loggedUser->getFirstnameuser();?>">
+														</div>
+
+														<div class="form-group">
+															<label>Nom : </label> <input type="text" name="LASTNAME"
+																class="form-control input-sm"
+																value="<?=($loggedUser==null)?'':$loggedUser->getLastnameuser();?>">
+														</div>
+
+
+														<div class="form-group">
+															<label>Email :
+															</label> <input disabled="disabled" type="email" name="EMAIL"
+																class="form-control input-sm"
+																value="<?=($loggedUser==null)?'':$loggedUser->getEmailuser();?>">
+														</div>
+
+														<div class="margiv-top-10">
+															<button type="submit" class="btn btn-default btn-sm"><i class="fa fa-save"></i> Enregistrer <span id="LOADER_BTN_SAVE"></span></button>
+														</div>
+													</form>
+												</div>
+												<!-- END PERSONAL INFO TAB -->
+												<!-- CHANGE AVATAR TAB -->
+												<div class="tab-pane" id="tab_1_2">
+													<form id="FORM_CHANGE_AVATAR" role="form">
+														<div class="form-group">
+															<div class="fileinput fileinput-new"
+																data-provides="fileinput">
+																<div class="fileinput-new thumbnail"
+																	style="width: 200px; height: 150px;">
+																	<img
+																		src="img/no_image.png"
+																		alt="" />
+																</div>
+																<div
+																	class="fileinput-preview fileinput-exists thumbnail"
+																	style="max-width: 200px; max-height: 150px;"></div>
+																<div>
+																	<span class="btn default btn-file"> <span
+																		class="fileinput-new"> Sélectionner une image </span> <span
+																		class="fileinput-exists"> Changer </span> <input
+																		type="file" accept=".jpg,.png" name="FILE_AVATAR_USER">
+																	</span> <a href="javascript:;"
+																		class="btn default fileinput-exists"
+																		data-dismiss="fileinput"> Supprimer </a>
+																</div>
+															</div>
+														</div>
+														<div class="margin-top-10">
+															<button type="submit" id="BTN_EDIT_AVATAR" class="btn btn-default btn-sm"><i class="fa fa-save"></i> Valider <span id="LOADER_BTN_EDIT_AVATAR"></span></button>
+														</div>
+													</form>
+												</div>
+												<!-- END CHANGE AVATAR TAB -->
+												<!-- CHANGE PASSWORD TAB -->
+												<div class="tab-pane" id="tab_1_3">
+													<form id="FORM_PASSWORD_USER">
+														<input type="hidden" name="USER_ID" value="<?=($loggedUser==null)?0:$loggedUser->getIduser();?>">
+														<div class="form-group">
+															<label class="control-label">Ancien mot de passe :</label> <input
+																type="password" name="password_old" class="form-control input-sm" />
+														</div>
+														<div class="form-group">
+															<label class="control-label">Nouveau mot de passe :</label> <input
+																type="password" id="password" name="password" class="form-control input-sm" />
+														</div>
+														<div class="form-group">
+															<label class="control-label">Réécrire nouveau mot de passe :</label>
+															<input type="password" name="password_confirm" class="form-control input-sm" />
+														</div>
+														<div class="margin-top-10">
+															<button type="submit" class="btn btn-default btn-sm"><i class="fa fa-edit"></i> Changer <span id="LOADER_BTN_EDIT_PASSWORD"></span></button>
+														</div>
+													</form>
+												</div>
+												<!-- END CHANGE PASSWORD TAB -->
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<!-- END PROFILE CONTENT -->
+					</div>
+				</div>
+				<!-- END PAGE CONTENT-->
+			</div>
+		</div>
+	</div>
+</div>
+
+<?php
+echo $this->headScript ()
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootbox/bootbox.min.js' ) )
+->prependFile ( $this->basePath ( 'js/localization_js_validation/messages_fr.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jquery-validation/js/jquery.validate.min.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jquery-ui/jquery-ui.min.js' ) );
+?>
+
+<script type="text/javascript">
+var loader_html = "<div class='loading-message loading-message-boxed'><center><i style='font-size:20px;color:#444868' class='fa fa-spinner fa-spin'></i> Traitement en cours ...veuillez patientez</center></div>";
+var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+
+//JQUERY VALIDATION FORM user
+var form2 = $('#FORM_INFOS_USER');
+var error2 = $('.alert-danger', form2);
+var success2 = $('.alert-success', form2);
+	
+form2.validate({
+    errorElement: 'span', //default input error message container
+    errorClass: 'help-block help-block-error', // default input error message class
+    focusInvalid: false, // do not focus the last invalid input
+    ignore: "",  // validate all fields including form hidden input
+    messages: {
+    },
+    rules: {
+    	CIVILITE: {
+            required: true,
+        },
+        FIRSTNAME:{
+            required: true,
+        },
+        LASTNAME:{
+            required: true,
+        },        
+    },
+
+    invalidHandler: function (event, validator) { //display error alert on form submit              
+        success2.hide();
+        error2.show();
+        Metronic.scrollTo(error2, -200);
+    },
+
+    highlight: function (element) { // hightlight error inputs
+        $(element)
+            .closest('.form-group').addClass('has-error'); // set error class to the control group
+    },
+
+    unhighlight: function (element) { // revert the change done by hightlight
+        $(element)
+            .closest('.form-group').removeClass('has-error'); // set error class to the control group
+    },
+
+    success: function (label) {
+        label
+            .closest('.form-group').removeClass('has-error'); // set success class to the control group
+    },
+
+    submitHandler: function (form) {
+        error2.hide();
+       $(form).attr('action', "/edit_profil_user");
+       
+			$('#LOADER_BTN_SAVE').html("<i class='fa fa-spinner fa-spin'></i>");
+			$('#LOADER_BTN_SAVE').attr("disabled", true);
+			
+			var formData = $(form).serializeArray();
+			$.ajax({			
+		        url: $(form).attr("action"),          
+		        type : "POST",
+		        dataType:'json',
+		        data:  formData,
+		        success : function(data) {
+		        	if(data.success==true){
+		        		toastr.success('Mise à jour avec succès', 'Succès');
+		        		$('#LOADER_BTN_SAVE').html("");
+		    			$('#LOADER_BTN_SAVE').attr("disabled", false);
+		        	}else{
+		        		toastr.success('Erreur de mise à jour', 'Erreur');
+		        	}
+		        	setTimeout(function(){ location.reload(); }, 2000);
+		         },
+		        error:function(err){
+		        	toastr.success('Erreur de mise à jour', 'Erreur');
+		        	$('#LOADER_BTN_SAVE').html("");
+	    			$('#LOADER_BTN_SAVE').attr("disabled", false);
+	        		setTimeout(function(){ location.reload(); }, 2000);
+			    }
+				});     			
+			return false;
+        
+    }
+});
+//JQERY VALIDATE PASSWORD
+var form = $('#FORM_PASSWORD_USER');
+var error2 = $('.alert-danger', form);
+var success2 = $('.alert-success', form);
+	
+form.validate({
+    errorElement: 'span', //default input error message container
+    errorClass: 'help-block help-block-error', // default input error message class
+    focusInvalid: false, // do not focus the last invalid input
+    ignore: "",  // validate all fields including form hidden input
+    messages: {
+    	password_old: {
+    		remote: "Mot de passe incorrect",
+        },
+    },
+    rules: {
+    	password_old : {
+    		required : true,
+    		remote: {
+                url: "/check_old_password/<?=($loggedUser==null)?0:$loggedUser->getIduser();?>",
+                type: "post"
+             }
+        },
+    	password : {
+            minlength : 5
+        },
+        password_confirm : {
+            minlength : 5,
+            equalTo : "#password"
+        }       
+    },
+
+    invalidHandler: function (event, validator) { //display error alert on form submit              
+        success2.hide();
+        error2.show();
+        Metronic.scrollTo(error2, -200);
+    },
+
+    highlight: function (element) { // hightlight error inputs
+        $(element)
+            .closest('.form-group').addClass('has-error'); // set error class to the control group
+    },
+
+    unhighlight: function (element) { // revert the change done by hightlight
+        $(element)
+            .closest('.form-group').removeClass('has-error'); // set error class to the control group
+    },
+
+    success: function (label) {
+        label
+            .closest('.form-group').removeClass('has-error'); // set success class to the control group
+    },
+
+    submitHandler: function (form) {
+        error2.hide();
+       $(form).attr('action', "/edit_password_user");
+       
+			$('#LOADER_BTN_EDIT_PASSWORD').html("<i class='fa fa-spinner fa-spin'></i>");
+			$('#LOADER_BTN_EDIT_PASSWORD').attr("disabled", true);
+			
+			var formData = $(form).serializeArray();
+			$.ajax({			
+		        url: $(form).attr("action"),          
+		        type : "POST",
+		        dataType:'json',
+		        data:  formData,
+		        success : function(data) {
+		        	if(data.success==true){
+		        		toastr.success('Mise à jour avec succès', 'Succès');
+		        		$('#LOADER_BTN_EDIT_PASSWORD').html("");
+		    			$('#LOADER_BTN_EDIT_PASSWORD').attr("disabled", false);
+		        	}else{
+		        		toastr.success('Erreur de mise à jour', 'Erreur');
+		        	}
+		        	setTimeout(function(){ location.reload(); }, 2000);
+		         },
+		        error:function(err){
+		        	toastr.success('Erreur de mise à jour', 'Erreur');
+		        	$('#LOADER_BTN_EDIT_PASSWORD').html("");
+	    			$('#LOADER_BTN_EDIT_PASSWORD').attr("disabled", false);
+	        		setTimeout(function(){ location.reload(); }, 2000);
+			    }
+				});     			
+			return false;
+        
+    }
+});
+
+//FORM CHANGE AVATAR
+var formavatar = $('#FORM_CHANGE_AVATAR');
+var error2 = $('.alert-danger', formavatar);
+var success2 = $('.alert-success', formavatar);
+	
+formavatar.validate({
+    errorElement: 'span', //default input error message container
+    errorClass: 'help-block help-block-error', // default input error message class
+    focusInvalid: false, // do not focus the last invalid input
+    ignore: "",  // validate all fields including form hidden input
+    messages: {
+    	FILE_AVATAR_USER: { required: "Merci de sélectionner une image" }
+    },
+    rules: {
+    	FILE_AVATAR_USER: {
+            required: true,
+        }
+    },
+
+    invalidHandler: function (event, validator) { //display error alert on form submit              
+        success2.hide();
+        error2.show();
+        Metronic.scrollTo(error2, -200);
+    },
+
+    highlight: function (element) { // hightlight error inputs
+        $(element)
+            .closest('.form-group').addClass('has-error'); // set error class to the control group
+    },
+
+    unhighlight: function (element) { // revert the change done by hightlight
+        $(element)
+            .closest('.form-group').removeClass('has-error'); // set error class to the control group
+    },
+
+    success: function (label) {
+        label
+            .closest('.form-group').removeClass('has-error'); // set success class to the control group
+    },
+
+    submitHandler: function (form) {
+        //success1.show();
+        error2.hide();
+        
+         $(form).attr('action', "/edit_avatar_user/<?=($loggedUser==null)?0:$loggedUser->getIduser();?>");
+
+        	$('#LOADER_BTN_EDIT_AVATAR').html("<i class='fa fa-spinner fa-spin'></i>");
+			$('#LOADER_BTN_EDIT_AVATAR').attr("disabled", true);
+		
+			var $form    = $(form),
+	        formData = new FormData(),
+	        params   = $form.serializeArray(),
+	        files    = $form.find('[name="FILE_AVATAR_USER"]')[0].files;
+			
+		    $.each(files, function(i, file) {
+		        formData.append('UPLOADED_FILES', file);
+		    });
+		
+		    $.each(params, function(i, val) {
+		        formData.append(val.name, val.value);
+		    });
+
+			$.ajax({			
+		        url: $(form).attr("action"),          
+		        type : "POST",
+		        data:  formData,
+		        mimeType: "multipart/form-data",
+		        async: false,
+		        cache: false,
+		        contentType: false,
+		        processData: false,
+		        dataType: 'json',
+		        success : function(json) {
+		        	if(json.success==true){
+		        		$('#LOADER_BTN_EDIT_AVATAR').html("");
+		    			$('#LOADER_BTN_EDIT_AVATAR').attr("disabled", false);
+		    			toastr.success('Mise à jour avec succès', 'Succès');
+	   	   	        }else{
+	   	   	      		toastr.success('Erreur de mise à jour', 'Erreur');
+	   	   	        }
+		        	setTimeout(function(){ location.reload(); }, 2000);
+		         }
+				});			     			
+			return false;
+    }
+});
+
+</script>

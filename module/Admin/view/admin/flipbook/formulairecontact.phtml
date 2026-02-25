@@ -1,0 +1,278 @@
+<?php echo $this->doctype(); ?>
+<html lang="en">
+<head>
+<meta http-equiv="Content-type" content="text/html; charset=utf-8">
+<?php echo $this->headTitle('Formulaire de contact | HAVET DIGITAL')->setSeparator(' - ')->setAutoEscape(false)?>
+
+<?php
+
+echo $this->headMeta ()->appendName ( 'viewport', 'width=device-width, initial-scale=1.0' )->appendHttpEquiv ( 'X-UA-Compatible', 'IE=edge' )?>
+<!-- BEGIN GLOBAL MANDATORY STYLES -->
+<?php
+
+echo $this->headLink ( array (
+		'rel' => 'shortcut icon',
+		'type' => 'image/vnd.microsoft.icon',
+		'href' => $this->basePath () . '/ressources_myhd/favicon.ico' 
+) )->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/admin/layout/css/custom.css' ) )->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/admin/layout/css/themes/darkblue.css' ) )->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/admin/layout/css/layout.css' ) )->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/css/plugins.css' ) )->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/css/components.css' ) )->prependStylesheet ( $this->basePath ( 'ressources_myhd/css/login.css' ) )->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/uniform/css/uniform.default.css' ) )->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap/css/bootstrap.min.css' ) )->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/simple-line-icons/simple-line-icons.min.css' ) )->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/font-awesome/css/font-awesome.min.css' ) )?>
+<!-- END GLOBAL MANDATORY STYLES -->
+<style>
+body {
+	font-family: "Mark Pro" !important;
+}
+</style>
+<?php
+
+echo $this->headScript ()->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.js' ) )
+->prependFile ( $this->basePath ( 'js/localization_js_validation/messages_fr.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jquery-validation/js/jquery.validate.min.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/scripts/metronic.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/uniform/jquery.uniform.min.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jquery.cokie.min.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jquery.blockui.min.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap/js/bootstrap.min.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jquery-migrate.min.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jquery.min.js' ) );
+?>	    
+</head>
+<!-- END HEAD -->
+<!-- BEGIN BODY -->
+<body class="login" style="background-color: #ededed !important;">
+	<!-- END PAGE LEVEL SCRIPTS -->
+	<!-- BEGIN SIDEBAR TOGGLER BUTTON -->
+	<div class="menu-toggler sidebar-toggler"></div>
+	<!-- END SIDEBAR TOGGLER BUTTON -->
+	<!-- BEGIN LOGO -->
+	<div style="background-color: #fdc300; margin-top: 0px;" class="logo">
+
+		<div class="row">
+			<div class="col-md-6">
+				<img style="" src="img/LOGO_HAVET_DIGITAL_WHITE.png" width="360px"
+					alt="logo" class="" />
+			</div>
+			<div style="display: none;" class="col-md-6">
+				<p align="justify"
+					style="text-transform: uppercase; font-size: 16px; padding-top: 15px;">
+					c’est le moment de penser <br>à vos <strong
+						style="text-shadow: 0px 2px 0 #ffe99d;">calendriers & sous mains</strong>
+				</p>
+			</div>
+		</div>
+
+	</div>
+	<!-- END LOGO -->
+	<div class="content"
+		style="width: 71%; background-color: #ededed !important;">
+
+		<div class="row" style="margin-top: 40px; margin-bottom: 20px;">
+			<div class="col-md-12">
+				<p>Envoyez-nous votre requête via le formulaire en ligne ci-contre
+					et nous vous répondrons sous 2 jours ouvrables.</p>
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="col-md-12" id="BLOCK_MSG_FORM"></div>
+		</div>
+		<!-- BEGIN LOGIN FORM -->
+		<div class="row">
+			<div class="col-md-7">
+				<div class="space20"></div>
+				<!-- BEGIN FORM-->
+				<form id="FORM_CONTACT">
+					<div class="form-group">
+						<select id="FORM_SUBJECT" name="FORM_SUBJECT" class="form-control input-sm">
+							<option value="Demande de devis">Demande de devis</option>
+							<option value="Demande d'informations">Demande d'informations</option>
+							<option value="Demande de rendez-vous">Demande de rendez-vous</option>
+							<option value="Demande de rappelle">Demande de rappelle</option>
+						</select>
+					</div>
+					<div class="form-group">
+						<div class="input-icon">
+							<i class="fa fa-bank"></i> <input type="text" name="FORM_SOCIETE"
+								class="form-control" placeholder="Société">
+						</div>
+					</div>
+					<div class="form-group form-md-checkboxes">
+						<div class="md-checkbox-list">
+							<div class="md-checkbox">
+								<input value="1" name="FORM_DEJA_CLIENT" class="md-check"
+									id="actif_checkbox_deja_client" type="checkbox"> <label
+									for="actif_checkbox_deja_client"> <span class="inc"></span> <span
+									class="check"></span> <span class="box"></span> Déjà client
+								</label>
+							</div>
+						</div>
+					</div>
+
+					<div class="row">
+						<div class="col-md-6">
+							<div class="form-group">
+								<div class="input-icon">
+									<i class="fa fa-user"></i> <input type="text" name="FORM_NOM"
+										class="form-control" placeholder="Nom">
+								</div>
+							</div>
+						</div>
+						<div class="col-md-6">
+							<div class="form-group">
+								<div class="input-icon">
+									<i class="fa fa-user"></i> <input type="text"
+										name="FORM_PRENOM" class="form-control" placeholder="Prénom">
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="row">
+						<div class="col-md-6">
+							<div class="form-group">
+								<div class="input-icon">
+									<i class="fa fa-envelope"></i> <input type="email"
+										name="FORM_EMAIL" class="form-control" placeholder="Email">
+								</div>
+							</div>
+						</div>
+						<div class="col-md-6">
+							<div class="form-group">
+								<div class="input-icon">
+									<i class="fa fa-phone"></i> <input type="text" name="FORM_TEL"
+										class="form-control" placeholder="Tél">
+								</div>
+							</div>
+						</div>
+					</div>
+
+
+					<div class="form-group">
+						<textarea style="height: 150px;" class="form-control" name="FORM_MSG" rows="6"
+							placeholder="Message"></textarea>
+					</div>
+					<button type="submit" class="btn green">
+						<i class="fa fa-send-o"></i> Envoyer
+					</button>
+				</form>
+				<!-- END FORM-->
+			</div>
+			<div class="col-md-5">
+				<center><img src="img/calendar 400-420.png" alt="logo" /></center>
+			</div>
+		</div>
+		<!-- END LOGIN FORM -->
+	</div>
+
+
+	<div class="copyright">
+	 <?php echo date('Y') ?> © HAVET DIGITAL.
+</div>
+	<!-- END LOGIN -->
+
+	<!-- Modal loading -->
+	<div class="modal fade bs-modal-sm" id="modal_loading" tabindex="-1"
+		data-backdrop="static" role="basic" aria-hidden="true">
+		<div class="modal-dialog modal-sm">
+			<div id="modal_loading_body"
+				class="modal-content loading-message loading-message-boxed"></div>
+		</div>
+	</div>
+	<!--  End loading -->
+
+	<script type="text/javascript">
+jQuery(document).ready(function() {  
+Metronic.init(); // init metronic core components
+var loader_html = "<div class='loading-message loading-message-boxed'><center><i style='font-size:20px;color:#444868' class='fa fa-spinner fa-spin'></i> Traitement en cours ...veuillez patientez</center></div>";
+var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";	
+//JQUERY VALIDATION FORM FOURNISSUER
+var form2 = $('#FORM_CONTACT');
+var error2 = $('.alert-danger', form2);
+var success2 = $('.alert-success', form2);
+	
+form2.validate({
+    errorElement: 'span', //default input error message container
+    errorClass: 'help-block help-block-error', // default input error message class
+    focusInvalid: false, // do not focus the last invalid input
+    ignore: "",  // validate all fields including form hidden input
+    messages: {
+    },
+    rules: {
+    	FORM_SUBJECT: {
+            required: true,
+        },
+        FORM_SOCIETE: {
+            required: true,
+        },
+        FORM_NOM: {
+            required: true,
+        },
+        FORM_PRENOM: {
+            required: true,
+        },
+        FORM_EMAIL: {
+            required: true,
+            email: true,
+        },
+        FORM_MSG: {
+        	required: true,
+        },
+        
+    },
+
+    invalidHandler: function (event, validator) { //display error alert on form submit              
+        success2.hide();
+        error2.show();
+        Metronic.scrollTo(error2, -200);
+    },
+
+    highlight: function (element) { // hightlight error inputs
+        $(element)
+            .closest('.form-group').addClass('has-error'); // set error class to the control group
+    },
+
+    unhighlight: function (element) { // revert the change done by hightlight
+        $(element)
+            .closest('.form-group').removeClass('has-error'); // set error class to the control group
+    },
+
+    success: function (label) {
+        label
+            .closest('.form-group').removeClass('has-error'); // set success class to the control group
+    },
+
+    submitHandler: function (form) {
+        //success1.show();
+        error2.hide();
+        //return false;
+       $(form).attr('action', "/form_contact_processing");
+      	 	$('#modal_loading_body').html(loader_modal_html);
+			$('#modal_loading').modal('show');		
+			var formData = $(form).serializeArray();
+			$.ajax({			
+		        url: $(form).attr("action"),          
+		        type : "POST",
+		        dataType:'json',
+		        data:  formData,
+		        success : function(data) {
+			        //return false;
+		        	if(data.success==true){
+		        		$('#modal_loading').modal('hide');
+		        		$('#BLOCK_MSG_FORM').html('<div class="alert alert-block alert-success fade in"><button type="button" class="close" data-dismiss="alert"></button> <strong><i class="fa fa-check-circle"></i></strong> Merci! Votre message a été envoyé avec succès ! Nous y répondrons dès que possible.</div>');
+		        		setTimeout(function(){ location.reload(); }, 2000);
+		        	}
+		         },
+		        error:function(err){
+		        	//return false;
+		        	$('#modal_loading').modal('hide');
+		        	$('#BLOCK_MSG_FORM').html('<div class="alert alert-block alert-danger fade in"><button type="button" class="close" data-dismiss="alert"></button> <strong><i class="fa fa-times-circle"></i></strong>Erreur d\'envoie du formulaire</div>');
+		        	//setTimeout(function(){ location.reload(); }, 2000);
+			    }
+				});     			
+			return false;
+        
+    }
+});
+});
+</script>
+</body>
+</html>
+

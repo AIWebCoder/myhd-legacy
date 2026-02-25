@@ -1,0 +1,593 @@
+<?php
+$title = 'Liste des factures | HAVET DIGITAL';
+$this->headTitle ( $title );
+?>
+<?php
+
+echo $this->headLink ()->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-datepicker/css/bootstrap-datepicker3.min.css' ) )
+->prependStylesheet($this->basePath('ressources_myhd/assets/global/plugins/select2/select2.css'))
+->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.css' ) )
+->prependStylesheet($this->basePath('ressources_myhd/css/style.css'));
+
+?>
+<style>
+tr>td.details2 {
+background-color: #fce6cc !important;
+}
+</style>
+<div class="row">
+	<div class="col-md-12">
+		<div class="panel panel-ehcg">
+			<div class="panel-heading">
+				<h3 class="panel-title">
+					<i style="color: #3C3C3B;" class="fa fa-chevron-right"></i> Liste
+					des factures
+				</h3>
+			</div>
+			<div class="panel-body">
+				<div class="row">
+					<div class="col-md-12">
+						<div class="panel panel-default">
+							<div class="panel-body">
+
+								<div class="row">
+									<div class="col-md-12">
+										<form id="form_search_facture" style="margin-bottom: 5px;"
+											class="">
+											<div class="row">
+
+												<div class="col-md-12">
+													<div class="panel-group accordion" id="accordion_1">
+											<div class="panel panel-warning">
+												<div class="panel-heading">
+													<h4 class="panel-title pnl">
+														<a id="BTN_ACCORDION_FILTRE_AVANCE" class="accordion-toggle accordion-toggle-styled collapsed" data-toggle="collapse" style="color: #fff"
+															data-parent="#accordion_1" href="#collapse_1"><i
+															class="fa fa-filter"></i> Filtre avancé </a>
+													</h4>
+												</div>
+												<script>
+													$(document).ready(function() {
+														$(document).on('change', '.banque_type', function() {
+															var banque_value = $(this).val();
+															var facture_id = $(this).data('id');
+															
+															    // On cherche le <td> parent
+																var parentTd = $(this).closest('td');
+
+																// Dans ce <td>, on cible l'élément avec la classe .type_devise
+																var typeDeviseElement = parentTd.find('.type_devise');
+
+																if (banque_value == 2) {
+																	typeDeviseElement.show();
+																} else {
+																	typeDeviseElement.hide();
+																}
+
+															$.ajax({
+																type: 'POST',
+																url: 'https://task.havetdigital.fr/tasks/update-bank.php', // Mettez ici l'URL de votre script PHP
+																data: {
+																	banque_value,facture_id
+																},
+																success: function(response) {
+																	console.log('Réponse du serveur : ' + response);
+																	// Faites ici quelque chose avec la réponse si nécessaire
+																},
+																error: function(xhr, status, error) {
+																	console.error('Erreur AJAX : ' + error);
+																}
+															});
+														});
+													});
+													$(document).ready(function() {
+														$(document).on('change', '.type_devise', function() {
+															var devise_value = $(this).val();
+															var facture_id = $(this).data('id');
+															console.log({devise_value,facture_id});
+
+															$.ajax({
+																type: 'POST',
+																url: 'https://task.havetdigital.fr/tasks/update-devise.php', // Mettez ici l'URL de votre script PHP
+																data: {
+																	devise_value,facture_id
+																},
+																success: function(response) {
+																	console.log('Réponse du serveur : ' + response);
+																	// Faites ici quelque chose avec la réponse si nécessaire
+																},
+																error: function(xhr, status, error) {
+																	console.error('Erreur AJAX : ' + error);
+																}
+															});
+														});
+													});
+												</script>
+												<div id="collapse_1" class="panel-collapse collapse">
+													<div class="panel-body">
+														<form id="form_search_facture" style="margin-bottom: 5px;"
+															class="">
+															<div class="row">
+				
+																<div class="col-md-9">
+																	<div class="col-md-12">
+																		<div class="col-md-4 form-group" id="">
+																			<select name="fournisseur" title="Choisissez un fournisseur"
+																				style="width: 100%;" class="select2me"
+																				id="FILTER_CODE_FOURNISSEUR">
+																				<option selected value="">--- Choisissez un fournisseur ---</option>
+																			</select>
+															<!-- 				<select class="bs-select form-control" name="fournisseur" id="">
+																				<option value="">--- Fournisseur ---</option>
+																				<?php foreach ($fournisseurs as $f):?>
+																					<option value="<?=$f->getId();?>"><?=$f->getCode().' - '.$f->getName();?></option>
+																				<?php endforeach;?>	
+																			</select> -->
+				
+																		</div>
+																		<div class="col-md-4 form-group" id="">
+																			<div class="form-group">
+																				<input type="hidden" id="FILTER_CLIENT" style="width: 90%;"
+																						name="client" class="form-control select2">
+																				<span style="cursor:pointer; padding: 2px 6px 6px 6px;" class="label label-default init_select"><i class="fa fa-times"></i></span>
+																				
+																			</div>
+																	<!-- 		 <select class="bs-select form-control" name="client" id="">
+																				<option value="">--- Client ---</option>
+																				<?php foreach ($clients as $c):?>
+																					<option value="<?=$c->getIdcustomer();?>"><?=$c->getNamecustomer();?></option>
+																				<?php endforeach;?>	
+																			</select> -->
+				
+																		</div>
+																		<div class="col-md-2 form-group" id="">
+															 				<select class="form-control input-sm" id="FILTRE_ETAT_FACTURE" name="etat">
+																				<option value="">--- Etat ---</option>
+																				<?php foreach ($etats as $e):?>
+																					<option value="<?=$e->getId();?>"><?=$e->getName();?></option>
+																				<?php endforeach;?>	
+																			</select>
+				 
+																		</div>
+																		<div class="form-group col-md-2">
+																			<input name="num_cmd"
+																				placeholder="N° commande" class="form-control"
+																				value="" type="text">
+	
+																		</div>
+																	</div>
+																	<div class="col-md-12">
+																		
+																		<div class="btn-group col-md-5">
+																			<div
+																				class="input-group input-sm date-picker input-daterange"
+																				data-date-format="dd/mm/yyyy">
+																				<span style="cursor: pointer;" class="input-group-addon">Date
+																					création Du</span> <input type="text"
+																					class="form-control" name="creation_from" id="creation_from"
+																					autocomplete="off"> <span class="input-group-addon"> Au
+																				</span> <input type="text" autocomplete="off"
+																					class="form-control" name="creation_to" id="creation_to">
+																			</div>
+																		</div>
+																		<div class="btn-group col-md-5">
+																			<div
+																				class="input-group input-sm date-picker input-daterange"
+																				data-date-format="dd/mm/yyyy">
+																				<span style="cursor: pointer;" class="input-group-addon">Date
+																					d'état Du</span> <input type="text"
+																					class="form-control" name="state_from" id="state_from"
+																					autocomplete="off"> <span class="input-group-addon"> Au
+																				</span> <input type="text" autocomplete="off"
+																					class="form-control" name="state_to" id="state_to">
+																			</div>
+																		</div>
+																		<div class="col-md-2">
+																			<button type="submit" id="BTN_SUBMIT_FILTRE_AVANCE" class="btn yellow-crusta btn-sm search-devis" style="margin-bottom: -23px;">
+																				<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search bi-svg" viewBox="0 0 16 16">
+																					<path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
+																				</svg>
+																				Rechercher &nbsp; 
+																			</button>
+																		</div>
+																	</div>
+																</div>
+																<div class="col-md-3">
+																	<span class="" style="display: inherit;margin-left: 0px;">
+														 				<div class="md-radio" style="padding-right: 20px;">
+																	         <input type="radio" class="md-radiobtn" name="hd" id="radio_type3" value="" checked="">
+																	         <label for="radio_type3"> <span></span> <span class="check"></span> <span class="box"></span>Tous</label>
+																	    </div>
+																		<div class="md-radio" style="padding-right: 20px;">
+																	         <input type="radio" class="md-radiobtn" name="hd" id="radio_type1" value="0" >
+																	         <label for="radio_type1"> <span></span> <span class="check"></span> <span class="box"></span>Havet Digital</label>
+																	    </div>
+																	    <div class="md-radio" style="padding-right: 20px;">
+																	         <input type="radio" class="md-radiobtn" name="hd" id="radio_type2" value="1">
+																	         <label for="radio_type2"> <span></span> <span class="check"></span> <span class="box"></span>Dev Connect</label>
+																	    </div>
+																    </span>
+																</div>
+															</div>
+														</form>
+													</div>
+												</div>
+											</div>
+										</div>
+												</div>
+												
+											</div>
+										</form>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-md-12">
+										<div class="panel panel-default">
+											<div class="panel-body">
+												<table
+													class="table table-striped table-bordered table-hover"
+													id="table_facture">
+													<thead>
+														<tr>
+															<th width="10"></th>
+															<th>ID</th>
+															<th>Facture</th>
+															<th>Etat</th>
+															<th>Date état</th>
+															<th>Fournisseur</th>
+															<th>Client</th>
+													<!-- 		<th>Date échéance</th> -->
+															<th>Montant (&euro;)</th>
+															<th>Action</th>
+														</tr>
+													</thead>
+													<tbody>
+													</tbody>
+												</table>
+											</div>
+										</div>
+									</div>
+								</div>
+
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="modal fade bs-modal-lg" id="modal_detail" tabindex="-1"
+	role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-lg" style="width: 80%;">
+		<div class="modal-content" id="content_detail"></div>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+</div>
+<!-- Modal loading -->
+<div class="modal fade bs-modal-sm" id="modal_loading" tabindex="-1"
+	data-backdrop="static" role="basic" aria-hidden="true">
+	<div class="modal-dialog modal-sm">
+		<div id="modal_loading_body"
+			class="modal-content loading-message loading-message-boxed"></div>
+	</div>
+</div>
+<!--  End loading -->
+<?php
+echo $this->headScript ()->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.js' ) )
+->prependFile($this->basePath('ressources_myhd/assets/global/plugins/select2/select2_locale_fr.js'))
+->prependFile($this->basePath('ressources_myhd/assets/global/plugins/select2/select2.min.js'))
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-datepicker/locales/bootstrap-datepicker.fr.min.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootbox/bootbox.min.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/media/js/jquery.dataTables.min.js' ) );
+
+?>
+
+<script type="text/javascript">
+	$(document).ready(function() {
+		// Affiche le champ d'édition
+		$(document).on('click', '.edit-icon', function() {
+			const container = $(this).closest('.facture-item');
+			container.find('.facture-text').hide();
+			$(this).hide();
+			container.find('.edit-form').show();
+		});
+
+		// Annule l'édition
+		$(document).on('click', '.cancel-icon', function() {
+			const container = $(this).closest('.facture-item');
+			container.find('.edit-form').hide();
+			container.find('.edit-text').val(container.find('.facture-text').text()); // reset si besoin
+			container.find('.facture-text').show();
+			container.find('.edit-icon').show();
+			
+		});
+
+		// Valide et envoie AJAX
+		$(document).on('click', '.validate-icon', function() {
+			const container = $(this).closest('.facture-item');
+			const newValue = container.find('.edit-input').val();
+			const id = container.data('id');
+			const loader = container.find('.loader');
+
+			loader.show();
+
+			$.ajax({
+				url: 'https://task.havetdigital.fr/tasks/update-num-facture.php',
+				method: 'POST',
+				data: {
+					id: id,
+					num_facture: newValue
+				},
+				success: function(response) {
+					container.find('.facture-text').text(newValue).show();
+					container.find('.edit-form').hide();
+					container.find('.edit-icon').show();
+					// console.log(response);
+					window.location.reload();
+				},
+				error: function() {
+					alert("Erreur lors de la modification.");
+				},
+				complete: function() {
+					loader.hide();
+				}
+			});
+		});
+	});
+</script>
+<script type="text/javascript">
+$('li').removeClass('open');
+$('#menu_admin_facturation_frs').addClass('active-wtp');
+
+$('.date-picker').datepicker({
+    autoclose: true,
+    language: 'fr'
+});
+
+var table_facture = $('#table_facture');
+//begin first table
+var oTable = table_facture.dataTable({
+		"language": {
+	             "processing":"Traitement en cours...",
+	             "aria": {
+	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+	             },
+	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+	             "infoPostFix":    "",
+	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+	             "search": "Filtrer&nbsp;:",
+	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+	             "paginate": {
+	                 "previous":"Pr&eacute;c&eacute;dent",
+	                 "next": "Suivant",
+	                 "last": "Dernier",
+	                 "first": "Premier"
+	             }
+			},
+	    "ajax": {
+			"url": "/dt_facture", // ajax source
+	     },		
+	  	"processing": true,
+	//  	"ordering":false,
+		"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+		"lengthMenu": [
+			 [5, 15, 20, -1],
+			 [5, 15, 20, "All"] // change per page values here
+		],
+		//set the initial value
+		"pageLength": 15,            
+		"pagingType": "bootstrap_full_number",
+		"order": [
+	  		        [2, "desc"]
+	  		    ],
+		"columnDefs": [{  // set default column settings
+			 'orderable': false,
+			 'targets': [0]
+			}, {
+			 "searchable": false,
+			 "targets": [0]
+		},
+		 {
+            "targets": [ 1 ],
+            "visible": false,
+            "searchable": false
+        }],
+        "initComplete": function(settings, json) {
+        	<?php if ($typeSession=='FACTURE' && $paramSession=='FILTRE' && $valeurSession>0):?>
+        		execFiltre('FILTRE_ETAT_FACTURE','<?=$valeurSession;?>');
+        	<?php endif;?>
+        }
+});
+
+
+table_facture.find('.group-checkable').change(function () {
+var set = jQuery(this).attr("data-set");
+var checked = jQuery(this).is(":checked");
+jQuery(set).each(function () {
+if (checked) {
+   $(this).attr("checked", true);
+   $(this).parents('tr').addClass("active");
+} else {
+   $(this).attr("checked", false);
+   $(this).parents('tr').removeClass("active");
+}
+});
+jQuery.uniform.update(set);
+});
+
+table_facture.on('change', 'tbody tr .checkboxes', function () {
+$(this).parents('tr').toggleClass("active");
+});
+
+table_facture.on('click', ' tbody td .row-details', function () {
+	
+    var nTr = $(this).parents('tr')[0];
+    if (oTable.fnIsOpen(nTr)) {
+
+        /* This row is already open - close it */
+        $(this).addClass("row-details-close").removeClass("row-details-open");
+        oTable.fnClose(nTr);
+		
+    } else {
+        /* Open this row */
+        var idFacture=this.id;
+        //alert(this.id);
+		getCommandesFacture(this.id,$(this).attr('dataid'));
+        $(this).addClass("row-details-open").removeClass("row-details-close");
+        oTable.fnOpen(nTr, fnFormatDetails(oTable, nTr), 'details details2');
+    }
+});
+
+function reload_table_facture(){
+	table_facture.api().ajax.url( "/dt_facture").load();
+}
+
+function getCommandesFacture(idFacture,numFacture){
+
+	 $.ajax({
+	        url: '/get_commandes_facture/'+idFacture,
+	        success: function(data) {
+	        	$('#table_commandes_'+idFacture).html(data);
+	        }
+	    });
+}
+function fnFormatDetails(oTable, nTr) {
+    var aData = oTable.fnGetData(nTr);
+    var sOut = '<div id="table_commandes_' + aData[1] + '"></div>';
+    return sOut;
+}
+$("#form_search_facture").submit(function(event){
+    $("#id_block_icone_search").html('<i class="fa fa-spinner fa-spin"></i>');			
+	$('#form_search_facture').attr('action', "/dt_facture");	  								
+	var formData = $(this).serializeArray();
+	$.ajax({			        
+        type : "POST",
+        dataType: 'json',
+        data:  formData,
+        url: $(this).attr("action"),
+        success : function(response) {
+        	$("#id_block_icone_search").html('<i class="m-icon-swapright m-icon-white"></i>');
+	        if (response.aaData.length==0) {
+	        	table_facture.dataTable().fnClearTable();
+	        	return 0;
+	        }  	    
+	        table_facture.dataTable().fnClearTable();
+	        table_facture.dataTable().fnAddData(response.aaData, true);
+   	     },
+   	     error : function(){
+   	    		$("#id_block_icone_search").html('<i class="m-icon-swapright m-icon-white"></i>');
+   	    		table_facture.dataTable().fnClearTable();
+   	     }
+	});
+	return false;
+});
+
+/**
+* Les fonctions chargées dans le filtre
+*/
+getFournisseur();
+function getFournisseur(){
+	var select1 = $('#FILTER_CODE_FOURNISSEUR,#FILTER_CODE_FOURNISSEUR2');
+	$.ajax({
+     url: '/get_fournisseurs_filtre',
+     dataType: 'json',
+     success: function(json) {
+   // 	 select1.append('<option  selected >Veuillez sélectionner un fournisseur</option>');
+         $.each(json, function(index, value) {
+         	var selected='';
+         	select1.append('<option '+selected+' value='+ index +'>'+ value +'</option>');
+         });
+     }
+ }).done(function( data ) {
+ 	
+ });
+}
+$('.init_select').click(function(){
+	$('#FILTER_CLIENT').select2('val','');
+//	$(this).parent().find('.select2-chosen').html('Choisissez un client');
+});
+$("#FILTER_CLIENT").select2({
+	language: "fr",
+    placeholder: "--- Choisissez un client ---",
+    minimumInputLength: 1,
+    ajax: { // instead of writing the function to execute the request we use Select2's convenient helper
+        url: "/get_customers_filtre",
+        dataType: 'json',
+        data: function (term, page) {
+            return {
+                q: term, // search term
+                page_limit: 10
+            };
+        },
+        results: function (data, page) { // parse the results into the format expected by Select2.
+            // since we are using custom formatting functions we do not need to alter remote JSON data
+            return {
+                results: data.results,
+                pagination: {
+                    more: (page) < data.total_count
+                }
+            };
+        }
+    },
+    initSelection: function (element, callback) {
+    	
+    },
+});
+
+function manageInv(id){
+	var actionUrl = "/set_action/delete_invoice/"+id;
+	var msg="Voulez vous vraiment supprimer cette facture ?";
+  	bootbox.confirm(msg, function(result) {
+  	   	if(result==true){ 
+				$.ajax({
+					url : actionUrl,
+				    type: 'POST',
+				    dataType: 'json',
+				    success : function(response){
+				       reload_table_facture();
+				    }
+		    	});
+  	   		}
+  	});
+}
+function sendMailInv(id){
+	var actionUrl = "/set_action/envoi_mail/"+id;
+	var msg="Voulez vous vraiment envoyer cette facture ?";
+  	bootbox.confirm(msg, function(result) {
+  	   	if(result==true){ 
+				$.ajax({
+					url : actionUrl,
+				    type: 'POST',
+				    dataType: 'json',
+				    success : function(response){
+				  //     reload_table_facture();
+				    }
+		    	});
+  	   		}
+  	});
+}
+function addInvoiceComment(id){
+	$.ajax({
+		url : '/get_form/AddLigneInv/'+id,
+	    type: 'GET',
+	    success : function(response){
+	    	$('#content_detail').html(response);
+			$('#modal_detail').modal('show');
+	    }
+	});
+}
+
+function execFiltre(id,valeur){
+	$('#BTN_ACCORDION_FILTRE_AVANCE').click();
+	$("#"+id).val(valeur);
+	$('#BTN_SUBMIT_FILTRE_AVANCE').click();
+}
+</script>

@@ -1,0 +1,108 @@
+<div class="row">
+	<div class="col-md-12">
+		<div id="message_plupload_doc"></div>
+	
+		<!-- PLUPLOAD -->
+		<div id="plupload_doc"></div>
+		<!-- PLUPLOAD -->
+	</div>
+</div>
+<script>
+/**
+* PLUPLOAD FILES
+*/
+
+
+
+$(function() {
+    $("#plupload_doc").plupload({
+        // General settings
+        runtimes : 'html5,flash,silverlight,html4',
+        url : "/upload_docattach/<?=$idjob;?>/<?=$type;?>",
+ 
+        // Maximum file size
+        max_file_size : '300mb',
+ 
+        chunk_size: '2000mb',
+
+ 
+        // Specify what files to browse for
+        filters : [
+            {title : "Image files", extensions : "PPM,PGM,PBM,PNM,tiff,bmp,jpeg,jpg,gif,png"},
+            {title : "Xls files", extensions : "xls,xlsx,ppt,pptx,csv,CSV"},
+            {title : "Word files", extensions : "doc,docx,rtf"},
+            {title : "Zip files", extensions : "zip"},
+            {title : "Mail files", extensions : "msg"},
+            {title : 'PDF files', extensions : 'pdf'}
+        ],
+ 
+        // Rename files by clicking on their titles
+        rename: true,
+         
+        // Sort files
+        sortable: false,
+ 
+        // Enable ability to drag'n'drop files onto the widget (currently only HTML5 supports that)
+        dragdrop: true,
+ 		//
+ 		unique_names:true,
+			//One file
+ 		//multi_selection:false,
+        // Views to activate
+        views: {
+            list: true,
+            thumbs: true, // Show thumbs
+            active: 'thumbs'
+        },
+ 
+        // Flash settings
+        flash_swf_url : '<?php echo $this->basePath('ressources_myhd/plupload/js/Moxie.swf') ?>',
+     
+        // Silverlight settings
+        silverlight_xap_url : '<?php echo $this->basePath('ressources_myhd/plupload/js/Moxie.xap') ?>',
+
+        init: {
+
+            FilesAdded: function (up, files) {
+                },
+            UploadProgress: function(up, file) {
+              	Metronic.setAssetsPath("/ressources_myhd/assets/");
+     		   	Metronic.blockUI({
+     		   		message: 'Veuillez patienter...',
+     		   		boxed: true,
+     		   		baseZ: 1000,
+     		   	});	
+             	var alertMessage='<div class="alert alert-info fade in"><i class="fa fa-spinner fa-spin"></i>  <strong> Traitement en cours ...veuillez patientez</strong></div>';
+             	$('#message_plupload_doc').html(alertMessage);  
+            },
+            FileUploaded: function (up, files, object) {
+                         	                         	 
+            },
+            UploadComplete: function (up, files) {
+            	Metronic.unblockUI();  
+            	//console.log(files.length);
+            	if(up.total.failed==0){
+					if(files.length==1){
+                    	var message = files.length + ' fichier a été envoyé avec succès.';
+                    	var styleMessage='<div class="alert alert-success fade in"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>'+
+        	    		'<i class="fa fa-check-circle fa-fw fa-lg"></i> <strong>'+message+'</strong></div>';
+                    }else{
+                    	var message = files.length + ' fichiers ont été envoyés avec succès.';
+                    	var styleMessage='<div class="alert alert-success fade in"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>'+
+        	    		'<i class="fa fa-check-circle fa-fw fa-lg"></i> <strong>'+message+'</strong></div>';
+                    }
+					reload_datatabledocumentattache();
+					//getdetailbat(<?=$idjob;?>);
+				}else{
+					var message ='Erreur: échec de l\'envoi de fichier (s).';
+					var styleMessage='<div class="alert alert-danger fade in"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>'+
+    	    		'<i class="fa fa-times-circle fa-fw fa-lg"></i> <strong>'+message+'</strong></div>';	
+				}
+				$('#message_plupload_doc').html(styleMessage);
+				
+	        }
+                  
+        }
+    });
+});
+</script>

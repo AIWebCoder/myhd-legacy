@@ -1,0 +1,1054 @@
+<?php
+$title = 'Agenda | HD DIGITAL';
+$this->headTitle ( $title );
+?>
+
+<?php
+
+echo $this->headLink ()->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/fullcalendar/fullcalendar.min.css' ) )
+	->prependStylesheet( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-datetimepicker/css/bootstrap-datetimepicker.min.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-modal/css/bootstrap-modal-bs3patch.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-modal/css/bootstrap-modal.css' ) )
+	->prependStylesheet($this->basePath('ressources_myhd/assets/global/plugins/select2/select2.css'))
+	->prependStylesheet($this->basePath('ressources_myhd/css/style.css'));
+?> 
+                    
+
+<style>
+a {
+	color: #1197C1;
+}
+
+.fc-event {
+	min-height: 30px !important;
+}
+.fc-title {
+	padding-top: 5px;
+}
+.modal-dialog {
+	width: 80%;
+}
+
+.fc-more-popover .fc-event-container {
+	padding-top: 25px !important;
+}
+
+.aelClass {
+	border: 3px !important;
+	border-style: dotted !important;
+	border-color: #dfba49 !important;
+	color: #dfba49 !important;
+}
+
+#box_refresh {
+	border: 2px solid #fff;
+}
+
+.portlet>.portlet-title>.caption {
+	font-size: 10px;
+}
+
+.form-inline .input-group .form-control, .form-inline .input-group .input-group-addon,
+	.form-inline .input-group {
+	width: 90px !important;
+}
+
+.fc-more-popover{
+	width: 400px;
+    max-height: 800px;
+    overflow: auto;
+}
+</style>
+<!--
+<div class="row">
+	<div class="col-md-12">
+		 
+		<div class="portlet box blue-hoki">
+			<div class="portlet-title">
+				<div style="font-size: inherit;" class="caption">
+
+					<i class="fa fa-chevron-right"></i> Vue dossiers
+
+				</div>
+				<div class="actions">
+					<a class="btn btn-icon-only btn-default btn-sm xfullscreen"
+						onclick="$('#BODY_VIEW_DOSSIERS').fullScreen(true);"
+						href="javascript:;"><i class="fa fa-arrows-alt"></i></a>
+				</div>
+			</div>
+			<div class="portlet-body BODY_VIEW_DOSSIERS" id="BODY_VIEW_DOSSIERS">-->
+<!--  
+				<div class="row">
+					<div class="col-md-12">
+						<div class="panel panel-ehcg">
+							<div class="panel-body">
+								<div class="row">
+
+									<div class="col-md-2">
+										<div class="form-group">
+											<label>Poste : <span id="loader_select_posts"></span></label>
+											<select class="form-control input-sm" id="SELECT_POST">
+											</select>
+										</div>
+									</div>
+									<div class="col-md-2">
+										<div class="form-group">
+											<label>Fabricant : <span id="loader_select_fabs"></span></label>
+											<select class="form-control input-sm" id="SELECT_FABRICANTS">
+											</select>
+										</div>
+									</div>
+									<div class="col-md-2">
+										<div class="form-group">
+											<label>Commercial : <span id="loader_select_representatives"></span></label>
+											<select class="form-control input-sm"
+												id="SELECT_REPRESENTATIVES">
+											</select>
+										</div>
+									</div>
+									<div class="col-md-2">
+										<form id="form_search">
+											<div class="input-group">
+
+												<div class="input-cont">
+													<input placeholder="Recherche par n° dossier, client"
+														name="search_value" required="required"
+														class="form-control input-sm" type="text">
+												</div>
+
+												<input type="hidden" name="ID_POST" id="INPUT_HIDDEN_POST"
+													value=""> <span class="input-group-btn">
+													<button type="submit" class="btn green-haze btn-sm">
+														Rechercher &nbsp; <i class="m-icon-swapright m-icon-white"></i>
+													</button>
+												</span>
+											</div>
+										</form>
+									</div>
+									<div class="col-md-2">
+										<div class="md-checkbox">
+											<input name="AUTOREFRESH" id="checkbox_auto_refresh"
+												class="md-check" type="checkbox"> <label
+												for="checkbox_auto_refresh"> <span></span> <span
+												class="check"></span> <span class="box"></span>
+												Rafraichissement automatique
+											</label>
+										</div>
+									</div>
+									<div class="col-md-2">
+
+										<div class="btn-group btn-group-sm btn-group-solid pull-right">
+											<button type="button" onclick="printCalendar();"
+												class="btn blue">
+												<i class="fa fa-print"></i> Imprimer
+											</button>
+											<button type="button" class="btn green">
+												<i class="fa fa-file-excel-o"></i> Exporter
+											</button>
+										</div>
+
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>-->
+<!-- BEGIN PAGE CONTENT INNER -->
+<div class="row">
+	<div class="col-md-12">
+		<div class="portlet box blue-hoki calendar">
+			<div class="portlet-title">
+				<div class="caption">
+
+
+
+					<div class="form-inline" role="form" style="display: inline-flex;">
+
+					<!-- 	<div class="form-group">
+							<label><span id="loader_select_posts"></span></label>
+						</div> -->
+						<div class="form-group">
+							<select id="ExpertCode" class="form-control input-sm" name="ExpertCode" style="height: 22px;padding: 0px 10px;"></select>
+						</div>
+			<!-- 			<div class="form-group">
+							<label><span id="loader_select_fabs"></span></label>
+						</div>
+						<div class="form-group">
+							<select class="form-control input-sm" id="SELECT_FABRICANTS"></select>
+						</div>
+						<div class="form-group">
+							<label><span id="loader_select_representatives"></span></label>
+						</div>
+						<div class="form-group">
+							<select class="form-control input-sm" id="SELECT_REPRESENTATIVES"></select>
+						</div>
+						<div class="form-group">
+							<form id="form_search">
+								<div class="input-group">
+
+									<div class="input-cont">
+										<input placeholder="Recherche" name="search_value"
+											required="required" class="form-control input-sm" type="text">
+									</div>
+									<!-- INPUT HIDDEN ID POST ET FABRICANT --
+									<input type="hidden" name="ID_POST" id="INPUT_HIDDEN_POST"
+										value=""> <span class="input-group-btn">
+										<button type="submit" class="btn green-haze btn-sm">
+											<i class="m-icon-swapright m-icon-white"></i>
+										</button>
+									</span>
+								</div>
+							</form>
+						</div>
+
+						<div style="margin-left: 6px;" class="form-group">
+							<div title="Rafraichissement automatique"
+								class="md-checkbox tooltips">
+								<input name="AUTOREFRESH" id="checkbox_auto_refresh"
+									class="md-check" type="checkbox"> <label
+									for="checkbox_auto_refresh"> <span></span> <span class="check"></span>
+									<span id="box_refresh" class="box"></span>
+
+								</label>
+							</div>
+						</div>
+						<div class="form-group">
+							<a class="btn btn-xs yellow xfullscreen tooltips"
+								title="Plein écran" onclick="$('body').fullScreen(true);"
+								href="javascript:;"><i class="fa fa-arrows-alt"></i></a>
+						</div>
+		 -->				<div class="form-group">
+							<button class="btn btn-xs yellow tooltips " title="Rafraichir"
+								onclick="click_rafraichir();">
+								<i class="fa fa-refresh"></i>
+							</button>
+						</div>
+		<!-- 				<div class="form-group">
+							<button class="btn btn-xs red tooltips"
+								id="BTN_AFFICHER_MASQUER_TACHES_TERMINEES"
+								title="Masquer les tâches terminées"
+								onclick="AFFICHER_MASQUER_TACHES_TERMINEES();">
+								<i id="ICONE_BOUTON_TACHES" class="fa fa-eye-slash"></i> Tâches
+							</button>
+						</div>
+						<!--  
+						<div class="form-group">
+							<button class="btn btn-xs green tooltips"
+								title="Afficher les tâches terminées"
+								onclick="$('#INPUT_HIDDEN_MASQUER_AFFICHER_TACHE_TERMINE').val(0);refresh_fullcalendar(0);">
+								<i class="fa fa-eye"></i>
+							</button>
+						</div>--
+						<input id="INPUT_HIDDEN_VARIABLE_BTN_TACHES" type="hidden"
+							value="2"> <input
+							id="INPUT_HIDDEN_MASQUER_AFFICHER_TACHE_TERMINE" type="hidden"
+							value="0">
+
+						<div class="form-group">
+							<button class="btn btn-xs blue tooltips"
+								title="Reporter la tâche sélectionnée" onclick="REPORTER();">
+								<i class="fa fa-calendar"></i>
+							</button>
+						</div>
+			 -->		<span class="" style="display: inherit;margin-left: 50px;">
+			 				<div class="md-radio" style="padding-right: 20px;">
+						         <input type="radio" class="md-radiobtn" name="radio_type" id="radio_type3" value="AllRDV">
+						         <label for="radio_type3"> <span></span> <span class="check"></span> <span class="box"></span>Tous</label>
+						    </div>
+							<div class="md-radio" style="padding-right: 20px;">
+						         <input type="radio" class="md-radiobtn" name="radio_type" id="radio_type1" value="RDV" checked="">
+						         <label for="radio_type1"> <span></span> <span class="check"></span> <span class="box"></span>RDV</label>
+						    </div>
+						    <div class="md-radio" style="padding-right: 20px;">
+						         <input type="radio" class="md-radiobtn" name="radio_type" id="radio_type2" value="tache">
+						         <label for="radio_type2"> <span></span> <span class="check"></span> <span class="box"></span>Tâches</label>
+						    </div>
+					    </span>
+					    <a title="Créer un rendez-vous" class="btn btn-xs btn-success" style="margin-right: 20px;"
+							onclick="getFormTask(0,0)"><i
+							class="fa fa-plus"></i> Tache</a>
+					    <a title="Créer un rendez-vous" class="btn btn-xs btn-success" style="margin-right: 20px;"
+							onclick="getFormTask(0,3)"><i
+							class="fa fa-plus"></i> RDV</a>
+				<!--		  
+						<div class="form-group">
+							<button class="btn btn-xs default tooltips" id="BTN_MASQUER_JOBS_TERMINEES"
+								title="Masquer les dossiers terminés"
+								onclick="$('#INPUT_HIDDEN_MASQUER_AFFICHER_JOB_TERMINE').val(1);refresh_fullcalendar(1);">
+								<i class="fa fa-eye-slash"></i>
+							</button>
+						</div>-->
+
+						
+						<div class="form-group" id="BLOCK_SELECTED_JOB"></div>
+						<div class="form-group">
+							<span id="global_loader"></span>
+						</div>
+
+					</div>
+				</div>
+			</div>
+			<div class="portlet-body">
+				<div class="row">
+					<div class="col-md-12 col-sm-12">
+						<div id="calendar" class="has-toolbar"></div>
+					</div>
+				</div>
+				<!-- END CALENDAR PORTLET-->
+			</div>
+		</div>
+	</div>
+</div>
+<!-- END PAGE CONTENT INNER 
+			</div>
+		</div>
+	</div>
+</div>-->
+<div id="modal_transmission" class="modal modal2 fade bs-modal-lg" tabindex="-1" data-backdrop="static" data-keyboard="false" style="width:80%">
+	<form id="TASK_FORM" action="">
+		<div class="modal-header" style="padding: 10px 15px;">
+			<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+			<h4 style="margin: 0px">Gestion des rendez-vous</h4>
+		</div>
+		
+		<div class="modal-body" id="modal_body">
+			
+		</div>
+		<div id="modal_loading_body" class="modal-content loading-message loading-message-boxed col-md-12 note note-success">
+	
+		</div>
+		<div class="modal-footer" style="padding: 8px 15px;">
+			<button id="btn-cancel" type="button" data-dismiss="modal" class="btn btn-default btn-xs">Annuler</button>
+			<button id="btn-save" type="submit" class="btn blue btn-xs">Enregistrer</button>
+			<button id="btn-send" type="button" class="btn btn-primary btn-xs">Envoyer</button>
+		</div>
+	</form>
+</div>
+<!-- MODAL REPORTER TACHE -->
+<div id="MODAL_REPORTER_TACHE" class="modal fade bs-modal-lg"
+	tabindex="-1">
+	<div class="modal-dialog modal-lg">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal"
+					aria-hidden="true"></button>
+				<h4 class="modal-title" id="MODAL_TITLE">
+					<i class="fa fa-calendar"></i> Reporter la tâche sélectionnée
+				</h4>
+			</div>
+			<form id="FORM_REPORTER_TACHE">
+				<div class="modal-body" id="BODY_MODAL_REPORTER_TACHE"></div>
+			</form>
+			<div class="modal-footer">
+				<button type="button" data-dismiss="modal" class="btn btn-xs">
+					<i class="fa fa-times"></i> Fermer
+				</button>
+				<button type="button" onclick="EXECUTE_REPORT()"
+					class="btn btn-xs blue">
+					<i class="fa fa-save"></i> Enregistrer
+				</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- /.modal -->
+<div class="modal fade bs-modal-lg" id="MODAL_EDIT_TACHE" tabindex="-1"
+	role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-lg">
+		<div class="modal-content" id="BODY_MODAL_EDIT_TACHE"></div>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+</div>
+<!-- /.modal -->
+<!-- Modal loading -->
+<div class="modal fade bs-modal-sm" id="modal_loading" tabindex="-1"
+	data-backdrop="static" role="basic" aria-hidden="true">
+	<div class="modal-dialog modal-sm">
+		<div id="modal_loading_body2"
+			class="modal-content loading-message loading-message-boxed"></div>
+	</div>
+</div>
+<!--  End loading -->
+<?php
+
+echo $this->headScript ()->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootbox/bootbox.min.js' ) )
+->prependFile ( $this->basePath ( 'touch/jquery.fullscreen-min.js' ) )
+->prependFile ( $this->basePath ( 'js/localization_js_validation/messages_fr.js' ) )
+->prependFile($this->basePath('ressources_myhd/assets/global/plugins/select2/select2.min.js'))
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-modal/js/bootstrap-modal.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-modal/js/bootstrap-modalmanager.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-datepicker/locales/bootstrap-datepicker.fr.min.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js' ) )
+->prependFile ($this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-datetimepicker/js/bootstrap-datetimepicker.min.js' ) )
+->prependFile ( $this->basePath ( 'js/jquery.blockUI.min.js' ) )
+->prependFile ($this->basePath ( 'ressources_myhd/scripts/task.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jquery-validation/js/jquery.validate.min.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/fullcalendar/lang/frensh.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/fullcalendar/fullcalendar2.min.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/fullcalendar/lib/moment2.min.js' ) );
+?>
+<script type="text/javascript">
+
+var menu = $('.page-sidebar-menu');
+//disable active states
+menu.find('li.active').removeClass('active');
+menu.find('li > a > .selected').remove();
+$('#menu_planning_production').addClass('active');
+$('#submenu_vue_dossiers').addClass('active');
+$('#btn-cancel').click(function(){
+	click_rafraichir();
+});
+
+$('.tooltips').tooltip(); 
+
+function startBlockUi(){
+	$.blockUI({
+		message: "<h4><i class='fa fa-spinner fa-spin'></i> Chargement en cours... Veuillez patienter.</h4>"
+	});
+}
+
+
+var popTemplate = [
+                   '<div class="popover" style="max-width:600px;" >',
+                   '<div class="arrow"></div>',
+                   '<div class="popover-header">',
+                   '<h3 class="popover-title"></h3>',
+                   '</div>',
+                   '<div class="popover-content"></div>',
+                   '</div>'].join('');
+
+var date = new Date();
+var d = date.getDate();
+var m = date.getMonth();
+var y = date.getFullYear();
+var infoError='<span class="label label-danger"><i class="fa fa-hand-o-right"></i> date demandée inférieure à la date actuelle</span>';
+
+var h = {};
+
+if ($('#calendar').parents(".portlet").width() <= 720) {
+    $('#calendar').addClass("mobile");
+    h = {
+        left: 'title, prev, next',
+        center: '',
+        //right: 'today,month,basicWeek,basicDay,listWeek'
+        right: 'today,month,basicWeek,basicDay'
+    };
+} else {
+    $('#calendar').removeClass("mobile");
+    h = {
+        left: 'title',
+        center: '',
+        //right: 'prev,next,today,month,basicWeek,basicDay,listWeek'
+        right: 'prev,next,today,month,basicWeek,basicDay'
+    };
+}
+var TABLEAU_SELECTED_ID_EVENTS=[];
+$('#calendar').fullCalendar({ //re-initialize the calendar
+	//locale: 'fr',
+    header: h,
+    defaultView: 'month', // change default view with available options from http://arshaw.com/fullcalendar/docs/views/Available_Views/
+    weekends: false, 
+    allDaySlot: false,
+    //slotMinutes: 15,
+    minTime: '06:00:00',
+    maxTime: '20:00:00',
+    timeFormat: 'H:mm',
+    slotDuration: "00:20:00",
+    editable: true,
+    droppable: true, // this allows things to be dropped onto the calendar !!!
+    eventLimit: true,
+	eventLimitText: 'autres',
+	eventLimitClick: 'popover',
+	lazyFetching:false,
+    /* events: {
+        url: '/get_rdv_json',
+        cache: true
+    }, */
+    events: function(start, end, timezone, callback) {
+
+  //      var idPost = $( "#SELECT_POST option:selected" ).val();
+        var codeRep = $( "#ExpertCode option:selected" ).val();
+        var action=$( "input[name=radio_type]:checked" ).val();
+ /*       console.log('APPEL ID POST ='+idPost);
+        if(!idPost){
+        	idPost=48;
+        }*/
+  //      console.log('APPEL 2 ID POST ='+idPost);
+        
+        $.ajax({
+          url: '/get_rdv_json',
+          type : "POST",
+	      dataType: 'json',
+	      data:  {CODEREPRESENTATIVE:codeRep,ACTION:action},
+          success: function(events) {
+            /* var obj = jQuery.parseJSON(doc);
+            var events = [];
+            $.each(obj, function(index, value) {
+
+              events.push({
+                id: value['id'],
+                //all data
+              });
+              //console.log(value)
+            }); */
+    //        refresh_fullcalendar();
+            //callback([]);
+            callback(events);
+          },
+          error: function(e, x, y) {
+            console.log(e);
+            console.log(x);
+            console.log(y);
+          }
+        });
+      },
+/*    dayClick: function(date){
+		alert(date);
+    },*/
+    dayRender:function(date,cell)
+    {
+      cell.bind('dblclick',function(){
+    	  $('#BLOCK_SELECTED_JOB').html('');
+    	  var action=$( "input[name=radio_type]:checked" ).val();
+    	  var dt = new Date();//new Date().toLocaleString()
+    	  if(date.format('YYYY-MM-DD')>= moment().format('YYYY-MM-DD')){//date.format('MMMM Do YYYY, h:mm:ss a') > moment().format('MMMM Do YYYY, h:mm:ss a'))
+    //	  	alert(date.format('..YYYY-MM-DD h:mm'));
+    	  	getFormTask(0,action=='RDV'?3:0,date.format('..DD-MM-YYYY'));
+    	  }else{
+		  	$('#BLOCK_SELECTED_JOB').html(infoError);
+    	  }
+      })
+    },
+    eventRender: function(event, element) {
+    	element.bind('click', function() {
+    		TABLEAU_SELECTED_ID_EVENTS=[];
+    		TABLEAU_SELECTED_ID_EVENTS.push(event.id);
+
+    		var ch='<span class="label label-danger"><i class="fa fa-hand-o-right"></i> RDV sélectionné : '+event.dossier+'</span>';
+		  	$('#BLOCK_SELECTED_JOB').html(ch);
+    		
+     	});	
+        //Detail taches
+		element.bind('dblclick', function() {
+        	/* $('#MODAL_EDIT_TACHE').modal('show');
+			  	$.ajax({
+			        url : "/manage_task/"+event.id,
+			        success : function(data){
+			        	$('#BODY_MODAL_EDIT_TACHE').html(data);
+			        }
+				});*/
+				getFormTask(event.id,event.type);
+      	});
+		//POPOVER
+		var alertPopover="";
+		if(event.bgAlert){
+			alertPopover="<span class='label label-danger'><i class='fa fa-warning'></i> Alerte</span>";
+		}
+		var DelaiImperatif="";
+		if(event.stringDelaiImperatif){
+			DelaiImperatif="<span class='label label-danger'><i class='fa fa-bell'></i> "+event.stringDelaiImperatif+"</span>";
+		}
+
+		var repCode="";
+		if(event.representativeCode){ 
+			repCode="<span class='badge badge-info'>"+event.representativeCode+"</span>";
+		}
+
+		var tacheVerrouille="";
+		if(event.isVerrouille==1){ 
+			tacheVerrouille="<span class='badge badge-danger'><i class='fa fa-lock'></i> Tâche vérouillée</span>";
+		}
+		
+		var TITLE=event.dossier + ' ' + event.deleteLink;//+alertPopover+DelaiImperatif+repCode;
+		var INDICATEURS='<p>'+event.stringIndicateurs+'</p>';
+		//tacheVerrouille+INDICATEURS+
+		var address = event.type == 3 ? '<p>Adresse : '+event.adresse+'</p>':'';
+		var lastComment = event.comment != '' ? '<p>Dernier commentaire : '+event.comment+'</p>':'';
+		var CONTENT='<p>Descriptif : '+event.descriptif+'</p><p>Etat RDV : '+event.Etat+'</p><p>Client : '+event.ficheclient+'</p><p>Contact : '+event.contact+'</p>'+address+lastComment;
+		
+    	element.popover({
+            title: TITLE,
+            content: function () {
+                return CONTENT;
+            },
+            template: popTemplate,
+            placement: 'bottom',
+            html: 'true',
+            trigger: 'click',
+            animation: 'false',
+            container: 'body'
+	        }).on("mouseleave", function () {
+	            var _this = this;
+	            setTimeout(function () {
+	                if (!$(".popover:hover").length) {
+	                    $(_this).popover("hide")
+	                }
+	            }, 100);
+	        });
+        
+        
+        element.find(".fc-time").remove();
+
+		//STATUS DOSSIER
+		var iconeStatusJob='<i class="fa fa-calendar" style="font-size: 12px;"></i>';
+		if(event.status=='Terminé'){
+			iconeStatusJob='<i class="fa fa-check"></i>';
+			element.css("background-color", "#44b6ae");
+		//	element.addClass('aelClass');
+		}else if(event.status=='today'){
+			iconeStatusJob='<i class="fa fa-warning"></i>';
+			element.css("background-color", "#cb5a5e");
+		}else if(event.status=='INVOICED'){
+			iconeStatusJob='<i class="fa fa-folder"></i>';
+		}
+        
+        if(event.dossier){
+          //Style alert 5897cf
+          //var styleAlert="style='border-color:#5897cf !important;background-color: #5897cf !important;'";
+          var styleAlert="";
+          if(event.EnRetard==1){
+        	  styleAlert="style='color :#fff !important; border-color:#F3565D !important;background-color: #F3565D !important;'";
+          }
+          if(event.risqueDeRetard==1){
+        	  styleAlert="style='color :#fff !important; border-color:#c25327 !important;background-color: #c25327 !important;'";
+          }
+          
+          else if(event.bgAlert){	
+          	 styleAlert="style='color :#fff !important; border-color:"+event.bgAlert+" !important;background-color: "+event.bgAlert+" !important;'";	
+		  }          
+           element.find(".fc-title").prepend("<span "+styleAlert+" class=''>"+iconeStatusJob+' '+event.dossier+"</span>");
+        }
+        
+        if(event.fab){
+        	element.find(".fc-title").prepend("<span style='border-color:"+event.fabbgColor+" !important;background-color: "+event.fabbgColor+" !important;' class='badge bg-yellow-gold'>"+event.fab+"</span>");
+        }
+		//délai impératif
+		if(event.stringDelaiImperatif){ 
+        	element.find(".fc-title").prepend(" <i class='fa fa-bell'></i> ");
+		}
+		//Représentative
+		if(event.representativeCode){ 
+        	element.find(".fc-title").prepend("<span class='badge' style='background-color:#9c27b0;height: 13px;margin-right: 4px;' title='"+event.representativeCode+"'><b>"+event.representativeCode[0]+"</b></span>");
+		}
+		//Nombre de déplacement dossier
+		if(event.nbrDeplacementDossier>0){ 
+        	element.find(".fc-title").prepend("<span class='badge badge-danger'><i class='fa fa-history'></i> "+event.nbrDeplacementDossier+"</span>");
+		}
+		//Tache verouillee
+		if(event.isVerrouille==1){ 
+			element.find(".fc-title").prepend("<span class='badge badge-danger'><i class='fa fa-lock'></i></span>");
+		}
+		
+		
+		//Dossier AEL
+		if(event.isAel==1){
+			//styleAel="style='border: 3px !important;border-style: dotted !important;'";
+			//element.find(".fc-event").css('color', 'red');
+			//element.find('a .fc-event').attr('style', 'border: 3px !important');
+			element.addClass('aelClass');
+			element.find(".fc-title").css('color', '#000');
+			//element.find(".fc-content").css('border-style', 'dotted');
+		}
+     },
+     eventDrop: function(event, delta, revertFunc, date) {
+  //       alert(event.start.toISOString());
+         getFormTask(event.id,1,event.start.toISOString());
+  //  	 revertFunc();
+     },
+     loading: function(bool) {
+    	  if (bool){ 
+    		  startBlockUi();
+    		  //$('#loader_select_posts').html("<i class='fa fa-spinner fa-spin'></i>");
+    	  }else{ 
+    		  $.unblockUI();
+    		  //$('#loader_select_posts').html("");
+    	  }
+    },
+});
+function deleteTask(id){
+//	alert(id);
+	msg = 'Voulez-vous vraiment annuler/supprimer ce RDV ?';
+//	msg +='<br><div class="md-checkbox md-checkbox-inline has-success"><input type="checkbox" id="same_customer" class="md-check"><label for="same_customer"><span class="inc"></span><span class="check"></span><span class="box"></span>Au client</label></div><div class="md-checkbox md-checkbox-inline has-success"><input type="checkbox" id="same_customer" class="md-check"><label for="same_customer"><span class="inc"></span><span class="check"></span><span class="box"></span>Expert</label></div>';
+	bootbox.confirm(msg, function(result) {
+		if(result==true){
+			$.ajax({
+		        url: '/get_task_form/deleteTask/'+id,
+		        dataType: 'json',
+		        success: function(json) {
+		        	$('#BLOCK_SELECTED_JOB').html(json.message);
+		        	if(json.success){
+						$(".popover").popover("hide");
+		        		click_rafraichir();
+		        	}
+		        }
+		    });
+		}
+	});
+	
+}
+
+getRepresentatives($('#ExpertCode'));
+function getRepresentatives(select,codeCommercial=0,filtre=0){
+//	var select = $('#SELECT_REPRESENTATIVE');
+	$.ajax({
+        url: '/get_representatives',
+        dataType: 'json',
+        success: function(json) {
+        	select.empty();
+        	select.html('<option  value="0">-- Tout les commerciaux --</option>');
+            $.each(json, function(index, value) {
+            	var selected='';
+            	if('"'+codeCommercial+'"'==index){
+            		selected='selected="selected"';
+				}
+            	if(value.length>3){
+            /*		if(filtre>0)
+            			select.append('<ul><li data-jstree="{'+'id'+' : '+ index +'}">'+ value.slice(0, value.indexOf(" ")) +'</li></ul>');
+            		else*/
+            			select.append('<option '+selected+' value='+ index +'>'+ value.slice(0, value.indexOf(" ")) +'</option>');
+            	}
+            });
+           
+        }
+    });
+}
+//getRepresentatives();
+/*function getRepresentatives(){
+	 	var l="<i class='fa fa-spinner fa-spin'></i>";
+	 	$('#loader_select_representatives').html(l);
+		var select_reps = $('#SELECT_REPRESENTATIVES');
+		$.ajax({
+	        url: '/get_representatives',
+	        dataType: 'json',
+	        success: function(json) {
+	        	$('#loader_select_representatives').html('');
+	            $.each(json, function(index, value) {
+	            	var selected='';
+	            	select_reps.append('<option value='+ index +' '+selected+' >'+ value +'</option>');
+	            });
+	        }
+	    });
+	}*/
+var select_reps = $('#ExpertCode');
+select_reps.on('change', function() {
+		startBlockUi();
+		$('#loader_select_representatives').html("<i class='fa fa-spinner fa-spin'></i>");
+        codeRep = $(this).val();
+/*		if(codeRep>0 && codeRep<10){
+			codeRep='0'+codeRep;
+		}	*/
+ //       idpostf=$('#INPUT_HIDDEN_POST').val();
+//        fabname=$( "#SELECT_FABRICANTS option:selected" ).val();
+        var action=$( "input[name=radio_type]:checked" ).val();
+        $.ajax({			        
+	        type : "POST",
+	        dataType: 'json',
+	        data:  {CODEREPRESENTATIVE:codeRep,ACTION:action},
+	        url: '/get_rdv_json',
+	        success : function(data) {   	    
+	        	  $('#calendar').fullCalendar('removeEvents');
+	              $('#calendar').fullCalendar('addEventSource', data);         
+	              $('#calendar').fullCalendar('rerenderEvents' );
+	              $('#loader_select_representatives').html("");
+	              $.unblockUI();
+	   	    },
+	   	    error : function(){
+	   	    	$('#loader_select_representatives').html("");
+	   	    	$.unblockUI();		
+	   	    }    
+		});
+ });
+$('input[type=radio]').click(function(){
+	startBlockUi();
+	$('#loader_select_representatives').html("<i class='fa fa-spinner fa-spin'></i>");
+    codeRep = $('#ExpertCode').val();
+    var action=$(this).val();
+    $.ajax({			        
+        type : "POST",
+        dataType: 'json',
+        data:  {CODEREPRESENTATIVE:codeRep,ACTION:action},
+        url: '/get_rdv_json',
+        success : function(data) {   	    
+        	  $('#calendar').fullCalendar('removeEvents');
+              $('#calendar').fullCalendar('addEventSource', data);         
+              $('#calendar').fullCalendar('rerenderEvents' );
+              $('#loader_select_representatives').html("");
+              $.unblockUI();
+   	    },
+   	    error : function(){
+   	    	$('#loader_select_representatives').html("");
+   	    	$.unblockUI();		
+   	    }    
+	});
+});
+/*
+$("#form_search").submit(function(event){
+    startBlockUi();
+    $('#global_loader').html("<i class='fa fa-spinner fa-spin'></i> Chargement...");		
+	$('#form_search').attr('action', "/get_rdv_json");	  								
+	var formData = $(this).serializeArray();
+	$.ajax({			        
+        type : "POST",
+        dataType: 'json',
+        data:  formData,
+        url: $(this).attr("action"),
+        success : function(data) {   	    
+        	$('#calendar').fullCalendar('removeEvents');
+            $('#calendar').fullCalendar('addEventSource', data);         
+            $('#calendar').fullCalendar('rerenderEvents' );
+            $('#global_loader').html("");
+            $.unblockUI();
+   	    },
+   	    error : function(){
+   	    	$('#global_loader').html("");
+   	    	$.unblockUI();		
+   	    }    
+	});
+	return false;
+});
+*/
+//setTimeout(function(){ console.log('TENTATIVE DE REFRESH'); }, 3000);
+//setTimeout(auto_refresh, 3000);
+
+//t = setTimeout(function(){ auto_refresh() }, 60000);
+/*
+function auto_refresh(){
+	var action=$( "#INPUT_HIDDEN_MASQUER_AFFICHER_TACHE_TERMINE" ).val();
+	var actionJob=$( "#INPUT_HIDDEN_MASQUER_AFFICHER_JOB_TERMINE" ).val();
+	var actionPrintflux=$( "#INPUT_HIDDEN_MASQUER_AFFICHER_DOSSIER_PRINTFLUX" ).val();
+	//console.log($('input[name="AUTOREFRESH"]').is(':checked'));
+	if($('input[name="AUTOREFRESH"]').is(':checked')){
+		//startBlockUi();
+		$('#global_loader').html("<i class='fa fa-spinner fa-spin'></i>");
+		var idPost = $( "#SELECT_POST option:selected" ).val();
+        $.ajax({			        
+	        type : "POST",
+	        dataType: 'json',
+	        data:  {IDPOST:idPost,ACTION:action,JOBACTION:actionJob},
+	        url: '/get_rdv_json',
+	        success : function(data) {   	    
+	        	  $('#calendar').fullCalendar('removeEvents');
+	              $('#calendar').fullCalendar('addEventSource', data);         
+	              $('#calendar').fullCalendar('rerenderEvents' );
+	              $('#global_loader').html("");
+	              //$.unblockUI();
+	   	    },
+	   	    error : function(){
+	   	    	$('#global_loader').html("");
+	   	    	//$.unblockUI();		
+	   	    }    
+		});
+	}
+	t = setTimeout(function(){ auto_refresh() }, 60000);
+}*/
+function click_rafraichir(){
+	var action=$( "input[name=radio_type]:checked" ).val();//$( "#INPUT_HIDDEN_MASQUER_AFFICHER_TACHE_TERMINE" ).val();
+	refresh_fullcalendar(action);
+}
+
+function AFFICHER_MASQUER_DOSSIER_PRINTFLUX(){
+	var type=$('#INPUT_HIDDEN_VARIABLE_BTN_PRINTFLUX').val();
+	//alert(type);
+
+	if(type==1){
+		
+		//alert('fa fa-eye-slash');
+		$('#ICONE_BOUTON_PRINTFLUX').removeClass( "fa fa-eye" );
+		$('#ICONE_BOUTON_PRINTFLUX').addClass('fa fa-eye-slash');
+		$('#INPUT_HIDDEN_MASQUER_AFFICHER_DOSSIER_PRINTFLUX').val(2);
+
+        $('#BTN_AFFICHER_MASQUER_DOSSIER_PRINTFLUX').tooltip('hide').attr('data-original-title', 'Masquer les dossiers printflux.').tooltip('show');
+		
+		$('#INPUT_HIDDEN_VARIABLE_BTN_PRINTFLUX').val(2);
+	}else if(type==2){
+		//alert('fa fa-eye');
+		$('#ICONE_BOUTON_PRINTFLUX').removeClass( "fa fa-eye-slash" );
+		$('#ICONE_BOUTON_PRINTFLUX').addClass('fa fa-eye');
+		$('#INPUT_HIDDEN_MASQUER_AFFICHER_DOSSIER_PRINTFLUX').val(1);
+		$('#BTN_AFFICHER_MASQUER_DOSSIER_PRINTFLUX').tooltip('hide').attr('data-original-title', 'Afficher les dossiers printflux.').tooltip('show');
+		
+		$('#INPUT_HIDDEN_VARIABLE_BTN_PRINTFLUX').val(1);
+	}
+	refresh_fullcalendar();
+}
+
+function AFFICHER_MASQUER_DOSSIER_TERMINE(){
+	var type=$('#INPUT_HIDDEN_VARIABLE_BTN').val();
+	//alert(type);
+
+	if(type==1){
+		
+		//alert('fa fa-eye-slash');
+		$('#ICONE_BOUTON').removeClass( "fa fa-eye" );
+		$('#ICONE_BOUTON').addClass('fa fa-eye-slash');
+		$('#INPUT_HIDDEN_MASQUER_AFFICHER_JOB_TERMINE').val(2);
+
+        //$('#BTN_AFFICHER_MASQUER_JOBS_TERMINES').attr('title', 'Masquer les dossiers terminés.');
+        $('#BTN_AFFICHER_MASQUER_JOBS_TERMINES').tooltip('hide').attr('data-original-title', 'Masquer les dossiers terminés.').tooltip('show');
+		
+		$('#INPUT_HIDDEN_VARIABLE_BTN').val(2);
+	}else if(type==2){
+		//alert('fa fa-eye');
+		$('#ICONE_BOUTON').removeClass( "fa fa-eye-slash" );
+		$('#ICONE_BOUTON').addClass('fa fa-eye');
+		$('#INPUT_HIDDEN_MASQUER_AFFICHER_JOB_TERMINE').val(1);
+		$('#BTN_AFFICHER_MASQUER_JOBS_TERMINES').tooltip('hide').attr('data-original-title', 'Afficher les dossiers terminés.').tooltip('show');
+		
+		$('#INPUT_HIDDEN_VARIABLE_BTN').val(1);
+	}
+	refresh_fullcalendar();
+}
+function AFFICHER_MASQUER_TACHES_TERMINEES(){
+	var type=$('#INPUT_HIDDEN_VARIABLE_BTN_TACHES').val();
+	if(type==2){//ETAT AFFICHER
+		$('#ICONE_BOUTON_TACHES').removeClass( "fa fa-eye-slash" );
+		$('#ICONE_BOUTON_TACHES').addClass('fa fa-eye'); 
+		$('#INPUT_HIDDEN_MASQUER_AFFICHER_TACHE_TERMINE').val(1);
+		$('#BTN_AFFICHER_MASQUER_TACHES_TERMINEES').tooltip('hide').attr('data-original-title', 'Afficher les tâches terminées.').tooltip('show');
+		$('#INPUT_HIDDEN_VARIABLE_BTN_TACHES').val(1);
+		refresh_fullcalendar(1);
+	}else if(type==1){//ETAT MASQUER
+		$('#ICONE_BOUTON_TACHES').removeClass( "fa fa-eye" );
+		$('#ICONE_BOUTON_TACHES').addClass('fa fa-eye-slash');
+		$('#INPUT_HIDDEN_MASQUER_AFFICHER_TACHE_TERMINE').val(0);
+		$('#BTN_AFFICHER_MASQUER_TACHES_TERMINEES').tooltip('hide').attr('data-original-title', 'Masquer les tâches terminées.').tooltip('show');
+		$('#INPUT_HIDDEN_VARIABLE_BTN_TACHES').val(2);
+		refresh_fullcalendar(0);
+	}
+}
+
+function refresh_fullcalendar(action=0){
+		/*
+		* action = 0 => afficher taches terminées
+		* action = 1 => masquer taches terminées
+		*/
+		$('#global_loader').html("<i class='fa fa-spinner fa-spin'></i>");
+        //idPost = $('#INPUT_HIDDEN_POST').val();
+ //       var idPost = $( "#SELECT_POST option:selected" ).val();
+        var codeRep = $( "#ExpertCode option:selected" ).val();
+		if(codeRep>0 && codeRep<10){
+			codeRep='0'+codeRep;
+		}	
+        
+
+//		var action=$( "#INPUT_HIDDEN_MASQUER_AFFICHER_TACHE_TERMINE" ).val();
+        var type=$( "#INPUT_TYPE" ).val();
+        
+        //alert(actionJob);
+        $.ajax({			        
+	        type : "POST",
+	        dataType: 'json',
+	        data:  {CODEREPRESENTATIVE:codeRep,ACTION:action,TYPE:type},
+	        url: '/get_rdv_json',
+	        success : function(data) { 
+	        	  $('#calendar').fullCalendar('removeEventSources');    	    
+	        	  //$('#calendar').fullCalendar('removeEvents');
+	              $('#calendar').fullCalendar('addEventSource', data);         
+	              $('#calendar').fullCalendar('rerenderEvents' );
+	              $('#global_loader').html("");
+	   	    },
+	   	    error : function(){
+	   	    	$('#global_loader').html("");		
+	   	    }    
+		});
+}
+function REPORTER(){
+		if(TABLEAU_SELECTED_ID_EVENTS.length<1){
+		bootbox.dialog({
+	                title: "<i class='fa fa-warning'></i> Avertissement",
+	                message: 'Attention aucune tâche n\'est sélectionnée',
+	                buttons: {
+	                    CANCEL: {
+	                        label: "<i class='fa fa-times'></i> Ok"
+	                    }
+	                }
+	            });
+	}else{
+		var id=TABLEAU_SELECTED_ID_EVENTS[0];
+		if(id>0){
+			$('#MODAL_REPORTER_TACHE').modal('show');
+			$.ajax({
+		        url : "/get_form_report_tache/"+id,
+		        success : function(data){
+		        	$('#BODY_MODAL_REPORTER_TACHE').html(data);
+		        }
+			});
+		}
+		
+	}
+}
+
+//
+	function EXECUTE_REPORT(){
+	  	var id=$("#INPUT_HIDDEN_TACHE_ID").val();
+	  	var h=$('input:radio[name=OPTION_REPORT_HOURS]:checked').val();
+	  	var date_report=null;
+	  	if(h==0){
+		  	date_report=$("#INPUT_DATE_REPORT").val();
+		  	if(date_report==''){
+			  	return false;
+		  	}
+	  	}
+
+	  	$.ajax({
+	        url: '/report_tache/'+id+'/0',
+	        dataType: 'json',
+	        type: 'POST',
+	        data: {hours:h,date:date_report},
+	        success: function(data) {
+		        
+				//ETAPE VERIFICATION //
+	        	if(data.success==true){
+		        	var startDate=data.dateDebut;
+		        	var endDate=data.dateFin;
+					var msgTxt='Voulez-vous vraiment reporter la tâche au (Début : '+startDate+' , Fin : '+endDate+') ?';
+	        		bootbox.confirm(msgTxt, function(result){ 
+		        		if(result){
+		        			$.ajax({
+		        		        url: '/report_tache/'+id+'/1',
+		        		        dataType: 'json',
+		        		        type: 'POST',
+		        		        data: {hours:h,date:date_report},
+		        		        success: function(data) {
+		         		        	if(data.success==true){
+		         		        		$('#MODAL_REPORTER_TACHE').modal('hide');
+		         		        		toastr.success('Report avec succès');
+		         		        		refresh_fullcalendar();
+		         		        	}else{
+		         		        		toastr.error('Erreur report');
+		         		        	} 
+		        		        }
+		        			});	
+		        		} 
+		        	});
+		        	
+	        	}else{
+		        		toastr.error('Erreur report');
+		        	}
+		        	
+		        	
+	        }
+	    });
+	  	
+  	}
+
+function printCalendar() 
+{
+
+  var divToPrint=document.getElementById('calendar');
+
+  var newWin=window.open('','Print-Window');
+
+  newWin.document.open();
+
+  newWin.document.write('<html><body onload="window.print()">'+divToPrint.innerHTML+'</body></html>');
+
+  newWin.document.close();
+
+  setTimeout(function(){newWin.close();},10);
+
+}
+</script>

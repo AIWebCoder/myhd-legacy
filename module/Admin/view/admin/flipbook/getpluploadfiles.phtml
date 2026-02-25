@@ -1,0 +1,91 @@
+<div class="row">
+	<div class="col-md-12">
+		<div id="message_plupload_pdf_prod"></div>
+		<!-- PLUPLOAD -->
+		<div id="plupload_pdf"></div>
+		<!-- PLUPLOAD -->
+	</div>
+</div>
+<script>
+/**
+* PLUPLOAD FILES
+*/
+$(function() {
+    $("#plupload_pdf").plupload({
+        // General settings
+        runtimes : 'html5,flash,silverlight,html4',
+        url : "/upload_files_processing",
+ 
+        // Maximum file size
+        max_file_size : '300mb',
+ 
+        chunk_size: '2000mb',
+
+ 
+        // Specify what files to browse for
+        filters : [
+           // {title : "Image files", extensions : "jpg,gif,png"},
+            //{title : "xls files", extensions : "xls,xlsx"},
+            //{title : "Zip files", extensions : "zip"},
+            {title : "Video files", extensions : "avi,mp4"},
+            {title : 'PDF files', extensions : 'pdf'}
+        ],
+ 
+        // Rename files by clicking on their titles
+        rename: true,
+         
+        // Sort files
+        sortable: true,
+ 
+        // Enable ability to drag'n'drop files onto the widget (currently only HTML5 supports that)
+        dragdrop: true,
+ 		//
+ 		unique_names:true,
+			//One file
+ 		//multi_selection:false,
+        // Views to activate
+        views: {
+            list: true,
+            thumbs: true, // Show thumbs
+            active: 'thumbs'
+        },
+ 
+        // Flash settings
+        flash_swf_url : '<?php echo $this->basePath('ressources_myhd/plupload/js/Moxie.swf') ?>',
+     
+        // Silverlight settings
+        silverlight_xap_url : '<?php echo $this->basePath('ressources_myhd/plupload/js/Moxie.xap') ?>',
+
+        init: {
+
+            FilesAdded: function (up, files) {
+                },
+            FileUploaded: function (up, files, object) {
+            	$('#message_plupload_pdf_prod').html(loader_html);            	                         	 
+            },
+            UploadComplete: function (up, files) {
+
+            	if(up.total.failed==0){
+					if(files.length==1){
+                    	var message = files.length + ' fichier a été envoyé avec succès.';
+                    	var styleMessage='<div class="alert alert-success fade in"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>'+
+        	    		'<i class="fa fa-check-circle fa-fw fa-lg"></i> <strong>'+message+'</strong></div>';
+                    }else{
+                    	var message = files.length + ' fichiers ont été envoyés avec succès.';
+                    	var styleMessage='<div class="alert alert-success fade in"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>'+
+        	    		'<i class="fa fa-check-circle fa-fw fa-lg"></i> <strong>'+message+'</strong></div>';
+                    }
+					reload_table_files();
+				}else{
+					var message ='Erreur: échec de l\'envoi de fichier (s).';
+					var styleMessage='<div class="alert alert-danger fade in"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>'+
+    	    		'<i class="fa fa-times-circle fa-fw fa-lg"></i> <strong>'+message+'</strong></div>';	
+				}
+				$('#message_plupload_pdf_prod').html(styleMessage);
+				
+	        }
+                  
+        }
+    });
+});
+</script>

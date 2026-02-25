@@ -1,0 +1,791 @@
+<?php if(isset($EditCmd)):?>
+<style>
+.showme{ 
+display: none;
+}
+.showhim:hover .showme{
+cursor : pointer;
+display : inline;
+}
+</style>
+<div class="modal-header">
+	<button type="button" class="close" data-dismiss="modal"
+		aria-hidden="true"></button>
+	<h4 class="modal-title">
+		<i class="fa fa-edit"></i> Edition de la commission : <span
+			class="label label-warning"> Commande <?= $cmd->getJobnumber() ?></span>
+	</h4>
+</div>
+<div class="modal-body">
+	<div class="row">
+		<div class="col-md-12">
+			<div style="margin-bottom: 0px;" class="">
+				<div class="panel-body">
+					<div class="col-md-6">
+						<div class="form-group">
+							<label>Prix de vente : </label> <label class="badge badge-primary"><?= $cmd->getPrice ().' &euro;'; ?> </label>
+						</div>
+						<div class="form-group">
+							<label>Prix d'achat : </label> <label class="badge badge-primary"><?= $cmd->getPricefournisseur ().' &euro;'; ?> </label>
+						</div>
+						<div class="form-group">
+							<label>PAO de la commande : </label> <label class="badge badge-primary"><?= $cmd->getPricepao ().' &euro;'; ?> </label>
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="form-group">
+							<label>Marge : </label> <label class="badge badge-primary"><?= ($cmd->getPrice () - $cmd->getPricefournisseur ()).' &euro;'; ?> </label>
+						</div>
+						<div class="form-group showhim">
+							<label>Commission calculée : </label> <label class="badge badge-primary" id=""><?= ($cmd->getPriceoldcommission () != null ?$cmd->getPriceoldcommission ():$cmd->getPricecommission ()).' &euro;'; ?> </label> 
+							<span class="showme"><i class="fa fa-edit"></i></span>
+						</div>
+					</div>
+					<div >
+						<div class="col-md-3 showhim" id="commission_rev">
+							
+							<label>Commission révisée : </label> <label class="badge badge-danger" id="commission_calculee"><?= $cmd->getPricecommission ().' &euro;'; ?> </label>
+							<span class="showme"><i class="fa fa-edit"></i></span> 
+							
+						</div>
+						<div class="col-md-3" id="block_revision">
+							<form id="form_revision">
+								<div class="input-group" style="width: 200px;">
+									<div class="input-cont">
+										<input
+											placeholder=""
+											name="commission_value" class="form-control input-sm" autocomplete="off"
+											type="text" required="required">
+									</div>
+									<span class="input-group-btn">
+										<button type="submit" class="btn red btn-sm">
+											Réviser &nbsp; <span id="id_block_icone"><i
+												class="m-icon-swapright m-icon-white"></i></span>
+										</button>
+									</span>
+								</div>
+							</form>
+						</div>
+					</div>
+				</div>
+				<div class="panel-group accordion" id="accordion_m_1">
+					<div class="panel panel-warning">
+						<div class="panel-heading">
+							<h4 class="panel-title ">
+								<a class="accordion-toggle accordion-toggle-styled"
+									data-toggle="collapse" style="color: green"
+									data-parent="#accordion_m_1" href="#collapse_m_1"><i
+									class="fa fa-filter"></i> Synthèse de la commande </a>
+							</h4>
+						</div>
+						<div id="collapse_m_1" class="panel-collapse collapse in">
+							<div class="panel-body">
+								<div class="col-md-6">
+									<div class="form-group">
+										<label>Fournisseur : </label> <label
+											class="badge badge-primary"><?= $cmd->getIdfksupplier () != null ? $cmd->getIdfksupplier ()->getName():'' ?> </label>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="form-group">
+										<label>Client : </label> <label class="badge badge-primary"><?= $customer != null ? $customer->getNamecustomer ():''; ?> </label>
+									</div>
+								</div>
+								<div class="col-md-12">
+									<div class="form-group">
+										<label>Titre : </label>
+										<p><?= $cmd->getTitle() ?></p>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+			</div>
+		</div>
+	</div>
+</div>
+<div class="modal-footer">
+	<button type="button" class="btn default btn-sm" data-dismiss="modal">
+		<i class="fa fa-times"></i> Fermer
+	</button>
+</div>
+<script type="text/javascript">
+$('#block_revision').hide();
+$('.showme').click(function(){
+	$('#block_revision').show();
+});
+<?php if($cmd->getRevised() == 1):?>
+$('#commission_rev').show();
+<?php else:?>
+$('#commission_rev').hide();
+<?php endif;?>
+$("#form_revision").submit(function(event){
+	$("#id_block_icone").html('<i class="fa fa-spinner fa-spin"></i>');			
+	$('#form_revision').attr('action', "/get_form/EditCmd/<?= $cmd->getIdjob() ?>");	  								
+	var formData = $(this).serializeArray();
+	$.ajax({			        
+        type : "POST",
+        dataType: 'json',
+        data:  formData,
+        url: $(this).attr("action"),
+        success : function(response) {
+            if(response.success == true){
+            	$("#id_block_icone").html('<i class="fa fa-check"></i>');
+         //   	$("#commission_calculee").removeClass('badge-primary');
+         //   	$("#commission_calculee").addClass('badge-danger');
+            	$('#commission_rev').show();
+            	$('#block_revision').hide();
+            	$('#commission_calculee').html(response.commission);
+            	reload_table_cmd();
+            }else{
+            	$("#id_block_icone").html('<i class="fa fa-times"></i>');
+            }
+        	
+        	//$('#block_revision').hide();
+   	     }
+	});
+	return false;
+});
+</script>
+<?php elseif(isset($AddLigneInv)):?>
+<div class="modal-header" style="min-height: 50px;">
+	<button type="button" class="close" data-dismiss="modal"
+		aria-hidden="true"></button>
+	<h4 class="modal-title">
+		<div class="col-md-5">
+			<i class="fa fa-plus"></i> Ajout de lignes manuelles à la facture : 
+			<a target="_blank" href="/set_action/generate_inv/<?= $facture->getId(); ?>" data-toggle="tooltip" title="Facture" class="btn btn-xs purple"><i class="fa fa-file-pdf-o"></i></a>
+			<span class="label label-warning" id="num_facture"> N° <?= $facture->getNumfacture(); ?></span><span class="showNum" title="Modifier le numéro de la facture" style="cursor : pointer;padding: 5px;"><i class="fa fa-edit"></i></span>
+		</div>
+		<div class="input-group col-md-3" id="block_edit_num" style="display: none;float: left;">
+			<form id="form_edit_inv_num" style="display: contents;"> 
+				<div class="input-cont">
+					<input type="hidden" name="permute" id="permute" value="0">
+					<input
+						placeholder="" value="<?= $facture->getNumfacture(); ?>"
+						name="inv_num" id="inv_num" class="form-control input-sm"
+						type="text" required="required">
+				</div>
+				<span class="input-group-btn">
+					<button type="submit" class="btn btn-sm btn-success" title="Changer le numéro de la facture">
+						<span id=""><i class="fa fa-check"></i></span><span id="LOADER_EDIT_INV_NUM"></span>
+					</button>
+				</span>
+			</form>
+		</div>
+		<div class="col-md-4 pull-right" id="block_msg_edit_num" style="display: none;">
+		
+		</div>
+	</h4>
+	
+</div>
+<div class="modal-body">
+	<div class="row">
+		<div class="col-md-12">
+			<div style="margin-bottom: 0px;" class="">
+				<div class="panel-body" style="padding: 5px;">
+					<form id="form_add_text">
+						<div class="form-group col-md-11 note note-warning" style="padding: 8px 30px 5px 15px;overflow: auto; " id="">
+							<?php /*if(!$facture->getIsdevconnect()):?>
+							<label>Commission d'Apporteur d'Affaire</label>
+							<?php endif;*/?> 
+							<input class="" id="" name="titre_facture" type="text" value="<?= ($facture->getTxttitrefacture()!=null?$facture->getTxttitrefacture():($facture->getIdCustomer()!=null?'FACTURE':($facture->getIsdevconnect()?'FACTURE DE PRESTATION DE SERVICES':($facture->getMontantttc() > 0 ? "FACTURE D'HONORAIRES" : "RÉGULARISATION SUR FACTURE D'HONORAIRES")))); ?>" style="border-radius: 4px;width:400px;padding-left: 5px;"> 
+							<input class="" id="txt_facture" name="txt_facture" type="text" value="<?= $facture->getTextefacture(); ?>" style="border-radius: 4px;min-width:30px;padding-left: 5px;"> 
+							<?php if($facture->getTextefacture()!=null && stristr($facture->getTextefacture(), 'montant')):?>
+							<label> <b><?= number_format($facture->getMontantttc(), 2, '.', ',')?> <?= $facture->getIsmontantdh()?'Dirhams':'Euros'; ?> TTC</b>.</label>
+							<?php endif;?> 
+						</div>
+						<div class="form-group col-md-1" style="padding: 8px 30px 5px 15px;" id="">	
+							<button type="submit" class="btn btn-sm btn-success">
+								<i class="fa fa-check"></i> <span id="LOADER_ADD_TEXT"></span>
+							</button>
+						</div>
+					</form>
+					<div class="col-md-9">	
+						<div class="form-group col-md-6">
+							<label>Fournisseur : </label> <label class="badge badge-primary"><?= $facture->getIdsupplier() != null ? $facture->getIdsupplier()->getName():''; ?> </label>
+							<span id="show_pave_adresse" title="Modifier le pavé société, contact et adresse de facturation" style="cursor : pointer;padding: 5px;"><i class="fa fa-plus"></i></span>
+							<?php if($facture->getIdsupplier() == null):?>
+								<span class="showFrs" title="Affecter un fournisseur à cette facture" style="cursor : pointer;padding: 5px;"><i class="fa fa-edit"></i></span>
+								<span id="block_select_frs" style="display: none;">
+									<form id="form_edit_frs" style="display: contents;"> 
+										<span class="input-cont">
+											<select name="val_frs" title="Choisissez un fournisseur"
+												style="" class="select2me"
+												id="FILTER_CODE_FOURNISSEUR2">
+												<option selected value="">--- Choisissez un fournisseur ---</option>
+											</select>
+										</span>
+										<button type="submit" class="btn btn-xs btn-success" title="Valider l'affectation du fournisseur à cette facture">
+											<span id=""><i class="fa fa-check"></i></span><span id="LOADER_EDIT_FRS"></span>
+										</button>
+									</form>
+								</span>
+							<?php endif;?>
+							<?php if($facture->getIdCustomer() == null):?>
+								<button class="showCli pull-right btn btn-xs red" title="Affecter un client à cette facture" style="cursor : pointer;"><i class="fa fa-edit"></i> Client</button>
+								<span id="block_select_cli" style="display: none;">
+									<form id="form_edit_cli" style="display: contents;"> 
+										<span class="input-cont">
+											<input type="hidden" id="FILTER_CLIENT2" style="width: 70%;"
+																						name="new_fact_client" class="form-control select2">
+										</span>
+										<button type="submit" class="btn btn-xs btn-success" title="Valider l'affectation du client à cette facture">
+											<span id=""><i class="fa fa-check"></i></span><span id="LOADER_EDIT_FRS"></span>
+										</button>
+									</form>
+								</span>
+							<?php endif;?>
+							<form id="form_edit_pave_adresse" style="display: contents;">
+								<button type="submit" class="btn btn-xs btn-success pull-right" title="Valider les informatoins saisies dans les champs ci-dessous">
+									<i class="fa fa-check"></i> <span id="LOADER_ADD_ADDRESS"></span>
+								</button>
+								<div class="row" id="paveAdresse">
+									<div class="form-group col-md-4">
+										<div class="form-group" id="">
+											<input class="form-control" placeholder="Nom de la société" name="CompanyName" value="" type="text">
+										</div>
+										<div class="form-group" id="">
+											<input class="form-control" placeholder="Nom du contact" name="ContactName" value="" type="text">
+										</div>
+									</div>
+									<div class="form-group col-md-4">
+										<div class="form-group" id="">
+											<input class="form-control" placeholder="Adresse 1" name="Address1" value="" type="text">
+										</div>
+										<div class="form-group" id="">
+											<input class="form-control" placeholder="Adresse 2" name="Address2" value="" type="text">
+										</div>
+									</div>
+									<div class="form-group col-md-4">
+										<div class="form-group" id="">
+											<input class="form-control" placeholder="Adresse 3"  name="Address3" value="" type="text">
+										</div>
+										<div class="form-group" id="">
+											<input class="form-control" placeholder="TVA Intra"  name="Address4" value="" type="text">
+										</div>
+									</div>
+								</div>
+							</form>
+						</div>
+						<div class="form-group col-md-3">
+							<label>TVA : </label> <label class="badge badge-primary"><?= $facture->getTva().' %'; ?> </label>
+							<span class="showme" title="Modifier la TVA" style="cursor : pointer;"><i class="fa fa-edit"></i></span>
+						</div>
+						<div class="form-group col-md-3">
+							<label>Montant : </label> <label class="badge badge-primary"><?= $facture->getMontantht().' '.$devise; ?> </label>
+							<span class="showmht" title="Modifier le montant HT" style="cursor : pointer;"><i class="fa fa-edit"></i></span>
+						</div>
+						<table class="table table-striped" style="">
+							<?php foreach($commandes as $c):?>
+								<tr>
+									<td>Commande <?= $c[0] ?></td>
+									<td><?= $c[1] ?></td>
+									<td><?= $c[2] ?></td>
+								</tr>
+							<?php endforeach;?>
+						</table>
+					</div>
+					<div class="form-group col-md-3" style="padding: 8px 30px 5px 15px;">
+						<div class="input-group" id="block_tva" style="display: none;">
+							<form id="form_edit_tva" style="display: contents;"> 
+								<div class="input-cont">
+									<input
+										placeholder="TVA (ex 20.00%)" value="<?= number_format($facture->getTva(), 2, '.', ','); ?>"
+										name="new_tva" id="new_tva" class="form-control input-sm"
+										type="text" pattern="\d{1,2}([\.]{1}\d{1,2})?" required="required">
+								</div>
+								<span class="input-group-btn">
+									<button type="submit" class="btn btn-sm btn-success" title="Valider la nouvelle TVA pour recalculer le montant total de la facture">
+										<span id=""><i class="fa fa-check"></i></span><span id="LOADER_EDIT_TVA"></span>
+									</button>
+								</span>
+							</form>
+						</div>
+						<div class="input-group" id="block_montant_ht" style="display: none;">
+							<form id="form_edit_mht" style="display: contents;"> 
+								<div class="input-cont">
+									<input
+										placeholder="Montant HT" value="<?= number_format($facture->getMontantht(), 2, '.', ','); ?>"
+										name="new_mht" id="new_mht" class="form-control input-sm"
+										type="text" required="required">
+								</div>
+								<span class="input-group-btn">
+									<button type="submit" class="btn btn-sm btn-success" title="Valider le nouveau montant HT pour recalculer le montant total de la facture">
+										<span id=""><i class="fa fa-check"></i></span><span id="LOADER_EDIT_MHT"></span>
+									</button>
+								</span>
+							</form>
+						</div>
+						<div class="note note-info" style="margin: 20px 0 0 0;padding: 15px 2px 15px 5px;display: none;" id="div_montant">
+							<label>Montant recalculé : </label> <label class="badge badge-danger" id="montant"></label> <br />
+							<label>TVA : </label> <label class="badge badge-danger" id="montant_tva"></label>
+						</div>
+					</div>
+				</div>
+				<div class="panel-group accordion" id="accordion_m_2">
+					<div class="panel panel-warning">
+						<div class="panel-heading">
+							<h4 class="panel-title ">
+								<a class="accordion-toggle accordion-toggle-styled"
+									data-toggle="collapse" style="color: green"
+									data-parent="#accordion_m_2" href="#collapse_m_2"><i
+									class="fa fa-money"></i> Ligne de prix </a>
+							</h4>
+						</div>
+						<div id="collapse_m_2" class="panel-collapse collapse in">
+							<div class="panel-body">
+							<?php if($facture->getIsdevconnect()):?>
+								<div class="col-md-12">
+									<form id="form_edit_description">
+										<div class="form-group">
+											<button type="submit"
+												class="btn btn-success btn-xs pull-right">
+												<i class="fa fa-save"></i> Enregistrer<span
+													id="LOADER_EDIT_DESC"></span>
+											</button>
+											<textarea class="wysihtml5 form-control input-sm" placeholder="Description"
+												name="description" rows="4"><?=$facture->getDescription();?></textarea>
+										</div>
+									</form>
+								</div>
+							<?php endif;?>
+							<div class="col-md-12">
+								<div class="col-md-11" style="height: 35px; display: none;" id="div_add_ligne">
+									<form id="form_add_ligne">
+										<div class="col-md-9">
+											<div class="form-group" id="">
+												<input class="form-control" placeholder="Descriptif" required="" name="desc"
+													 value="" type="text">
+											</div>
+										</div>
+										<div class="col-md-2">
+											<div class="form-group" id="">
+												<input class="form-control" placeholder="Montant" required="" name="montant"
+													 value="" type="text">
+											</div>
+										</div>
+										<div class="col-md-1">
+											<button type="submit"
+												class="btn btn-success">
+												<i class="fa fa-check"></i> <span
+													id="LOADER_ADD_LIGNE"></span>
+											</button>
+										</div>
+									</form>
+								</div>
+								<button type="button" class="btn btn-primary pull-right" id="btn_add_ligne">
+									<i class="fa fa-plus"></i>
+								</button>
+								</div>
+								<table class="table table-striped table-bordered table-hover" id="table_ligne_facture">
+									<thead>
+										<tr>
+											<th width="80%">Descriptif</th>
+											<th>Montant (<?=$devise;?>)</th>
+											<th width="5%"></th>
+										</tr>
+									</thead>
+									<tbody></tbody>
+								</table>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="panel-group accordion" id="accordion_m_3">
+					<div class="panel panel-warning">
+						<div class="panel-heading">
+							<h4 class="panel-title ">
+								<a class="accordion-toggle accordion-toggle-styled collapsed"
+									data-toggle="collapse" style="color: green"
+									data-parent="#accordion_m_3" href="#collapse_m_3"><i
+									class="fa fa-comment"></i> Ligne de commentaires </a>
+							</h4>
+						</div>
+						<div id="collapse_m_3" class="panel-collapse collapse">
+							<div class="panel-body">
+								<div class="col-md-11" style="height: 35px; display: none;" id="div_add_comment">
+									<form id="form_add_comment">
+										<div class="col-md-11">
+											<div class="form-group" id="">
+												<input class="form-control" placeholder="Descriptif" required="" name="desc"
+													 value="" type="text">
+											</div>
+										</div>
+										<div class="col-md-1">
+											<button type="submit"
+												class="btn btn-success">
+												<i class="fa fa-check"></i> <span
+													id="LOADER_ADD_COMMENT"></span>
+											</button>
+										</div>
+									</form>
+								</div>
+								<button type="button" class="btn btn-primary pull-right" id="btn_add_comment">
+									<i class="fa fa-plus"></i>
+								</button>
+								<table class="table table-striped table-bordered table-hover" id="table_commentaire">
+									<thead>
+										<tr>
+											<th>Descriptif</th>
+											<th width="5%"></th>
+										</tr>
+									</thead>
+									<tbody></tbody>
+								</table>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="modal-footer">
+	<button type="button" class="btn default btn-sm" data-dismiss="modal">
+		<i class="fa fa-times"></i> Fermer
+	</button>
+</div>
+<?php 
+echo $this->headLink ()->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-wysihtml5/bootstrap-wysihtml5.css' ) );
+echo $this->headScript ()->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-wysihtml5/bootstrap-wysihtml5.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-wysihtml5/wysihtml5-0.3.0.js' ) );?>
+<script type="text/javascript">
+$('.wysihtml5').wysihtml5({
+    "stylesheets": ["<?php echo $this->basePath('ressources_myhd/assets/global/plugins/bootstrap-wysihtml5/wysiwyg-color.css') ?>"],
+    "link": false,
+    "image": false,
+});
+$('.showme').click(function(){
+	$('#block_tva').show();
+	$('#block_montant_ht').hide();
+});
+$('.showmht').click(function(){
+	$('#block_tva').hide();
+	$('#block_montant_ht').show();
+});
+$('.showFrs').click(function(){
+	getFournisseur();
+	$('#block_select_frs').show();
+	$('#form_edit_pave_adresse').hide();
+});
+$('.showCli').click(function(){
+//	getFournisseur();
+	$('#block_select_cli').show();
+	$('#form_edit_pave_adresse').hide();
+	$("#FILTER_CLIENT2").select2({
+		language: "fr",
+	    placeholder: "--- Choisissez un client ---",
+	    minimumInputLength: 1,
+	    ajax: { // instead of writing the function to execute the request we use Select2's convenient helper
+	        url: "/get_customers_filtre",
+	        dataType: 'json',
+	        data: function (term, page) {
+	            return {
+	                q: term, // search term
+	                page_limit: 10
+	            };
+	        },
+	        results: function (data, page) { // parse the results into the format expected by Select2.
+	            // since we are using custom formatting functions we do not need to alter remote JSON data
+	            return {
+	                results: data.results,
+	                pagination: {
+	                    more: (page) < data.total_count
+	                }
+	            };
+	        }
+	    },
+	    initSelection: function (element, callback) {
+	    	
+	    },
+	});
+});
+$('.showNum').click(function(){
+	$('#block_edit_num,#form_edit_inv_num').show();
+});
+$('#form_edit_pave_adresse').hide();
+$('#show_pave_adresse').click(function(){
+	$('#form_edit_pave_adresse').show();
+	$('#block_select_frs').hide();
+});
+$('#btn_add_ligne').click(function(){
+	$('#div_add_ligne').show();
+});
+$('#btn_add_comment').click(function(){
+	$('#div_add_comment').show();
+});
+$("#inv_num").on('change', function() {
+    var tval = $(this).val();
+    $(this).val('F20' + tval.substring(3));
+    if(tval.length > 11){
+        alert('Numéro assez long');
+    }
+});
+var table_ligne_facture = $('#table_ligne_facture');
+table_ligne_facture.dataTable({
+		"language": {
+			"url":"<?php echo $this->basePath('ressources_myhd/json/French.json') ?>"
+			},
+	    "ajax": {
+			"url": "/get_form/dt_ligne_facture/<?= $facture->getId(); ?>", 
+	     },		
+	  	"processing": true,
+		"bFilter" : false,               
+		"bLengthChange": false,
+	//	"pagingType": "bootstrap_full_number",
+});
+var table_commentaire = $('#table_commentaire');
+table_commentaire.dataTable({
+		"language": {
+			"url":"<?php echo $this->basePath('ressources_myhd/json/French.json') ?>"
+			},
+	    "ajax": {
+			"url": "/get_form/dt_comment_facture/<?= $facture->getId(); ?>", 
+	     },		
+	  	"processing": true,
+		"bFilter" : false,               
+		"bLengthChange": false,
+	//	"pagingType": "bootstrap_full_number",
+});
+
+$('#form_edit_inv_num').submit(function(){	
+	$("#LOADER_EDIT_INV_NUM").html('<i class="fa fa-spinner fa-spin"></i>');		
+	$(this).attr('action', "/set_action/edit_inv_num/<?= $facture->getId(); ?>");	  								
+	var formData = $(this).serializeArray();
+	$.ajax({			        
+        type : "POST",
+        dataType: 'json',
+        data:  formData,
+        url: $(this).attr("action"),
+        success : function(response) {
+        	$("#LOADER_EDIT_INV_NUM").html('');
+			if(response.changed){
+        		$("#div_montant").show();
+        		bootbox.confirm({
+            		message:response.msg,  
+            		buttons: {
+	        	        confirm: {
+	        	            label: 'Oui',
+	        	            className: 'btn-success'
+	        	        },
+	        	        cancel: {
+	        	            label: 'Non',
+	        	            className: 'btn-warning'
+	        	        }
+	        	    },
+	        	    callback:function(result) {
+						if(result==true){
+							$('#permute').val(1);
+							$("#LOADER_EDIT_INV_NUM").html('<i class="fa fa-spinner fa-spin"></i>');
+							formData = $('#form_edit_inv_num').serializeArray();
+							$.ajax({
+						        type: 'POST',
+						        dataType: 'json',
+						        data:  formData,
+						        url: $('#form_edit_inv_num').attr("action"),
+						        success : function(data){
+						        	$('#permute').val(0);
+						        	$("#LOADER_EDIT_INV_NUM").html('');
+						        	$('#block_msg_edit_num').html(data.msg);
+						        	$('#block_msg_edit_num').show();
+						        	if(data.success)
+						        		$('#num_facture').html('N° '+data.numFacture);
+						        	reload_table_facture();
+						        }
+					    	});
+								
+						}
+					}
+				});
+			}else{
+				$("#LOADER_EDIT_INV_NUM").html('');
+	        	$('#block_msg_edit_num').html(response.msg);
+	        	$('#block_msg_edit_num').show();
+	        	if(response.success)
+	        		$('#num_facture').html('N° '+response.numFacture);
+	        	reload_table_facture();
+			}
+			$('#block_edit_num').hide();
+        	
+        }
+	});
+	return false;
+});
+
+$('#form_add_ligne,#form_add_comment,#form_add_text,#form_edit_tva,#form_edit_mht,#form_edit_frs,#form_edit_cli').submit(function(){
+	$("#montant").html('<i class="fa fa-spinner fa-spin"></i>');
+	$("#LOADER_EDIT_MHT").html('<i class="fa fa-spinner fa-spin"></i>');
+	$("#montant_tva").html('<i class="fa fa-spinner fa-spin"></i>');
+	$("#LOADER_ADD_LIGNE").html('<i class="fa fa-spinner fa-spin"></i>');
+	$(this).find("#LOADER_ADD_TEXT").html('<i class="fa fa-spinner fa-spin"></i>');
+	$(this).find("#LOADER_EDIT_DESC").html('<i class="fa fa-spinner fa-spin"></i>');
+	$(this).find("#LOADER_EDIT_TVA").html('<i class="fa fa-spinner fa-spin"></i>');		
+	$(this).find("#LOADER_EDIT_FRS").html('<i class="fa fa-spinner fa-spin"></i>');
+	$("#LOADER_ADD_COMMENT").html('<i class="fa fa-spinner fa-spin"></i>');		
+	$(this).attr('action', "/set_action/add_inv_ligne/<?= $facture->getId(); ?>");	  								
+	var formData = $(this).serializeArray();
+	$.ajax({			        
+        type : "POST",
+        dataType: 'json',
+        data:  formData,
+        url: $(this).attr("action"),
+        success : function(response) {
+        	$("#LOADER_EDIT_DESC").html('');
+        	$("#LOADER_ADD_LIGNE").html('');
+        	$("#LOADER_ADD_COMMENT").html('');
+        	$("#LOADER_ADD_TEXT").html('');
+        	$("#LOADER_EDIT_TVA").html('');
+        	$("#LOADER_EDIT_FRS").html('');
+        	$("#LOADER_EDIT_MHT").html('');
+        	addInvoiceComment(<?= $facture->getId(); ?>);
+			if(response.montant > 0)
+        		$("#div_montant").show();
+        	$('#div_add_ligne').hide();
+        	$('#div_add_comment').hide();
+        	$('#montant').html(response.montant+' <?=$devise;?>');
+        	$('#montant_tva').html(response.tva+' %');
+        	table_ligne_facture.api().ajax.reload();
+        	table_commentaire.api().ajax.reload();
+        	reload_table_facture();
+        }
+	});
+	return false;
+});
+$('#form_edit_pave_adresse,#form_edit_description').submit(function(){	
+	$("#LOADER_ADD_ADDRESS").html('<i class="fa fa-spinner fa-spin"></i>');		
+	$(this).find("#LOADER_EDIT_DESC").html('<i class="fa fa-spinner fa-spin"></i>');
+	$(this).attr('action', "/set_action/add_inv_ligne/<?= $facture->getId(); ?>");	  								
+	var formData = $(this).serializeArray();
+	$.ajax({			        
+        type : "POST",
+        dataType: 'json',
+        data:  formData,
+        url: $(this).attr("action"),
+        success : function(response) {
+        	$("#LOADER_ADD_ADDRESS").html('');
+        	$("#LOADER_EDIT_DESC").html('');
+			
+			$('#form_edit_pave_adresse').hide();
+        	
+        }
+	});
+	return false;
+});
+function resizeInput() {
+    $(this).attr('size', $(this).val().length);
+}
+
+$('input#txt_facture').keyup(resizeInput).each(resizeInput);
+
+function deleteInvLigne(id){
+	$("#div_montant").show();
+	$("#montant").html('<i class="fa fa-spinner fa-spin"></i>');	
+	$.ajax({			        
+        type : "POST",
+        dataType: 'json',
+        url: "/set_action/delete_inv_ligne/"+id,
+        success : function(response) {
+        	$("#LOADER_ADD_LIGNE").html('');
+        	$("#div_montant").show();
+        	$('#montant').html(response.montant+' <?=$devise ?>');
+        	$('#montant_tva').html(response.tva+' %');
+        	table_ligne_facture.api().ajax.reload();
+        	table_commentaire.api().ajax.reload();
+        	reload_table_facture();
+        }
+	});
+}
+</script>
+
+<?php elseif(isset($treeHD)):?>
+<div class="col-md-12" >
+	<button type="button" onclick="save_config(<?= $idTemplate ?>)"
+		class="btn btn-primary btn-sm pull-right"><span id="span_loader"></span>
+		<i class="fa fa-save"></i> Enregistrer
+	</button>
+</div>
+<div class="col-md-4" style="margin-top: 5px">
+	<div class="portlet-body" style="border-radius: 20px;border: 1px solid #73AD21;padding: 10px;">
+		<div id="tree_frs" class="tree-demo">
+		</div>
+	</div>	
+</div>
+<div class="col-md-4" style="margin-top: 5px">
+	<div class="portlet-body" style="border-radius: 20px;border: 1px solid #73AD21;padding: 10px;">
+		<div id="tree_hd" class="tree-demo">
+		</div>
+	</div>	
+</div>
+<div class="col-md-4" style="margin-top: 5px">
+	<div class="portlet-body" style="border-radius: 20px;border: 1px solid #73AD21;padding: 10px;">
+		<div id="tree_clt" class="tree-demo">
+		</div>
+	</div>	
+</div>
+
+<script type="text/javascript">
+	var dataHD =<?= json_encode($treeHD); ?>;
+	var dataFrs =<?= json_encode($treeFrs); ?>;
+	var dataClt =<?= json_encode($treeClt); ?>;
+		//alert(data);
+		$('#tree_hd').jstree({
+            'plugins': ["wholerow", "checkbox", "types"],
+            'core': {
+                "themes" : {
+                    "responsive": false
+                },  
+                  
+                'data' :  dataHD
+                //'data': 
+            },
+            "types" : {
+                "default" : {
+                    "icon" : "fa fa-folder icon-state-warning icon-lg"
+                },
+                "file" : {
+                    "icon" : "fa fa-file icon-state-warning icon-lg"
+                }
+            }
+        });
+		$('#tree_frs').jstree({
+            'plugins': ["wholerow", "checkbox", "types"],
+            'core': {
+                "themes" : {
+                    "responsive": false
+                },  
+                  
+                'data' :  dataFrs
+                //'data': 
+            },
+            "types" : {
+                "default" : {
+                    "icon" : "fa fa-folder icon-state-warning icon-lg"
+                },
+                "file" : {
+                    "icon" : "fa fa-file icon-state-warning icon-lg"
+                }
+            }
+        });
+		$('#tree_clt').jstree({
+            'plugins': ["wholerow", "checkbox", "types"],
+            'core': {
+                "themes" : {
+                    "responsive": false
+                },  
+                  
+                'data' :  dataClt
+                //'data': 
+            },
+            "types" : {
+                "default" : {
+                    "icon" : "fa fa-folder icon-state-warning icon-lg"
+                },
+                "file" : {
+                    "icon" : "fa fa-file icon-state-warning icon-lg"
+                }
+            }
+        });
+	</script>
+<?php endif;?>

@@ -1,0 +1,102 @@
+<span style="margin-bottom: 15px;"> Les anciens prix des devis</span>
+
+<div class="panel">
+    <div class="panel-body" style="color: #000;">
+        <div class="col-md-12">
+            <p><?=$namecustomer;?> <a href="/fiche_client/<?=$idcustomer;?>"
+                class="btn btn-primary btn-xs" target="_blank"><i class="fa fa-external-link"></i></a></p>
+            <p>Produit : <?=$nameProduct;?></p>    
+        </div>
+     
+        <?php 
+        if(count($tabMinMaxMoy)>0){
+            foreach ($tabMinMaxMoy as $value) {
+        ?>  
+        <div class="col-md-12">
+            <p>Stats en <strong><?=$value['currency']?></strong> : 
+            <span class="badge badge-danger">PV MIN: <?=$value['pvMin']?> <?=$value['currency']?></span> 
+            <span class="badge badge-success">PV MAX: <?=$value['pvMax']?> <?=$value['currency']?></span> 
+            <span class="badge badge-primary">PV MOYENNE: <?=$value['pvMoy']?> <?=$value['currency']?></span>
+            </p>
+        </div>        
+        <?php 
+        }
+        }
+        ?>
+    </div>
+</div>
+
+<div class="panel">
+    <div class="panel-body" style="color: #000;">
+        <table class="table table-striped table-bordered table-hover" id="table_old_devis">
+            <thead style="color: #000;">
+                <tr>
+                    <th>N°</th>
+                    <th>Titre</th>
+                    <th>Qté</th>
+                    <!-- <th>Produit</th> -->
+                    <th>Fournisseur</th>
+                    <th>PA</th>
+                    <th>PV</th>
+                    <th>PAO</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody style="color: #000;"></tbody>
+        </table>
+    </div>
+</div>
+<script type="text/javascript">
+var table_old_devis = $('#table_old_devis');
+//begin first table
+table_old_devis.dataTable({
+    "language": {
+        "processing": "Traitement en cours...",
+        "aria": {
+            "sortAscending": ": activer pour trier la colonne par ordre croissant",
+            "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+        },
+        "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+        "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+        "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+        "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+        "infoPostFix": "",
+        "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+        "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+        "search": "Filtrer&nbsp;:",
+        "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+        "paginate": {
+            "previous": "Pr&eacute;c&eacute;dent",
+            "next": "Suivant",
+            "last": "Dernier",
+            "first": "Premier"
+        }
+    },
+    "ajax": {
+        "url": "/sdt_quotes_by_customer/<?=$idcustomer;?>/<?=$idProduct;?>", // ajax source
+    },
+    "processing": true,
+    "ordering": false,
+    "bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+    "lengthMenu": [
+        [5, 15, 20, -1],
+        [5, 15, 20, "All"] // change per page values here
+    ],
+    //set the initial value
+    "pageLength": 5,
+    "pagingType": "bootstrap_full_number",
+    "columnDefs": [{ // set default column settings
+        'orderable': false,
+        'targets': [0]
+    }, {
+        "searchable": false,
+        "targets": [0]
+    }],
+    "drawCallback": function(settings) {
+        $('[data-toggle="tooltip"]').tooltip();
+    },
+    "fnInitComplete": function(settings, json) {
+        $('[data-toggle="tooltip"]').tooltip();
+    }
+});
+</script>

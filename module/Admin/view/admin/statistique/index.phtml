@@ -1,0 +1,3299 @@
+<?php
+$title = 'Statistiques commerciales | Admin HD DIGITAL';
+$this->headTitle ( $title );
+?>
+<?php
+echo $this->headLink()->prependStylesheet( $this->basePath ( 'ressources_myhd/assets/global/plugins/amcharts/amcharts/plugins/export/export.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-datepicker/css/bootstrap-datepicker.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/css/myhdstyle.css' ) );
+?>
+
+
+<div class="portlet box blue-ebonyclay">
+	<div class="portlet-title">
+		<div class="caption uppercase" style="font-size: 16px;">
+			<i class="fa fa-bar-chart-o"></i> Statistiques commerciales
+		</div>
+		<div class="actions">
+			<!--  <select id="SELECT_REPRESENTATIVE" class="form-control input-sm"></select>-->
+			<select id="SELECT_CURRENCIES" class="form-control input-sm"></select>
+		</div>
+	</div>
+	<div class="portlet-body">
+
+		<div style="margin-bottom: 0px;" class="tabbable-custom">
+			<ul class="nav nav-tabs">
+				<li class="active"><a href="#tab_stats_0" data-toggle="tab"
+					class="uppercase" aria-expanded="true"><i class="fa fa-list-alt"></i>
+						Récapitulatif des commandes </a></li>
+				<li id="li_stats_ca"><a href="#tab_stats_1" data-toggle="tab"><i class="fa fa-list"></i>
+						STATISTIQUES CA</a></li>
+				<li id="li_stats_commerciaux"><a href="#tab_stats_4" data-toggle="tab"><i
+						class="fa fa-pie-chart"></i> STATISTIQUES DES COMMERCIAUX </a></li>
+				<li id="li_deviseurs"><a href="#tab_stats_3" data-toggle="tab"><i
+						class="fa fa-info-circle"></i> DEVISEURS </a></li>
+			</ul>
+			<div class="tab-content">
+				<div class="tab-pane active" id="tab_stats_0">
+					<div class="row">
+						<div class="col-md-12">
+
+							<div class="portlet light ">
+								<div class="portlet-title">
+									<div class="caption">
+										<i class="icon-bar-chart font-green-sharp hide"></i> <span
+											class="caption-subject font-green-sharp uppercase title-clr"><i
+											class="fa fa-bar-chart-o"></i> Tableau récapitulatif des
+											commandes (MYHD et WTP)</span>
+									</div>
+									<div class="actions"></div>
+									<div class="tools"></div>
+								</div>
+								<div class="portlet-body">
+									<table class="table table-striped table-bordered table-hover "
+										id="table_recap_cmd">
+										<thead>
+											<tr>
+												<th class=""></th>
+												<th class=""></th>
+												<th class="warning">Jour</th>
+												<th class="warning">Mois</th>
+												<th class="warning">Année</th>
+											</tr>
+											<tr>
+												<th class="warning"></th>
+												<th></th>
+												<th class="warning">
+													<form class="form-inline" id="FORM_STATS_RECAP_CMD_DAY">
+														<input type="hidden" id="INPUT_STATS_RECAP_CMD_DAY" name="CURRENCY_ID">
+														<div class="input-group input-medium date date-picker"
+															data-date-format="dd-mm-yyyy">
+															<input name="DATE_FILTRE_DAY" id="INPUT_DATE_FILTRE_CMD"
+																type="text" value="<?=$dateNow->format('d-m-Y');?>"
+																class="form-control"> <span class="input-group-btn tabdat">
+																<button class="btn default" type="button">
+																	<i class="fa fa-calendar"></i>
+																</button>
+															</span>
+														</div>
+														<button type="submit"
+															id="BTN_SUBMIT_RECAP_FORM_STATS_DAY_CMD"
+															class="btn btn-warning ref">
+															<i class="fa fa-refresh"></i>
+														</button>
+													</form>
+												</th>
+												<th class="warning">
+													<form class="form-inline" id="FORM_STATS_RECAP_CMD_MONTH">
+														<input type="hidden" id="INPUT_STATS_RECAP_CMD_MONTH" name="CURRENCY_ID">
+														<div class="input-group input-medium date date-picker"
+															data-date-format="mm-yyyy">
+															<input name="DATE_FILTRE_MONTH" type="text"
+																id="INPUT_DATE_FILTRE_MONTH_CMD"
+																value="<?=$dateNow->format('m-Y');?>"
+																class="form-control"> <span class="input-group-btn tabdat">
+																<button class="btn default" type="button">
+																	<i class="fa fa-calendar"></i>
+																</button>
+															</span>
+														</div>
+														<button type="submit"
+															id="BTN_SUBMIT_RECAP_FORM_STATS_MONTH_CMD"
+															class="btn btn-warning ref">
+															<i class="fa fa-refresh"></i>
+														</button>
+													</form>
+												</th>
+												<th class="warning">
+													<form class="form-inline" id="FORM_STATS_RECAP_CMD_YEAR">
+														<input type="hidden" id="INPUT_STATS_RECAP_CMD_YEAR" name="CURRENCY_ID">
+														<div class="input-group input-medium date date-picker"
+															data-date-format="yyyy">
+															<input name="DATE_FILTRE_YEAR" type="text"
+																id="INPUT_DATE_FILTRE_CMD_YEAR"
+																value="<?=$dateNow->format('Y');?>" class="form-control">
+															<span class="input-group-btn tabdat">
+																<button class="btn default" type="button">
+																	<i class="fa fa-calendar"></i>
+																</button>
+															</span>
+														</div>
+														<button type="submit"
+															id="BTN_SUBMIT_RECAP_FORM_STATS_YEAR_CMD"
+															style="margin-top: 5px;" class="btn btn-warning ref">
+															<i class="fa fa-refresh"></i>
+														</button>
+													</form>
+												</th>
+											</tr>
+										</thead>
+										<tbody>
+										</tbody>
+									</table>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="row">
+						<div class="col-md-12">
+
+							<div class="portlet light ">
+								<div class="portlet-title">
+									<div class="caption">
+										<i class="icon-bar-chart font-green-sharp hide"></i> <span
+											class="caption-subject font-green-sharp uppercase title-clr"><i
+											class="fa fa-certificate"></i> Tableau des primes</span>
+									</div>
+									<div class="actions"></div>
+									<div class="tools"></div>
+								</div>
+								<div class="portlet-body">
+									<div class="row">
+										<div class="col-md-6">
+											<form class="form-inline" id="FORM_STATS_OBJ_PRIME">
+												<input type="hidden" id="INPUT_STATS_OBJ_PRIME" name="CURRENCY_ID">
+												<label>Rechercher par mois :</label>
+												<div class="input-group input-medium date date-picker"
+													data-date-format="mm-yyyy">
+													<input name="DATE_FILTRE_MONTH" type="text"
+														id="INPUT_DATE_FILTRE_MONTH_CMD"
+														value="<?=$dateNow->format('m-Y');?>" class="form-control">
+													<span class="input-group-btn">
+														<button class="btn default" type="button">
+															<i class="fa fa-calendar"></i>
+														</button>
+													</span>
+												</div>
+												<button type="submit" id="BTN_SUBMIT_FORM_STATS_OBJ_PRIME"
+													class="btn btn-primary">
+													<i class="fa fa-refresh"></i>
+												</button>
+											</form>
+										</div>
+										<div class="col-md-6">
+											<div class="fileinput fileinput-new pull-right"
+												data-provides="fileinput">
+												<div class="input-group input-large">
+													<div class="form-control uneditable-input input-fixed"
+														style="" data-trigger="fileinput">
+														<i class="fa fa-file fileinput-exists"></i>&nbsp; <span
+															class="fileinput-filename" id="filename"> </span>
+													</div>
+													<span class="input-group-addon btn btn-file alert-success">
+														<span class="fileinput-new"> <i class="fa fa-file-excel-o"></i>
+															Importer Nb appels
+													</span> <span class="fileinput-exists"> <i
+															class="fa fa-retweet"></i>
+													</span> <input type="file" name="..." id="filexls">
+													</span> <a href="javascript:;"
+														class="input-group-addon btn red fileinput-exists"
+														data-dismiss="fileinput"> <i class="fa fa-trash"></i>
+													</a> <span
+														class="input-group-addon btn green btn-file fileinput-exists">
+														&nbsp;<span id="btn_file_import_xls"
+														class="fileinput-exists" onclick="dataImport()"> Import Nb
+															appels <span class="pull-right" id="block_import_xls"
+															style="display: contents;"></span>
+													</span>
+												
+												</div>
+											</div>
+										</div>
+									</div>
+									<table style="margin-top: 10px;"
+										class="table table-striped table-bordered table-hover "
+										id="table_stats_objs_primes_com">
+										<thead>
+											<tr>
+												<th style="display: none;"></th>
+												<th class=""></th>
+												<th class="warning"><i class="fa fa-users"></i> Collectifs</th>
+												<th colspan="4" class="info"><i class="fa fa-user"></i>
+													Individuelle</th>
+											</tr>
+											<tr>
+												<th style="display: none;"></th>
+												<th class=""></th>
+												<th class="warning">CA PRISE DE COMMANDE</th>
+												<th class="info">CA FACTURATION</th>
+												<th class="info">NB DE CONTACT CLIENT ( > 20 secondes)</th>
+												<th class="info">NB DE RDV POUR LES EXPERTS</th>
+												<th class="info">NB DE DEVIS</th>
+											</tr>
+										</thead>
+										<tbody>
+										</tbody>
+									</table>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="row">
+						<div class="col-md-12">
+							<!-- BEGIN PORTLET-->
+							<div class="portlet light ">
+								<div class="portlet-title">
+									<div class="caption">
+										<i class="icon-bar-chart font-green-sharp hide"></i> <span
+											class="caption-subject font-green-sharp uppercase title-clr"><i
+											class="fa fa-bar-chart-o"></i> CA par mois </span>
+									</div>
+									<div class="tools">
+										<form id="FORM_FILTER_CHART_CA">
+											<input type="hidden" id="INPUT_STATS_CHART_CA" name="CURRENCY_ID">
+											<div style="margin-bottom: 0px;" class="form-group">
+												<label class="control-label col-md-2">Période </label>
+												<div class="col-md-8">
+													<div style="width: 100% !important;"
+														class="input-group input-medium date-picker input-daterange"
+														data-date="15-12-2017" data-date-format="dd-mm-yyyy">
+														<span
+															class="input-group-addon"> Du </span>
+														<input type="text" placeholder="jj-mm-yyyy"
+															value="<?=$date_first_3->format ( 'd-m-Y' );?>"
+															class="form-control" name="DATE_RANGE_FROM"> <span
+															class="input-group-addon"> Au </span> <input type="text"
+															value="<?=$date_last_3->format ( 'd-m-Y' );?>"
+															class="form-control" placeholder="jj-mm-yyyy"
+															name="DATE_RANGE_TO">
+													</div>
+													<!-- /input-group -->
+												</div>
+												<div class="col-md-2">
+													<input type="hidden"
+														id="INPUT_HIDDEN_CODE_FORM_FILTER_CHART_CA" value="0"
+														name="CODE_REP">
+													<button type="submit" id="BTN_SUBMIT_FORM_FILTER_CHART_CA"
+														class="btn btn-sm red ref-btn">
+														<i class="fa fa-refresh"></i> Mettre à jour
+													</button>
+												</div>
+											</div>
+										</form>
+									</div>
+								</div>
+								<div class="portlet-body">
+									<div id="statistics_ca_loading">
+										<img
+											src="<?php echo $this->basePath('ressources_myhd/assets/admin/layout/img/loading.gif') ?>"
+											alt="loading" />
+									</div>
+									<div id="statistics_ca_content" class="display-none">
+										<div id="statistics_ca" class="chart" style="height: 400px;"></div>
+									</div>
+
+
+									<!-- Styles -->
+									<style>
+									#chartdiv {
+										width: 100%;
+										height: 500px;
+									}
+									</style>
+
+									<!-- Resources -->
+									<script src="https://www.amcharts.com/lib/4/core.js"></script>
+									<script src="https://www.amcharts.com/lib/4/charts.js"></script>
+									<script src="https://www.amcharts.com/lib/4/themes/animated.js"></script>
+
+									<!-- Chart code -->
+
+
+									<!-- HTML -->
+									<div id="chartdiv"></div>
+
+								</div>
+							</div>
+							<!-- END PORTLET-->
+						</div>
+					</div>
+				</div>
+				<div class="tab-pane" id="tab_stats_1">
+
+
+
+					<!-- BEGIN Portlet PORTLET-->
+					<div class="portlet light">
+						<div class="portlet-title tabbable-line">
+							<div class="caption">
+								<i class="icon-pin font-yellow-crusta title-clr"></i> <span
+									class="caption-subject bold font-yellow-crusta uppercase title-clr">
+									STATISTIQUES </span> <span class="caption-helper">devis et
+									commandes...</span>
+							</div>
+							<ul class="nav nav-tabs">
+								<li id="li_stats_devis"><a href="#portlet_tab1" data-toggle="tab" 
+									aria-expanded="false"><i class="fa fa-file"></i> Devis </a></li>
+								<li class="active"><a href="#portlet_tab2" data-toggle="tab" 
+									aria-expanded="true"><i class="fa fa-shopping-cart"></i> Commandes </a></li>
+								<li id="li_stats_factures"><a href="#portlet_tab3" data-toggle="tab" 
+									aria-expanded="false"><i class="fa fa-money"></i> Factures </a></li>
+							</ul>
+						</div>
+						<div class="portlet-body">
+							<div class="tab-content">
+								<div class="tab-pane" id="portlet_tab1">
+									<div class="row">
+										<div class="col-md-6">
+											<!-- BEGIN PORTLET-->
+											<div class="portlet light ">
+												<div class="portlet-title">
+													<div class="caption">
+														<i class="icon-bar-chart font-green-sharp hide"></i> <span
+															class="caption-subject font-green-sharp uppercase title-clr"><i
+															class="fa fa-bar-chart-o"></i> Statistiques devis</span>
+													</div>
+													<div class="actions"></div>
+													<div class="tools"></div>
+												</div>
+												<div class="portlet-body">
+
+
+													<div class="row">
+														<div class="col-md-12">
+															<form id="FORM_TEAM_STATS_DAY_DEVIS">
+																<div style="margin-bottom: 0px;" class="form-group">
+																	<label class="control-label col-md-2">Période </label>
+																	<div class="col-md-8">
+																		<input type="hidden" id="INPUT_CURRENCY_TEAM_FILTRE_DEVIS_1" name="CURRENCY_ID">
+																		<div style="width: 100% !important;"
+																			class="input-group input-medium date-picker input-daterange"
+																			data-date="15-12-2016" data-date-format="dd-mm-yyyy">
+																			<span class="input-group-addon"> Du </span>
+																			<input id="INPUT_DATE_RANGE_FROM_DEVIS_1" type="text"
+																				placeholder="jj-mm-yyyy"
+																				value="<?=$date_first_1->format ( 'd-m-Y' );?>"
+																				class="form-control" name="DATE_RANGE_FROM"> <span
+																				class="input-group-addon"> Au </span> <input
+																				type="text" id="INPUT_DATE_RANGE_TO_DEVIS_2"
+																				value="<?=$date_last_1->format ( 'd-m-Y' );?>"
+																				class="form-control" placeholder="jj-mm-yyyy"
+																				name="DATE_RANGE_TO">
+																		</div>
+																		<!-- /input-group -->
+																	</div>
+																	<div class="col-md-2">
+																		<button type="submit" id="BTN_STATS_DAY_DEVIS"
+																			class="btn btn-sm red ref-btn">
+																			<i class="fa fa-refresh"></i> Mettre à jour
+																		</button>
+																	</div>
+																</div>
+															</form>
+														</div>
+													</div>
+
+
+													<table
+														class="table table-striped table-bordered table-hover "
+														id="table_team_stats_devis_1">
+														<thead>
+															<tr>
+																<th class="info" width="10"></th>
+																<th></th>
+																<th>Class</th>
+																<th class="info">ÉQUIPE</th>
+																<th class="info">NB DEVIS</th>
+																<th class="info">CA DEVIS</th>
+																<th class="info">CA MYHD</th>
+															</tr>
+														</thead>
+														<tbody>
+														</tbody>
+													</table>
+
+												</div>
+											</div>
+											<!-- END PORTLET-->
+										</div>
+										<div class="col-md-6">
+											<!-- BEGIN PORTLET-->
+											<div class="portlet light ">
+												<div class="portlet-title">
+													<div class="caption">
+														<i class="icon-bar-chart font-green-sharp hide"></i> <span
+															class="caption-subject font-green-sharp uppercase title-clr"><i
+															class="fa fa-bar-chart-o"></i> Statistiques devis encours
+														</span>
+													</div>
+													<div class="tools"></div>
+												</div>
+												<div class="portlet-body">
+
+													<div class="row">
+														<div class="col-md-12">
+															<form id="FORM_STATS_MONTH_DEVIS">
+																<div style="margin-bottom: 0px;" class="form-group">
+																	<label class="control-label col-md-2">Période</label>
+																	<div class="col-md-8">
+																		<input type="hidden" id="INPUT_CURRENCY_TEAM_FILTRE_DEVIS_2" name="CURRENCY_ID">
+																		<div style="width: 100% !important;"
+																			class="input-group input-medium date-picker input-daterange"
+																			data-date="15-12-2016" data-date-format="dd-mm-yyyy">
+																			<span class="input-group-addon"> Du </span>
+																			<input type="text" placeholder="jj-mm-yyyy"
+																				value="<?php echo '01-11-2018';//$date_first_2->format ( 'd-m-Y' );?>"
+																				class="form-control"
+																				id="INPUT_DATE_RANGE_FROM_DEVIS_2"
+																				name="DATE_RANGE_FROM"> <span
+																				class="input-group-addon"> Au </span> <input
+																				type="text" id="INPUT_DATE_RANGE_TO_DEVIS_2"
+																				value="<?=$date_last_2->format ( 'd-m-Y' );?>"
+																				class="form-control" placeholder="jj-mm-yyyy"
+																				name="DATE_RANGE_TO">
+																		</div>
+																	</div>
+																	<div class="col-md-2">
+																		<button type="submit" id="BTN_STATS_MONTH_DEVIS"
+																			class="btn btn-sm red ref-btn">
+																			<i class="fa fa-refresh"></i> Mettre à jour
+																		</button>
+																	</div>
+																</div>
+															</form>
+														</div>
+													</div>
+
+
+													<table
+														class="table table-striped table-bordered table-hover "
+														id="table_team_stats_devis_2">
+														<thead>
+															<tr>
+																<th class="info" width="10"></th>
+																<th></th>
+																<th>Class</th>
+																<th class="info">ÉQUIPE</th>
+																<th class="info">NB DEVIS</th>
+																<th class="info">CA DEVIS</th>
+																<th class="info">CA MYHD</th>
+															</tr>
+														</thead>
+														<tbody>
+														</tbody>
+													</table>
+
+
+
+													
+
+												</div>
+											</div>
+											<!-- END PORTLET-->
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-md-12">
+											<!-- BEGIN PORTLET-->
+											<div class="portlet light ">
+												<div class="portlet-title">
+													<div class="caption">
+														<i class="icon-bar-chart font-green-sharp hide"></i> <span
+															class="caption-subject font-green-sharp uppercase title-clr"><i
+															class="fa fa-bar-chart-o"></i> Statistiques devis annuel
+														</span>
+													</div>
+													<div class="tools">
+														
+													</div>
+												</div>
+												<div class="portlet-body">
+
+													<div class="row">
+														<div class="col-md-12">
+															<form id="FORM_TEAM_STATS_YEAR_DEVIS">
+																<div style="margin-bottom: 0px;" class="form-group">
+																	<label class="control-label col-md-2">Période</label>
+																	<div class="col-md-8">
+																		<input type="hidden" id="INPUT_CURRENCY_TEAM_FILTRE_DEVIS_3" name="CURRENCY_ID">
+																		<div style="width: 100% !important;"
+																			class="input-group input-medium date-picker input-daterange"
+																			data-date="15-12-2016" data-date-format="dd-mm-yyyy">
+																			<span class="input-group-addon"> Du </span>
+																			<input id="INPUT_DATE_RANGE_FROM_DEVIS_3" type="text"
+																				placeholder="jj-mm-yyyy"
+																				value="<?=$date_first_3->format ( 'd-m-Y' );?>"
+																				class="form-control" name="DATE_RANGE_FROM"> <span
+																				class="input-group-addon"> Au </span> <input
+																				type="text" id="INPUT_DATE_RANGE_TO_DEVIS_3"
+																				value="<?=$date_last_3->format ( 'd-m-Y' );?>"
+																				class="form-control" placeholder="jj-mm-yyyy"
+																				name="DATE_RANGE_TO">
+																		</div>
+																		<!-- /input-group -->
+																	</div>
+																	<div class="col-md-2">
+																		<button type="submit" id="BTN_STATS_YEAR_DEVIS"
+																			class="btn btn-sm red ref-btn">
+																			<i class="fa fa-refresh"></i> Mettre à jour
+																		</button>
+																	</div>
+																</div>
+															</form>
+														</div>
+													</div>
+
+
+													<table
+														class="table table-striped table-bordered table-hover "
+														id="table_team_stats_devis_3">
+														<thead>
+															<tr>
+																<th class="info" width="10"></th>
+																<th></th>
+																<th>Class</th>
+																<th class="info">ÉQUIPE</th>
+																<th class="info">NB DEVIS</th>
+																<th class="info">CA DEVIS</th>
+																<th class="info">CA MYHD</th>
+															</tr>
+														</thead>
+														<tbody>
+														</tbody>
+													</table>
+
+												</div>
+											</div>
+											<!-- END PORTLET-->
+										</div>
+									</div>
+								</div>
+								<div class="tab-pane active" id="portlet_tab2">
+									<div class="row">
+										<div class="col-md-6">
+											<!-- BEGIN PORTLET-->
+											<div class="portlet light ">
+												<div class="portlet-title">
+													<div class="caption">
+														<i class="icon-bar-chart font-green-sharp hide"></i> <span
+															class="caption-subject font-green-sharp uppercase title-clr"><i
+															class="fa fa-bar-chart-o"></i> Statistiques commandes par
+															jour </span>
+													</div>
+													<div class="tools">
+														<form id="FORM_TEAM_STATS_DAY_CMD">
+															<div class="col-md-8">
+																<input type="hidden" id="INPUT_CURRENCY_TEAM_FILTRE_CMD_1" name="CURRENCY_ID">
+																<div class="input-group input-medium date date-picker"
+																	data-date-format="dd-mm-yyyy">
+																	<input name="DATE_FILTRE"
+																		id="INPUT_DATE_TEAM_FILTRE_CMD_1" type="text"
+																		value="<?=$dateNow->format('d-m-Y');?>"
+																		class="form-control"> <span class="input-group-btn">
+																		<button class="btn default" type="button">
+																			<i class="fa fa-calendar"></i>
+																		</button>
+																	</span>
+																</div>
+															</div>
+															<div class="col-md-4">
+																<button type="submit" id="BTN_STATS_DAY_CMD"
+																	class="btn btn-sm red ref-btn">
+																	<i class="fa fa-refresh"></i> Mettre à jour
+																</button>
+															</div>
+														</form>
+													</div>
+												</div>
+												<div class="portlet-body">
+
+													
+													<table
+														class="table table-striped table-bordered table-hover "
+														id="table_team_stats_cmd_1">
+														<thead>
+															<tr>
+																<th class="info" width="10"></th>
+																<th></th>
+																<th>Class</th>
+																<th class="info">ÉQUIPE</th>
+																<th class="info">NB CMD</th>
+																<th class="info">CA CMD</th>
+																<th class="info">CA MYHD</th>
+															</tr>
+														</thead>
+														<tbody>
+														</tbody>
+													</table>
+
+
+												</div>
+											</div>
+											<!-- END PORTLET-->
+										</div>
+										<div class="col-md-6">
+											<!-- BEGIN PORTLET-->
+											<div class="portlet light ">
+												<div class="portlet-title">
+													<div class="caption">
+														<i class="icon-bar-chart font-green-sharp hide"></i> <span
+															class="caption-subject font-green-sharp uppercase title-clr"><i
+															class="fa fa-bar-chart-o"></i> Statistiques commandes par
+															mois </span>
+													</div>
+													<div class="tools">
+														<form id="FORM_TEAM_STATS_MONTH_CMD">
+															<div class="col-md-8">
+																<input type="hidden" id="INPUT_CURRENCY_TEAM_FILTRE_CMD_2" name="CURRENCY_ID">
+																<div class="input-group input-medium date date-picker"
+																	data-date-format="mm-yyyy">
+																	<input name="DATE_FILTRE" type="text"
+																		id="INPUT_DATE_TEAM_FILTRE_CMD_2"
+																		value="<?=$dateNow->format('m-Y');?>"
+																		class="form-control"> <span class="input-group-btn">
+																		<button class="btn default" type="button">
+																			<i class="fa fa-calendar"></i>
+																		</button>
+																	</span>
+																</div>
+															</div>
+															<div class="col-md-4">
+																<button type="submit" id="BTN_STATS_MONTH_CMD"
+																	class="btn btn-sm red ref-btn">
+																	<i class="fa fa-refresh"></i> Mettre à jour
+																</button>
+															</div>
+														</form>
+													</div>
+												</div>
+												<div class="portlet-body">
+
+
+													<table
+														class="table table-striped table-bordered table-hover "
+														id="table_team_stats_cmd_2">
+														<thead>
+															<tr>
+																<th class="info" width="10"></th>
+																<th></th>
+																<th>Class</th>
+																<th class="info">ÉQUIPE</th>
+																<th class="info">NB CMD</th>
+																<th class="info">CA CMD</th>
+																<th class="info">CA MYHD</th>
+															</tr>
+														</thead>
+														<tbody>
+														</tbody>
+													</table>
+												</div>
+											</div>
+											<!-- END PORTLET-->
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-md-12">
+											<!-- BEGIN PORTLET-->
+											<div class="portlet light ">
+												<div class="portlet-title">
+													<div class="caption">
+														<i class="icon-bar-chart font-green-sharp hide"></i> <span
+															class="caption-subject font-green-sharp uppercase title-clr"><i
+															class="fa fa-bar-chart-o"></i> Statistiques commandes
+															annuel </span>
+													</div>
+													<!--  <div class="actions"></div>-->
+													<div class="tools">
+														<form id="FORM_TEAM_STATS_YEAR_CMD">
+															<div class="col-md-8">
+																<input type="hidden" id="INPUT_CURRENCY_TEAM_FILTRE_CMD_3" name="CURRENCY_ID">
+																<div class="input-group input-medium date date-picker"
+																	data-date-format="yyyy">
+																	<input name="DATE_FILTRE" type="text"
+																		id="INPUT_DATE_TEAM_FILTRE_CMD_3"
+																		value="<?=$dateNow->format('Y');?>"
+																		class="form-control"> <span class="input-group-btn">
+																		<button class="btn default" type="button">
+																			<i class="fa fa-calendar"></i>
+																		</button>
+																	</span>
+																</div>
+															</div>
+															<div class="col-md-4">
+																<button type="submit" id="BTN_STATS_YEAR_CMD"
+																	class="btn btn-sm red ref-btn">
+																	<i class="fa fa-refresh"></i> Mettre à jour
+																</button>
+															</div>
+														</form>
+														
+													</div>
+												</div>
+												<div class="portlet-body">
+
+													<table
+														class="table table-striped table-bordered table-hover "
+														id="table_team_stats_cmd_3">
+														<thead>
+															<tr>
+																<th class="info" width="10"></th>
+																<th></th>
+																<th>Class</th>
+																<th class="info">ÉQUIPE</th>
+																<th class="info">NB CMD</th>
+																<th class="info">CA CMD</th>
+																<th class="info">CA MYHD</th>
+															</tr>
+														</thead>
+														<tbody>
+														</tbody>
+													</table>
+
+
+
+
+
+
+
+
+													<!--  
+													<table
+														class="table table-striped table-bordered table-hover uppercase"
+														id="table_stats_cmd_year">
+														<thead>
+															<tr>
+																<th style="display: none;"></th>
+																<th class="warning"></th>
+																<th colspan="3" class="warning">Commandes par année <span
+																	class="badge badge-danger"
+																	id="SPAN_DATE_YEAR_STATS_CMD_2"><?=$dateNow->format('Y');?></span></th>
+																<th colspan="3" class="success">% de réalisation par
+																	année <span class="badge badge-danger"
+																	id="SPAN_DATE_YEAR_STATS_CMD_3"><?=$dateNow->format('Y');?></span>
+																</th>
+															</tr>
+															<tr>
+																<th style="display: none;"></th>
+																<th class="warning">COMERCIAL</th>
+																<th class="warning">NB CMD</th>
+																<th class="warning">CA CMD</th>
+																<th class="warning">CA MYHD</th>
+																<th class="success">NB CMD (%)</th>
+																<th class="success">CA CMD (%)</th>
+																<th class="success">CA MYHD (%)</th>
+															</tr>
+														</thead>
+														<tbody>
+														</tbody>
+													</table>
+													-->
+
+
+												</div>
+											</div>
+											<!-- END PORTLET-->
+										</div>
+									</div>
+
+								</div>
+								<div class="tab-pane" id="portlet_tab3">
+
+									<div class="row">
+										<div class="col-md-6">
+											<!-- BEGIN PORTLET-->
+											<div class="portlet light ">
+												<div class="portlet-title">
+													<div class="caption">
+														<i class="icon-bar-chart font-green-sharp hide"></i> <span
+															class="caption-subject font-green-sharp uppercase title-clr"><i
+															class="fa fa-bar-chart-o"></i> Statistiques facturation
+															par mois </span>
+													</div>
+													<div class="tools">
+														<form id="FORM_TEAM_STATS_MONTH_FACTURES">
+															<div class="col-md-4">
+																<select class="form-control" name="hd" id="hd_2">
+																	<option value="">Tous</option>
+																	<option value="0">Havet Digital</option>
+																	<option value="1">Dev Connect</option>
+																</select>
+															</div>
+															<div class="col-md-4">
+																<input type="hidden" id="INPUT_CURRENCY_TEAM_FILTRE_FACTURES_1" name="CURRENCY_ID">
+																<div class="input-group input-medium date date-picker dp-months date-ca-factures"
+																	data-date-format="mm-yyyy">
+																	<input name="DATE_FILTRE" type="text" id="INPUT_DATE_TEAM_FILTRE_FACT_2"
+																		value="<?=$dateNow->format('m-Y');?>"
+																		class="form-control"> <span class="input-group-btn">
+																		<button class="btn default" type="button">
+																			<i class="fa fa-calendar"></i>
+																		</button>
+																	</span>
+																</div>
+															</div>
+															<div class="col-md-4">
+																<button type="submit" id="BTN_MONTH_FACTURES"
+																	class="btn btn-sm red ref-btn">
+																	<i class="fa fa-refresh"></i> Mettre à jour
+																</button>
+															</div>
+														</form>
+													</div>
+												</div>
+												<div class="portlet-body">
+													<table
+														class="table table-striped table-bordered table-hover "
+														id="table_team_stats_fact_2">
+														<thead>
+															<tr>
+																<th class="info" width="10"></th>
+																<th></th>
+																<th>Class</th>
+																<th class="info">ÉQUIPE</th>
+																<th class="info">COMMISSIONS HT</th>
+																<th class="info">FACTURATION HT</th>
+																<th class="info">LNF</th>
+															</tr>
+														</thead>
+														<tbody>
+														</tbody>
+													</table>
+												</div>
+											</div>
+											<!-- END PORTLET-->
+										</div>
+										<div class="col-md-6">
+											<!-- BEGIN PORTLET-->
+											<div class="portlet light ">
+												<div class="portlet-title">
+													<div class="caption">
+														<i class="icon-bar-chart font-green-sharp hide"></i> <span
+															class="caption-subject font-green-sharp uppercase title-clr"><i
+															class="fa fa-bar-chart-o"></i> Statistiques facturation
+															annuel </span>
+													</div>
+													<!--  <div class="actions"></div>-->
+													<div class="tools">
+														<form id="FORM_TEAM_STATS_YEAR_FACT">
+															<div class="col-md-4">
+																<select class="form-control" name="hd" id="hd_3">
+																	<option value="">Tous</option>
+																	<option value="0">Havet Digital</option>
+																	<option value="1">Dev Connect</option>
+																</select>
+															</div>
+															<div class="col-md-4">
+																<input type="hidden" id="INPUT_CURRENCY_TEAM_FILTRE_FACTURES_2" name="CURRENCY_ID">
+																<div class="input-group input-medium date date-picker dp-years date-ca-factures"
+																	data-date-format="yyyy">
+																	<input name="DATE_FILTRE" type="text" id="INPUT_DATE_TEAM_FILTRE_FACT_3"
+																		value="<?=$dateNow->format('Y');?>"
+																		class="form-control"> <span class="input-group-btn">
+																		<button class="btn default" type="button">
+																			<i class="fa fa-calendar"></i>
+																		</button>
+																	</span>
+																</div>
+															</div>
+															<div class="col-md-4">
+																<button type="submit" id="BTN_YEAR_FACTURES"
+																	class="btn btn-sm red ref-btn">
+																	<i class="fa fa-refresh"></i> Mettre à jour
+																</button>
+															</div>
+														</form>
+													</div>
+												</div>
+												<div class="portlet-body">
+													<table
+														class="table table-striped table-bordered table-hover "
+														id="table_team_stats_fact_3">
+														<thead>
+															<tr>
+																<th class="info" width="10"></th>
+																<th></th>
+																<th>Class</th>
+																<th class="info">ÉQUIPE</th>
+																<th class="info">COMMISSIONS HT</th>
+																<th class="info">FACTURATION HT</th>
+																<th class="info">LNF</th>
+															</tr>
+														</thead>
+														<tbody>
+														</tbody>
+													</table>
+												</div>
+											</div>
+											<!-- END PORTLET-->
+										</div>
+									</div>
+
+								</div>
+							</div>
+						</div>
+					</div>
+					<!-- END Portlet PORTLET-->
+
+				</div>
+				<div class="tab-pane" id="tab_stats_4">
+					<div class="row">
+						<div class="col-md-12">
+							<div class="portlet light ">
+								<div class="portlet-title">
+									<div class="caption">
+										<i class="icon-bar-chart font-green-sharp hide"></i> <span
+											class="caption-subject font-green-sharp uppercase"><i
+											class="fa fa-table"></i> Tableau récapitulatif des
+											statistiques des commerciaux (MYHD et WTP)</span>
+									</div>
+									<div class="actions"></div>
+									<div class="tools"></div>
+								</div>
+								<div class="portlet-body">
+									<div class="row">
+										<div class="col-md-12">
+											<form id="FORM_STATS_REPRESANTATIVES">
+												<div style="margin-bottom: 0px;" class="form-group">
+													<label class="control-label col-md-2">Période</label>
+													<div class="col-md-8">
+														<input type="hidden" id="INPUT_CURRENCY_STATS_REPRESANTATIVES" name="CURRENCY_ID">
+														<div style="width: 100% !important;"
+															class="input-group input-medium date-picker input-daterange"
+															data-date="15-12-2016" data-date-format="dd-mm-yyyy">
+															<span class="input-group-addon"> Du </span>
+															<input type="text" placeholder="jj-mm-yyyy"
+																value="<?=$date_first_3->format ( 'd-m-Y' );?>"
+																class="form-control" id="INPUT_DATE_RANGE_FROM_RECAP"
+																name="DATE_RANGE_FROM"> <span class="input-group-addon">
+																Au </span> <input type="text"
+																value="<?=$dateNow->format ( 'd-m-Y' );?>"
+																class="form-control" placeholder="jj-mm-yyyy"
+																id="INPUT_DATE_RANGE_TO_RECAP" name="DATE_RANGE_TO">
+														</div>
+														<!-- /input-group -->
+													</div>
+													<div class="col-md-2">
+														<button type="submit" id="BTN_STATS_REPRESANTATIVES"
+															class="btn btn-sm red ref-btn">
+															<i class="fa fa-refresh"></i> Mettre à jour
+														</button>
+													</div>
+												</div>
+											</form>
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-md-12">
+											
+											<table class="table table-striped table-bordered table-hover"
+												id="table_stats_team_representative">
+												<thead>
+													<tr>
+														<th class="info"></th>
+														<th class="info"></th>
+														<th class="info">ÉQUIPE</th>
+														<th class="info">Nombre de clients total</th>
+														<th class="info">Nombre de clients qui ont commandé</th>
+														<th class="info">Nombre de commandes</th>
+														<th class="info">Chiffre d'affaire MYHD</th>
+														<th class="info">Nombre de devis</th>
+													</tr>
+												</thead>
+												<tbody>
+												</tbody>
+											</table>
+
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="tab-pane" id="tab_stats_3">
+					<div class="row">
+						<div class="col-md-6">
+							<!-- BEGIN PORTLET-->
+							<div class="portlet light ">
+								<div class="portlet-title">
+									<div class="caption">
+										<i class="icon-bar-chart font-green-sharp hide"></i> <span
+											class="caption-subject font-green-sharp uppercase title-clr"><i
+											class="fa fa-bar-chart-o"></i> Nombre de devis par deviseur </span>
+									</div>
+									<div class="actions"></div>
+									<div class="tools"></div>
+								</div>
+								<div class="portlet-body">
+									<div class="row">
+										<div class="col-md-12">
+											<form id="FORM_STATS_DEVISEUR">
+												<div style="margin-bottom: 0px;" class="form-group">
+													<label class="control-label col-md-2">Période</label>
+													<div class="col-md-8">
+														<div style="width: 100% !important;"
+															class="input-group input-medium date-picker input-daterange"
+															data-date="15-12-2016" data-date-format="dd-mm-yyyy">
+															<span class="input-group-addon"> Du </span>
+															<input type="text" placeholder="jj-mm-yyyy"
+																value="<?=$date_first_1->format ( 'd-m-Y' );?>"
+																class="form-control" name="DATE_RANGE_FROM"> <span
+																class="input-group-addon"> Au </span> <input type="text"
+																value="<?=$date_last_1->format ( 'd-m-Y' );?>"
+																class="form-control" placeholder="jj-mm-yyyy"
+																name="DATE_RANGE_TO">
+														</div>
+														<!-- /input-group -->
+													</div>
+													<div class="col-md-2">
+														<input type="hidden"
+															id="INPUT_HIDDEN_CODE_FORM_STATS_DEVISEUR" value="0"
+															name="CODE_REP">
+														<button type="submit" id="BTN_SUBMIT_FORM_STATS_DEVISEUR"
+															class="btn btn-sm red ref-btn">
+															<i class="fa fa-refresh"></i> Mettre à jour
+														</button>
+													</div>
+												</div>
+											</form>
+										</div>
+									</div>
+									<table class="table table-striped table-bordered table-hover "
+										id="table_deviseur">
+										<thead>
+											<tr>
+												<th style="display: none;"></th>
+												<th class="warning">Deviseur</th>
+												<th class="warning">Nb devis</th>
+											</tr>
+										</thead>
+										<tbody>
+										</tbody>
+									</table>
+								</div>
+							</div>
+							<!-- END PORTLET-->
+						</div>
+
+						<div class="col-md-6">
+							<!-- BEGIN PORTLET-->
+							<div class="portlet light ">
+								<div class="portlet-title">
+									<div class="caption">
+										<i class="icon-bar-chart font-green-sharp hide"></i> <span
+											class="caption-subject font-green-sharp uppercase title-clr"><i
+											class="fa fa-bar-chart-o"></i> Stats Refus devis</span>
+									</div>
+									<div class="actions"></div>
+									<div class="tools"></div>
+								</div>
+								<div class="portlet-body">
+									<div class="row">
+										<div class="col-md-12">
+											<form id="FORM_STATS_REFUS">
+												<div style="margin-bottom: 0px;" class="form-group">
+													<label class="control-label col-md-2">Période</label>
+													<div class="col-md-8">
+														<input type="hidden" id="INPUT_CURRENCY_STATS_REFUS" name="CURRENCY_ID">
+														<div style="width: 100% !important;"
+															class="input-group input-medium date-picker input-daterange"
+															data-date="15-12-2016" data-date-format="dd-mm-yyyy">
+															<span class="input-group-addon"> Du </span>
+															<input type="text" placeholder="jj-mm-yyyy"
+																id="DATE_RANGE_FROM_REFUS"
+																value="<?=$date_first_2->format ( 'd-m-Y' );?>"
+																class="form-control" name="DATE_RANGE_FROM"> <span
+																class="input-group-addon"> Au </span> <input type="text"
+																id="DATE_RANGE_TO_REFUS"
+																value="<?=$date_last_2->format ( 'd-m-Y' );?>"
+																class="form-control" placeholder="jj-mm-yyyy"
+																name="DATE_RANGE_TO">
+														</div>
+														<!-- /input-group -->
+													</div>
+													<div class="col-md-2">
+														<button type="submit" id="BTN_SUBMIT_FORM_STATS_REFUS"
+															class="btn btn-sm red ref-btn">
+															<i class="fa fa-refresh"></i> Mettre à jour
+														</button>
+													</div>
+												</div>
+											</form>
+										</div>
+									</div>
+									<table class="table table-striped table-bordered table-hover "
+										id="table_stats_refus">
+										<thead>
+											<tr>
+												<th style="display: none;"></th>
+												<th class="danger">Type de refus</th>
+												<th class="danger">Nb devis</th>
+												<th class="danger">Ca devis</th>
+												<th class="danger">Ca Myhd</th>
+											</tr>
+										</thead>
+										<tbody>
+										</tbody>
+									</table>
+								</div>
+							</div>
+							<!-- END PORTLET-->
+						</div>
+
+					</div>
+				</div>
+			</div>
+		</div>
+
+	</div>
+</div>
+<?php
+echo $this->headScript ()->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/amcharts/amcharts/lang/fr.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/amcharts/amcharts/dataloader.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/amcharts/amcharts/plugins/export/examples/export.config.default.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/amcharts/amcharts/plugins/export/export.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/amcharts/amcharts/themes/light.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/amcharts/amcharts/serial.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/amcharts/amcharts/amcharts.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootbox/bootbox.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/media/js/jquery.dataTables.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2_locale_fr.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2.min.js' ) )->prependFile ( $this->basePath ( 'js/localization_js_validation/messages_fr.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jquery-validation/js/jquery.validate.min.js' ) );
+?>
+<script type="text/javascript">
+
+getCurrencies(0);
+function getCurrencies(idCurrency){
+	var select = $('#SELECT_CURRENCIES');
+	$.ajax({
+        url: '/get_currencies',
+        dataType: 'json',
+        success: function(json) {
+        	select.empty();
+			select.append('<option value="" disabled selected>Choisir votre devise</option>');
+            $.each(json, function(index, value) {
+            	var selected='';
+            	var code="";
+
+            	if(idCurrency>0){
+            		code=idCurrency;
+            	}
+            	
+            	if('"'+code+'"'==index){
+            		selected='selected="selected"';
+            	}
+            	select.append('<option '+selected+' value='+ index +'>'+ value +'</option>');
+            });
+        }
+    });
+}
+
+$('li').removeClass('open');
+$('#menu_admin_statistiques').addClass('active-wtp');
+
+$('.date-picker:not(.dp-months,.dp-years)').datepicker({
+	language: 'fr',
+	autoclose: true,
+});
+
+$.fn.datepicker.dates['fr'] = {
+	days: ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"],
+	daysShort: ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."],
+	daysMin: ["d", "l", "ma", "me", "j", "v", "s"],
+	months: ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
+	monthsShort: ["janv.", "févr.", "mars", "avril", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."],
+	today: "Aujourd'hui",
+	monthsTitle: "Mois",
+	clear: "Effacer",
+	weekStart: 1,
+	format: "dd/mm/yyyy"
+};
+
+$('.date-picker.dp-months').datepicker({
+	language: 'fr',
+    autoclose: true,
+	viewMode: "months", 
+    minViewMode: "months"
+});
+
+$('.date-picker.dp-years').datepicker({
+	language: 'fr',
+    autoclose: true,
+	viewMode: "years", 
+    minViewMode: "years"
+});
+
+var table_stats_day = $('#table_stats_day');
+var urlDay="/sdt_stats_com/1";
+//begin first table
+table_stats_day.dataTable().fnDestroy();
+table_stats_day.dataTable({
+//Internationalisation. For more info refer to http://datatables.net/manual/i18n
+"language": {
+	             "processing":"Traitement en cours...",
+	             "aria": {
+	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+	             },
+	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+	             "infoPostFix":    "",
+	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+	             "search": "Filtrer&nbsp;:",
+	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+	             "paginate": {
+	                 "previous":"Pr&eacute;c&eacute;dent",
+	                 "next": "Suivant",
+	                 "last": "Dernier",
+	                 "first": "Premier"
+	             }
+			},
+	    "ajax": {
+			"url": urlDay, // ajax source
+	     },		
+	  	"processing": true,
+	  	"searching":false,
+	  	"ordering":false,
+	  	"paging":false,
+	  	"info":false,
+		"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+		 //Pour cacher la colomne qui contient la class des trs
+		 "columnDefs": [
+		                {
+		                    "targets": [ 0 ],
+		                    "visible": false,
+		                }
+		            ],
+		 "createdRow": function (row, data, index) {
+			 $(row).addClass(data[0]);
+		 },
+		"drawCallback": function( settings ) {
+    		$('[data-toggle="tooltip"]').tooltip();
+    		$('.popovers').popover();        	
+		},
+		"fnInitComplete" : function(settings, json){ 
+    		$('[data-toggle="tooltip"]').tooltip();
+    		$('.popovers').popover();         
+		}
+});
+
+function reload_table_stats_day(){
+	$('#BTN_SUBMIT_FORM_STATS_DAY').click();
+}
+
+$("#FORM_STATS_DAY").submit(function(event){
+	//$('#SPAN_DATE_STATS_1,#SPAN_DATE_STATS_2,#SPAN_DATE_STATS_3').html("<i class='fa fa-spinner fa-spin'></i>");
+	//var d=$('#INPUT_DATE_FILTRE').val();
+	//$('#SPAN_DATE_STATS_1,#SPAN_DATE_STATS_2,#SPAN_DATE_STATS_3').html(d);
+
+	Metronic.setAssetsPath("/ressources_myhd/assets/");
+   	Metronic.blockUI({
+   		message: 'Veuillez patienter...',
+   		boxed: true
+   	});
+   					
+	$('#FORM_STATS_DAY').attr('action', urlDay);	  								
+		var formData = $(this).serializeArray();
+		$.ajax({			        
+        type : "POST",
+        dataType: 'json',
+        data:  formData,
+        url: $(this).attr("action"),
+        success : function(response) {
+	        	if (response.aaData.length==0) {
+	        		$('#table_stats_day').dataTable().fnClearTable();
+	        		return 0;
+	        	}  	    
+        		$('#table_stats_day').dataTable().fnClearTable();
+				$("#table_stats_day").dataTable().fnAddData(response.aaData, true);
+				
+   	        	},
+   	     error : function(){
+   	        		$('#table_stats_day').dataTable().fnClearTable();
+   	        	}
+            
+		}).done(function( data ) {Metronic.unblockUI();});
+		return false;
+	});
+
+ $("#FORM_STATS_DAY_CMD").submit(function(event){
+
+	$('#SPAN_DATE_STATS_CMD_1,#SPAN_DATE_STATS_CMD_2,#SPAN_DATE_STATS_CMD_3').html("<i class='fa fa-spinner fa-spin'></i>");
+ 	var d=$('#INPUT_DATE_FILTRE_CMD').val();
+ 	$('#SPAN_DATE_STATS_CMD_1,#SPAN_DATE_STATS_CMD_2,#SPAN_DATE_STATS_CMD_3').html(d);
+
+ 	Metronic.setAssetsPath("/ressources_myhd/assets/");
+    	Metronic.blockUI({
+    		message: 'Veuillez patienter...',
+    		boxed: true
+    	});
+    					
+ 	$('#FORM_STATS_DAY_CMD').attr('action', urlCmdDay);	  								
+ 		var formData = $(this).serializeArray();
+ 		$.ajax({			        
+         type : "POST",
+         dataType: 'json',
+         data:  formData,
+         url: $(this).attr("action"),
+         success : function(response) {
+ 	        	if (response.aaData.length==0) {
+ 	        		$('#table_stats_cmd_day').dataTable().fnClearTable();
+ 	        		return 0;
+ 	        	}  	    
+         		$('#table_stats_cmd_day').dataTable().fnClearTable();
+ 				$("#table_stats_cmd_day").dataTable().fnAddData(response.aaData, true);
+ 				
+    	        	},
+    	     error : function(){
+    	        		$('#table_stats_cmd_day').dataTable().fnClearTable();
+    	        	}
+             
+ 		}).done(function( data ) {Metronic.unblockUI();});
+ 		return false;
+ 	});
+
+
+ 	//getRepresentatives();
+	function getRepresentatives(){
+		var select = $('#SELECT_REPRESENTATIVE');
+		$.ajax({
+	        url: '/get_representatives',
+	        dataType: 'json',
+	        success: function(json) {
+	        	select.empty();
+	        	select.html('<option  value="TOUT">-- Tout les commerciaux --</option>');
+	            $.each(json, function(index, value) {
+	            	var selected='';
+	            	select.append('<option '+selected+' value='+ index +'>'+ value +'</option>');
+	            });
+	        }
+	    });
+	}
+
+	$('#SELECT_REPRESENTATIVE').on('change', function() {
+		  var val=this.value;
+		  $('#INPUT_HIDDEN_FORM_STATS_DAY,#INPUT_HIDDEN_FORM_STATS_MONTH,#INPUT_HIDDEN_FORM_STATS_YEAR,#INPUT_HIDDEN_CODE_FORM_STATS_DAY_CMD,#INPUT_HIDDEN_CODE_FORM_STATS_MONTH_CMD,#INPUT_HIDDEN_CODE_FORM_STATS_CMD_YEAR,#INPUT_HIDDEN_CODE_FORM_FILTER_CHART_CA,#INPUT_HIDDEN_CODE_FORM_STATS_DEVISEUR,#INPUT_HIDDEN_CODE_FORM_STATS_REPRESANTATIVES').val(val);
+		  if(val=="TOUT"){
+			  $('#INPUT_HIDDEN_FORM_STATS_DAY,#INPUT_HIDDEN_FORM_STATS_MONTH,#INPUT_HIDDEN_FORM_STATS_YEAR,#INPUT_HIDDEN_CODE_FORM_STATS_DAY_CMD,#INPUT_HIDDEN_CODE_FORM_STATS_MONTH_CMD,#INPUT_HIDDEN_CODE_FORM_STATS_CMD_YEAR,#INPUT_HIDDEN_CODE_FORM_FILTER_CHART_CA,#INPUT_HIDDEN_CODE_FORM_STATS_DEVISEUR,#INPUT_HIDDEN_CODE_FORM_STATS_REPRESANTATIVES').val(0);
+			  reload_table_stats_day();
+			  reload_table_stats_month();
+			  reload_table_stats_year();
+			  reload_table_stats_cmd_day();
+			  reload_table_stats_month_cmd();
+			  reload_table_stats_cmd_year();
+			  reload_table_deviseur();
+			  reload_amchart_ca();
+			  reload_table_stats_representative();
+			  return 0;
+		  }
+		  reload_table_stats_day();
+		  reload_table_stats_month();
+		  reload_table_stats_year();
+		  reload_table_stats_cmd_day();
+		  reload_table_stats_month_cmd();
+		  reload_table_stats_cmd_year();
+		  reload_table_deviseur();
+		  reload_amchart_ca();
+		  reload_table_stats_representative();
+	});
+
+
+
+		//am4core.ready(function() {
+
+		// Themes begin
+		am4core.useTheme(am4themes_animated);
+		// Themes end
+
+		// Create chart instance
+		var chart = am4core.create("chartdiv", am4charts.XYChart);
+		//Add data
+		chart.dataSource.url = "/source_stats_ca_amchart_team";
+		chart.dataSource.parser = new am4core.JSONParser();
+		// Create category axis
+		var categoryAxis = chart.xAxes.push(new am4charts.CategoryAxis());
+		categoryAxis.dataFields.category = "year";
+		categoryAxis.renderer.opposite = false;
+
+		// Create value axis
+		var valueAxis = chart.yAxes.push(new am4charts.ValueAxis());
+		valueAxis.renderer.inversed = false;
+		valueAxis.title.text = "Chiffre d'affaire par équipe";
+		valueAxis.renderer.minLabelPosition = 0.01;
+
+		// Create series
+		var series1 = chart.series.push(new am4charts.LineSeries());
+		//console.log(series1.dataFields);
+		//series1.stroke = am4core.color("#00ff00"); // green
+		series1.dataFields.valueY = "direction";
+		series1.dataFields.categoryX = "year";
+
+		series1.name = "Direction";
+		series1.strokeWidth = 3;
+		series1.bullets.push(new am4charts.CircleBullet());
+		series1.tooltipText = "Ca {name} pour le {categoryX}: {valueY} ";
+		series1.legendSettings.valueText = "{valueY}";
+		series1.visible  = false;
+
+		var series2 = chart.series.push(new am4charts.LineSeries());
+		series2.stroke = am4core.color("#00ff00"); // green
+		series2.dataFields.valueY = "equipe";
+		series2.dataFields.categoryX = "year";
+		series2.name = 'Équipe commerciale';
+		series2.strokeWidth = 3;
+		series2.bullets.push(new am4charts.CircleBullet());
+		series2.tooltipText = "Ca {name} pour le {categoryX}: {valueY} ";
+		series2.legendSettings.valueText = "{valueY}";
+
+		// Add chart cursor
+		chart.cursor = new am4charts.XYCursor();
+		chart.cursor.behavior = "zoomY";
+
+		// Add legend
+		chart.legend = new am4charts.Legend();
+
+		//}); // end am4core.ready()	
+	
+	 /*
+     * CHART STATISTIQUE CA
+     */
+	        $('#statistics_ca_loading').hide();
+	        $('#statistics_ca_content').show();
+            var chart_ca = AmCharts.makeChart("statistics_ca", {
+                "type": "serial",
+                "theme": "light",
+                "language": "fr",
+                "fontFamily": 'Open Sans',            
+                "color":    '#444868',
+                
+                "pathToImages": "ressources_myhd/assets/global/plugins/amcharts/amcharts/images/",
+                
+                 "dataLoader": {
+                	    "url": "/source_stats_ca_amchart",
+                	    "format": "json"
+                 },
+
+                "balloon": {
+                    "cornerRadius": 6
+                },
+
+                "valueAxes": [{
+                    "axisAlpha": 0.2,
+                    "dashLength": 1,
+                    "position": "left",
+                    "title": "Chiffre d'affaires"
+                }],
+                "graphs": [{
+                    "bullet": "square",
+                    "bulletBorderAlpha": 1,
+                    "bulletBorderThickness": 1,
+                    "balloonText": "[[customDescription]]",
+                    "labelText": "[[customDescription]]",
+                    "fillAlphas": 0.3,
+                    "fillColorsField": "lineColor",
+                    "legendValueText": "[[value]]",
+                    "lineColorField": "lineColor",
+                    "title": "ca",
+                    "valueField": "ca"
+                }],
+                "chartScrollbar": {},
+                "chartCursor": {
+                    "categoryBalloonDateFormat": "MMM YYYY",
+                    "cursorAlpha": 0,
+                    "zoomable": false
+                },
+                "dataDateFormat": "YYYY-MM",
+                "categoryField": "date",
+                "categoryAxis": {
+            		"minPeriod": "MM",
+            		"parseDates": true,
+            		"autoGridCount": false,
+                    "axisColor": "#555555",
+                    "gridAlpha": 0,
+                    "gridCount": 50,
+                    "labelRotation": 50
+            	},
+                "export": AmCharts.exportCFG
+            });
+
+            $('#statistics_ca').closest('.portlet').find('.fullscreen').click(function() {
+            	chart_ca.invalidateSize();
+            });
+
+
+            function reload_amchart_ca(){
+        		$('#BTN_SUBMIT_FORM_FILTER_CHART_CA').click();
+        	}
+
+          //JQUERY VALIDATION FORM 
+            var form1 = $('#FORM_FILTER_CHART_CA');
+            var error1 = $('.alert-danger', form1);
+            var success1 = $('.alert-success', form1);
+
+         	
+            form1.validate({
+                errorElement: 'span', //default input error message container
+                errorClass: 'help-block help-block-error', // default input error message class
+                focusInvalid: false, // do not focus the last invalid input
+                ignore: "",  // validate all fields including form hidden input
+                messages: {
+                	DATE_RANGE_FROM: {
+                        required: "Merci de spécifier une date",
+                  	},
+                  	DATE_RANGE_TO: {
+                        required: "Merci de spécifier une date",
+                  	},
+                },
+                rules: {
+                	DATE_RANGE_FROM: {
+                        required: true,
+                    },
+                    DATE_RANGE_TO: {
+                    	required: true,
+                    },
+
+                },
+
+                invalidHandler: function (event, validator) { //display error alert on form submit              
+                    success1.hide();
+                    error1.show();
+                    Metronic.scrollTo(error1, -200);
+                },
+
+                highlight: function (element) { // hightlight error inputs
+                    $(element)
+                        .closest('.form-group').addClass('has-error'); // set error class to the control group
+                },
+
+                unhighlight: function (element) { // revert the change done by hightlight
+                    $(element)
+                        .closest('.form-group').removeClass('has-error'); // set error class to the control group
+                },
+
+                success: function (label) {
+                    label
+                        .closest('.form-group').removeClass('has-error'); // set success class to the control group
+                },
+
+                submitHandler: function (form) {
+                    error1.hide();
+                    Metronic.setAssetsPath("/ressources_myhd/assets/");
+                  	Metronic.blockUI({
+                  		message: 'Veuillez patienter...',
+                  		boxed: true
+                  	});
+					var idCurrency = $( "#SELECT_CURRENCIES" ).find("option:selected").val();
+					$( "#INPUT_STATS_CHART_CA").val(idCurrency);  
+					//1 er envoie chart normal
+                    $(form).attr('action', "/source_stats_ca_amchart");	
+         			var formData = $(form).serializeArray();
+         			$.ajax({			
+         		        url: $(form).attr("action"),          
+         		        type : "POST",
+         		        data:  formData,
+         		        success : function(data) {
+         		        	chart_ca.dataProvider = AmCharts.parseJSON(data);
+         		        	chart_ca.validateData();
+         		         }
+         			}).done(function( data ) {Metronic.unblockUI();});
+         			//2 em envoi
+         			
+         			$(form).attr('action', "/source_stats_ca_amchart_team");	
+         			var formData = $(form).serializeArray();
+         			$.ajax({			
+         		        url: $(form).attr("action"),          
+         		        type : "POST",
+         		        data:  formData,
+         		        success : function(data) {
+         		        	chart.data=JSON.parse(data);
+         		         }
+         			}).done(function( data ) {Metronic.unblockUI();});
+         			
+         			     			
+          			return false;
+                    
+                }
+            });
+
+/**
+ * STATS GLOBAL RECAP
+ */
+ var idCurrency = $( "#SELECT_CURRENCIES" ).find("option:selected").val();
+ var table_recap_cmd = $('#table_recap_cmd');
+ var urlTableRecapCmd="/sdt_stats_recapitulatif_cmd/1";
+ //begin first table
+ table_recap_cmd.dataTable().fnDestroy();
+ table_recap_cmd.dataTable({
+             //Internationalisation. For more info refer to http://datatables.net/manual/i18n
+             "language": {
+             	             "processing":"Traitement en cours...",
+             	             "aria": {
+             	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+             	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+             	             },
+             	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+             	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+             	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+             	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+             	             "infoPostFix":    "",
+             	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+             	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+             	             "search": "Filtrer&nbsp;:",
+             	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+             	             "paginate": {
+             	                 "previous":"Pr&eacute;c&eacute;dent",
+             	                 "next": "Suivant",
+             	                 "last": "Dernier",
+             	                 "first": "Premier"
+             	             }
+             			},
+             	    "ajax": {
+             			"url": urlTableRecapCmd, // ajax source
+						 "type": "POST",
+						 "data":{CURRENCY_ID:idCurrency},
+             	     },	
+             	  	"processing": true,
+             	  	"searching":false,
+             	  	"ordering":false,
+             	  	"paging":false,
+             	  	"info":false,
+             		"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+             		//Pour cacher la colomne qui contient la class des trs
+            		 "columnDefs": [
+            		                {
+            		                    "targets": [ 0 ],
+            		                    "visible": false,
+            		                }
+            		            ],
+            		 "createdRow": function (row, data, index) {
+            			 $(row).addClass(data[0]);
+            		 },
+             		"drawCallback": function( settings ) {
+                 		$('[data-toggle="tooltip"]').tooltip();
+                 		$('.popovers').popover();        	
+             		},
+             		"fnInitComplete" : function(settings, json){ 
+                 		$('[data-toggle="tooltip"]').tooltip();
+                 		$('.popovers').popover();         
+             		}
+ });
+
+
+
+ $("#FORM_STATS_RECAP_CMD_DAY,#FORM_STATS_RECAP_CMD_MONTH,#FORM_STATS_RECAP_CMD_YEAR").submit(function(event){
+
+		Metronic.setAssetsPath("/ressources_myhd/assets/");
+
+		Metronic.blockUI({
+			message: 'Veuillez patienter...',
+			boxed: true
+		});
+		
+		//Init currency
+		var idCurrency = $( "#SELECT_CURRENCIES" ).find("option:selected").val();
+    	$('#INPUT_STATS_RECAP_CMD_DAY,#INPUT_STATS_RECAP_CMD_MONTH,#INPUT_STATS_RECAP_CMD_YEAR').val(idCurrency);
+
+		//INPUT_STATS_RECAP_CMD_DAY
+    					
+    	$(this).attr('action', urlTableRecapCmd);	  								
+ 		var formData = $(this).serializeArray();
+ 		$.ajax({			        
+         type : "POST",
+         dataType: 'json',
+         data:  formData,
+         url: $(this).attr("action"),
+         success : function(response) {
+ 	        	if (response.aaData.length==0) {
+ 	        		$('#table_recap_cmd').dataTable().fnClearTable();
+ 	        		return 0;
+ 	        	}  	    
+         		$('#table_recap_cmd').dataTable().fnClearTable();
+ 				$("#table_recap_cmd").dataTable().fnAddData(response.aaData, true);
+ 				
+    	        	},
+    	     error : function(){
+    	        		$('#table_recap_cmd').dataTable().fnClearTable();
+    	        	}
+             
+ 		}).done(function( data ) {Metronic.unblockUI();});
+ 		return false;
+ 	});
+
+/**
+* STATS TYPE DE REFUS
+*/
+var table_stats_refus = $('#table_stats_refus');
+var urlStatsRefus="/sdt_stats_refus_devis";
+
+
+$("#FORM_STATS_REFUS").submit(function(event){
+	Metronic.setAssetsPath("/ressources_myhd/assets/");
+   	Metronic.blockUI({
+   		message: 'Veuillez patienter...',
+   		boxed: true
+   	});
+	   //Init currency
+	   var idCurrency = $( "#SELECT_CURRENCIES" ).find("option:selected").val();
+    	$('#INPUT_CURRENCY_STATS_REFUS').val(idCurrency);
+	   //
+   					
+		$(this).attr('action', urlStatsRefus);	  								
+		var formData = $(this).serializeArray();
+		$.ajax({			        
+        type : "POST",
+        dataType: 'json',
+        data:  formData,
+        url: $(this).attr("action"),
+        success : function(response) {
+	        	if (response.aaData.length==0) {
+	        		$('#table_stats_refus').dataTable().fnClearTable();
+	        		return 0;
+	        	}  	    
+        		$('#table_stats_refus').dataTable().fnClearTable();
+				$("#table_stats_refus").dataTable().fnAddData(response.aaData, true);
+				
+   	        	},
+   	     error : function(){
+   	        		$('#table_stats_refus').dataTable().fnClearTable();
+   	        	}
+            
+		}).done(function( data ) {Metronic.unblockUI();});
+		return false;
+	});
+/*
+ * Table deviseur
+ */
+            var table_deviseur = $('#table_deviseur');
+            var urlDeviseur="/sdt_stats_deviseur";
+         $('#li_deviseurs').one('click',function(){
+			var idCurrency = $( "#SELECT_CURRENCIES" ).find("option:selected").val();
+        	//begin first table
+			table_stats_refus.dataTable().fnDestroy();
+        	table_stats_refus.dataTable({
+        	 //Internationalisation. For more info refer to http://datatables.net/manual/i18n
+        	 "language": {
+        	 	             "processing":"Traitement en cours...",
+        	 	             "aria": {
+        	 	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+        	 	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+        	 	             },
+        	 	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+        	 	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+        	 	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+        	 	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+        	 	             "infoPostFix":    "",
+        	 	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+        	 	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+        	 	             "search": "Filtrer&nbsp;:",
+        	 	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+        	 	             "paginate": {
+        	 	                 "previous":"Pr&eacute;c&eacute;dent",
+        	 	                 "next": "Suivant",
+        	 	                 "last": "Dernier",
+        	 	                 "first": "Premier"
+        	 	             }
+        	 			},
+        	 	    "ajax": {
+        	 			 "url": urlStatsRefus, // ajax source
+						 "type": "POST",
+						 "data":{CURRENCY_ID:idCurrency},
+        	 	     },		
+        	 	  	"processing": true,
+        	 	  	"searching":false,
+        	 	  	"ordering":false,
+        	 	  	"paging":false,
+        	 	  	"info":false,
+        	 		"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+        	 		 //Pour cacher la colomne qui contient la class des trs
+        	 		 "columnDefs": [
+        	 		                {
+        	 		                    "targets": [ 0 ],
+        	 		                    "visible": false,
+        	 		                }
+        	 		            ],
+        	 		 "createdRow": function (row, data, index) {
+        	 			 $(row).addClass(data[0]);
+        	 		 },
+        	 		"drawCallback": function( settings ) {
+        	     		$('[data-toggle="tooltip"]').tooltip();
+        	     		$('.popovers').popover();        	
+        	 		},
+        	 		"fnInitComplete" : function(settings, json){ 
+        	     		$('[data-toggle="tooltip"]').tooltip();
+        	     		$('.popovers').popover();         
+        	 		}
+        	 });
+             //begin first table
+			table_deviseur.dataTable().fnDestroy();
+            table_deviseur.dataTable({
+            //Internationalisation. For more info refer to http://datatables.net/manual/i18n
+            "language": {
+            	             "processing":"Traitement en cours...",
+            	             "aria": {
+            	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+            	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+            	             },
+            	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+            	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+            	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+            	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+            	             "infoPostFix":    "",
+            	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+            	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+            	             "search": "Filtrer&nbsp;:",
+            	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+            	             "paginate": {
+            	                 "previous":"Pr&eacute;c&eacute;dent",
+            	                 "next": "Suivant",
+            	                 "last": "Dernier",
+            	                 "first": "Premier"
+            	             }
+            			},
+            	    "ajax": {
+            			"url": urlDeviseur, // ajax source
+            	     },		
+            	  	"processing": true,
+            	  	"searching":false,
+            	  	"ordering":false,
+            	  	"paging":false,
+            	  	"info":false,
+            		"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+            		 //Pour cacher la colomne qui contient la class des trs
+            		 "columnDefs": [
+            		                {
+            		                    "targets": [ 0 ],
+            		                    "visible": false,
+            		                }
+            		            ],
+            		 "createdRow": function (row, data, index) {
+            			 $(row).addClass(data[0]);
+            		 },
+            		"drawCallback": function( settings ) {
+                		$('[data-toggle="tooltip"]').tooltip();
+                		$('.popovers').popover();        	
+            		},
+            		"fnInitComplete" : function(settings, json){ 
+                		$('[data-toggle="tooltip"]').tooltip();
+                		$('.popovers').popover();         
+            		}
+            });
+            });
+            function reload_table_deviseur(){
+            	$('#BTN_SUBMIT_FORM_STATS_DEVISEUR').click();
+            }
+            $("#FORM_STATS_DEVISEUR").submit(function(event){
+            	Metronic.setAssetsPath("/ressources_myhd/assets/");
+               	Metronic.blockUI({
+               		message: 'Veuillez patienter...',
+               		boxed: true
+               	});
+               					
+            	$('#FORM_STATS_DEVISEUR').attr('action', urlDeviseur);	  								
+            		var formData = $(this).serializeArray();
+            		$.ajax({			        
+                    type : "POST",
+                    dataType: 'json',
+                    data:  formData,
+                    url: $(this).attr("action"),
+                    success : function(response) {
+            	        	if (response.aaData.length==0) {
+            	        		$('#table_deviseur').dataTable().fnClearTable();
+            	        		return 0;
+            	        	}  	    
+                    		$('#table_deviseur').dataTable().fnClearTable();
+            				$("#table_deviseur").dataTable().fnAddData(response.aaData, true);
+            				
+               	        	},
+               	     error : function(){
+               	        		$('#table_deviseur').dataTable().fnClearTable();
+               	        	}
+                        
+            		}).done(function( data ) {Metronic.unblockUI();});
+            		return false;
+            	});
+/**
+ * STATS COMMERCIAUX
+ */
+/*
+var table_stats_representative = $('#table_stats_representative');
+var urlStatsRepresentative="/sdt_stats_representative";
+
+table_stats_representative.dataTable({
+"language": {
+	             "processing":"Traitement en cours...",
+	             "aria": {
+	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+	             },
+	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+	             "infoPostFix":    "",
+	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+	             "search": "Filtrer&nbsp;:",
+	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+	             "paginate": {
+	                 "previous":"Pr&eacute;c&eacute;dent",
+	                 "next": "Suivant",
+	                 "last": "Dernier",
+	                 "first": "Premier"
+	             }
+			},
+	    "ajax": {
+			"url": urlStatsRepresentative,
+	     },		
+	  	"processing": true,
+	  	"searching":false,
+	  	"ordering":false,
+	  	"paging":false,
+	  	"info":false,
+		"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+		//Pour cacher la colomne qui contient la class des trs
+		 "createdRow": function (row, data, index) {
+			 $(row).addClass(data[0]);
+		 },
+		"drawCallback": function( settings ) {
+  		$('[data-toggle="tooltip"]').tooltip();
+  		$('.popovers').popover();        	
+		},
+		"fnInitComplete" : function(settings, json){ 
+  		$('[data-toggle="tooltip"]').tooltip();
+  		$('.popovers').popover();         
+		}
+});
+function reload_table_stats_representative(){
+	$('#BTN_SUBMIT_FORM_STATS_REPRESANTATIVES').click();
+}
+*/
+
+$("#FORM_STATS_REPRESANTATIVES").submit(function(event){
+		Metronic.setAssetsPath("/ressources_myhd/assets/");
+	   	Metronic.blockUI({
+	   		message: 'Veuillez patienter...',
+	   		boxed: true
+	   	});
+
+	  	//Init currency
+    	var idCurrency = $( "#SELECT_CURRENCIES" ).find("option:selected").val();
+    	$('#INPUT_CURRENCY_STATS_REPRESANTATIVES').val(idCurrency);
+   					
+		$('#FORM_STATS_REPRESANTATIVES').attr('action', urlStatsTeamRepresentative);	  								
+			var formData = $(this).serializeArray();
+			$.ajax({			        
+	        type : "POST",
+	        dataType: 'json',
+	        data:  formData,
+	        url: $(this).attr("action"),
+	        success : function(response) {
+		        	if (response.aaData.length==0) {
+		        		$('#table_stats_team_representative').dataTable().fnClearTable();
+		        		return 0;
+		        	}  	    
+	        		$('#table_stats_team_representative').dataTable().fnClearTable();
+					$("#table_stats_team_representative").dataTable().fnAddData(response.aaData, true);
+					
+	   	        	},
+	   	     error : function(){
+	   	        		$('#table_stats_team_representative').dataTable().fnClearTable();
+	   	        	}
+	            
+			}).done(function( data ) {Metronic.unblockUI();});
+		return false;
+});
+
+/**
+ * TABLEAUX DES PRIMES
+ */
+ var table_stats_objs_primes_com = $('#table_stats_objs_primes_com');
+ var urlStatsObjsPrimes="/sdt_Individual_Stats_Objectifs_Primes_Com";
+ var idCurrency = $( "#SELECT_CURRENCIES" ).find("option:selected").val();
+ //begin first table
+ table_stats_objs_primes_com.dataTable().fnDestroy();
+ table_stats_objs_primes_com.dataTable({
+ //Internationalisation. For more info refer to http://datatables.net/manual/i18n
+ "language": {
+ 	             "processing":"Traitement en cours...",
+ 	             "aria": {
+ 	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+ 	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+ 	             },
+ 	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+ 	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+ 	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+ 	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+ 	             "infoPostFix":    "",
+ 	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+ 	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+ 	             "search": "Filtrer&nbsp;:",
+ 	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+ 	             "paginate": {
+ 	                 "previous":"Pr&eacute;c&eacute;dent",
+ 	                 "next": "Suivant",
+ 	                 "last": "Dernier",
+ 	                 "first": "Premier"
+ 	             }
+ 			},
+ 	    "ajax": {
+ 			"url": urlStatsObjsPrimes, // ajax source
+			"type": "POST",
+			"data":{CURRENCY_ID:idCurrency},
+ 	     },		
+ 	  	"processing": true,
+ 	  	"searching":false,
+ 	  	"ordering":false,
+ 	  	"paging":false,
+ 	  	"info":false,
+ 		"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+ 		 //Pour cacher la colomne qui contient la class des trs
+ 		 "columnDefs": [
+ 		                {
+ 		                    "targets": [ 0 ],
+ 		                    "visible": false,
+ 		                }
+ 		            ],
+ 		 "createdRow": function (row, data, index) {
+ 			 $(row).addClass(data[0]);
+ 		 },
+ 		"drawCallback": function( settings ) {
+     		$('[data-toggle="tooltip"]').tooltip();
+     		$('.popovers').popover();        	
+ 		},
+ 		"fnInitComplete" : function(settings, json){ 
+     		$('[data-toggle="tooltip"]').tooltip();
+     		$('.popovers').popover();         
+ 		}
+ });
+
+ $("#FORM_STATS_OBJ_PRIME").submit(function(event){
+
+		Metronic.setAssetsPath("/ressources_myhd/assets/");
+
+	    Metronic.blockUI({
+	    	message: 'Veuillez patienter...',
+	    	boxed: true
+	    });
+
+		//Init currency
+    	var idCurrency = $( "#SELECT_CURRENCIES" ).find("option:selected").val();
+    	$('#INPUT_STATS_OBJ_PRIME').val(idCurrency);
+	    					
+	    	$(this).attr('action', urlStatsObjsPrimes);	  								
+	 		var formData = $(this).serializeArray();
+	 		$.ajax({			        
+	         type : "POST",
+	         dataType: 'json',
+	         data:  formData,
+	         url: $(this).attr("action"),
+	         success : function(response) {
+	 	        	if (response.aaData.length==0) {
+	 	        		$('#table_stats_objs_primes_com').dataTable().fnClearTable();
+	 	        		return 0;
+	 	        	}  	    
+	         		$('#table_stats_objs_primes_com').dataTable().fnClearTable();
+	 				$("#table_stats_objs_primes_com").dataTable().fnAddData(response.aaData, true);
+	 				
+	    	        	},
+	    	     error : function(){
+	    	        		$('#table_stats_objs_primes_com').dataTable().fnClearTable();
+	    	        	}
+	             
+	 		}).done(function( data ) {Metronic.unblockUI();});
+	 		return false;
+	 	});
+
+	
+ function EXPORT_REFUS(code){
+	    if(code==''){
+			bootbox.dialog({
+		                title: "<i class='fa fa-warning'></i> Avertissement",
+		                message: 'Attention veuillez le code refus du devis',
+		                buttons: {
+		                    CANCEL: {
+		                        label: "<i class='fa fa-times'></i> Ok"
+		                    }
+		                }
+		            });
+         return false;
+		}
+		
+	    bootbox.confirm("Voulez vous vraiment exporter les données ?", function(result) {
+			if(result==true){
+				
+					var urlStatsRefus="/sdt_stats_refus_devis";
+					var d1=$('#DATE_RANGE_FROM_REFUS').val();
+					var d2=$('#DATE_RANGE_TO_REFUS').val();
+					
+					Metronic.setAssetsPath("/ressources_myhd/assets/");
+			    	Metronic.blockUI({
+			    		message: 'Veuillez patienter...',
+			    		boxed: true
+			    	});
+					$.ajax({
+				        url : urlStatsRefus,
+				        type: 'POST',
+				        dataType: 'json',
+				        data: {CODE_REFUS:code,DATE_EXPORT_FROM:d1,DATE_EXPORT_TO:d2},
+				        success : function(data){
+				        	Metronic.unblockUI(); 
+				        }
+		    		}).done(function(data){
+		    		Metronic.unblockUI();
+		    	     var $a = $("<a>");
+		    	     $a.attr("href",data.file);
+		    	     $("body").append($a);
+
+		    	  // Return today's date and time
+		    	     var currentTime = new Date();
+
+		    	     // returns the month (from 0 to 11)
+		    	     var month = currentTime.getMonth() + 1;
+
+		    	     // returns the day of the month (from 1 to 31)
+		    	     var day = currentTime.getDate();
+
+		    	     // returns the year (four digits)
+		    	     var year = currentTime.getFullYear();
+		    	     					    	     
+		    	     $a.attr("download","export_list_devis_refuses_"+day+month+year+".xls");
+		    	     $a[0].click();
+		    	     $a.remove();
+		    	 });	  
+			}
+		});
+}     
+function dataImport(){
+		var data = new FormData();
+
+		$.each($('#filexls')[0].files, function(i, file) {
+		    data.append('file', file);
+		});
+		
+		if($('#filexls').val()){
+				$('#block_import_xls').html(" <i style='font-size:15px;' class='fa fa-spinner fa-spin'></i>");
+				$.ajax({
+				    url: '/get_task_form/importExcelMarketing/3cx',
+				    data: data,
+					mimeType:"multipart/form-data",
+				    cache: false,
+				    contentType: false,
+				    processData: false,
+				    dataType: 'json',
+				    type: 'POST',
+				    success: function(data){
+				    	if(data.success){
+	 				    	$('#block_import_xls').html('');
+	 				    	$('#table_stats_objs_primes_com').DataTable().ajax.reload();
+				    	}else{
+//	 			    		$('#import_success').html("<span class='badge badge-danger'><i class='fa fa-time'></i> Erreur</span>");
+//	 				     	$('#import_success').show();
+//	 				    	$('#block_import_xls').html('');
+//	 				    	setTimeout(function(){
+//	 				        		$('#import_success').hide();
+//	 				        	}, 5000);
+				    	}
+				    	$('.fileinput').fileinput('clear');
+				    }
+				});
+			
+			
+		}else{
+//	 		$('#modal_transmission_body').addClass('note note-warning note-bordered');
+//	 		$('#title_message').html("<i class='fa fa-warning'></i> Avertissement");
+//	        	$('#details_message').html("<p>- Veuillez sélectionner un fichier Excel et une enseigne afin de modifier les données des utilisateurs.</p>");
+//	 	   	$('#modal_transmission').modal('show');
+			//	$('#modal_xls').modal('show');
+		}
+	}
+
+
+
+var table_team_stats_cmd_1 = $('#table_team_stats_cmd_1');
+var urlTeamCmd="/sdt_stats_team_cmd_com/1";
+var table_team_stats_cmd_2 = $('#table_team_stats_cmd_2');
+var urlTeamCmd2="/sdt_stats_team_cmd_com/2";
+var table_team_stats_cmd_3 = $('#table_team_stats_cmd_3');
+var urlTeamCmd3="/sdt_stats_team_cmd_com/3";
+$('#li_stats_ca').one('click',function(){
+//Init currency	
+var idCurrency = $( "#SELECT_CURRENCIES" ).find("option:selected").val();	
+//begin first table
+table_team_stats_cmd_1.dataTable().fnDestroy();
+var oTable =table_team_stats_cmd_1.dataTable({
+//Internationalisation. For more info refer to http://datatables.net/manual/i18n
+"language": {
+	             "processing":"Traitement en cours...",
+	             "aria": {
+	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+	             },
+	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+	             "infoPostFix":    "",
+	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+	             "search": "Filtrer&nbsp;:",
+	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+	             "paginate": {
+	                 "previous":"Pr&eacute;c&eacute;dent",
+	                 "next": "Suivant",
+	                 "last": "Dernier",
+	                 "first": "Premier"
+	             }
+			},
+	    "ajax": {
+			"url": urlTeamCmd, // ajax source
+			"type": "POST",
+			"data":{CURRENCY_ID:idCurrency},
+	     },		
+	  	"processing": true,
+	  	"searching":false,
+	  	"ordering":false,
+	  	"paging":false,
+	  	"info":false,
+		"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+		//Pour cacher la colomne qui contient la class des trs
+		 "columnDefs": [
+		                {
+		                    "targets": [ 1 ],
+		                    "visible": false,
+		                },
+		                {
+		                    "targets": [ 2 ],
+		                    "visible": false,
+		                }
+		            ],
+		 "createdRow": function (row, data, index) {
+			 $(row).addClass(data[2]);
+		 },
+		"drawCallback": function( settings ) {
+    		$('[data-toggle="tooltip"]').tooltip();
+    		$('.popovers').popover();        	
+		},
+		"fnInitComplete" : function(settings, json){ 
+    		$('[data-toggle="tooltip"]').tooltip();
+    		$('.popovers').popover();         
+		}
+});
+//begin first table
+table_team_stats_cmd_2.dataTable().fnDestroy();
+var oTable2 =table_team_stats_cmd_2.dataTable({
+//Internationalisation. For more info refer to http://datatables.net/manual/i18n
+"language": {
+	             "processing":"Traitement en cours...",
+	             "aria": {
+	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+	             },
+	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+	             "infoPostFix":    "",
+	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+	             "search": "Filtrer&nbsp;:",
+	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+	             "paginate": {
+	                 "previous":"Pr&eacute;c&eacute;dent",
+	                 "next": "Suivant",
+	                 "last": "Dernier",
+	                 "first": "Premier"
+	             }
+			},
+	    "ajax": {
+			"url": urlTeamCmd2, // ajax source
+			"type": "POST",
+			"data":{CURRENCY_ID:idCurrency},
+	     },		
+	  	"processing": true,
+	  	"searching":false,
+	  	"ordering":false,
+	  	"paging":false,
+	  	"info":false,
+		"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+		//Pour cacher la colomne qui contient la class des trs
+		 "columnDefs": [
+		                {
+		                    "targets": [ 1 ],
+		                    "visible": false,
+		                },
+		                {
+		                    "targets": [ 2 ],
+		                    "visible": false,
+		                }
+		            ],
+		 "createdRow": function (row, data, index) {
+			 $(row).addClass(data[2]);
+		 },
+		"drawCallback": function( settings ) {
+    		$('[data-toggle="tooltip"]').tooltip();
+    		$('.popovers').popover();        	
+		},
+		"fnInitComplete" : function(settings, json){ 
+    		$('[data-toggle="tooltip"]').tooltip();
+    		$('.popovers').popover();         
+		}
+});
+//begin first table
+table_team_stats_cmd_3.dataTable().fnDestroy();
+var oTable3 =table_team_stats_cmd_3.dataTable({
+//Internationalisation. For more info refer to http://datatables.net/manual/i18n
+"language": {
+	             "processing":"Traitement en cours...",
+	             "aria": {
+	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+	             },
+	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+	             "infoPostFix":    "",
+	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+	             "search": "Filtrer&nbsp;:",
+	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+	             "paginate": {
+	                 "previous":"Pr&eacute;c&eacute;dent",
+	                 "next": "Suivant",
+	                 "last": "Dernier",
+	                 "first": "Premier"
+	             }
+			},
+	    "ajax": {
+			"url": urlTeamCmd3, // ajax source
+			"type": "POST",
+			"data":{CURRENCY_ID:idCurrency},
+	     },		
+	  	"processing": true,
+	  	"searching":false,
+	  	"ordering":false,
+	  	"paging":false,
+	  	"info":false,
+		"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+		//Pour cacher la colomne qui contient la class des trs
+		 "columnDefs": [
+		                {
+		                    "targets": [ 1 ],
+		                    "visible": false,
+		                },
+		                {
+		                    "targets": [ 2 ],
+		                    "visible": false,
+		                }
+		            ],
+		 "createdRow": function (row, data, index) {
+			 $(row).addClass(data[2]);
+		 },
+		"drawCallback": function( settings ) {
+    		$('[data-toggle="tooltip"]').tooltip();
+    		$('.popovers').popover();        	
+		},
+		"fnInitComplete" : function(settings, json){ 
+    		$('[data-toggle="tooltip"]').tooltip();
+    		$('.popovers').popover();         
+		}
+});
+table_team_stats_cmd_1.on('click', ' tbody td .row-details', function () {
+	
+	  var nTr = $(this).parents('tr')[0];
+	  if (oTable.fnIsOpen(nTr)) {
+	      /* This row is already open - close it */
+	      $(this).addClass("row-details-close").removeClass("row-details-open");
+	      oTable.fnClose(nTr);
+			
+	  } else {
+	      /* Open this row */
+	      //var idClient=this.id;
+	      //alert(idClient);
+		  getStatsRepsByTeam(this.id,1);
+	      $(this).addClass("row-details-open").removeClass("row-details-close");
+	      oTable.fnOpen(nTr, fnFormatDetails(oTable, nTr,1), 'details details2');
+	  }
+});
+
+table_team_stats_cmd_2.on('click', ' tbody td .row-details', function () {
+	
+	  var nTr = $(this).parents('tr')[0];
+	  if (oTable2.fnIsOpen(nTr)) {
+	      /* This row is already open - close it */
+	      $(this).addClass("row-details-close").removeClass("row-details-open");
+	      oTable2.fnClose(nTr);
+			
+	  } else {
+	      /* Open this row */
+	      //var idClient=this.id;
+	      //alert(idClient);
+		  getStatsRepsByTeam(this.id,2);
+	      $(this).addClass("row-details-open").removeClass("row-details-close");
+	      oTable2.fnOpen(nTr, fnFormatDetails(oTable2, nTr,2), 'details details2');
+	  }
+});
+
+table_team_stats_cmd_3.on('click', ' tbody td .row-details', function () {
+	
+	  var nTr = $(this).parents('tr')[0];
+	  if (oTable3.fnIsOpen(nTr)) {
+	      /* This row is already open - close it */
+	      $(this).addClass("row-details-close").removeClass("row-details-open");
+	      oTable3.fnClose(nTr);
+			
+	  } else {
+	      /* Open this row */
+	      //var idClient=this.id;
+	      //alert(idClient);
+		  getStatsRepsByTeam(this.id,3);
+	      $(this).addClass("row-details-open").removeClass("row-details-close");
+	      oTable3.fnOpen(nTr, fnFormatDetails(oTable3, nTr,3), 'details details2');
+	  }
+});
+});
+
+
+function fnFormatDetails(oTable, nTr,type) {
+  var aData = oTable.fnGetData(nTr);
+  var sOut = '<div id="row_dt_'+type+'_'+ aData[1] + '"></div>';
+  return sOut;
+}
+function getStatsRepsByTeam(idTeam,type){
+	 $.ajax({
+	        url: '/get_stats_list_reps_by_team/'+idTeam+'/'+type,
+	        success: function(data) {
+	        	$('#row_dt_'+type+'_'+idTeam).html(data);
+	        }
+	    }).done(function(){});
+}
+
+$("#FORM_TEAM_STATS_DAY_CMD").submit(function(event){
+ 		var d=$('#INPUT_DATE_TEAM_FILTRE_CMD_1').val();
+ 		Metronic.setAssetsPath("/ressources_myhd/assets/");
+    	Metronic.blockUI({
+    		message: 'Veuillez patienter...',
+    		boxed: true
+    	});
+
+		//Init currency
+    	var idCurrency = $( "#SELECT_CURRENCIES" ).find("option:selected").val();
+    	$('#INPUT_CURRENCY_TEAM_FILTRE_CMD_1').val(idCurrency);
+    	//alert(idCurrency);
+				
+ 	$('#FORM_TEAM_STATS_DAY_CMD').attr('action', urlTeamCmd);	  								
+ 		var formData = $(this).serializeArray();
+ 		$.ajax({			        
+         type : "POST",
+         dataType: 'json',
+         data:  formData,
+         url: $(this).attr("action"),
+         success : function(response) {
+ 	        	if (response.aaData.length==0) {
+ 	        		$('#table_team_stats_cmd_1').dataTable().fnClearTable();
+ 	        		return 0;
+ 	        	}  	    
+         		$('#table_team_stats_cmd_1').dataTable().fnClearTable();
+ 				$("#table_team_stats_cmd_1").dataTable().fnAddData(response.aaData, true);
+ 				
+    	        	},
+    	     error : function(){
+    	        		$('#table_team_stats_cmd_1').dataTable().fnClearTable();
+    	        	}
+             
+ 		}).done(function( data ) {Metronic.unblockUI();});
+ 		return false;
+ 	});
+//FORM_TEAM_STATS_MONTH_CMD	
+$("#FORM_TEAM_STATS_MONTH_CMD").submit(function(event){
+ 		var d=$('#INPUT_DATE_TEAM_FILTRE_CMD_2').val();
+ 		Metronic.setAssetsPath("/ressources_myhd/assets/");
+    	Metronic.blockUI({
+    		message: 'Veuillez patienter...',
+    		boxed: true
+    	});
+    	//Init currency
+    	var idCurrency = $( "#SELECT_CURRENCIES" ).find("option:selected").val();
+    	$('#INPUT_CURRENCY_TEAM_FILTRE_CMD_2').val(idCurrency);
+    					
+ 	$('#FORM_TEAM_STATS_MONTH_CMD').attr('action', urlTeamCmd2);	  								
+ 		var formData = $(this).serializeArray();
+ 		$.ajax({			        
+         type : "POST",
+         dataType: 'json',
+         data:  formData,
+         url: $(this).attr("action"),
+         success : function(response) {
+ 	        	if (response.aaData.length==0) {
+ 	        		$('#table_team_stats_cmd_2').dataTable().fnClearTable();
+ 	        		return 0;
+ 	        	}  	    
+         		$('#table_team_stats_cmd_2').dataTable().fnClearTable();
+ 				$("#table_team_stats_cmd_2").dataTable().fnAddData(response.aaData, true);
+ 				
+    	        	},
+    	     error : function(){
+    	        		$('#table_team_stats_cmd_2').dataTable().fnClearTable();
+    	        	}
+             
+ 		}).done(function( data ) {Metronic.unblockUI();});
+ 		return false;
+ 	});
+//FORM_TEAM_STATS_MONTH_CMD	
+$("#FORM_TEAM_STATS_YEAR_CMD").submit(function(event){
+ 		var d=$('#INPUT_DATE_TEAM_FILTRE_CMD_3').val();
+ 		Metronic.setAssetsPath("/ressources_myhd/assets/");
+    	Metronic.blockUI({
+    		message: 'Veuillez patienter...',
+    		boxed: true
+    	});
+
+    	//Init currency
+    	var idCurrency = $( "#SELECT_CURRENCIES" ).find("option:selected").val();
+    	$('#INPUT_CURRENCY_TEAM_FILTRE_CMD_3').val(idCurrency);
+    					
+ 	$('#FORM_TEAM_STATS_YEAR_CMD').attr('action', urlTeamCmd3);	  								
+ 		var formData = $(this).serializeArray();
+ 		$.ajax({			        
+         type : "POST",
+         dataType: 'json',
+         data:  formData,
+         url: $(this).attr("action"),
+         success : function(response) {
+ 	        	if (response.aaData.length==0) {
+ 	        		$('#table_team_stats_cmd_3').dataTable().fnClearTable();
+ 	        		return 0;
+ 	        	}  	    
+         		$('#table_team_stats_cmd_3').dataTable().fnClearTable();
+ 				$("#table_team_stats_cmd_3").dataTable().fnAddData(response.aaData, true);
+ 				
+    	        	},
+    	     error : function(){
+    	        		$('#table_team_stats_cmd_3').dataTable().fnClearTable();
+    	        	}
+             
+ 		}).done(function( data ) {Metronic.unblockUI();});
+ 		return false;
+ 	});
+
+/*
+ * Les devis
+ */
+ var table_team_stats_devis_1 = $('#table_team_stats_devis_1');
+ var urlTeamDevis="/sdt_stats_team_devis_com/1";
+ var table_team_stats_devis_2 = $('#table_team_stats_devis_2');
+ var urlTeamDevis2="/sdt_stats_team_devis_com/2";
+ var table_team_stats_devis_3 = $('#table_team_stats_devis_3');
+ var urlTeamDevis3="/sdt_stats_team_devis_com/3";
+ $('#li_stats_devis').one('click',function(){
+  //Init currency	
+  var idCurrency = $( "#SELECT_CURRENCIES" ).find("option:selected").val();
+ //begin first table
+ table_team_stats_devis_1.dataTable().fnDestroy();
+ var oTableDevis =table_team_stats_devis_1.dataTable({
+ //Internationalisation. For more info refer to http://datatables.net/manual/i18n
+ "language": {
+ 	             "processing":"Traitement en cours...",
+ 	             "aria": {
+ 	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+ 	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+ 	             },
+ 	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+ 	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+ 	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+ 	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+ 	             "infoPostFix":    "",
+ 	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+ 	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+ 	             "search": "Filtrer&nbsp;:",
+ 	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+ 	             "paginate": {
+ 	                 "previous":"Pr&eacute;c&eacute;dent",
+ 	                 "next": "Suivant",
+ 	                 "last": "Dernier",
+ 	                 "first": "Premier"
+ 	             }
+ 			},
+ 	    "ajax": {
+ 			"url": urlTeamDevis, // ajax source
+ 			"type": "POST",
+			"data":{CURRENCY_ID:idCurrency},
+ 	     },		
+ 	  	"processing": true,
+ 	  	"searching":false,
+ 	  	"ordering":false,
+ 	  	"paging":false,
+ 	  	"info":false,
+ 		"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+ 		//Pour cacher la colomne qui contient la class des trs
+ 		 "columnDefs": [
+ 		                {
+ 		                    "targets": [ 1 ],
+ 		                    "visible": false,
+ 		                },
+ 		                {
+ 		                    "targets": [ 2 ],
+ 		                    "visible": false,
+ 		                }
+ 		            ],
+ 		 "createdRow": function (row, data, index) {
+ 			 $(row).addClass(data[2]);
+ 		 },
+ 		"drawCallback": function( settings ) {
+     		$('[data-toggle="tooltip"]').tooltip();
+     		$('.popovers').popover();        	
+ 		},
+ 		"fnInitComplete" : function(settings, json){ 
+     		$('[data-toggle="tooltip"]').tooltip();
+     		$('.popovers').popover();         
+ 		}
+ });
+//begin first table
+table_team_stats_devis_3.dataTable().fnDestroy();
+ var oTableDevis3 =table_team_stats_devis_3.dataTable({
+ //Internationalisation. For more info refer to http://datatables.net/manual/i18n
+ "language": {
+ 	             "processing":"Traitement en cours...",
+ 	             "aria": {
+ 	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+ 	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+ 	             },
+ 	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+ 	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+ 	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+ 	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+ 	             "infoPostFix":    "",
+ 	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+ 	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+ 	             "search": "Filtrer&nbsp;:",
+ 	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+ 	             "paginate": {
+ 	                 "previous":"Pr&eacute;c&eacute;dent",
+ 	                 "next": "Suivant",
+ 	                 "last": "Dernier",
+ 	                 "first": "Premier"
+ 	             }
+ 			},
+ 	    /*"ajax": {
+ 			"url": urlTeamDevis3, // ajax source
+ 	     },*/		
+ 	  	"processing": true,
+ 	  	"searching":false,
+ 	  	"ordering":false,
+ 	  	"paging":false,
+ 	  	"info":false,
+ 		"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+ 		//Pour cacher la colomne qui contient la class des trs
+ 		 "columnDefs": [
+ 		                {
+ 		                    "targets": [ 1 ],
+ 		                    "visible": false,
+ 		                },
+ 		                {
+ 		                    "targets": [ 2 ],
+ 		                    "visible": false,
+ 		                }
+ 		            ],
+ 		 "createdRow": function (row, data, index) {
+ 			 $(row).addClass(data[2]);
+ 		 },
+ 		"drawCallback": function( settings ) {
+     		$('[data-toggle="tooltip"]').tooltip();
+     		$('.popovers').popover();        	
+ 		},
+ 		"fnInitComplete" : function(settings, json){ 
+     		$('[data-toggle="tooltip"]').tooltip();
+     		$('.popovers').popover();         
+ 		}
+ });
+ //begin first table
+ table_team_stats_devis_2.dataTable().fnDestroy();
+ var oTableDevis2 =table_team_stats_devis_2.dataTable({
+ //Internationalisation. For more info refer to http://datatables.net/manual/i18n
+ "language": {
+ 	             "processing":"Traitement en cours...",
+ 	             "aria": {
+ 	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+ 	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+ 	             },
+ 	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+ 	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+ 	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+ 	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+ 	             "infoPostFix":    "",
+ 	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+ 	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+ 	             "search": "Filtrer&nbsp;:",
+ 	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+ 	             "paginate": {
+ 	                 "previous":"Pr&eacute;c&eacute;dent",
+ 	                 "next": "Suivant",
+ 	                 "last": "Dernier",
+ 	                 "first": "Premier"
+ 	             }
+ 			},
+ 	    "ajax": {
+ 			"url": urlTeamDevis2, // ajax source
+ 			"type": "POST",
+			"data":{CURRENCY_ID:idCurrency},
+ 	     },		
+ 	  	"processing": true,
+ 	  	"searching":false,
+ 	  	"ordering":false,
+ 	  	"paging":false,
+ 	  	"info":false,
+ 		"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+ 		//Pour cacher la colomne qui contient la class des trs
+ 		 "columnDefs": [
+ 		                {
+ 		                    "targets": [ 1 ],
+ 		                    "visible": false,
+ 		                },
+ 		                {
+ 		                    "targets": [ 2 ],
+ 		                    "visible": false,
+ 		                }
+ 		            ],
+ 		 "createdRow": function (row, data, index) {
+ 			 $(row).addClass(data[2]);
+ 		 },
+ 		"drawCallback": function( settings ) {
+     		$('[data-toggle="tooltip"]').tooltip();
+     		$('.popovers').popover();        	
+ 		},
+ 		"fnInitComplete" : function(settings, json){ 
+     		$('[data-toggle="tooltip"]').tooltip();
+     		$('.popovers').popover();         
+ 		}
+ });
+ table_team_stats_devis_1.on('click', ' tbody td .row-details', function () {
+	 	
+	  var nTr = $(this).parents('tr')[0];
+	  if (oTableDevis.fnIsOpen(nTr)) {
+	      /* This row is already open - close it */
+	      $(this).addClass("row-details-close").removeClass("row-details-open");
+	     oTableDevis.fnClose(nTr);
+			
+	  } else {
+	      /* Open this row */
+	      //var idClient=this.id;
+	      //alert(idClient);
+		  getStatsDevisRepsByTeam(this.id,1);
+	      $(this).addClass("row-details-open").removeClass("row-details-close");
+	     oTableDevis.fnOpen(nTr, fnFormatDetailsDevis(oTableDevis, nTr,1), 'details details2');
+	  }
+});
+ table_team_stats_devis_3.on('click', ' tbody td .row-details', function () {
+	 	
+	  var nTr = $(this).parents('tr')[0];
+	  if (oTableDevis3.fnIsOpen(nTr)) {
+	      /* This row is already open - close it */
+	      $(this).addClass("row-details-close").removeClass("row-details-open");
+	     oTableDevis3.fnClose(nTr);
+			
+	  } else {
+	      /* Open this row */
+	      //var idClient=this.id;
+	      //alert(idClient);
+		  getStatsDevisRepsByTeam(this.id,3);
+	      $(this).addClass("row-details-open").removeClass("row-details-close");
+	     oTableDevis3.fnOpen(nTr, fnFormatDetailsDevis(oTableDevis3, nTr,3), 'details details2');
+	  }
+});
+
+table_team_stats_devis_2.on('click', ' tbody td .row-details', function () {
+	
+	  var nTr = $(this).parents('tr')[0];
+	  if (oTableDevis2.fnIsOpen(nTr)) {
+	      /* This row is already open - close it */
+	      $(this).addClass("row-details-close").removeClass("row-details-open");
+	     oTableDevis2.fnClose(nTr);
+			
+	  } else {
+	      /* Open this row */
+	      //var idClient=this.id;
+	      //alert(idClient);
+		  getStatsDevisRepsByTeam(this.id,2);
+	      $(this).addClass("row-details-open").removeClass("row-details-close");
+	     oTableDevis2.fnOpen(nTr, fnFormatDetailsDevis(oTableDevis2, nTr,2), 'details details2');
+	  }
+});
+ });
+ 
+
+
+
+
+ 
+
+function fnFormatDetailsDevis(oTable, nTr,type) {
+	  var aData = oTable.fnGetData(nTr);
+	  var sOut = '<div id="row_dt_devis_'+type+'_'+ aData[1] + '"></div>';
+	  return sOut;
+}
+function getStatsDevisRepsByTeam(idTeam,type){
+		 $.ajax({
+		        url: '/get_stats_devis_list_reps_by_team/'+idTeam+'/'+type,
+		        success: function(data) {
+		        	$('#row_dt_devis_'+type+'_'+idTeam).html(data);
+		        }
+		    }).done(function(){});
+}
+
+//FORM_TEAM_STATS_DAY_DEVIS	
+ $("#FORM_TEAM_STATS_DAY_DEVIS").submit(function(event){
+  		Metronic.setAssetsPath("/ressources_myhd/assets/");
+     	Metronic.blockUI({
+     		message: 'Veuillez patienter...',
+     		boxed: true
+     	});
+     	//Init currency
+    	var idCurrency = $( "#SELECT_CURRENCIES" ).find("option:selected").val();
+    	$('#INPUT_CURRENCY_TEAM_FILTRE_DEVIS_1').val(idCurrency);
+     					
+  	$('#FORM_TEAM_STATS_DAY_DEVIS').attr('action', urlTeamDevis);	  								
+  		var formData = $(this).serializeArray();
+  		$.ajax({			        
+          type : "POST",
+          dataType: 'json',
+          data:  formData,
+          url: $(this).attr("action"),
+          success : function(response) {
+  	        	if (response.aaData.length==0) {
+  	        		$('#table_team_stats_devis_1').dataTable().fnClearTable();
+  	        		return 0;
+  	        	}  	    
+          		$('#table_team_stats_devis_1').dataTable().fnClearTable();
+  				$("#table_team_stats_devis_1").dataTable().fnAddData(response.aaData, true);
+  				
+     	        	},
+     	     error : function(){
+     	        		$('#table_team_stats_devis_1').dataTable().fnClearTable();
+     	        	}
+              
+  		}).done(function( data ) {Metronic.unblockUI();});
+  		return false;
+  	});
+
+ 
+ 
+
+
+ //FORM_STATS_MONTH_DEVIS
+  $("#FORM_STATS_MONTH_DEVIS").submit(function(event){
+  		Metronic.setAssetsPath("/ressources_myhd/assets/");
+     	Metronic.blockUI({
+     		message: 'Veuillez patienter...',
+     		boxed: true
+     	});
+     	//Init currency
+    	var idCurrency = $( "#SELECT_CURRENCIES" ).find("option:selected").val();
+    	$('#INPUT_CURRENCY_TEAM_FILTRE_DEVIS_2').val(idCurrency);			
+  	$('#FORM_STATS_MONTH_DEVIS').attr('action', urlTeamDevis2);	  								
+  		var formData = $(this).serializeArray();
+  		$.ajax({			        
+          type : "POST",
+          dataType: 'json',
+          data:  formData,
+          url: $(this).attr("action"),
+          success : function(response) {
+  	        	if (response.aaData.length==0) {
+  	        		$('#table_team_stats_devis_2').dataTable().fnClearTable();
+  	        		return 0;
+  	        	}  	    
+          		$('#table_team_stats_devis_2').dataTable().fnClearTable();
+  				$("#table_team_stats_devis_2").dataTable().fnAddData(response.aaData, true);
+  				
+     	        	},
+     	     error : function(){
+     	        		$('#table_team_stats_devis_2').dataTable().fnClearTable();
+     	        	}
+              
+  		}).done(function( data ) {Metronic.unblockUI();});
+  		return false;
+  	});
+//FORM_TEAM_STATS_YEAR_DEVIS
+$("#FORM_TEAM_STATS_YEAR_DEVIS").submit(function(event){
+  		Metronic.setAssetsPath("/ressources_myhd/assets/");
+     	Metronic.blockUI({
+     		message: 'Veuillez patienter...',
+     		boxed: true
+     	});
+
+     	//Init currency
+    	var idCurrency = $( "#SELECT_CURRENCIES" ).find("option:selected").val();
+    	$('#INPUT_CURRENCY_TEAM_FILTRE_DEVIS_3').val(idCurrency);
+     					
+  	$('#FORM_TEAM_STATS_YEAR_DEVIS').attr('action', urlTeamDevis3);	  								
+  		var formData = $(this).serializeArray();
+  		$.ajax({			        
+          type : "POST",
+          dataType: 'json',
+          data:  formData,
+          url: $(this).attr("action"),
+          success : function(response) {
+  	        	if (response.aaData.length==0) {
+  	        		$('#table_team_stats_devis_3').dataTable().fnClearTable();
+  	        		return 0;
+  	        	}  	    
+          		$('#table_team_stats_devis_3').dataTable().fnClearTable();
+  				$("#table_team_stats_devis_3").dataTable().fnAddData(response.aaData, true);
+  				
+     	        	},
+     	     error : function(){
+     	        		$('#table_team_stats_devis_3').dataTable().fnClearTable();
+     	        	}
+              
+  		}).done(function( data ) {Metronic.unblockUI();});
+  		return false;
+  	});
+
+/**
+ * Team
+ */
+var table_stats_team_representative = $('#table_stats_team_representative');
+var urlStatsTeamRepresentative="/sdt_stats_representative";
+$('#li_stats_commerciaux').one('click',function(){
+var idCurrency = $( "#SELECT_CURRENCIES" ).find("option:selected").val();	
+table_stats_team_representative.dataTable().fnDestroy();
+var oTableRecap=table_stats_team_representative.dataTable({
+"language": {
+	             "processing":"Traitement en cours...",
+	             "aria": {
+	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+	             },
+	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+	             "infoPostFix":    "",
+	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+	             "search": "Filtrer&nbsp;:",
+	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+	             "paginate": {
+	                 "previous":"Pr&eacute;c&eacute;dent",
+	                 "next": "Suivant",
+	                 "last": "Dernier",
+	                 "first": "Premier"
+	             }
+			},
+	    "ajax": {
+			"url": urlStatsTeamRepresentative,
+			"type": "POST",
+			"data":{CURRENCY_ID:idCurrency},
+	     },		
+	  	"processing": true,
+	  	"searching":false,
+	  	"ordering":false,
+	  	"paging":false,
+	  	"info":false,
+		"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+		//Pour cacher la colomne qui contient la class des trs
+		"columnDefs": [
+		                {
+		                    "targets": [ 1 ],
+		                    "visible": false,
+		                },
+		            ],
+		 "createdRow": function (row, data, index) {
+			 $(row).addClass(data[0]);
+		 },
+		"drawCallback": function( settings ) {
+  		$('[data-toggle="tooltip"]').tooltip();
+  		$('.popovers').popover();        	
+		},
+		"fnInitComplete" : function(settings, json){ 
+  		$('[data-toggle="tooltip"]').tooltip();
+  		$('.popovers').popover();         
+		}
+});
+table_stats_team_representative.on('click', ' tbody td .row-details', function () {
+	
+	  var nTr = $(this).parents('tr')[0];
+	  if (oTableRecap.fnIsOpen(nTr)) {
+	      /* This row is already open - close it */
+	      $(this).addClass("row-details-close").removeClass("row-details-open");
+	      oTableRecap.fnClose(nTr);
+			
+	  } else {
+	      /* Open this row */
+		  getStatsReacpsRepsByTeam(this.id);
+	      $(this).addClass("row-details-open").removeClass("row-details-close");
+	      oTableRecap.fnOpen(nTr, fnFormatDetailsRecap(oTableRecap, nTr), 'details details2');
+	  }
+});
+});
+
+
+function fnFormatDetailsRecap(oTable, nTr) {
+var aData = oTable.fnGetData(nTr);
+var sOut = '<div id="row_dtrecap_'+ aData[1] + '"></div>';
+return sOut;
+}
+function getStatsReacpsRepsByTeam(idTeam){
+	 $.ajax({
+	        url: '/get_recap_stats_list_reps_by_team/'+idTeam,
+	        success: function(data) {
+	        	$('#row_dtrecap_'+idTeam).html(data);
+	        }
+	    }).done(function(){});
+}
+/**
+ * FACTURATION
+ */
+
+//table_team_stats_factures_1
+var table_team_stats_fact_2 = $('#table_team_stats_fact_2');
+var urlSdtFact="/sdt_stats_team_fact_com/2";
+//table_team_stats_fact_3
+var table_team_stats_fact_3 = $('#table_team_stats_fact_3');
+var urlSdtFact3="/sdt_stats_team_fact_com/3";
+
+$('#li_stats_factures').one('click',function(){
+var idCurrency = $( "#SELECT_CURRENCIES" ).find("option:selected").val();	
+table_team_stats_fact_2.dataTable().fnDestroy();
+var oTableFact2=table_team_stats_fact_2.dataTable({
+"language": {
+	             "processing":"Traitement en cours...",
+	             "aria": {
+	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+	             },
+	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+	             "infoPostFix":    "",
+	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+	             "search": "Filtrer&nbsp;:",
+	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+	             "paginate": {
+	                 "previous":"Pr&eacute;c&eacute;dent",
+	                 "next": "Suivant",
+	                 "last": "Dernier",
+	                 "first": "Premier"
+	             }
+			},
+	    "ajax": {
+			"url": urlSdtFact,
+			"type": "POST",
+			"data":{CURRENCY_ID:idCurrency},
+	     },		
+	  	"processing": true,
+	  	"searching":false,
+	  	"ordering":false,
+	  	"paging":false,
+	  	"info":false,
+		"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+		//Pour cacher la colomne qui contient la class des trs
+		"columnDefs": [
+						{
+						    "targets": [ 1 ],
+						    "visible": false,
+						},
+		                {
+		                    "targets": [ 2 ],
+		                    "visible": false,
+		                },
+		            ],
+		 "createdRow": function (row, data, index) {
+			 $(row).addClass(data[2]);
+		 },
+		"drawCallback": function( settings ) {
+  		$('[data-toggle="tooltip"]').tooltip();
+  		$('.popovers').popover();        	
+		},
+		"fnInitComplete" : function(settings, json){ 
+  		$('[data-toggle="tooltip"]').tooltip();
+  		$('.popovers').popover();         
+		}
+});
+table_team_stats_fact_3.dataTable().fnDestroy();
+var oTableFact3=table_team_stats_fact_3.dataTable({
+	"language": {
+		             "processing":"Traitement en cours...",
+		             "aria": {
+		                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+		                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+		             },
+		             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+		             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+		             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+		             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+		             "infoPostFix":    "",
+		             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+		             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+		             "search": "Filtrer&nbsp;:",
+		             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+		             "paginate": {
+		                 "previous":"Pr&eacute;c&eacute;dent",
+		                 "next": "Suivant",
+		                 "last": "Dernier",
+		                 "first": "Premier"
+		             }
+				},
+		    "ajax": {
+				"url": urlSdtFact3,
+				"type": "POST",
+				"data":{CURRENCY_ID:idCurrency},
+		     },		
+		  	"processing": true,
+		  	"searching":false,
+		  	"ordering":false,
+		  	"paging":false,
+		  	"info":false,
+			"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+			//Pour cacher la colomne qui contient la class des trs
+			"columnDefs": [
+							{
+							    "targets": [ 1 ],
+							    "visible": false,
+							},
+			                {
+			                    "targets": [ 2 ],
+			                    "visible": false,
+			                },
+			            ],
+			 "createdRow": function (row, data, index) {
+				 $(row).addClass(data[2]);
+			 },
+			"drawCallback": function( settings ) {
+	  		$('[data-toggle="tooltip"]').tooltip();
+	  		$('.popovers').popover();        	
+			},
+			"fnInitComplete" : function(settings, json){ 
+	  		$('[data-toggle="tooltip"]').tooltip();
+	  		$('.popovers').popover();         
+			}
+	});
+table_team_stats_fact_2.on('click', ' tbody td .row-details', function () {
+	
+	  var nTr = $(this).parents('tr')[0];
+	  if (oTableFact2.fnIsOpen(nTr)) {
+	      /* This row is already open - close it */
+	      $(this).addClass("row-details-close").removeClass("row-details-open");
+	      oTableFact2.fnClose(nTr);
+			
+	  } else {
+	      /* Open this row */
+		  getStatsFactRepsByTeam(this.id,2);
+	      $(this).addClass("row-details-open").removeClass("row-details-close");
+	      oTableFact2.fnOpen(nTr, fnFormatDetailsFact(oTableFact2, nTr,2), 'details details2');
+	  }
+});
+table_team_stats_fact_3.on('click', ' tbody td .row-details', function () {
+	
+	  var nTr = $(this).parents('tr')[0];
+	  if (oTableFact3.fnIsOpen(nTr)) {
+	      /* This row is already open - close it */
+	      $(this).addClass("row-details-close").removeClass("row-details-open");
+	      oTableFact3.fnClose(nTr);
+			
+	  } else {
+	      /* Open this row */
+		  getStatsFactRepsByTeam(this.id,3);
+	      $(this).addClass("row-details-open").removeClass("row-details-close");
+	      oTableFact3.fnOpen(nTr, fnFormatDetailsFact(oTableFact3, nTr,3), 'details details2');
+	  }
+});
+
+});
+
+
+$("#FORM_TEAM_STATS_MONTH_FACTURES").submit(function(event){
+	
+		Metronic.setAssetsPath("/ressources_myhd/assets/");
+		Metronic.blockUI({
+			message: 'Veuillez patienter...',
+			boxed: true
+		});
+		//INPUT_CURRENCY_TEAM_FILTRE_FACTURES_1
+		var idCurrency = $( "#SELECT_CURRENCIES" ).find("option:selected").val();
+    	$('#INPUT_CURRENCY_TEAM_FILTRE_FACTURES_1').val(idCurrency);
+					
+	$('#FORM_TEAM_STATS_MONTH_FACTURES').attr('action', urlSdtFact);	  								
+		var formData = $(this).serializeArray();
+		$.ajax({			        
+		     type : "POST",
+		     dataType: 'json',
+		     data:  formData,
+		     url: $(this).attr("action"),
+		     success : function(response) {
+			        	if (response.aaData.length==0) {
+			        		$('#table_team_stats_fact_2').dataTable().fnClearTable();
+			        		return 0;
+			        	}  	    
+		     			$('#table_team_stats_fact_2').dataTable().fnClearTable();
+						$("#table_team_stats_fact_2").dataTable().fnAddData(response.aaData, true);
+						
+			        	},
+			     error : function(){
+			        		$('#table_team_stats_fact_2').dataTable().fnClearTable();
+			        	}
+		         
+		}).done(function( data ) {Metronic.unblockUI();});
+		return false;
+	});
+
+
+function fnFormatDetailsFact(oTable, nTr,type) {
+	  var aData = oTable.fnGetData(nTr);
+	  var sOut = '<div id="row_dtfact_'+type+'_'+ aData[1] + '"></div>';
+	  return sOut;
+}
+function getStatsFactRepsByTeam(idTeam,type){
+		 $.ajax({
+		        url: '/get_stats_fact_reps_by_team/'+idTeam+'/'+type,
+		        success: function(data) {
+		        	$('#row_dtfact_'+type+'_'+idTeam).html(data);
+		        }
+		    }).done(function(){});
+}
+
+$("#FORM_TEAM_STATS_YEAR_FACT").submit(function(event){
+	
+		Metronic.setAssetsPath("/ressources_myhd/assets/");
+		Metronic.blockUI({
+			message: 'Veuillez patienter...',
+			boxed: true
+		});
+		//
+		var idCurrency = $( "#SELECT_CURRENCIES" ).find("option:selected").val();
+    	$('#INPUT_CURRENCY_TEAM_FILTRE_FACTURES_2').val(idCurrency);
+					
+	$('#FORM_TEAM_STATS_YEAR_FACT').attr('action', urlSdtFact3);	  								
+		var formData = $(this).serializeArray();
+		$.ajax({			        
+		     type : "POST",
+		     dataType: 'json',
+		     data:  formData,
+		     url: $(this).attr("action"),
+		     success : function(response) {
+			        	if (response.aaData.length==0) {
+			        		$('#table_team_stats_fact_3').dataTable().fnClearTable();
+			        		return 0;
+			        	}  	    
+		     			$('#table_team_stats_fact_3').dataTable().fnClearTable();
+						$("#table_team_stats_fact_3").dataTable().fnAddData(response.aaData, true);
+						
+			        	},
+			     error : function(){
+			        		$('#table_team_stats_fact_3').dataTable().fnClearTable();
+			        	}
+		         
+		}).done(function( data ) {Metronic.unblockUI();});
+		return false;
+	});
+
+
+
+$( "#SELECT_CURRENCIES" ).change(function() {
+	  var idCurrency = $(this).find("option:selected").val();
+	  //change
+	  $("#BTN_STATS_DAY_CMD").click();
+	  $("#BTN_STATS_MONTH_CMD").click();
+	  $("#BTN_STATS_YEAR_CMD").click();
+	  $("#BTN_STATS_DAY_DEVIS").click();
+	  $("#BTN_STATS_MONTH_DEVIS").click();
+	  $("#BTN_MONTH_FACTURES").click();
+	  $("#BTN_YEAR_FACTURES").click();
+	  $("#BTN_STATS_REPRESANTATIVES").click();
+	  $("#BTN_SUBMIT_FORM_STATS_REFUS").click();
+	  $("#BTN_SUBMIT_RECAP_FORM_STATS_DAY_CMD").click();
+	  $("#BTN_SUBMIT_FORM_STATS_OBJ_PRIME").click();
+	  $('#BTN_SUBMIT_FORM_FILTER_CHART_CA').click();
+});
+
+</script>

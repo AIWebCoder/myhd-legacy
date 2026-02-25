@@ -1,0 +1,560 @@
+	<?php
+		$title = 'Détails devis | Admin HD DIGITAL';
+		$this->headTitle($title);
+	?>
+	<?php
+		echo $this->headLink()->prependStylesheet($this->basePath('ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.css'))
+			->prependStylesheet($this->basePath('ressources_myhd/assets/global/plugins/fancybox/source/jquery.fancybox.css'))
+			->prependStylesheet($this->basePath('ressources_myhd/assets/global/plugins/select2/select2.css'))
+			->prependStylesheet($this->basePath('ressources_myhd/plupload/js/jquery.ui.plupload/css/jquery.ui.plupload.css'))
+			->prependStylesheet($this->basePath('ressources_myhd/plupload/theme/default.css'))
+			->prependStylesheet($this->basePath('ressources_myhd/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.css'));
+	?>
+
+	<div class="row">
+		<div class="col-md-12">
+			<div class="portlet box blue-ebonyclay">
+				<div class="portlet-title">
+					<div class="caption">
+						<i class="fa fa-edit"></i>
+						<?php if ($d != null): ?>Devis n°: <span
+								class="label label-<?= $class_etat_devis; ?>"><?= $d->getQuotenumber(); ?></span>
+							<span class="label label-<?= $class_etat_devis; ?>">Status : <?= $d->getQuotestatus(); ?></span><span
+								class="hidden-480"> | <span class="label label-<?= $class_etat_devis; ?>">Crée le :
+									<?= $d->getDatecreationquote()->format('d-m-Y H:i:s'); ?></span>
+							</span>
+						<?php endif; ?>
+					</div>
+					<div class="actions">
+						<a href="/cdevis" data-toggle="tooltip" title="Retourner à la liste des devis"
+							class="btn default yellow-stripe"> <i class="fa fa-angle-left"></i>
+							<span class="hidden-480"> Retour </span>
+						</a>
+						<?php if (in_array($d->getQuotestatus(), array('Transmis', 'Refusé'))): ?>
+							<?php if (in_array($d->getQuotestatus(), array('Transmis', 'Refusé'))): ?>
+								<button data-toggle="tooltip" title="Valider le devis"
+									onclick="START_ACTIONS_DEVIS('ACCEPTATION',<?= ($d == null) ? 0 : $d->getId(); ?>);" type="button"
+									class="btn default blue-stripe">
+									<i class="fa fa-check"></i> <span class="hidden-480"> Accepter </span>
+								</button>
+							<?php endif; ?>
+							<?php if (in_array($d->getQuotestatus(), array('Transmis'))): ?>
+								<button data-toggle="tooltip" title="Refuser le devis"
+									onclick="START_ACTIONS_DEVIS('REFUS',<?= ($d == null) ? 0 : $d->getId(); ?>);" type="button"
+									class="btn default red-stripe">
+									<i class="fa fa-times"></i> <span class="hidden-480"> Refuser </span>
+								</button>
+							<?php endif; ?>
+						<?php endif; ?>
+						<div class="btn-group">
+							<a class="btn default yellow-stripe dropdown-toggle" href="javascript:;" data-toggle="dropdown"
+								aria-expanded="false">
+								<i class="fa fa-cog"></i> <span class="hidden-480"> Offre </span>
+								<i class="fa fa-angle-down"></i>
+							</a>
+							<ul class="dropdown-menu pull-right">
+
+								<li><a target="_blank" href="/pdf_devis/<?= $d->getId(); ?>/1"><i
+											class="fa fa-file-pdf-o"></i> Télécharger </a></li>
+								<li><a target="_blank" href="/pdf_devis/<?= $d->getId(); ?>"><i class="fa fa-print"></i>
+										Imprimer </a></li>
+
+							</ul>
+						</div>
+					</div>
+				</div>
+				<div class="portlet-body">
+					<!-- BEGIN PAGE CONTENT-->
+					<div class="invoice">
+						<div class="row">
+							<div class="col-xs-12">
+								<h4>
+									<strong>Vos informations :</strong>
+								</h4>
+								<ul style="font-size: 14px;" class="list-unstyled">
+									<li><?= $nameCustomer; ?></li>
+									<li><?= ($contact) ? $contact['firstname'] . ' ' . $contact['lastname'] : ''; ?></li>
+									<li><?= ($contact) ? $contact['adress'] . ' ' . $contact['zipcode'] . ' ' . $contact['city'] . ' ' . $contact['country'] : ''; ?>
+									</li>
+									<li><?= $d->getEmailcontact(); ?></li>
+								</ul>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-xs-12">
+								<table style="margin: 15px 0 10px 0; font-size: 12px;"
+									class="table table-striped table-hover">
+									<thead style="display: none;">
+										<tr>
+											<th>Element</th>
+											<th>Format / Support / Impression / Options</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr>
+											<td colspan="4" style="font-size: 14px;">
+												<strong><?= $d->getQuotetitle(); ?></strong></td>
+										</tr>
+										<?php error_log('Message');
+										if ($d->getTxtoptionpao() != ''): ?>
+											<tr>
+												<td colspan="4">Prépresse :
+													<?= (isset($optionPaoPrepress[$d->getTxtoptionpao()])) ? $optionPaoPrepress[$d->getTxtoptionpao()] : $d->getTxtoptionpao(); ?>
+													<?php if ($d->getTxtprepresspao() != ''): ?> - Détails :
+														<?= $d->getTxtprepresspao(); ?>	<?php endif; ?></td>
+											</tr>
+										<?php endif; ?>
+
+										<?php
+										$txtNbModel = $d->getTxtautrenbmodel();
+										if ($d->getTxtnbmodel() != 'AUTRE' && $d->getTxtnbmodel() != null) {
+											$txtNbModel = $d->getTxtnbmodel();
+										}
+										?>
+										<?php if ($txtNbModel != '' && $txtNbModel != 'SANS'): ?>
+											<tr>
+												<td colspan="4">Modèles : <?= $txtNbModel; ?></td>
+											</tr>
+										<?php endif; ?>
+										<?php if ($d->getTxtdescription() != ''): ?>
+											<tr>
+												<td colspan="4">Description : <?= $d->getTxtdescription(); ?></td>
+											</tr>
+										<?php endif; ?>
+										<?php if (count($elements) > 0): ?>
+											<?php foreach ($elements as $e): ?>
+												<tr>
+													<td><?= $e->getElementtitle(); ?></td>
+													<td>
+														<?php
+														$format = $e->getTxtformat();
+														if ($e->getTxtFormatSelect() != 'AUTRE' && $e->getTxtFormatSelect() != null) {
+															$format = $e->getTxtFormatSelect();
+														}
+														$fmtOuvert = '';
+														$labelFmtFerme = '';
+														if ($e->getTxtelementformatouvertselect() != 'AUTRE' && $e->getTxtelementformatouvertselect() != null) {
+															$labelFmtFerme = 'fermé ';
+															$fmtOuvert = '<p>Format ouvert : ' . $e->getTxtelementformatouvertselect() . '</p>';
+														} else
+															if ($e->getTxtelementformatouvert() != null) {
+																$labelFmtFerme = 'fermé ';
+																$fmtOuvert = '<p>Format ouvert : ' . $e->getTxtelementformatouvert() . '</p>';
+															}
+														$elementdescription = $e->getTxtelementdescription();
+														if ($e->getTxtelementdescriptionselect() != 'AUTRE' && $e->getTxtelementdescriptionselect() != null) {
+															$elementdescription = $e->getTxtelementdescriptionselect();
+														}
+														?>
+														<p>Format <?= $labelFmtFerme; ?>: <?= $format; ?></p>
+														<?php if ($fmtOuvert != null): ?>
+															<?= $fmtOuvert; ?>
+														<?php endif; ?>
+														<p><?= $elementdescription; ?></p>
+														<p>Support : <?= $TAB_PAPERS[$e->getId()]; ?></p>
+
+														<?php
+														$print = $e->getTxtprint();
+														if ($e->getTxtprintselect() != 'AUTRE' && $e->getTxtprintselect() != null) {
+
+															$stprint = $e->getTxtprintselect();
+
+															if (substr($stprint, -1) == ';') {
+																$print = substr_replace($stprint, "", -1);
+															} else {
+																$print = $stprint;
+															}
+														}
+														?>
+
+														<p>Impression : <?= $print; ?></p>
+														<?php
+
+														$txtFaconnage = $e->getTxtfaconnage();
+														if ($e->getTxtfaconnageselect() != 'AUTRE' && $e->getTxtfaconnageselect() != null) {
+
+															$stf = $e->getTxtfaconnageselect();
+
+															if (substr($stf, -1) == ';') {
+																$txtFaconnage = substr_replace($stf, "", -1);
+															} else {
+																$txtFaconnage = $stf;
+															}
+
+														}
+
+
+														$txtFinEl = $e->getTxtfinition();
+														if ($e->getTxtfinitionselect() != 'AUTRE' && $e->getTxtfinitionselect() != null) {
+
+															$stfin = $e->getTxtfinitionselect();
+
+															if (substr($stfin, -1) == ';') {
+																$txtFinEl = substr_replace($stfin, "", -1);
+															} else {
+																$txtFinEl = $stfin;
+															}
+
+														}
+
+														?>
+														<?php if ($txtFaconnage != '' && $txtFaconnage != 'SANS'): ?>
+															<p>Assemblage et façonnage : <?= $txtFaconnage; ?><?php endif; ?></p>
+														<?php if ($txtFinEl != '' && $txtFinEl != 'SANS'): ?>
+															<p>Finition : <?= $txtFinEl; ?><?php endif; ?></p>
+													</td>
+												</tr>
+											<?php endforeach; ?>
+										<?php endif; ?>
+
+										<?php
+										$txtAssemblage = $d->getTxtassemblage();
+										if ($d->getTxtassemblageselect() != 'AUTRE' && $d->getTxtassemblageselect() != null) {
+											$txtAssemblage = $d->getTxtassemblageselect();
+										}
+										$trAssemblage = '';
+										if ($txtAssemblage != '' && $txtAssemblage != 'SANS') {
+
+											$str = '<ul>';
+											$tabAssemblage = explode(';', $txtAssemblage);
+											if (count($tabAssemblage) > 0) {
+												foreach ($tabAssemblage as $t) {
+													if ($t != '') {
+														$str .= '<li>' . $t . '</li>';
+													}
+												}
+											}
+											$str .= '</ul>';
+
+											$trAssemblage = '<tr><td colspan="4">Assemblage et façonnage général : ' . $str . '</td></tr>';
+										}
+
+										$txtTransport = '';
+										if ($d->getTxttransportselect() != null) {
+											$txtTransport = $d->getTxttransportselect();
+										}
+										?>
+
+										<?= $trAssemblage; ?>
+
+										<?php
+										$txtFinitionGeneral = $d->getTxtfaconnagefingenral();
+										if ($d->getTxtfinitiongenralselect() != 'AUTRE' && $d->getTxtfinitiongenralselect() != null) {
+											$txtFinitionGeneral = $d->getTxtfinitiongenralselect();
+										}
+
+										$trFinitionGeneral = '';
+										if ($txtFinitionGeneral != '') {
+											$strFin = '<ul>';
+											$tabFin = explode(';', $txtFinitionGeneral);
+											if (count($tabFin) > 0) {
+												foreach ($tabFin as $t) {
+													if ($t != '') {
+														$strFin .= '<li>' . $t . '</li>';
+													}
+												}
+											}
+											$strFin .= '</ul>';
+
+											$trFinitionGeneral = '<tr><td colspan="4">Finition général : ' . $strFin . '</td></tr>';
+										}
+
+										?>
+
+										<?= $trFinitionGeneral; ?>
+
+										<?php if ($txtEmballage != ''): ?>
+											<tr>
+												<td colspan="4">Emballage <?= $txtEmballage; ?></td>
+											</tr>
+										<?php endif; ?>
+										<?php if ($d->getTxtremgeneral() != ''): ?>
+											<tr>
+												<td colspan="4">Remarque générale : <?= $d->getTxtremgeneral(); ?></td>
+											</tr>
+										<?php endif; ?>
+										<?php if ($txtTransport != ''): ?>
+											<tr>
+												<td colspan="4">Transport : <?= $txtTransport; ?></td>
+											</tr>
+										<?php endif; ?>
+										<?php if ($d->getTxtexpedition() != ''): ?>
+											<tr>
+												<td colspan="4">Livraison : <?= $d->getTxtexpedition(); ?></td>
+											</tr>
+										<?php endif; ?>
+										<?php if (trim($adrFacturation) != ''): ?>
+											<tr>
+												<td colspan="4">Adresse de facturation : <?= $adrFacturation; ?></td>
+											</tr>
+										<?php endif; ?>
+
+										<?php if (!count($rsVariantes) > 0): ?>
+											<tr>
+												<td colspan="4" align="center" style="font-size: 16px;"><strong>Prix HT pour
+														<?= ($d->getQuantityselect() > 0) ? $d->getQuantityselect() : $d->getQuantity(); ?>
+														ex: <?= $d->getPrixpropose(); ?> €</strong></td>
+											</tr>
+
+											<!-- Les variantes -->
+										<?php elseif (count($rsVariantes) > 0): ?>
+											<?php foreach ($rsVariantes as $qv): ?>
+												<tr>
+													<td colspan="4" align="center" style="font-size: 16px;"><strong>Prix HT pour
+															<?= $qv->getQte(); ?> ex: <?= number_format($qv->getPv(), 2); ?> €</strong>
+														<?php if ($qv->getEtatacceptclient() == 1 && $d->getQuotestatus() == 'Accepté'): ?>
+															<span class="badge badge-success">Accepté</span><?php endif; ?></td>
+												</tr>
+											<?php endforeach; ?>
+										<?php endif; ?>
+
+									</tbody>
+								</table>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-xs-12">
+								<h4>
+									<strong>Documents attachés:</strong>
+								</h4>
+								<div class="row">
+									<div class="col-md-12">
+										<div class="table-toolbar">
+											<div class="row">
+												<div class="col-md-12">
+													<div class="btn-group pull-right">
+
+														<button type="button" onclick="DLFILES(0)"
+															class="btn btn-default btn-sm">
+															<i class="fa fa-trash"></i> Supprimer
+														</button>
+														<button type="button" onclick="reload_table_files_devis();"
+															class="btn btn-default btn-sm">
+															<i class="fa fa-refresh"></i> Actualiser
+														</button>
+														<button type="button" onclick="NEW_FILE();"
+															class="btn btn-default btn-sm">
+															<i class="fa fa-plus"></i> Ajouter un fichier
+														</button>
+													</div>
+												</div>
+											</div>
+										</div>
+										<table class="table table-striped table-bordered table-hover"
+											id="table_files_devis">
+											<thead>
+												<tr>
+													<th class="table-checkbox"><input type="checkbox"
+															class="group-checkable"
+															data-set="#table_files_devis .checkboxes" /></th>
+													<th>Documents</th>
+													<th>Description</th>
+													<th>Type</th>
+													<th>Emetteur</th>
+													<th>Date</th>
+													<th>Action</th>
+												</tr>
+											</thead>
+											<tbody>
+											</tbody>
+										</table>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<!-- END PAGE CONTENT-->
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- /.modal new rfq-->
+	<div class="modal fade bs-modal-lg" id="modal_new_rfq" tabindex="-1" role="dialog" aria-hidden="true">
+		<div class="modal-dialog modal-lg" style="width: 60%;">
+			<div class="modal-content" id="modal_content_new_rfq"></div>
+			<!-- /.modal-content -->
+		</div>
+		<!-- /.modal-dialog -->
+	</div>
+
+	<!-- Modal loading -->
+	<div class="modal fade bs-modal-sm" id="modal_loading" tabindex="-1" data-backdrop="static" role="basic"
+		aria-hidden="true">
+		<div class="modal-dialog modal-sm">
+			<div id="modal_loading_body" class="modal-content loading-message loading-message-boxed"></div>
+		</div>
+	</div>
+
+	<!--  End loading -->
+	<?php
+		echo $this->headScript()
+			->prependFile($this->basePath('js/scriptdevisTools.js'))
+			->prependFile($this->basePath('ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.js'))
+			->prependFile($this->basePath('ressources_myhd/assets/global/plugins/bootbox/bootbox.min.js'))->prependFile($this->basePath('ressources_myhd/assets/global/plugins/fancybox/source/jquery.fancybox.pack.js'))->prependFile($this->basePath('ressources_myhd/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.js'))->prependFile($this->basePath('ressources_myhd/assets/global/plugins/datatables/media/js/jquery.dataTables.min.js'))->prependFile($this->basePath('ressources_myhd/assets/global/plugins/select2/select2_locale_fr.js'))->prependFile($this->basePath('ressources_myhd/assets/global/plugins/select2/select2.min.js'))->prependFile($this->basePath('js/localization_js_validation/messages_fr.js'))->prependFile($this->basePath('ressources_myhd/assets/global/plugins/jquery-validation/js/jquery.validate.min.js'));
+
+	?>
+
+
+	<script type="text/javascript">
+		$('li').removeClass('open');
+		$('#menu_admin_devis').addClass('active-wtp');
+
+		$("a.fancybox-button").fancybox();
+
+		var loader_html = "<div class='loading-message loading-message-boxed'><center><i style='font-size:20px;color:#444868' class='fa fa-spinner fa-spin'></i> Traitement en cours ...veuillez patientez</center></div>";
+		var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+
+
+		/*
+		* GESTION DES DOCS
+		*/
+		var table_files_devis = $('#table_files_devis');
+		//begin first table
+		table_files_devis.dataTable({
+			//Internationalisation. For more info refer to http://datatables.net/manual/i18n
+			"language": {
+				"processing": "Traitement en cours...",
+				"aria": {
+					"sortAscending": ": activer pour trier la colonne par ordre croissant",
+					"sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+				},
+				"emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+				"info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+				"infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+				"infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+				"infoPostFix": "",
+				"loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+				"lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+				"search": "Filtrer&nbsp;:",
+				"zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+				"paginate": {
+					"previous": "Pr&eacute;c&eacute;dent",
+					"next": "Suivant",
+					"last": "Dernier",
+					"first": "Premier"
+				}
+			},
+			"ajax": {
+				"url": "/sdt_clients_files_devis/<?= ($d == null) ? 0 : $d->getId(); ?>", // ajax source
+			},
+			"processing": true,
+			"ordering": false,
+			"bStateSave": true, // save datatable state(pagination, sort, etc) in cookie.
+			"lengthMenu": [
+				[5, 15, 20, -1],
+				[5, 15, 20, "All"] // change per page values here
+			],
+			//set the initial value
+			"pageLength": 15,
+			"pagingType": "bootstrap_full_number",
+			"columnDefs": [{  // set default column settings
+				'orderable': false,
+				'targets': [0]
+			}, {
+				"searchable": false,
+				"targets": [0]
+			}],
+			"drawCallback": function (settings) {
+				$('[data-toggle="tooltip"]').tooltip();
+			},
+			"fnInitComplete": function (settings, json) {
+				$('[data-toggle="tooltip"]').tooltip();
+			}
+		});
+
+		var tableWrapper = jQuery('#table_files_devis_wrapper');
+
+		table_files_devis.find('.group-checkable').change(function () {
+			var set = jQuery(this).attr("data-set");
+			var checked = jQuery(this).is(":checked");
+			jQuery(set).each(function () {
+				if (checked) {
+					$(this).attr("checked", true);
+					$(this).parents('tr').addClass("active");
+				} else {
+					$(this).attr("checked", false);
+					$(this).parents('tr').removeClass("active");
+				}
+			});
+			jQuery.uniform.update(set);
+		});
+
+		table_files_devis.on('change', 'tbody tr .checkboxes', function () {
+			$(this).parents('tr').toggleClass("active");
+		});
+
+		tableWrapper.find('.dataTables_length select').addClass("form-control input-xsmall input-inline");
+
+		function reload_table_files_devis() {
+			table_files_devis.api().ajax.url("/sdt_clients_files_devis/<?= ($d == null) ? 0 : $d->getId(); ?>").load();
+		}
+		//FORM NEW FILE
+		function NEW_FILE() {
+			$('#modal_content_new_rfq').html(loader_modal_html);
+			$('#modal_new_rfq').modal('show');
+			$.ajax({
+				url: "/get_form_new_file/<?= ($d == null) ? 0 : $d->getId(); ?>/0",
+				success: function (data) {
+					$('#modal_content_new_rfq').html(data);
+				}
+			});
+		}
+		//SUPPRIMER FICHIER 
+		function DLFILES(id) {
+			var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+			var TableauIdProcess = new Array();
+			var j = 0;
+			if (id > 0) {
+				TableauIdProcess[0] = id;
+			} else {
+				table_files_devis.$('input[class="checkboxes"]').each(function () {
+					var checked = jQuery(this).is(":checked");
+					if (checked) {
+						TableauIdProcess[j] = jQuery(this).val();
+						j++;
+					}
+				});
+			}
+
+			if (TableauIdProcess.length < 1) {
+				bootbox.dialog({
+					title: "<i class='fa fa-warning'></i> Avertissement",
+					message: 'Attention aucune ligne n\'est sélectionnée',
+					buttons: {
+						CANCEL: {
+							label: "<i class='fa fa-times'></i> Ok"
+						}
+					}
+				});
+			} else {
+				bootbox.confirm("Voulez vous vraiment supprimer la sélection ?", function (result) {
+					if (result == true) {
+						//console.log(TableauIdProcess);
+						Metronic.setAssetsPath("/ressources_myhd/assets/");
+						Metronic.blockUI({
+							message: 'Veuillez patienter...',
+							boxed: true
+						});
+						$.ajax({
+							url: "/delete_files_devis",
+							type: 'POST',
+							dataType: 'json',
+							data: { selection: TableauIdProcess },
+							success: function (response) {
+								$('#modal_loading').modal('hide');
+								if (response.success == true) {
+									reload_table_files_devis();
+									toastr.success('Suppression avec succès', 'Succès');
+								} else if (response.success == false) {
+									reload_table_files_devis();
+									toastr.error('Erreur de suppression', 'Erreur');
+								}
+							}
+						}).done(function (data) { Metronic.unblockUI(); });
+					}
+				});
+			}
+		}
+
+	</script>

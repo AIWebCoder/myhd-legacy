@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>Super Chat temps réel !</title>
+<!-- BEGIN GLOBAL MANDATORY STYLES -->
+<link
+	href="http://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700&subset=all"
+	rel="stylesheet" type="text/css" />
+<link
+	href="ressources_myhd/assets/global/plugins/font-awesome/css/font-awesome.min.css"
+	rel="stylesheet" type="text/css" />
+<link
+	href="ressources_myhd/assets/global/plugins/simple-line-icons/simple-line-icons.min.css"
+	rel="stylesheet" type="text/css" />
+<link
+	href="ressources_myhd/assets/global/plugins/bootstrap/css/bootstrap.min.css"
+	rel="stylesheet" type="text/css" />
+<link
+	href="ressources_myhd/assets/global/plugins/uniform/css/uniform.default.css"
+	rel="stylesheet" type="text/css" />
+<link
+	href="ressources_myhd/assets/global/plugins/bootstrap-switch/css/bootstrap-switch.min.css"
+	rel="stylesheet" type="text/css" />
+<!-- END GLOBAL MANDATORY STYLES -->
+
+<!-- BEGIN PAGE STYLES -->
+
+<!-- END PAGE STYLES -->
+<!-- BEGIN THEME STYLES -->
+<link href="ressources_myhd/assets/global/css/components.css"
+	id="style_components" rel="stylesheet" type="text/css" />
+<link href="ressources_myhd/assets/global/css/plugins.css"
+	rel="stylesheet" type="text/css" />
+<link href="ressources_myhd/assets/admin/layout/css/layout.css"
+	rel="stylesheet" type="text/css" />
+<link href="ressources_myhd/assets/admin/layout/css/themes/darkblue.css"
+	rel="stylesheet" type="text/css" id="style_color" />
+<link href="ressources_myhd/assets/admin/layout/css/custom.css"
+	rel="stylesheet" type="text/css" />
+<!-- END THEME STYLES -->
+</head>
+<!-- END HEAD -->
+<!-- BEGIN BODY -->
+<body class="page-header-fixed page-quick-sidebar-over-content">
+	<!-- BEGIN MAIN LAYOUT -->
+	<div class="wrapper">
+		<!-- Header BEGIN -->
+		<header class="page-header">
+			<nav class="navbar mega-menu" role="navigation">
+				<div class="container-fluid">
+					<div class="clearfix navbar-fixed-top">
+						<!-- Brand and toggle get grouped for better mobile display -->
+						<button type="button" class="navbar-toggle" data-toggle="collapse"
+							data-target=".navbar-responsive-collapse">
+							<span class="sr-only">Toggle navigation</span> <span
+								class="toggle-icon"> <span class="icon-bar"></span> <span
+								class="icon-bar"></span> <span class="icon-bar"></span>
+							</span>
+						</button>
+						<!-- End Toggle Button -->
+
+						<!-- BEGIN LOGO -->
+						<a id="index" class="page-logo img-responsive" href="#"> <img
+							width="100px;"
+							src="<?php echo $this->basePath('img/logo_virt.png') ?>"
+							alt="Logo MYHD">
+						</a>
+						<!-- END LOGO -->
+						<div id="BLOCK_INFOS_FRS"
+							style="position: absolute; margin-left: 20%;"
+							class="page-logo img-responsive"></div>
+						<!-- BEGIN TOPBAR ACTIONS -->
+						<div class="topbar-actions">
+							<!-- BEGIN GROUP NOTIFICATION -->
+							<div style="padding-right: 8px;"
+								class="btn-group-notification btn-group"
+								id="header_notification_bar"></div>
+							<!-- END GROUP NOTIFICATION -->
+
+							<!-- BEGIN GROUP INFORMATION -->
+							<!-- END GROUP INFORMATION -->
+
+							<!-- BEGIN USER PROFILE -->
+							<div class="btn-group-img btn-group"></div>
+							<!-- END USER PROFILE -->
+
+							<!-- BEGIN QUICK SIDEBAR TOGGLER 						
+			                <button type="button" class="quick-sidebar-toggler">
+			                    <span class="sr-only">Toggle Quick Sidebar</span>
+			                    <i class="icon-logout"></i>
+			                </button>
+							-->
+							<!-- END QUICK SIDEBAR TOGGLER -->
+						</div>
+						<!-- END TOPBAR ACTIONS -->
+					</div>
+
+					<!-- Collect the nav links, forms, and other content for toggling -->
+					<div
+						class="nav-collapse collapse navbar-collapse navbar-responsive-collapse">
+
+					</div>
+					<!-- END NAVBAR COLLAPSE -->
+				</div>
+				<!--/container-->
+			</nav>
+		</header>
+		<!-- Header END -->
+
+		<!-- Page Content BEGIN -->
+		<div class="container-fluid">
+			<div class="page-content">
+				<div class="row">
+					<div class="col-md-6 col-sm-6">
+						<!-- BEGIN PORTLET-->
+						<div class="portlet light ">
+							<div class="portlet-title">
+								<div class="caption">
+									<i class="icon-bubble font-red-sunglo"></i> <span
+										class="caption-subject font-red-sunglo bold uppercase">Chats</span>
+								</div>
+								<div class="actions">
+									<div class="portlet-input input-inline">
+										<div class="input-icon right">
+											<i class="icon-magnifier"></i> <input type="text"
+												class="form-control input-circle" placeholder="search...">
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="portlet-body" id="chats">
+								<div class="scroller" style="height: 341px;"
+									data-always-visible="1" data-rail-visible1="1">
+									<ul class="chats">
+										
+									</ul>
+								</div>
+								<div id="zone_chat"></div>
+								<form action="/" method="post" id="formulaire_chat">
+									<div class="chat-form">
+										<div class="input-cont">
+											<input class="form-control" type="text" name="message" id="message"
+												placeholder="Type a message here..." />
+										</div>
+										<div class="btn-cont">
+											<span class="arrow"> </span>
+											<input type="submit" class="btn blue icn-only" id="envoi_message" value="Envoyer" />
+											<!--  <button id="envoi_message" class="btn blue icn-only" type="submit"><i class="fa fa-check icon-white"></i></button>-->
+										</div>
+									</div>
+								</form>
+							</div>
+						</div>
+						<!-- END PORTLET-->
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- Page Content END -->
+
+		<!-- BEGIN QUICK SIDEBAR -->
+		<!-- END QUICK SIDEBAR -->
+
+		<!-- Copyright BEGIN -->
+		<p class="copyright">
+		
+		
+		<center><?php echo date('Y') ?> © My Havet digital. <span
+				id="BLOCK_VERSION"></span>
+		</center>
+		</p>
+		<!-- Copyright END -->
+	</div>
+	</div>
+	<!-- END MAIN LAYOUT -->
+	<a href="#index" class="go2top"><i class="icon-arrow-up"></i></a>
+	<!-- END PAGE LEVEL SCRIPTS -->
+	<script src="ressources_myhd/assets/global/plugins/jquery.min.js"
+		type="text/javascript"></script>
+	<script
+		src="ressources_myhd/assets/global/plugins/jquery-migrate.min.js"
+		type="text/javascript"></script>
+	<!-- IMPORTANT! Load jquery-ui.min.js before bootstrap.min.js to fix bootstrap tooltip conflict with jquery ui tooltip -->
+	<script
+		src="ressources_myhd/assets/global/plugins/jquery-ui/jquery-ui.min.js"
+		type="text/javascript"></script>
+	<script
+		src="ressources_myhd/assets/global/plugins/bootstrap/js/bootstrap.min.js"
+		type="text/javascript"></script>
+	<script
+		src="ressources_myhd/assets/global/plugins/bootstrap-hover-dropdown/bootstrap-hover-dropdown.min.js"
+		type="text/javascript"></script>
+	<script
+		src="ressources_myhd/assets/global/plugins/jquery-slimscroll/jquery.slimscroll.min.js"
+		type="text/javascript"></script>
+	<script
+		src="ressources_myhd/assets/global/plugins/jquery.blockui.min.js"
+		type="text/javascript"></script>
+	<script src="ressources_myhd/assets/global/plugins/jquery.cokie.min.js"
+		type="text/javascript"></script>
+	<script
+		src="ressources_myhd/assets/global/plugins/uniform/jquery.uniform.min.js"
+		type="text/javascript"></script>
+	<script
+		src="ressources_myhd/assets/global/plugins/bootstrap-switch/js/bootstrap-switch.min.js"
+		type="text/javascript"></script>
+	<!-- END CORE PLUGINS -->
+	<!-- BEGIN PAGE LEVEL PLUGINS -->
+	<!-- END PAGE LEVEL PLUGINS -->
+	<!-- BEGIN PAGE LEVEL SCRIPTS -->
+	<script src="ressources_myhd/assets/global/scripts/metronic.js"
+		type="text/javascript"></script>
+	<script src="ressources_myhd/assets/admin/layout/scripts/layout.js"
+		type="text/javascript"></script>
+	<script
+		src="ressources_myhd/assets/admin/layout/scripts/quick-sidebar.js"
+		type="text/javascript"></script>
+	<script src="ressources_myhd/assets/admin/layout/scripts/demo.js"
+		type="text/javascript"></script>
+	<!-- END PAGE LEVEL SCRIPTS -->
+
+	<script src="/js/socket.io.js"></script>
+	
+	<script>
+		jQuery(document).ready(function() {    
+		   Metronic.init(); // init metronic core componets
+		   Layout.init(); // init layout
+		});
+
+
+	var socket = io.connect('http://localhost:3001');
+            // On demande le pseudo, on l'envoie au serveur et on l'affiche dans le titre
+            var pseudo="<?= $loggedUser->getFirstnameuser(); ?>";
+            var user_id=<?= $loggedUser->getIduser(); ?>;
+            var token="<?= $loggedUser->getToken();?>";
+            
+            //startTchat(user_id, token);
+            
+            //var pseudo = prompt('Quel est votre pseudo ?');
+            socket.emit('nouveau_client', pseudo);
+            
+            var userPseudo=pseudo;
+            document.title = pseudo + ' - ' + document.title;
+
+            // Quand on reçoit un message, on l'insère dans la page
+            socket.on('message', function(data) {
+                insereMessage(data.pseudo, data.message)
+            });
+
+            // Quand un nouveau client se connecte, on affiche l'information
+            socket.on('nouveau_client', function(pseudo) {
+                $('#zone_chat').prepend('<p><em>' + pseudo + ' a rejoint le Chat !</em></p>');
+            });
+
+            // Lorsqu'on envoie le formulaire, on transmet le message et on l'affiche sur la page
+            $('#formulaire_chat').submit(function () {
+                var message = $('#message').val();
+                socket.emit('message', message); // Transmet le message aux autres
+                insereMessage(pseudo, message); // Affiche le message aussi sur notre page
+                $('#message').val('').focus(); // Vide la zone de Chat et remet le focus dessus
+                return false; // Permet de bloquer l'envoi "classique" du formulaire
+            });
+            
+            // Ajoute un message dans la page
+            function insereMessage(pseudo, message) {
+                //$('#zone_chat').prepend(.prepend('<p><strong>' + pseudo + '</strong> ' + message + '</p>');
+				
+                //var list = $('.chats', cont);
+                var time = new Date();
+                var time_str = (time.getHours() + ':' + time.getMinutes());
+                var tpl = '';
+				var classLi=(userPseudo==pseudo)?'out':'in';
+                
+                
+                tpl += '<li class="'+classLi+'">';
+                tpl += '<img class="avatar" alt="" src="' + Layout.getLayoutImgPath() + 'avatar1.jpg"/>';
+                tpl += '<div class="message">';
+                tpl += '<span class="arrow"></span>';
+                tpl += '<a href="#" class="name">'+pseudo+'</a>&nbsp;';
+                tpl += '<span class="datetime">at ' + time_str + '</span>';
+                tpl += '<span class="body">';
+                tpl += message;
+                tpl += '</span>';
+                tpl += '</div>';
+                tpl += '</li>';
+
+                $('.chats').prepend(tpl);
+                //var msg = list.append(tpl);
+                
+                
+            }
+
+            startTchat = function(user_id, token){
+                socket.emit('login', {
+                    id: user_id,
+                    token: token
+                });
+            }
+
+            socket.on("new_order",function(data){
+            	//console.log(data);
+            	$('#zone_chat').prepend('<p><em> Nouveau message depuis ElephantIO -> ' + data.FIRSTNAME + ' '+data.LASTNAME+'</em></p>');
+            });
+
+
+
+
+            
+        </script>
+	<!-- END JAVASCRIPTS -->
+</body>
+<!-- END BODY -->
+</html>

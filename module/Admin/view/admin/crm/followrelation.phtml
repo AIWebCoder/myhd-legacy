@@ -1,0 +1,1772 @@
+<?php
+$title = 'Suivi de la relation | Admin HD DIGITAL';
+$this->headTitle ( $title );
+?>
+
+<?php
+echo $this->headLink ()->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2.css' ) )
+->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/admin/pages/css/profile.css' ) )
+->prependStylesheet( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-datetimepicker/css/bootstrap-datetimepicker.min.css' ) )
+->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-daterangepicker/daterangepicker-bs3.css' ) )
+->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-modal/css/bootstrap-modal-bs3patch.css' ) )
+->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-modal/css/bootstrap-modal.css' ) )
+->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.css' ) )
+->prependStylesheet ( $this->basePath ( 'ressources_myhd/css/myhdstyle.css' ) );
+?>
+
+<style>
+.form-group.form-md-line-input .form-control ~ label {
+	color: #31708f !important;
+	/*font-weight: bold !important;*/
+}
+
+.form-group.form-md-line-input {
+	margin-bottom: 20px !important;
+}
+
+.portlet.light>.portlet-title>.caption>.caption-subject {
+	font-size: 15px !important;
+}
+
+.page-content {
+	background: #F1F3FA !important;
+}
+
+.required {
+	color: #e02222 !important;
+}
+
+
+#wrapper{
+    position:relative;
+    height:100%;
+}
+
+.profile-main-loader{
+    left: 50% !important;
+    margin-left:-100px;
+    position: fixed !important;
+    top: 50% !important;
+    margin-top: -100px;
+    width: 45px;
+    z-index: 9000 !important;
+}
+
+.profile-main-loader .loader {
+  position: relative;
+  margin: 0px auto;
+  width: 200px;
+  height:200px;
+}
+.profile-main-loader .loader:before {
+  content: '';
+  display: block;
+  padding-top: 100%;
+}
+
+.circular-loader {
+  -webkit-animation: rotate 2s linear infinite;
+          animation: rotate 2s linear infinite;
+  height: 100%;
+  -webkit-transform-origin: center center;
+      -ms-transform-origin: center center;
+          transform-origin: center center;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: auto;
+}
+
+.loader-path {
+  stroke-dasharray: 150,200;
+  stroke-dashoffset: -10;
+  -webkit-animation: dash 1.5s ease-in-out infinite, color 6s ease-in-out infinite;
+          animation: dash 1.5s ease-in-out infinite, color 6s ease-in-out infinite;
+  stroke-linecap: round;
+}
+
+@-webkit-keyframes rotate {
+  100% {
+    -webkit-transform: rotate(360deg);
+            transform: rotate(360deg);
+  }
+}
+
+@keyframes rotate {
+  100% {
+    -webkit-transform: rotate(360deg);
+            transform: rotate(360deg);
+  }
+}
+@-webkit-keyframes dash {
+  0% {
+    stroke-dasharray: 1,200;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dasharray: 89,200;
+    stroke-dashoffset: -35;
+  }
+  100% {
+    stroke-dasharray: 89,200;
+    stroke-dashoffset: -124;
+  }
+}
+@keyframes dash {
+  0% {
+    stroke-dasharray: 1,200;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dasharray: 89,200;
+    stroke-dashoffset: -35;
+  }
+  100% {
+    stroke-dasharray: 89,200;
+    stroke-dashoffset: -124;
+  }
+}
+@-webkit-keyframes color {
+  0% {
+    stroke: black;
+  }
+  40% {
+    stroke: black;
+  }
+  66% {
+    stroke: black;
+  }
+  80%, 90% {
+    stroke: black;
+  }
+}
+@keyframes color {
+  0% {
+    stroke: black;
+  }
+  40% {
+    stroke: black;
+  }
+  66% {
+    stroke: black;
+  }
+  80%, 90% {
+    stroke: black;
+  }
+}
+
+</style>
+
+<div class="row">
+	<div class="col-md-12">
+		<form id="FORM_CUSTOMER" class="formfollow">
+
+			<div class="page__section page__custom-settings bch">
+				<div class="portlet-title">
+					<div class="caption font-green-haze">
+						<svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="16" height="16" viewBox="0 0 172 172" style=" fill:#000000;"><g fill="none" fill-rule="nonzero" stroke="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="10" stroke-dasharray="" stroke-dashoffset="0" font-family="none" font-weight="none" font-size="none" text-anchor="none" style="mix-blend-mode: normal"><path d="M0,172v-172h172v172z" fill="none"></path><g fill="#690e90"><path d="M69.6471,83.85l-63.1971,-58.9831v-18.4169h159.1v18.4169l-63.1971,58.9831z"></path><path d="M163.4,8.6v15.3295l-61.8942,57.7705h-31.0116l-61.8942,-57.7705v-15.3295h154.8M167.7,4.3h-163.4v21.5l64.5,60.2h34.4l64.5,-60.2v-21.5z"></path><g><path d="M70.95,140.825v-56.975h30.1v79.55z"></path><path d="M98.9,86v73.1l-25.8,-19.35v-53.75h25.8M103.2,81.7h-34.4v60.2l34.4,25.8v-86z"></path></g></g></g></svg>
+						<span class="caption-subject bold uppercase filtext"> Filtrage</span>
+					</div>
+					<div class="actions"></div>
+				</div>
+			
+				<span class="page__name"></span>
+
+				<div class="page__toggle">
+					<label class="toggle">
+						<input class="toggle__input ads_Checkbox" name="ads_Checkbox" id="devis" type="checkbox" value="1" checked>
+						<span class="toggle__label">
+						<span class="toggle__text">Devis</span>
+						</span>
+					</label>
+				</div>
+
+				<div class="page__toggle">
+					<label class="toggle">
+						<input class="toggle__input ads_Checkbox" name="ads_Checkbox" id="cmd" type="checkbox" value="2" checked>
+						<span class="toggle__label">
+						<span class="toggle__text">Commandes</span>
+						</span>
+					</label>
+				</div>
+
+				<div class="page__toggle">
+					<label class="toggle">
+						<input class="toggle__input ads_Checkbox" name="ads_Checkbox" id="comment" type="checkbox" value="3" checked>
+						<span class="toggle__label">
+						<span class="toggle__text">Commentaires</span>
+						</span>
+					</label>
+				</div>  
+
+				<div class="page__toggle">
+					<label class="toggle">
+						<input class="toggle__input ads_Checkbox" name="ads_Checkbox" id="rdv" type="checkbox" value="5" checked>
+						<span class="toggle__label">
+						<span class="toggle__text">RDV</span>
+						</span>
+					</label>
+				</div> 
+
+				<div class="page__toggle">
+					<label class="toggle">
+						<input class="toggle__input ads_Checkbox" name="ads_Checkbox" id="tsk" type="checkbox" value="6" checked>
+						<span class="toggle__label">
+						<span class="toggle__text">Taches</span>
+						</span>
+					</label>
+				</div> 
+
+				<div class="row linefilter">
+					
+					<div class="col-lg-2">
+						<div class="input-group input-sm date-picker input-daterange" data-date-format="dd-mm-yyyy">
+							<label>Du</label>
+							<div class="common_input mb_20">
+								<input type="text" id="datedebut" name="datedebut" class="form-control" autocomplete="off" >
+							</div>
+						</div>
+					</div>
+
+					<div class="col-lg-2">
+						<div class="input-group input-sm date-picker input-daterange" data-date-format="dd-mm-yyyy">
+							<label>Au</label>
+							<div class="common_input mb_20">
+								<input type="text" id="datefin" class="form-control" autocomplete="off">
+							</div>
+						</div>
+					</div>
+
+					<div class="col-lg-2 pd">
+						<label>Interne</label>
+						<div class="common_input mb_20">
+							<select name="FILTER_COMMERCIAL" id="SELECT_REPRESENTATIVE" class="form-control"></select>
+						</div>
+					</div>
+
+					<div class="col-lg-2 pd">
+						<label>Contact</label>
+						<div class="common_input mb_20">
+							<select class="form-control" id="SELECT_CONTACTS" name="formsociete"></select>
+						</div>
+					</div>
+
+					<div class="col-lg-4 boxsearch">
+						<div class="input-group sml">
+							<div class="input-cont">
+								<input placeholder="Rechercher par num de devis, commande ..." id="totalysearch" name="search_value" class="form-control input-sm search-int" type="text">
+							</div>
+							<span class="input-group-btn">
+								<button  class="btn yellow-crusta btn-sm search-devis" id="search-devis">
+									<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search bi-svg" viewBox="0 0 16 16">
+										<path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
+									</svg>
+									Rechercher &nbsp; 
+								</button>
+							</span>
+						</div>
+					</div>
+
+						
+				</div>
+
+				<div class="row linefilter" style="padding-left: 26px;">
+					<button class="button-24" role="button" id="createdevis">Créer un devis</button>
+					<button class="button-24" role="button" id="createcmd">Créer une commande</button>
+					<button class="button-24" role="button" id="createcomment">Créer un commentaire</button>
+					<button class="button-24" role="button" id="createrdv" onclick="getFormTask(0,3)">Créer un rendez vous</button>
+					<button class="button-24" role="button" id="createtsk" onclick="getFormTask(0,0)">Créer une tâche</button>
+				</div>
+			</div>
+
+			<div class="portlet" id="blr">			
+				<div class="profile-content">
+					<div class="row">
+						<div class="col-md-6">
+							<div class="light bordered bch scrl dtl1">
+								<div class="portlet-body form specify1" id="generalrecap">	
+								</div>
+							</div>
+						</div>
+						<div class="col-md-6">
+							<!-- BEGIN PORTLET -->
+							<div class="light bordered bch scrl dtl2">
+								<div class="portlet-title">
+									<div class="caption font-green-haze titlefollow">
+										<svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="25" height="25" viewBox="0 0 172 172" style=" fill:#000000;"><g fill="none" fill-rule="nonzero" stroke="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="10" stroke-dasharray="" stroke-dashoffset="0" font-family="none" font-weight="none" font-size="none" text-anchor="none" style="mix-blend-mode: normal"><path d="M0,172v-172h172v172z" fill="none"></path><g fill="#80c3dd"><path d="M28.66667,22.93333c-3.1648,0 -5.73333,2.56853 -5.73333,5.73333v22.93333c0,3.1648 2.56853,5.73333 5.73333,5.73333h22.93333c3.1648,0 5.73333,-2.56853 5.73333,-5.73333v-22.93333c0,-3.1648 -2.56853,-5.73333 -5.73333,-5.73333zM40.13333,34.4c3.1648,0 5.73333,2.56853 5.73333,5.73333c0,3.1648 -2.56853,5.73333 -5.73333,5.73333c-3.1648,0 -5.73333,-2.56853 -5.73333,-5.73333c0,-3.1648 2.56853,-5.73333 5.73333,-5.73333zM74.53333,34.4c-2.06765,-0.02924 -3.99087,1.05709 -5.03322,2.843c-1.04236,1.78592 -1.04236,3.99474 0,5.78066c1.04236,1.78592 2.96558,2.87225 5.03322,2.843h22.93333c2.06765,0.02924 3.99087,-1.05709 5.03322,-2.843c1.04236,-1.78592 1.04236,-3.99474 0,-5.78066c-1.04236,-1.78592 -2.96558,-2.87225 -5.03322,-2.843zM120.4,34.4c-2.06765,-0.02924 -3.99087,1.05709 -5.03322,2.843c-1.04236,1.78592 -1.04236,3.99474 0,5.78066c1.04236,1.78592 2.96558,2.87225 5.03322,2.843h22.93333c2.06765,0.02924 3.99087,-1.05709 5.03322,-2.843c1.04236,-1.78592 1.04236,-3.99474 0,-5.78066c-1.04236,-1.78592 -2.96558,-2.87225 -5.03322,-2.843zM28.66667,68.8c-3.1648,0 -5.73333,2.56853 -5.73333,5.73333v22.93333c0,3.1648 2.56853,5.73333 5.73333,5.73333h22.93333c3.1648,0 5.73333,-2.56853 5.73333,-5.73333v-22.93333c0,-3.1648 -2.56853,-5.73333 -5.73333,-5.73333zM40.13333,80.26667l8.6,11.46667h-17.2zM74.53333,80.26667c-2.06765,-0.02924 -3.99087,1.05709 -5.03322,2.843c-1.04236,1.78592 -1.04236,3.99474 0,5.78066c1.04236,1.78592 2.96558,2.87225 5.03322,2.843h22.93333c2.06765,0.02924 3.99087,-1.05709 5.03322,-2.843c1.04236,-1.78592 1.04236,-3.99474 0,-5.78066c-1.04236,-1.78592 -2.96558,-2.87225 -5.03322,-2.843zM120.4,80.26667c-2.06765,-0.02924 -3.99087,1.05709 -5.03322,2.843c-1.04236,1.78592 -1.04236,3.99474 0,5.78066c1.04236,1.78592 2.96558,2.87225 5.03322,2.843h22.93333c2.06765,0.02924 3.99087,-1.05709 5.03322,-2.843c1.04236,-1.78592 1.04236,-3.99474 0,-5.78066c-1.04236,-1.78592 -2.96558,-2.87225 -5.03322,-2.843zM28.66667,114.66667c-3.1648,0 -5.73333,2.56853 -5.73333,5.73333v22.93333c0,3.1648 2.56853,5.73333 5.73333,5.73333h22.93333c3.1648,0 5.73333,-2.56853 5.73333,-5.73333v-22.93333c0,-3.1648 -2.56853,-5.73333 -5.73333,-5.73333zM34.4,126.13333h11.46667v11.46667h-11.46667zM74.53333,126.13333c-2.06765,-0.02924 -3.99087,1.05709 -5.03322,2.843c-1.04236,1.78592 -1.04236,3.99474 0,5.78066c1.04236,1.78592 2.96558,2.87225 5.03322,2.843h22.93333c2.06765,0.02924 3.99087,-1.05709 5.03322,-2.843c1.04236,-1.78592 1.04236,-3.99474 0,-5.78066c-1.04236,-1.78592 -2.96558,-2.87225 -5.03322,-2.843zM120.4,126.13333c-2.06765,-0.02924 -3.99087,1.05709 -5.03322,2.843c-1.04236,1.78592 -1.04236,3.99474 0,5.78066c1.04236,1.78592 2.96558,2.87225 5.03322,2.843h22.93333c2.06765,0.02924 3.99087,-1.05709 5.03322,-2.843c1.04236,-1.78592 1.04236,-3.99474 0,-5.78066c-1.04236,-1.78592 -2.96558,-2.87225 -5.03322,-2.843z"></path></g></g></svg>
+										<span class="caption-subject bold uppercase detailtext"> Détail financier</span>
+									</div>
+									<div class="actions"></div>
+								</div>
+
+								<div class="portlet-body" id="detailsdevis">
+									<div class="row imn">
+										<svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="24" height="24" viewBox="0 0 172 172" style=" fill:#000000;"><g fill="none" fill-rule="nonzero" stroke="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="10" stroke-dasharray="" stroke-dashoffset="0" font-family="none" font-weight="none" font-size="none" text-anchor="none" style="mix-blend-mode: normal"><path d="M0,172v-172h172v172z" fill="none"></path><g fill="#428bca"><path d="M118.96667,47.3c-2.86667,-2.86667 -6.45,-4.3 -10.03333,-4.3h-80.26667c-7.88333,0 -14.33333,6.45 -14.33333,14.33333v57.33333c0,7.88333 6.45,14.33333 14.33333,14.33333h80.26667c3.58333,0 7.16667,-1.43333 10.03333,-4.3l38.7,-38.7z" opacity="0.3"></path><path d="M108.93333,57.33333l-0.10033,0.10033l28.595,28.595l-28.49467,28.638h-80.26667v-57.33333h80.26667M108.93333,43h-80.26667c-7.88333,0 -14.33333,6.45 -14.33333,14.33333v57.33333c0,7.88333 6.45,14.33333 14.33333,14.33333h80.26667c3.58333,0 7.16667,-1.43333 10.03333,-4.3l38.7,-38.7l-38.7,-38.7c-2.86667,-2.86667 -6.45,-4.3 -10.03333,-4.3z"></path><path d="M108.93333,57.33333l-0.10033,0.10033l28.595,28.595l-28.49467,28.638h-80.26667v-57.33333h80.26667M108.93333,43h-80.26667c-7.88333,0 -14.33333,6.45 -14.33333,14.33333v57.33333c0,7.88333 6.45,14.33333 14.33333,14.33333h80.26667c3.58333,0 7.16667,-1.43333 10.03333,-4.3l38.7,-38.7l-38.7,-38.7c-2.86667,-2.86667 -6.45,-4.3 -10.03333,-4.3z"></path><path d="M107.5,78.83333c-3.956,0 -7.16667,3.21067 -7.16667,7.16667c0,3.956 3.21067,7.16667 7.16667,7.16667c3.956,0 7.16667,-3.21067 7.16667,-7.16667c0,-3.956 -3.21067,-7.16667 -7.16667,-7.16667z"></path></g></g></svg>
+										<span class="card-title"><span style="color: #428bca;">Devis</span> 
+											<a id="intituledevis" class="element label-primary label" title="Cliquer ici pour voir les détails du devis"></a>
+											</span>
+									</div>
+									
+									<table class="table no-border mini-table mt-3 tbldevis">
+										<tbody class="bodydevis">
+											<tr class="trdevis">
+												<td class="text-muted">Etat</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/plumpy/24/000000/unknown-status.png"  width="20" height="20"/>
+													<span id="etatdevis" class="element"></span>
+												</td>
+											</tr>
+											<tr class="trdevis">
+												<td class="text-muted">Date de création</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/external-xnimrodx-lineal-xnimrodx/64/000000/external-date-time-management-xnimrodx-lineal-xnimrodx.png"  width="20" height="20"/>
+													<span id="datedetails" class="element"></span>
+												</td>
+											</tr>
+											<tr class="trdevis">
+												<td class="text-muted">Date de modification</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/external-xnimrodx-lineal-xnimrodx/64/000000/external-date-time-management-xnimrodx-lineal-xnimrodx.png"  width="20" height="20"/>
+													<span id="datemodification" class="element"></span>
+												</td>
+											</tr>
+											<tr class="trdevis">
+												<td class="text-muted">Date d'expiration</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/external-xnimrodx-lineal-xnimrodx/64/000000/external-date-time-management-xnimrodx-lineal-xnimrodx.png"  width="20" height="20"/>
+													<span id="dateexpiration" class="element"></span>
+												</td>
+											</tr>
+											<tr class="trdevis">
+												<td class="text-muted">Client</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/dotty/80/000000/gender-neutral-user.png" width="20" height="20"/>
+													<a style="color: #428bca;" id="infoclientnameelse" class="element" title="Cliquer ici pour voir les détails de client"></a>
+												</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/small/50/000000/contacts.png" width="20" height="20"/>
+													<span id="infoclientname" class="element"></span>
+												</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/ios/50/000000/phone.png" width="20" height="20"/>
+													<span id="infoclienttel" class="element"></span>
+												</td>
+											</tr>
+											<tr class="trdevis">
+												<td class="text-muted">Titre</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/ios-filled/50/000000/title.png" width="20" height="20"/>
+													<span id="titredevis" class="element"></span>
+												</td>
+											</tr>
+											<tr class="trdevis">
+												<td class="text-muted">Quantité</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/ios-glyphs/30/000000/decrease-decimal.png" width="20" height="20"/>
+													<span id="qtedevis" class="element"></span>
+												</td>
+											</tr>
+											<tr class="trdevis">
+												<td class="text-muted">Fournisseur</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/ios/50/000000/supplier.png" width="20" height="20"/>
+													<span id="namefrs" class="element"></span>
+												</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/external-bartama-outline-32-bartama-graphic/32/000000/external-price-finance-bartama-outline-32-bartama-graphic.png" width="20" height="20"/>
+													<span id="prixfrs" class="element"></span>
+												</td>
+											</tr>
+											<tr class="trdevis">
+												<td class="text-muted">Deviseur</td>
+												<td class="font-medium">
+												<img src="https://img.icons8.com/external-kiranshastry-lineal-kiranshastry/64/000000/external-user-interface-kiranshastry-lineal-kiranshastry-1.png" width="20" height="20"/>
+													<span id="devisseur" class="element"></span>
+												</td>
+											</tr>
+											<tr class="trdevis">
+												<td class="text-muted">Chargé d'affaire</td>
+												<td class="font-medium">
+												<img src="https://img.icons8.com/windows/50/000000/user.png" width="20" height="20"/>
+													<span id="chargeaffaire" class="element"></span>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+
+								<div class="portlet-body" id="detailscommande">
+									<div class="row imn">
+										<svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="24" height="24" viewBox="0 0 172 172" style=" fill:#000000;"><g fill="none" fill-rule="nonzero" stroke="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="10" stroke-dasharray="" stroke-dashoffset="0" font-family="none" font-weight="none" font-size="none" text-anchor="none" style="mix-blend-mode: normal"><path d="M0,172v-172h172v172z" fill="none"></path><g fill="#3c763d"><path d="M118.96667,47.3c-2.86667,-2.86667 -6.45,-4.3 -10.03333,-4.3h-80.26667c-7.88333,0 -14.33333,6.45 -14.33333,14.33333v57.33333c0,7.88333 6.45,14.33333 14.33333,14.33333h80.26667c3.58333,0 7.16667,-1.43333 10.03333,-4.3l38.7,-38.7z" opacity="0.3"></path><path d="M108.93333,57.33333l-0.10033,0.10033l28.595,28.595l-28.49467,28.638h-80.26667v-57.33333h80.26667M108.93333,43h-80.26667c-7.88333,0 -14.33333,6.45 -14.33333,14.33333v57.33333c0,7.88333 6.45,14.33333 14.33333,14.33333h80.26667c3.58333,0 7.16667,-1.43333 10.03333,-4.3l38.7,-38.7l-38.7,-38.7c-2.86667,-2.86667 -6.45,-4.3 -10.03333,-4.3z"></path><path d="M108.93333,57.33333l-0.10033,0.10033l28.595,28.595l-28.49467,28.638h-80.26667v-57.33333h80.26667M108.93333,43h-80.26667c-7.88333,0 -14.33333,6.45 -14.33333,14.33333v57.33333c0,7.88333 6.45,14.33333 14.33333,14.33333h80.26667c3.58333,0 7.16667,-1.43333 10.03333,-4.3l38.7,-38.7l-38.7,-38.7c-2.86667,-2.86667 -6.45,-4.3 -10.03333,-4.3z"></path><path d="M107.5,78.83333c-3.956,0 -7.16667,3.21067 -7.16667,7.16667c0,3.956 3.21067,7.16667 7.16667,7.16667c3.956,0 7.16667,-3.21067 7.16667,-7.16667c0,-3.956 -3.21067,-7.16667 -7.16667,-7.16667z"></path></g></g></svg>
+										<span class="card-title" style="color: #3c763d;">Commande</span>
+										<a id="intitulecommande" class="element cmdtype label" class="client-siteweb-link"></a>
+									</div>
+									
+									<table class="table no-border mini-table mt-3 tbldevis">
+										<tbody class="bodydevis">
+											<tr class="trdevis">
+												<td class="text-muted">Statut</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/plumpy/24/000000/unknown-status.png"  width="20" height="20"/>
+													<span id="statuscmd" class="element"></span>
+												</td>
+											</tr>
+											<tr class="trdevis">
+												<td class="text-muted">Date de création</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/external-xnimrodx-lineal-xnimrodx/64/000000/external-date-time-management-xnimrodx-lineal-xnimrodx.png"  width="20" height="20"/>
+													<span id="date" class="element"></span>
+												</td>
+											</tr>
+											<tr class="trdevis">
+												<td class="text-muted">Date de livraison</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/external-xnimrodx-lineal-xnimrodx/64/000000/external-date-time-management-xnimrodx-lineal-xnimrodx.png"  width="20" height="20"/>
+													<span id="dateliv" class="element"></span>
+												</td>
+											</tr>
+											<tr class="trdevis">
+												<td class="text-muted">Etat BAT</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/external-flatart-icons-outline-flatarticons/64/000000/external-info-basic-ui-elements-flatart-icons-outline-flatarticons.png" width="20" height="20"/>
+													<span id="etatcmd" class="element"></span>
+												</td>
+											</tr>
+											<tr class="trdevis">
+												<td class="text-muted">Date BAT</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/external-xnimrodx-lineal-xnimrodx/64/000000/external-date-time-management-xnimrodx-lineal-xnimrodx.png"  width="20" height="20"/>
+													<span id="datecmd" class="element"></span>
+												</td>
+											</tr>
+											<tr class="trdevis">
+												<td class="text-muted">Numéro de devis</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/ios/24/000000/numbers-input-form.png" width="20" height="20"/>
+													<a id="deviscmd" class="element" style="color: #428bca;"></a>
+												</td>
+											</tr>
+											<tr class="trdevis">
+												<td class="text-muted">Client</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/dotty/80/000000/erp-system.png" width="20" height="20"/>
+													<a id="namecustomercmd" class="element" style="color: #428bca;"></a>
+												</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/dotty/80/000000/gender-neutral-user.png" width="20" height="20"/>
+													<span id="infoclientnameelsecmd" class="element"></span>
+												</td>
+												<td class="font-medium">
+												<img src="https://img.icons8.com/wired/64/000000/email.png" width="20" height="20"/>
+													<span id="infoclientnamecmd" class="element"></span>
+												</td>
+												<td class="font-medium" >
+													<img src="https://img.icons8.com/ios/50/000000/phone.png" width="20" height="20"/>
+													<span id="infoclienttelcmd" class="element"></span>
+												</td>
+											</tr>
+											<tr class="trdevis">
+												<td class="text-muted">Produit</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/ios/50/000000/product--v1.png" width="20" height="20"/>
+													<span id="productcmd" class="element"></span>
+												</td>
+											</tr>
+											<tr class="trdevis">
+												<td class="text-muted">Titre</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/ios-filled/50/000000/title.png" width="20" height="20"/>
+													<span id="titrecmd" class="element"></span>
+												</td>
+											</tr>
+											<tr class="trdevis">
+												<td class="text-muted">Quantité</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/ios-glyphs/30/000000/decrease-decimal.png" width="20" height="20"/>
+													<span id="qtecmd" class="element"></span>
+												</td>
+											</tr>
+											<tr class="trdevis">
+												<td class="text-muted">Fournisseur</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/ios/50/000000/supplier.png" width="20" height="20"/>
+													<span id="frscmd" class="element"></span>
+												</td>
+											</tr>
+											<tr class="trdevis">
+												<td class="text-muted">Prix</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/external-bartama-outline-32-bartama-graphic/32/000000/external-price-finance-bartama-outline-32-bartama-graphic.png" width="20" height="20"/>
+													<span id="pricecmd" class="element"></span>
+												</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/external-bartama-outline-32-bartama-graphic/32/000000/external-price-finance-bartama-outline-32-bartama-graphic.png" width="20" height="20"/>
+													<span id="camyhd" class="element"></span>
+												</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/external-bartama-outline-32-bartama-graphic/32/000000/external-price-finance-bartama-outline-32-bartama-graphic.png" width="20" height="20"/>
+													<span id="pao" class="element"></span>
+												</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/external-bartama-outline-32-bartama-graphic/32/000000/external-price-finance-bartama-outline-32-bartama-graphic.png" width="20" height="20"/>
+													<span id="frs" class="element"></span>
+												</td>
+											</tr>
+											<tr class="trdevis">
+												<td class="text-muted">Fabrication</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/dotty/80/000000/robot.png" width="20" height="20"/>
+													<span id="fab" class="element"></span>
+												</td>
+											</tr>
+											<tr class="trdevis">
+												<td class="text-muted">Deviseur</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/external-kiranshastry-lineal-kiranshastry/64/000000/external-user-interface-kiranshastry-lineal-kiranshastry-1.png" width="20" height="20"/>
+													<span id="devisseurcmd" class="element"></span>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+
+								<div class="portlet-body" id="detailscomment">
+									<div class="row imn">
+										<svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="24" height="24" viewBox="0 0 172 172" style=" fill:#000000;"><g fill="none" fill-rule="nonzero" stroke="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="10" stroke-dasharray="" stroke-dashoffset="0" font-family="none" font-weight="none" font-size="none" text-anchor="none" style="mix-blend-mode: normal"><path d="M0,172v-172h172v172z" fill="none"></path><g fill="#3c763d"><path d="M118.96667,47.3c-2.86667,-2.86667 -6.45,-4.3 -10.03333,-4.3h-80.26667c-7.88333,0 -14.33333,6.45 -14.33333,14.33333v57.33333c0,7.88333 6.45,14.33333 14.33333,14.33333h80.26667c3.58333,0 7.16667,-1.43333 10.03333,-4.3l38.7,-38.7z" opacity="0.3"></path><path d="M108.93333,57.33333l-0.10033,0.10033l28.595,28.595l-28.49467,28.638h-80.26667v-57.33333h80.26667M108.93333,43h-80.26667c-7.88333,0 -14.33333,6.45 -14.33333,14.33333v57.33333c0,7.88333 6.45,14.33333 14.33333,14.33333h80.26667c3.58333,0 7.16667,-1.43333 10.03333,-4.3l38.7,-38.7l-38.7,-38.7c-2.86667,-2.86667 -6.45,-4.3 -10.03333,-4.3z"></path><path d="M108.93333,57.33333l-0.10033,0.10033l28.595,28.595l-28.49467,28.638h-80.26667v-57.33333h80.26667M108.93333,43h-80.26667c-7.88333,0 -14.33333,6.45 -14.33333,14.33333v57.33333c0,7.88333 6.45,14.33333 14.33333,14.33333h80.26667c3.58333,0 7.16667,-1.43333 10.03333,-4.3l38.7,-38.7l-38.7,-38.7c-2.86667,-2.86667 -6.45,-4.3 -10.03333,-4.3z"></path><path d="M107.5,78.83333c-3.956,0 -7.16667,3.21067 -7.16667,7.16667c0,3.956 3.21067,7.16667 7.16667,7.16667c3.956,0 7.16667,-3.21067 7.16667,-7.16667c0,-3.956 -3.21067,-7.16667 -7.16667,-7.16667z"></path></g></g></svg>
+										<span class="card-title" style="color: #3c763d;">Événement</span>
+										<a id="intituledevis" class="element"></a>
+									</div>
+									
+									<table class="table no-border mini-table mt-3 tbldevis">
+										<tbody class="bodydevis">
+											<tr class="trdevis">
+												<td class="text-muted">Date de création</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/external-xnimrodx-lineal-xnimrodx/64/000000/external-date-time-management-xnimrodx-lineal-xnimrodx.png" width="20" height="20"/>
+													<span id="datedetailscomment" class="element"></span>
+												</td>
+											</tr>
+											<tr class="trdevis">
+												<td class="text-muted">Contenue</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/external-sbts2018-mixed-sbts2018/58/000000/external-comment-social-media-basic-1-sbts2018-mixed-sbts2018.png" width="20" height="20"/>
+													<span id="commenttxt" class="element"></span>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+
+								<div class="portlet-body" id="detailscommentaire">
+									<div class="row imn">
+										<svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="24" height="24" viewBox="0 0 172 172" style=" fill:#000000;"><g fill="none" fill-rule="nonzero" stroke="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="10" stroke-dasharray="" stroke-dashoffset="0" font-family="none" font-weight="none" font-size="none" text-anchor="none" style="mix-blend-mode: normal"><path d="M0,172v-172h172v172z" fill="none"></path><g fill="red"><path d="M118.96667,47.3c-2.86667,-2.86667 -6.45,-4.3 -10.03333,-4.3h-80.26667c-7.88333,0 -14.33333,6.45 -14.33333,14.33333v57.33333c0,7.88333 6.45,14.33333 14.33333,14.33333h80.26667c3.58333,0 7.16667,-1.43333 10.03333,-4.3l38.7,-38.7z" opacity="0.3"></path><path d="M108.93333,57.33333l-0.10033,0.10033l28.595,28.595l-28.49467,28.638h-80.26667v-57.33333h80.26667M108.93333,43h-80.26667c-7.88333,0 -14.33333,6.45 -14.33333,14.33333v57.33333c0,7.88333 6.45,14.33333 14.33333,14.33333h80.26667c3.58333,0 7.16667,-1.43333 10.03333,-4.3l38.7,-38.7l-38.7,-38.7c-2.86667,-2.86667 -6.45,-4.3 -10.03333,-4.3z"></path><path d="M108.93333,57.33333l-0.10033,0.10033l28.595,28.595l-28.49467,28.638h-80.26667v-57.33333h80.26667M108.93333,43h-80.26667c-7.88333,0 -14.33333,6.45 -14.33333,14.33333v57.33333c0,7.88333 6.45,14.33333 14.33333,14.33333h80.26667c3.58333,0 7.16667,-1.43333 10.03333,-4.3l38.7,-38.7l-38.7,-38.7c-2.86667,-2.86667 -6.45,-4.3 -10.03333,-4.3z"></path><path d="M107.5,78.83333c-3.956,0 -7.16667,3.21067 -7.16667,7.16667c0,3.956 3.21067,7.16667 7.16667,7.16667c3.956,0 7.16667,-3.21067 7.16667,-7.16667c0,-3.956 -3.21067,-7.16667 -7.16667,-7.16667z"></path></g></g></svg>
+										<span class="card-title" style="color: red;">Commentaire</span>
+										<a id="intituledevis" class="element"></a>
+									</div>
+									
+									<table class="table no-border mini-table mt-3 tbldevis">
+										<tbody class="bodydevis">
+											<tr class="trdevis">
+												<td class="text-muted">Date d'envoi</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/external-xnimrodx-lineal-xnimrodx/64/000000/external-date-time-management-xnimrodx-lineal-xnimrodx.png" width="20" height="20"/>
+													<span id="datedetailscommentaire" class="element"></span>
+												</td>
+											</tr>
+											<tr class="trdevis">
+												<td class="text-muted">Commentaire</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/external-sbts2018-mixed-sbts2018/58/000000/external-comment-social-media-basic-1-sbts2018-mixed-sbts2018.png" width="20" height="20"/>
+													<span id="commentairetxt" class="element"></span>
+												</td>
+											</tr>
+											<tr class="trdevis">
+												<td class="text-muted">Nom d'utilisateur</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/external-kiranshastry-lineal-kiranshastry/64/000000/external-user-interface-kiranshastry-lineal-kiranshastry-1.png" width="20" height="20"/>
+													<span id="usercommentaire" class="element"></span>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+
+								<div class="portlet-body" id="detailstask">
+									<div class="row imn">
+										<svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="24" height="24" viewBox="0 0 172 172" style=" fill:#000000;"><g fill="none" fill-rule="nonzero" stroke="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="10" stroke-dasharray="" stroke-dashoffset="0" font-family="none" font-weight="none" font-size="none" text-anchor="none" style="mix-blend-mode: normal"><path d="M0,172v-172h172v172z" fill="none"></path><g fill="#dfba49"><path d="M118.96667,47.3c-2.86667,-2.86667 -6.45,-4.3 -10.03333,-4.3h-80.26667c-7.88333,0 -14.33333,6.45 -14.33333,14.33333v57.33333c0,7.88333 6.45,14.33333 14.33333,14.33333h80.26667c3.58333,0 7.16667,-1.43333 10.03333,-4.3l38.7,-38.7z" opacity="0.3"></path><path d="M108.93333,57.33333l-0.10033,0.10033l28.595,28.595l-28.49467,28.638h-80.26667v-57.33333h80.26667M108.93333,43h-80.26667c-7.88333,0 -14.33333,6.45 -14.33333,14.33333v57.33333c0,7.88333 6.45,14.33333 14.33333,14.33333h80.26667c3.58333,0 7.16667,-1.43333 10.03333,-4.3l38.7,-38.7l-38.7,-38.7c-2.86667,-2.86667 -6.45,-4.3 -10.03333,-4.3z"></path><path d="M108.93333,57.33333l-0.10033,0.10033l28.595,28.595l-28.49467,28.638h-80.26667v-57.33333h80.26667M108.93333,43h-80.26667c-7.88333,0 -14.33333,6.45 -14.33333,14.33333v57.33333c0,7.88333 6.45,14.33333 14.33333,14.33333h80.26667c3.58333,0 7.16667,-1.43333 10.03333,-4.3l38.7,-38.7l-38.7,-38.7c-2.86667,-2.86667 -6.45,-4.3 -10.03333,-4.3z"></path><path d="M107.5,78.83333c-3.956,0 -7.16667,3.21067 -7.16667,7.16667c0,3.956 3.21067,7.16667 7.16667,7.16667c3.956,0 7.16667,-3.21067 7.16667,-7.16667c0,-3.956 -3.21067,-7.16667 -7.16667,-7.16667z"></path></g></g></svg>
+										<span class="card-title" style="color: #dfba49;">Tâche</span>
+										<a id="intituletask" class="element label-tsk label"></a>
+									</div>
+									
+									<table class="table no-border mini-table mt-3 tbldevis">
+										<tbody class="bodydevis">
+											<tr class="trdevis">
+												<td class="text-muted">Date début</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/external-xnimrodx-lineal-xnimrodx/64/000000/external-date-time-management-xnimrodx-lineal-xnimrodx.png" width="20" height="20"/>
+													<span id="datetache" class="element"></span>
+												</td>
+											</tr>
+											<tr class="trdevis">
+												<td class="text-muted">Date de création</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/ios/50/000000/sort-by-creation-date.png" width="20" height="20"/>
+													<span id="datecreationtask" class="element"></span>
+												</td>
+											</tr>
+											<tr class="trdevis">
+												<td class="text-muted">Date de modification</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/dotty/80/000000/sort-by-modified-date.png" width="20" height="20"/>
+													<span id="datemodificationtask" class="element"></span>
+												</td>
+											</tr>
+											<tr class="trdevis">
+												<td class="text-muted">N° devis </td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/ios/50/000000/number-1.png" width="20" height="20"/>
+													<a id="devisnumtask" class="element" style="color: #428bca;"></a>
+												</td>
+											</tr>
+											<tr class="trdevis">
+												<td class="text-muted">Statut</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/plumpy/24/000000/unknown-status.png" width="20" height="20"/>
+													<span id="stattask" class="element"></span>
+												</td>
+											</tr>
+											<tr class="trdevis">
+												<td class="text-muted">Sujet</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/ios/50/000000/return-book.png" width="20" height="20"/>
+													<span id="subjecttask" class="element"></span>
+												</td>
+											</tr>
+											<tr class="trdevis">
+												<td class="text-muted">Nom compte</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/external-flatart-icons-outline-flatarticons/64/000000/external-account-taxes-flatart-icons-outline-flatarticons.png" width="20" height="20"/>
+													<a id="comptetask" class="element" style="color: #428bca;"></a>
+												</td>
+											</tr>
+											<tr class="trdevis">
+												<td class="text-muted"> Contact</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/dotty/80/000000/gender-neutral-user.png" width="20" height="20"/>
+													<span id="contacttaskname" class="element"></span>
+												</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/ios/50/000000/phone.png" width="20" height="20"/>
+													<span id="contacttasktel" class="element"></span>
+												</td>
+											</tr>
+											<tr class="trdevis">
+												<td class="text-muted">Chargé</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/ios/50/000000/checked-user-male.png" width="20" height="20"/>
+													<span id="chargetask" class="element"></span>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+
+								<div class="portlet-body" id="detailsrdv">
+									<div class="row imn">
+										<svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="24" height="24" viewBox="0 0 172 172" style=" fill:#000000;"><g fill="none" fill-rule="nonzero" stroke="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="10" stroke-dasharray="" stroke-dashoffset="0" font-family="none" font-weight="none" font-size="none" text-anchor="none" style="mix-blend-mode: normal"><path d="M0,172v-172h172v172z" fill="none"></path><g fill="#4e41ad"><path d="M118.96667,47.3c-2.86667,-2.86667 -6.45,-4.3 -10.03333,-4.3h-80.26667c-7.88333,0 -14.33333,6.45 -14.33333,14.33333v57.33333c0,7.88333 6.45,14.33333 14.33333,14.33333h80.26667c3.58333,0 7.16667,-1.43333 10.03333,-4.3l38.7,-38.7z" opacity="0.3"></path><path d="M108.93333,57.33333l-0.10033,0.10033l28.595,28.595l-28.49467,28.638h-80.26667v-57.33333h80.26667M108.93333,43h-80.26667c-7.88333,0 -14.33333,6.45 -14.33333,14.33333v57.33333c0,7.88333 6.45,14.33333 14.33333,14.33333h80.26667c3.58333,0 7.16667,-1.43333 10.03333,-4.3l38.7,-38.7l-38.7,-38.7c-2.86667,-2.86667 -6.45,-4.3 -10.03333,-4.3z"></path><path d="M108.93333,57.33333l-0.10033,0.10033l28.595,28.595l-28.49467,28.638h-80.26667v-57.33333h80.26667M108.93333,43h-80.26667c-7.88333,0 -14.33333,6.45 -14.33333,14.33333v57.33333c0,7.88333 6.45,14.33333 14.33333,14.33333h80.26667c3.58333,0 7.16667,-1.43333 10.03333,-4.3l38.7,-38.7l-38.7,-38.7c-2.86667,-2.86667 -6.45,-4.3 -10.03333,-4.3z"></path><path d="M107.5,78.83333c-3.956,0 -7.16667,3.21067 -7.16667,7.16667c0,3.956 3.21067,7.16667 7.16667,7.16667c3.956,0 7.16667,-3.21067 7.16667,-7.16667c0,-3.956 -3.21067,-7.16667 -7.16667,-7.16667z"></path></g></g></svg>
+										<span class="card-title">Rendez-vous</span>
+										<a class="client-siteweb-link element" id="intituledevis"></a>
+									</div>
+									
+									<table class="table no-border mini-table mt-3 tbldevis">
+										<tbody class="bodydevis">
+											<tr class="trdevis">
+												<td class="text-muted">Date</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/external-xnimrodx-lineal-xnimrodx/64/000000/external-date-time-management-xnimrodx-lineal-xnimrodx.png" width="20" height="20"/>
+													<span id="daterdv"></span>
+												</td>
+											</tr>
+											<tr class="trdevis">
+												<td class="text-muted">Statut</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/plumpy/24/000000/unknown-status.png" width="20" height="20"/>
+													<span id="statrdv"></span>
+												</td>
+											</tr>
+											<tr class="trdevis">
+												<td class="text-muted"> Contact</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/ios/50/000000/phone.png" width="20" height="20"/>
+													<span id="rdvcontacttel"></span>
+												</td>
+											</tr>
+											<tr class="trdevis">
+												<td class="text-muted">Chargé</td>
+												<td class="font-medium">
+													<img src="https://img.icons8.com/ios/50/000000/checked-user-male.png" width="20" height="20"/>
+													<span id="chargerdv"></span>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</form>	
+	</div>
+</div>
+
+
+<div id="modal_transmission" class="modal modal2 fade bs-modal-lg" tabindex="-1" data-backdrop="static" data-keyboard="false" style="width:80%">
+	<form id="TASK_FORM" action="">
+		<div class="modal-header" style="padding: 10px 15px;">
+			<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+			<h4 style="margin: 0px">Gestion des tâches ..</h4>
+		</div>
+		
+		<div class="modal-body" id="modal_body">
+			
+		</div>
+		<div id="modal_loading_body" class="modal-content loading-message loading-message-boxed col-md-12 note note-success">
+	
+		</div>
+		<div class="modal-footer" style="padding: 8px 15px;">
+			<button type="button" data-dismiss="modal" class="btn btn-default btn-xs">Annuler</button>
+			<button id="btn-save" type="submit" class="btn blue btn-xs">Enregistrer</button>
+			<button id="btn-send" type="button" class="btn btn-primary btn-xs">Envoyer</button>
+		</div>
+	</form>
+</div>
+
+<div id="wrapper"> 
+	<div class="profile-main-loader">
+		<div class="loader bch" style="width:580px; height: 370px; margin-left: -125px;">
+			<svg class="circular-loader"viewBox="25 25 50 50" >
+				<circle class="loader-path" cx="50" cy="50" r="8" fill="none" stroke="black" stroke-width="1" />
+			</svg>
+		</div>
+	</div>
+</div>
+
+<?php
+echo $this->headScript ()->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.js' ) )->
+prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootbox/bootbox.min.js' ) )->
+prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js' ) )->
+prependFile ( $this->basePath ( 'js/localization_js_validation/messages_fr.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jquery-validation/js/jquery.validate.min.js' ) );
+?>
+
+
+<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script type="text/javascript">
+$('.date-picker').datepicker({
+	language: 'fr',
+    autoclose: true
+});
+
+<?php
+	$idCutomer = $c->getIdcustomer();
+?>
+
+var idCutomer="<?php echo $idCutomer ?>";
+var devisarray = [], cmdarray = [], eventarray = [], commentarray = [], rdvarray = [], taskarray = [];
+let globalArray = new Array();
+
+function getFormTask(id,type){
+	$('#btn-save').show();
+	$('#btn-send').hide();
+	var $groupes = $('#modal_body');
+	$('#modal_loading_body').hide();
+	if(type==0)
+			 type='Add';
+	else if(type==1)
+		 	type='Report';
+	else if(type==2)
+			 type='Transfert';
+	else if(type==3)
+			 type='AddRDV';
+	else if(type==4){
+		type='HistoriqueReport';
+		$('#btn-save').hide();
+	}else if(type==5){
+		type='SendMail';
+		$('#btn-save').hide();
+		$('#btn-send').show();
+	}else if(type==6)
+		type='CRM';
+	$.ajax({
+		url: '/get_task_form/'+type+'/'+id,
+		success: function(response) {
+			$groupes.html(response);
+			$('#modal_transmission').modal('show');
+			$("#FILTER_CLIENT2").select2({
+				language: "fr",
+				placeholder: "--- Choisissez un client ---",
+				minimumInputLength: 1,
+				ajax: { 
+					url: "/get_customers_filtre",
+					dataType: 'json',
+					data: function (term, page) {
+						return {
+							q: term, 
+							page_limit: 10
+						};
+					},
+					results: function (data, page) { 
+						return {
+							results: data.results,
+							pagination: {
+								more: (page) < data.total_count
+							}
+						};
+					}
+				},
+				initSelection: function (element, callback) {
+					
+				},
+			});
+		}
+	});
+
+}
+
+/**filtre select **/
+getRepresentatives();
+function getRepresentatives(){
+	var select = $('#SELECT_REPRESENTATIVE');
+	$.ajax({
+        url: '/get_representatives',
+        dataType: 'json',
+        success: function(json) {
+        	select.empty();
+        	select.html('<option  value="TOUT">-- Tout les commerciaux --</option>');
+            $.each(json, function(index, value) {
+            	var selected='';
+            	select.append('<option '+selected+' value='+ index +'>'+ value +'</option>');
+            });
+        }
+    });
+}
+
+getContacts();
+function getContacts(){
+	var select = $('#SELECT_CONTACTS');
+	$.ajax({
+        url: '/get_list_contacts/'+idCutomer,
+        dataType: 'json',
+        success: function(json) {
+        	select.empty();
+        	select.html('<option  value="TOUT">-- Tout les contacts --</option>');
+            $.each(json, function(index, value) {
+            	var selected='';
+            	select.append('<option '+selected+' value='+ index +'>'+ value +'</option>');
+            });
+        }
+    });
+}
+
+function reload_table_facture(){
+	table_tasks.api().ajax.url( "/dt_tache").load();
+}
+
+/** get data **/ 
+function load_data_devis(){
+	$.ajax({			        
+        type : "POST",
+        dataType: 'json',
+        data:  {id_customer:idCutomer},
+        url: "/follow_source_datatable_devis",
+        success : function(response) {
+			devisarray=response.result
+
+			var group_to_values = devisarray.reduce(function (obj, item) {
+				obj[item.date] = obj[item.date] || [];
+				obj[item.date].push(item);
+				return obj;
+			}, {});
+
+			var groups = Object.keys(group_to_values).map(function (key) {
+				return {index: key, data: group_to_values[key]};
+			});
+
+			if(groups.length>0){
+				jQuery.each( groups, function( i, val ) {
+					jQuery.each( val["data"], function( idx, elm ) {
+						globalArray.push(elm);
+					});
+				});
+
+			}
+
+   	    }       
+	});
+}
+
+function load_data_commandes(){
+	$.ajax({			        
+        type : "POST",
+        dataType: 'json',
+		data:  {IS_FICHE:1,TYPE_OPERATION:'filtre',FILTER_CLIENT:idCutomer},
+        url: "/follow_source_commandes",
+        success : function(response) {
+			cmdarray=response.result
+			var group_to_values = cmdarray.reduce(function (obj, item) {
+				obj[item.date] = obj[item.date] || [];
+				obj[item.date].push(item);
+				return obj;
+			}, {});
+
+			var groups = Object.keys(group_to_values).map(function (key) {
+				return {index: key, data: group_to_values[key]};
+			});
+
+			if(groups.length>0){
+			    jQuery.each( groups, function( i, val ) {
+					jQuery.each( val["data"], function( idx, elm ) {
+						globalArray.push(elm);
+					});
+			    });
+
+			}
+
+   	    }  
+	});
+
+
+}
+
+function load_data_commentaires(){
+	$.ajax({			        
+        type : "POST",
+        dataType: 'json',
+        url: "/follow_sdt_events_customer/"+idCutomer,
+        success : function(response) {
+			//list of comment
+			commentarray=response.comment
+			if(commentarray.length>0){
+				var group_to_values1 = commentarray.reduce(function (obj, item) {
+					obj[item.date] = obj[item.date] || [];
+					obj[item.date].push(item);
+					return obj;
+				}, {});
+
+				var groups1 = Object.keys(group_to_values1).map(function (key) {
+					return {index: key, data: group_to_values1[key]};
+				});
+
+				if(groups1.length>0){
+					jQuery.each( groups1, function( i, val ) {
+						jQuery.each( val["data"], function( idx, elm ) {
+							globalArray.push(elm);
+						});
+					});
+
+					
+				}
+
+			}
+
+			//list of event 
+			eventarray=response.result
+			if(eventarray.length>0){
+				var group_to_values = eventarray.reduce(function (obj, item) {
+					obj[item.date] = obj[item.date] || [];
+					obj[item.date].push(item);
+					return obj;
+				}, {});
+
+				console.log(eventarray)
+
+				var groups = Object.keys(group_to_values).map(function (key) {
+					return {index: key, data: group_to_values[key]};
+				});
+
+				if(groups.length>0){
+					jQuery.each( groups, function( i, val ) {
+						jQuery.each( val["data"], function( idx, elm ) {
+							globalArray.push(elm);
+						});	
+					});
+
+				}
+
+			}
+   	    }    
+	});
+}
+
+function load_data_compterendu(){
+}
+
+function load_data_rdv(){
+	$.ajax({			        
+        type : "POST",
+        dataType: 'json',
+        url: "/show_rdv/"+idCutomer,
+        success : function(response) {
+			rdvarray=response.result
+
+			var group_to_values = rdvarray.reduce(function (obj, item) {
+				obj[item.date] = obj[item.date] || [];
+				obj[item.date].push(item);
+				return obj;
+			}, {});
+
+			var groups = Object.keys(group_to_values).map(function (key) {
+				return {index: key, data: group_to_values[key]};
+			});
+
+			if(groups.length>0){
+				jQuery.each( groups, function( i, val ) {
+					jQuery.each( val["data"], function( idx, elm ) {
+						globalArray.push(elm);
+					});
+				});
+			}
+   	    }   
+	});
+}
+
+function load_data_taches(){
+	$.ajax({			        
+        type : "POST",
+        dataType: 'json',
+        url: "/follow_dt_tache/"+idCutomer,
+        success : function(response) {
+			taskarray=response.result
+
+			var group_to_values = taskarray.reduce(function (obj, item) {
+				obj[item.dtDebut] = obj[item.dtDebut] || [];
+				obj[item.dtDebut].push(item);
+				return obj;
+			}, {});
+
+			var groups = Object.keys(group_to_values).map(function (key) {
+				return {index: key, data: group_to_values[key]};
+			});
+
+			if(groups.length>0){
+				jQuery.each( groups, function( i, val ) {
+					jQuery.each( val["data"], function( idx, elm ) {
+						globalArray.push(elm);
+					});
+				});
+
+			}
+   	    }   
+	});
+	
+}
+
+/** click to show the details **/ 
+function showDetails(data){
+	$.ajax({			        
+        type : "POST",
+        dataType: 'json',
+        data:  {id:data},
+        url: "/details_follow_source_devis",
+        success : function(response) {
+			var data=response.result
+			$("#intituledevis").text(data["quotenumber"])
+			$("#intituledevis").attr("href", "/edit_devis/"+data["id"])
+			$("#datedetails").text(data["date"])
+			$("#datemodification").text(data["modificationDate"])
+			$("#dateexpiration").text(data["expirationDate"])
+			$("#infoclientnameelse").text(data["namecustomer"])
+			$("#infoclientnameelse").attr("href", "/fiche_client/"+data["idfkclient"])
+			$("#infoclientname").text(data["fname"]+" "+data["lname"])
+			$("#infoclienttel").text(data["tel"])
+			$("#etatdevis").text(data["quotestatus"])
+			$("#qtedevis").text(data["qte"]+" ex")
+			$("#titredevis").text(data["titre"])
+			$("#namefrs").text(data["suppliername"]+ "( "+data["suppliercode"]+" )")
+			$("#prixfrs").text(data["prixfrs"]+' '+data["currency"])
+			$("#devisseur").text(data["deviseur"])
+			$("#chargeaffaire").text(data["representativename"])
+
+			$("#detailsdevis").show();
+			$("#detailscommande").hide();
+			$("#detailscomment").hide();
+			$("#detailscommentaire").hide();
+			$("#detailstask").hide();
+			$("#detailsrdv").hide();
+   	    }   
+	});
+}
+
+function showDetailsCmd(data){
+	$.ajax({			        
+        type : "POST",
+        dataType: 'json',
+        data:  {IS_FICHE:1,TYPE_OPERATION:'filtre',FILTER_CLIENT:idCutomer,id:data},
+        url: "/details_follow_source_commandes",
+        success : function(response) {
+			var listdcmd=response.result;
+			if (typeof listdcmd !== 'undefined' && listdcmd.length > 0) {
+				var data=listdcmd[0]
+				$("#intitulecommande").text(data["jobnumber"])
+				$("#intitulecommande").attr("href", "/commande/"+data["idjob"])
+				$("#statuscmd").text(data["statutcde"])
+				$("#date").text(data["date"])
+				$("#dateliv").text(data["livraison"])
+				$("#etatcmd").text(data["states"])
+				$("#datecmd").text(data["datebat"])
+				$("#deviscmd").text(data["linkdevis"])
+				$("#deviscmd").attr("href", "/edit_devis/"+data["idcmd"])
+				$("#namecustomercmd").text(data["namecustomer"]+"( "+data["intraprintcode"]+" )")
+				$("#namecustomercmd").attr("href", "/fiche_client/"+data["idcustomer"])
+				$("#infoclientnameelsecmd").text(data["fnamecontact"]+ " "+data["lnamecontact"])
+				$("#infoclientnamecmd").text(data["emailcontact"])
+				$("#infoclienttelcmd").text(data["phonecontact"])
+				$("#productcmd").text(data["product"])
+				$("#titrecmd").text(data["titre"])
+				$("#qtecmd").text(data["qte"])
+				$("#frscmd").text(data["typefrs"]+ " ("+ data["codefrs"]+ ") "+ data["frs"])
+				$("#pricecmd").text(data["price"]+' '+data["currency"])
+				$("#camyhd").text(data["pricecommision"]+' '+data["currency"])
+				$("#pao").text(data["pricepao"]+' '+data["currency"])
+				$("#frs").text(data["pricefournisseur"]+' '+data["currency"])
+				$("#fab").text(data["fab"])
+				$("#devisseurcmd").text(data["deviseur"])
+				
+				$("#detailscommande").show();
+				$("#detailsdevis").hide();
+				$("#detailscomment").hide();
+				$("#detailscommentaire").hide();
+				$("#detailstask").hide();
+				$("#detailsrdv").hide();
+			}else{
+				Swal.fire({
+                  icon: 'info',
+                  title: "Il n'y a pas de commande",
+                  showConfirmButton: false,
+				  timer: 1000
+                });
+				
+				$("#recapCommande").hide();
+				$("#detailscommande").hide();
+			}
+		}    
+	});
+}
+
+function showDetailsComment(data){
+	$.ajax({			        
+        type : "POST",
+        dataType: 'json',
+        url: "/show_follow_sdt_events_customer/"+data,
+        success : function(response) {
+			var data=response.result[0]
+			$("#datedetailscomment").text(data["date"])
+			$("#commenttxt").text(data["idjob"])
+
+			$("#detailscomment").show();
+			$("#detailscommentaire").hide();
+			$("#detailscommande").hide();
+			$("#detailsdevis").hide();
+			$("#detailstask").hide();
+			$("#detailsrdv").hide();
+   	    }    
+	});
+}
+
+function showDetailsCommentaire(data){
+	$.ajax({			        
+        type : "POST",
+        dataType: 'json',
+        url: "/show_follow_sdt_comment_customer/"+data,
+        success : function(response) {
+			var data=response.comment[0]
+			$("#datedetailscommentaire").text(data["date"])
+			$("#commentairetxt").text(data["comment"])
+			$("#usercommentaire").text(data["nameUser"])
+
+			$("#detailscommentaire").show();
+			$("#detailscomment").hide();
+			$("#detailscommande").hide();
+			$("#detailsdevis").hide();
+			$("#detailstask").hide();
+			$("#detailsrdv").hide();
+   	    }    
+	});
+}
+
+function showDetailsTask(data){
+	$.ajax({			        
+        type : "POST",
+        dataType: 'json',
+        url: "/show_follow_dt_tache/"+data,
+        success : function(response) {
+			var data=response.result[0]
+			$("#datetache").text(data["dtDebut"])
+			$("#intituletask").text(data["quotenumber"])
+			$("#intituletask").attr("href", "/commande/"+data["idjob"])
+			$("#devisnumtask").text(data["quotenumber"])
+			$("#devisnumtask").attr("href", "/commande/"+data["idjob"])
+			$("#stattask").text(data["statut"])
+			$("#subjecttask").text(data["sujet"])
+			$("#comptetask").text(data["namecustomer"])
+			$("#comptetask").attr("href", "/fiche_client/"+data["idcustomer"])
+			$("#contacttaskname").text(data["fnamecontact"]+" "+data["lnamecontact"])
+			$("#contacttasktel").text(data["phone"])
+			$("#chargetask").text(data["commercialname"])
+			$("#datecreationtask").text(data["dtCrea"])
+			$("#datemodificationtask").text(data["dtModif"])	
+
+			$("#detailstask").show();
+			$("#detailscomment").hide();
+			$("#detailscommentaire").hide();
+			$("#detailscommande").hide();
+			$("#detailsdevis").hide();
+			$("#detailsrdv").hide();
+   	    }    
+	});
+}
+
+function showDetailsRdv(data){
+	$.ajax({			        
+        type : "POST",
+        dataType: 'json',
+        url: "/details_show_rdv/"+data,
+        success : function(response) {
+			var data=response.result[0]
+			$("#daterdv").text(data["date"])
+			$("#statrdv").text(data["statut"])
+			$("#rdvcontacttel").text(data["phone"])
+			$("#chargerdv").text(data["expertname"])	
+
+			$("#detailsrdv").show();
+
+			$("#detailstask").hide();
+			$("#detailscomment").hide();
+			$("#detailscommentaire").hide();
+			$("#detailscommande").hide();
+			$("#detailsdevis").hide();
+   	    }    
+	});
+}
+
+
+//by default first elem
+function details_devis_checked(){
+	$.ajax({			        
+        type : "POST",
+        dataType: 'json',
+        data:  {id_customer:idCutomer},
+        url: "/follow_source_datatable_devis",
+        success : function(response) {
+			var listdevis=response.result;
+			if (typeof listdevis !== 'undefined' && listdevis.length > 0) {
+				var data=listdevis[0]
+				$("#intituledevis").text(["quotenumber"])
+				$("#intituledevis").attr("href", "/edit_devis/"+data["id"])
+				$("#datedetails").text(data["date"])
+				$("#datemodification").text(data["modificationDate"])
+				$("#dateexpiration").text(data["expirationDate"])
+				$("#infoclientnameelse").text(data["namecustomer"])
+				$("#infoclientnameelse").attr("href", "/fiche_client/"+data["idfkclient"])
+				$("#infoclientname").text(data["fname"]+" "+data["lname"])
+				$("#infoclienttel").text(data["tel"])
+				$("#etatdevis").text(data["quotestatus"])
+				$("#qtedevis").text(data["qte"]+" ex")
+				$("#titredevis").text(data["titre"])
+				$("#namefrs").text(data["suppliername"]+ "( "+data["suppliercode"]+" )")
+				$("#prixfrs").text(data["prixfrs"]+ " "+data["currency"])
+				$("#devisseur").text(data["deviseur"])
+				$("#chargeaffaire").text(data["commercialename"])
+
+				showDetails(data["id"]);
+			}else{
+				Swal.fire({
+					title: "Il n'y a pas de devis!",
+					text: "Vous voulez créer un devis ?",
+					icon: 'info',
+					showCancelButton: true,
+					confirmButtonColor: '#3085d6',
+					cancelButtonColor: '#d33',
+					confirmButtonText: 'oui, créer!',
+					cancelButtonText: 'Non'
+				}).then((result) => {
+					if (result.isConfirmed) {
+						window.location.href='/edit_devis/0';
+					}
+				})
+				
+				$("#recapDevis").hide();
+
+				$("#detailscommande").hide();
+				$("#detailsdevis").hide();	
+				$("#detailsdevis").hide();
+				$("#detailscomment").hide();
+				$("#detailscommentaire").hide();
+				$("#detailstask").hide();
+				$("#detailsrdv").hide();	
+			}
+   	    }  
+	});
+}
+
+function details_comment_checked(){
+	$.ajax({			        
+        type : "POST",
+        dataType: 'json',
+        url: "/follow_sdt_events_customer/"+idCutomer,
+        success : function(response) {
+			var data=response.result[0]
+			$("#datedetailscomment").text(data["date"])
+			$("#commenttxt").text(data["idjob"])
+
+			showDetailsComment(data["id"]);
+   	    }  
+	});
+}
+
+function details_cmd_checked(){
+	$.ajax({			        
+        type : "POST",
+        dataType: 'json',
+        data:  {IS_FICHE:1,TYPE_OPERATION:'filtre',FILTER_CLIENT:idCutomer},
+		url: "/follow_source_commandes",
+        success : function(response) {
+			var data=response.result[0]
+			$("#intitulecommande").text('{ '+data["jobnumber"]+' }')
+			$("#intitulecommande").attr("href", "/commande/"+data["idjob"])
+			$("#statuscmd").text(data["statutcde"])
+			$("#date").text(data["date"])
+			$("#dateliv").text(data["livraison"])
+			$("#etatcmd").text(data["states"])
+			$("#datecmd").text(data["datebat"])
+			$("#deviscmd").text(data["linkdevis"])
+			$("#deviscmd").attr("href", "/edit_devis/"+data["idcmd"])
+			$("#namecustomercmd").text(data["namecustomer"]+"( "+data["intraprintcode"]+" )")
+			$("#namecustomercmd").attr("href", "/fiche_client/"+data["idcustomer"])
+			$("#infoclientnameelsecmd").text(data["fnamecontact"]+ " "+data["lnamecontact"])
+			$("#infoclientnamecmd").text(data["emailcontact"])
+			$("#infoclienttelcmd").text(data["phonecontact"])
+			$("#productcmd").text(data["product"])
+			$("#titrecmd").text(data["titre"])
+			$("#qtecmd").text(data["qte"])
+			$("#frscmd").text(data["typefrs"]+ "( "+ data["codefrs"]+ " )"+ data["frs"])
+			$("#pricecmd").text(data["price"]+' '+data["currency"])
+			$("#camyhd").text(data["pricecommision"]+' '+data["currency"])
+			$("#pao").text(data["pricepao"]+' '+data["currency"])
+			$("#frs").text(data["pricefournisseur"]+' '+ data["currency"])
+			$("#fab").text(data["fab"])
+			$("#devisseurcmd").text(data["deviseur"])
+
+			showDetailsCmd(data["id"]);
+   	    }  
+	});
+}
+
+function details_tsk_checked(){
+	$.ajax({			        
+        type : "POST",
+        dataType: 'json',
+		url: "/follow_dt_tache/"+idCutomer,
+        success : function(response) {
+			var data=response.result[0]
+			$("#datetache").text(data["dtDebut"])
+			$("#intituletask").text(data["quotenumber"])
+			$("#intituletask").attr("href", "/commande/"+data["idjob"])
+			$("#devisnumtask").text(data["quotenumber"])
+			$("#devisnumtask").attr("href", "/commande/"+data["idjob"])
+			$("#stattask").text(data["statut"])
+			$("#subjecttask").text(data["sujet"])
+			$("#comptetask").text(data["namecustomer"])
+			$("#comptetask").attr("href", "/fiche_client/"+data["idcustomer"])
+			$("#contacttaskname").text(data["fnamecontact"]+" "+data["lnamecontact"])
+			$("#contacttasktel").text(data["phone"])
+			$("#chargetask").text(data["commercialname"])
+			$("#datecreationtask").text(data["dtCrea"])
+			$("#datemodificationtask").text(data["dtModif"])	
+
+			showDetailsTask(data["id"]);
+   	    }  
+	});
+}
+
+function details_rdv_checked(){
+	$.ajax({			        
+        type : "POST",
+        dataType: 'json', 
+		url: "/show_rdv/"+idCutomer,
+        success : function(response) {
+			var data=response.result[0]
+			$("#daterdv").text(data["date"])
+			$("#statrdv").text(data["statut"])
+			$("#rdvcontacttel").text(data["phone"])
+			$("#chargerdv").text(data["expertname"])	
+
+			showDetailsRdv(data["id"]);
+   	    }  
+	});
+}
+
+load_data_devis();
+details_devis_checked();
+
+load_data_commandes();
+load_data_commentaires();
+load_data_rdv();
+load_data_taches();
+
+$("#blr").css("filter","blur(3px)");
+
+function slowAlert() {
+	const groups = globalArray.reduce((groups, game) => {
+		const date = game["date"];
+		if (!groups[date]) {
+			groups[date] = [];
+		}
+		groups[date].push(game);
+		return groups;
+	}, {});
+
+	const groupArrays = Object.keys(groups).map((date) => {
+		return {
+			date,
+			data: groups[date]
+		};
+	});
+
+	groupArrays.sort(function(a,b){
+		return new Date(b.date) - new Date(a.date);
+	});
+	
+	if(groupArrays.length>0){
+		jQuery.each( groupArrays, function( i, val ) {
+			$("#generalrecap").append("<span class='datefollow element'><u class='date'>"+val["date"]+"</u></span>");
+			jQuery.each( val["data"], function( idx, elm ) {
+				if(elm["type"]=="devis"){
+					$("#generalrecap").append('<div class="row pad" id="recapDevis"><svg style="margin-bottom: -7px; padding-right: 4px; margin-right: 3px;" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="25" height="25" viewBox="0 0 172 172" style=" fill:#000000;"><g fill="none" fill-rule="nonzero" stroke="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="10" stroke-dasharray="" stroke-dashoffset="0" font-family="none" font-weight="none" font-size="none" text-anchor="none" style="mix-blend-mode: normal"><path d="M0,172v-172h172v172z" fill="none"></path><g fill="#4e41ad"><path d="M19.35,23.65c-4.72832,0 -8.6,3.87168 -8.6,8.6v107.5c0,4.72832 3.87168,8.6 8.6,8.6h133.3c4.72832,0 8.6,-3.87168 8.6,-8.6v-81.7c0,-4.72832 -3.87168,-8.6 -8.6,-8.6h-2.15v-4.3c0,-4.72832 -3.87168,-8.6 -8.6,-8.6h-81.33887l-2.07441,-4.96348c-1.99883,-4.79551 -6.70195,-7.93652 -11.90059,-7.93652zM19.35,27.95h27.23613c3.47695,0 6.60117,2.08281 7.93652,5.29102l3.16621,7.60898h84.21113c2.40195,0 4.3,1.89805 4.3,4.3v4.3h-126.85c-1.5957,0 -3.01504,0.5627 -4.3,1.33535v-18.53535c0,-2.40195 1.89805,-4.3 4.3,-4.3zM19.35,53.75h133.3c2.40195,0 4.3,1.89805 4.3,4.3v81.7c0,2.40195 -1.89805,4.3 -4.3,4.3h-133.3c-2.40195,0 -4.3,-1.89805 -4.3,-4.3v-81.7c0,-2.40195 1.89805,-4.3 4.3,-4.3zM148.35,55.9c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM148.35,64.5c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM148.35,73.1c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM148.35,81.7c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM148.35,90.3c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM148.35,98.9c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM148.35,107.5c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM148.35,116.1c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM148.35,124.7c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM19.35,133.3c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM27.95,133.3c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM36.55,133.3c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM45.15,133.3c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM53.75,133.3c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM62.35,133.3c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM70.95,133.3c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM79.55,133.3c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM88.15,133.3c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM96.75,133.3c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM105.35,133.3c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM113.95,133.3c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM122.55,133.3c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM131.15,133.3c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM139.75,133.3c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM148.35,133.3c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15z"></path></g></g></svg>'
+					+ 'DEV : Devis <a class="showDetails" onclick="showDetails('+elm["id"]+')" style="color: black; margin: 8px;"><span class="devisnum element label-primary label" title="voir plus de détails">'+elm["quotenumber"]+'</span></a> <span class="etatdevis element">'+elm["quotestatus"]+'</span> par <span class="commercialdevis element">'+elm["commercialename"]+'</span>'
+					+ "</div>");
+				}else if(elm["type"]=="commande"){
+					$("#generalrecap").append('<div class="row pad" id="recapCommande"><svg style="margin-bottom: -9px; padding-right: 8px;" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="30" height="30" viewBox="0 0 172 172" style=" fill:#000000;"><g fill="none" fill-rule="nonzero" stroke="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="10" stroke-dasharray="" stroke-dashoffset="0" font-family="none" font-weight="none" font-size="none" text-anchor="none" style="mix-blend-mode: normal"><path d="M0,172v-172h172v172z" fill="none"></path><g fill="#4e41ad"><path d="M19.35,23.65c-4.72832,0 -8.6,3.87168 -8.6,8.6v107.5c0,4.72832 3.87168,8.6 8.6,8.6h133.3c4.72832,0 8.6,-3.87168 8.6,-8.6v-81.7c0,-4.72832 -3.87168,-8.6 -8.6,-8.6h-2.15v-4.3c0,-4.72832 -3.87168,-8.6 -8.6,-8.6h-81.33887l-2.07441,-4.96348c-1.99883,-4.79551 -6.70195,-7.93652 -11.90059,-7.93652zM19.35,27.95h27.23613c3.47695,0 6.60117,2.08281 7.93652,5.29102l3.16621,7.60898h84.21113c2.40195,0 4.3,1.89805 4.3,4.3v4.3h-126.85c-1.5957,0 -3.01504,0.5627 -4.3,1.33535v-18.53535c0,-2.40195 1.89805,-4.3 4.3,-4.3zM19.35,53.75h133.3c2.40195,0 4.3,1.89805 4.3,4.3v81.7c0,2.40195 -1.89805,4.3 -4.3,4.3h-133.3c-2.40195,0 -4.3,-1.89805 -4.3,-4.3v-81.7c0,-2.40195 1.89805,-4.3 4.3,-4.3zM148.35,55.9c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM148.35,64.5c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM148.35,73.1c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM148.35,81.7c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM148.35,90.3c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM148.35,98.9c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM148.35,107.5c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM148.35,116.1c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM148.35,124.7c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM19.35,133.3c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM27.95,133.3c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM36.55,133.3c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM45.15,133.3c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM53.75,133.3c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM62.35,133.3c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM70.95,133.3c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM79.55,133.3c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM88.15,133.3c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM96.75,133.3c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM105.35,133.3c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM113.95,133.3c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM122.55,133.3c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM131.15,133.3c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM139.75,133.3c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15zM148.35,133.3c-1.18418,0 -2.15,0.96582 -2.15,2.15c0,1.18418 0.96582,2.15 2.15,2.15c1.18418,0 2.15,-0.96582 2.15,-2.15c0,-1.18418 -0.96582,-2.15 -2.15,-2.15z"></path></g></g></svg>'
+					+ 'CDE : Commande <a class="showDetailsCmd" onclick="showDetailsCmd('+elm["idjob"]+')" style="color: black;"> <span class="cmdnum element cmdtype label">'+elm["jobnumber"]+ '</span> </a>   <span class="cmdstates element">'+elm["states"]+'</span></a>'
+					+ "</div>");
+				}else if(elm["type"]=="commentaire"){
+					$("#generalrecap").append('<div class="row pad" id="recapComment"><svg xmlns="http://www.w3.org/2000/svg" style="margin-bottom: -6px; padding-right: 4px; margin-right: 3px;" x="0px" y="0px" width="24" height="24" viewBox="0 0 172 172" style=" fill:#000000;"><g fill="none" fill-rule="nonzero" stroke="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="10" stroke-dasharray="" stroke-dashoffset="0" font-family="none" font-weight="none" font-size="none" text-anchor="none" style="mix-blend-mode: normal"><path d="M0,172v-172h172v172z" fill="none"></path><g fill="#4e41ad"><path d="M86,10.75c-27.12184,-0.03383 -52.15803,14.54787 -65.51075,38.15507c-13.35272,23.60721 -12.95039,52.57745 1.05274,75.80474l-10.61004,31.82308c-0.36334,1.09308 -0.17946,2.29416 0.49425,3.22848c0.67371,0.93432 1.75524,1.48813 2.90712,1.48862c0.38552,0.00051 0.76851,-0.06215 1.13377,-0.18547l31.82308,-10.60667c27.24832,16.36829 61.84414,13.84271 86.42638,-6.30936c24.58224,-20.15206 33.84449,-53.58049 23.1387,-83.51004c-10.70578,-29.92956 -39.0686,-49.89952 -70.85526,-49.88846zM86,154.08333c-12.87096,-0.00917 -25.47378,-3.67932 -36.33722,-10.58201c-0.57362,-0.36336 -1.23864,-0.55632 -1.91766,-0.55642c-0.38552,-0.00051 -0.76851,0.06215 -1.13377,0.18547l-26.61635,8.87083l8.87434,-26.61256c0.33755,-1.02157 0.20153,-2.14048 -0.37095,-3.05142c-16.55877,-26.25961 -13.24175,-60.39798 8.06252,-82.97867c21.30428,-22.58069 55.19215,-27.87627 82.36979,-12.87175c27.17764,15.00453 40.75164,46.50338 32.99374,76.5629c-7.7579,30.05952 -34.87997,51.05534 -65.92445,51.03363zM57.33333,86c0,3.95804 -3.20863,7.16667 -7.16667,7.16667c-3.95804,0 -7.16667,-3.20863 -7.16667,-7.16667c0,-3.95804 3.20863,-7.16667 7.16667,-7.16667c3.95804,0 7.16667,3.20863 7.16667,7.16667zM93.16667,86c0,3.95804 -3.20863,7.16667 -7.16667,7.16667c-3.95804,0 -7.16667,-3.20863 -7.16667,-7.16667c0,-3.95804 3.20863,-7.16667 7.16667,-7.16667c3.95804,0 7.16667,3.20863 7.16667,7.16667zM129,86c0,3.95804 -3.20863,7.16667 -7.16667,7.16667c-3.95804,0 -7.16667,-3.20863 -7.16667,-7.16667c0,-3.95804 3.20863,-7.16667 7.16667,-7.16667c3.95804,0 7.16667,3.20863 7.16667,7.16667z"></path></g></g></svg>'
+					+ 'CMT : <a class="showDetailsCommentaire" onclick="showDetailsCommentaire('+elm["idOfcomment"]+')" style="color: black;"><span class="cmdstates element">'+elm["comment"]+'</span></a>'
+					+ "</div>");
+				}else if(elm["type"]=="evenement"){
+					$("#generalrecap").append('<div class="row pad" id="recapEvent"><img style="margin-bottom: -6px; width: 27px; padding: 5px; margin-top: -8px;" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAAABmJLR0QA/wD/AP+gvaeTAAAGt0lEQVRoge2ab2xbVxnGf++1naSFhE2plHYsdEzqRMeKmvQDU7dldho20tU3iV17aHQrWquWCgTatCGYBIvEFwaCCq0qa7cOwTbQ4j+b7bSFLIm9ViDECNrIKj4MlU6ZVlATWJv+SRzf+/LB16lrGpos9hJFPJKle97znuc9zz3nvefccy3MEqY3/kVEnwVudEwjqOxKZgK/mS1HJfmNWUcSPVgUBKDRsZUH8+SfvRBoBEimg5JMB6XYVibMi38uQhY13IUL0xczgZ8BN8yFwPTFtNydmiX/+8CeZDqYhCtHZM4iFhg3APsLBXdJBUXz8wrMdGdm8p8r5srv+H+yUF56OTILjACNJXdupIx9mRf/7EdEZVcJ8YhjKw/myT/rEXFW2E/NoWtzwnz5l0yOLBkh/zW1Kr3AVQpLd0TKtcBVGqUzZ8mMyP+FLDZUXIjpiz5c6RhQYSHmpkQDyL7AXbFVlYwDFRailvUVYFnOzYOVjAOVnlqGbneudoBW9LFeMSF+b/xOUdY6xVtMX3xjpWJBJUdEtJDkYwAKOyoWiwoJCXl7Pi6wFVAV+wHy8yps3pGorUQ8mNsb4hXw++IdBtwMdi1KrYrUgVyH2rWTwiqgFng9NRjqM32x40ALVVPHTG/0NGKMg34gqucQxsEYt+FkKh1IfORCPKpDOeG7IBuYTmMFuZzTgjyfN+vziLSArEdYD/ltkk776l+wrM4P2xeYx9SKZ4LvTXgu3I0QLTL/Dtgiht1iqNHUcO7MrwFWjo/9ylCjSQy7BdgC/H66hRCd8FzYmDoW/vuH7QvMM0f6+h66kBwMhFXl24AN3KHwoL28ZujVTNebB4d2TwEcHNo99Wqm682z1vk3gDCwkfyAPNXcMnx/X99DF+bTD5jH1LoM0VSGp0xf7K/AiwL3cz67xu9N3ZvK+EcLXn5vaoVI9rdAMzAObEsMBpOJwctMoVBPVXbUtVUFP8rngQan6h8KfwBNjGt9PJPx5Up7UbanVjIdTKrgdYrrc9alKxZAp7weQAVv4aizAL8vGpwcdZ1UeAnlS8CngeXO72aBBwR5+RPyr791tEb9pfHLMCLFkOvyCc9bR4+Hz7S3v1jnnly2PVd96RdHj4bPmK2xt1CaVO3rCy26u7uNPx/73E9Q/SaAwNuq+pwK/ZOei6cAqqeW3yRKm4jsVLgNlWRp5LIKEdU2ALF1wPTF7mOCZ4AbPRPLHjd9sT1i64CKNBkYm4ABgKHXb9sr6DeArMIjzXcPP9Pd3W2XUJ8AToRCPfsmx4w9qPwYqCp2KO+CqLQBqMgWoJf8h5sPyH/n6HXs035+XzQoSF6ESHsqHdx/FRHTiETCVnJw6z4bezOQBShMs7IJue/O3usRmp3iZ4CLgjxavcJqEORR4KJjB6F5s7dnpSB787p4JDUYGLwqcRHa249Um63xUG86NKDCYwCoPL1rwwFP2YQYnolWwJXvpwxYLtYl0oG9kUg4m0gH9lou1gky4Li73OL+KdAo8HbNCuvAtSOoeCYnnkO1x++LPVFTb+0HTiisPl1X31U2IYJsAs4CuxPpri8c7g+eLK4/3B88mUgH2hAJA2OgYafls5FI2LoWv9kafxLVbaDnDMuVikTCliCHHI6OMuaInHfnWJtMBw+CzHjIlxwMRNw51gH/BsDI9V+L2fTGv4zyPSCLIZ2JY53DADnlNQCB28u4jgS+FT8ePD0bX8evCkAnqqdP4M3WWHdXS3xtsW/HpshdiB4CUGFnciCYLtS5plzvOpcNi+YUxWyNh1CetFz6humNbgPY0hJdo7bxClAtaHdqMPjCDM3thRTyTwCpmWwEmHCfPwK8BHwMkRdMX/yQ4ZbDQL3CzxPp4PdLCSyPtTp/Je8vmJD83glsdd0DzgY0HdwmyHbgEujDKGsUydSssL56tbxzofcCCPrHBRwRTQCIsjMU6nEVrIl04JeotgCnEB2uceU6I5FwtrR1KNTjQiT/Oq0kF0zIqnNjrwi8C3x2cszYU1yXzGz9U3WVtcHGbo/0h89erf3kGeProLcivNMwPpqY3qEWTrc/ytP4jtaoX/MbwKyNvbk3HRq4ZiOgwxtrU+EI+b1iZzIdTBYLeY+i79YLgKwKj9XUW/tnWiC93rS7jrGvIfIjwKMqP0hlAt8BKBZikv8nwUKKATghyKGc8tpycqcALuK+ySX2PWDsAL2V/NvlD5tahp8obDIXzUedjtaoH5WnFVb/T0fhHVV5vPTEZdEIAdi14YDndF19F0iHwO3ASsBWYUSQIbE10TA+miicBRTjP9lnnw0zQDxoAAAAAElFTkSuQmCC">'
+					+ ' <a class="showDetailsComment" onclick="showDetailsComment('+elm["idComment"]+')" style="color: black;"><span class="cmdstates element">'+elm["idjob"]+'</span></a>'
+					+ "</div>");
+				}else if(elm["type"]=="tache"){
+					$("#generalrecap").append('<div class="row pad" id="recapTask" style="padding-left: 39px;"><svg style="margin-bottom: -5px;height: 22px; margin-right: 1px;" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="30" height="25" viewBox="0 0 172 172" style=" fill:#000000;"><g fill="none" fill-rule="nonzero" stroke="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="10" stroke-dasharray="" stroke-dashoffset="0" font-family="none" font-weight="none" font-size="none" text-anchor="none" style="mix-blend-mode: normal"><path d="M0,172v-172h172v172z" fill="none"></path><g fill="#4e41ad"><path d="M86,8.6c-6.33684,0 -11.39818,4.70792 -12.46328,10.75h-11.18672h-2.15h-21.5c-3.53669,0 -6.45,2.91331 -6.45,6.45v120.4c0,3.53669 2.91331,6.45 6.45,6.45h94.6c3.53669,0 6.45,-2.91331 6.45,-6.45v-120.4c0,-3.53669 -2.91331,-6.45 -6.45,-6.45h-21.5h-2.15h-11.18672c-1.0651,-6.04208 -6.12644,-10.75 -12.46328,-10.75zM86,12.9c4.77381,0 8.6,3.82619 8.6,8.6v2.15h2.15h10.75v6.45c0,1.21481 -0.93519,2.15 -2.15,2.15h-38.7c-1.21481,0 -2.15,-0.93519 -2.15,-2.15v-6.45h12.9v-2.15c0,-4.77381 3.82619,-8.6 8.6,-8.6zM86,19.35c-1.18741,0 -2.15,0.96259 -2.15,2.15c0,1.18741 0.96259,2.15 2.15,2.15c1.18741,0 2.15,-0.96259 2.15,-2.15c0,-1.18741 -0.96259,-2.15 -2.15,-2.15zM38.7,23.65h21.5v6.45c0,3.53669 2.91331,6.45 6.45,6.45h38.7c3.53669,0 6.45,-2.91331 6.45,-6.45v-6.45h21.5c1.21481,0 2.15,0.93519 2.15,2.15v120.4c0,1.21481 -0.93519,2.15 -2.15,2.15h-94.6c-1.21481,0 -2.15,-0.93519 -2.15,-2.15v-120.4c0,-1.21481 0.93519,-2.15 2.15,-2.15zM47.3,32.25c-1.18741,0 -2.15,0.96259 -2.15,2.15c0,1.18741 0.96259,2.15 2.15,2.15c1.18741,0 2.15,-0.96259 2.15,-2.15c0,-1.18741 -0.96259,-2.15 -2.15,-2.15zM55.9,32.25c-1.18741,0 -2.15,0.96259 -2.15,2.15c0,1.18741 0.96259,2.15 2.15,2.15c1.18741,0 2.15,-0.96259 2.15,-2.15c0,-1.18741 -0.96259,-2.15 -2.15,-2.15zM116.1,32.25c-1.18741,0 -2.15,0.96259 -2.15,2.15c0,1.18741 0.96259,2.15 2.15,2.15c1.18741,0 2.15,-0.96259 2.15,-2.15c0,-1.18741 -0.96259,-2.15 -2.15,-2.15zM124.7,32.25c-1.18741,0 -2.15,0.96259 -2.15,2.15c0,1.18741 0.96259,2.15 2.15,2.15c1.18741,0 2.15,-0.96259 2.15,-2.15c0,-1.18741 -0.96259,-2.15 -2.15,-2.15zM47.3,40.85c-1.18741,0 -2.15,0.96259 -2.15,2.15c0,1.18741 0.96259,2.15 2.15,2.15c1.18741,0 2.15,-0.96259 2.15,-2.15c0,-1.18741 -0.96259,-2.15 -2.15,-2.15zM124.7,40.85c-1.18741,0 -2.15,0.96259 -2.15,2.15c0,1.18741 0.96259,2.15 2.15,2.15c1.18741,0 2.15,-0.96259 2.15,-2.15c0,-1.18741 -0.96259,-2.15 -2.15,-2.15zM47.3,49.45c-1.18741,0 -2.15,0.96259 -2.15,2.15c0,1.18741 0.96259,2.15 2.15,2.15c1.18741,0 2.15,-0.96259 2.15,-2.15c0,-1.18741 -0.96259,-2.15 -2.15,-2.15zM124.7,49.45c-1.18741,0 -2.15,0.96259 -2.15,2.15c0,1.18741 0.96259,2.15 2.15,2.15c1.18741,0 2.15,-0.96259 2.15,-2.15c0,-1.18741 -0.96259,-2.15 -2.15,-2.15zM47.3,58.05c-1.18741,0 -2.15,0.96259 -2.15,2.15c0,1.18741 0.96259,2.15 2.15,2.15c1.18741,0 2.15,-0.96259 2.15,-2.15c0,-1.18741 -0.96259,-2.15 -2.15,-2.15zM124.7,58.05c-1.18741,0 -2.15,0.96259 -2.15,2.15c0,1.18741 0.96259,2.15 2.15,2.15c1.18741,0 2.15,-0.96259 2.15,-2.15c0,-1.18741 -0.96259,-2.15 -2.15,-2.15zM101.45732,62.3626c-2.78757,0 -5.57841,1.06005 -7.69297,3.17461l-26.68184,26.67764l-8.0625,20.9625c-0.46294,1.2074 -0.09329,2.57323 0.71807,3.38457c0.81135,0.81135 2.1812,1.18121 3.38877,0.71387l20.9583,-8.0583l26.68184,-26.68184c4.22912,-4.22912 4.22912,-11.14842 0,-15.37754l-1.6209,-1.6209c-2.11456,-2.11456 -4.9012,-3.17461 -7.68877,-3.17461zM101.45732,66.6374c1.67798,0 3.35534,0.64685 4.64853,1.94004l1.6209,1.6209c2.58638,2.58638 2.58638,6.71069 0,9.29707l-1.16318,1.16318l-10.92217,-10.91797l1.16318,-1.16318c1.29319,-1.29319 2.97476,-1.94004 4.65273,-1.94004zM47.3,66.65c-1.18741,0 -2.15,0.96259 -2.15,2.15c0,1.18741 0.96259,2.15 2.15,2.15c1.18741,0 2.15,-0.96259 2.15,-2.15c0,-1.18741 -0.96259,-2.15 -2.15,-2.15zM124.7,66.65c-1.18741,0 -2.15,0.96259 -2.15,2.15c0,1.18741 0.96259,2.15 2.15,2.15c1.18741,0 2.15,-0.96259 2.15,-2.15c0,-1.18741 -0.96259,-2.15 -2.15,-2.15zM92.60117,72.78086l10.91797,10.91797l-19.31641,19.3164c-0.3264,-0.81614 -0.79455,-1.64699 -1.54111,-2.39355c-1.37935,-1.37935 -3.0645,-1.8549 -4.37139,-2.11641c-0.24399,-0.04883 -0.22261,-0.01827 -0.44512,-0.05039c-0.03221,-0.22251 -0.00156,-0.20111 -0.05039,-0.44512c-0.26151,-1.30689 -0.73706,-2.99204 -2.11641,-4.37139c-0.74656,-0.74656 -1.57742,-1.21471 -2.39355,-1.54111zM47.3,75.25c-1.18741,0 -2.15,0.96259 -2.15,2.15c0,1.18741 0.96259,2.15 2.15,2.15c1.18741,0 2.15,-0.96259 2.15,-2.15c0,-1.18741 -0.96259,-2.15 -2.15,-2.15zM124.7,75.25c-1.18741,0 -2.15,0.96259 -2.15,2.15c0,1.18741 0.96259,2.15 2.15,2.15c1.18741,0 2.15,-0.96259 2.15,-2.15c0,-1.18741 -0.96259,-2.15 -2.15,-2.15zM47.3,83.85c-1.18741,0 -2.15,0.96259 -2.15,2.15c0,1.18741 0.96259,2.15 2.15,2.15c1.18741,0 2.15,-0.96259 2.15,-2.15c0,-1.18741 -0.96259,-2.15 -2.15,-2.15zM124.7,83.85c-1.18741,0 -2.15,0.96259 -2.15,2.15c0,1.18741 0.96259,2.15 2.15,2.15c1.18741,0 2.15,-0.96259 2.15,-2.15c0,-1.18741 -0.96259,-2.15 -2.15,-2.15zM47.3,92.45c-1.18741,0 -2.15,0.96259 -2.15,2.15c0,1.18741 0.96259,2.15 2.15,2.15c1.18741,0 2.15,-0.96259 2.15,-2.15c0,-1.18741 -0.96259,-2.15 -2.15,-2.15zM124.7,92.45c-1.18741,0 -2.15,0.96259 -2.15,2.15c0,1.18741 0.96259,2.15 2.15,2.15c1.18741,0 2.15,-0.96259 2.15,-2.15c0,-1.18741 -0.96259,-2.15 -2.15,-2.15zM70.34111,95.72119c0.04856,0.0089 0.07598,0.00679 0.12598,0.0168c0.87429,0.17495 1.80454,0.57417 2.17099,0.94062c0.36645,0.36645 0.76568,1.3009 0.94062,2.1752c0.17495,0.87429 0.17637,1.54111 0.17637,1.54111v2.15h2.15c0,0 0.66682,0.00143 1.54111,0.17637c0.87429,0.17495 1.80874,0.57417 2.1752,0.94062c0.36645,0.36645 0.76568,1.29671 0.94062,2.17099c0.00968,0.04836 0.00815,0.07476 0.0168,0.12178l-11.96358,4.60234l-2.87646,-2.87647zM47.3,101.05c-1.18741,0 -2.15,0.96259 -2.15,2.15c0,1.18741 0.96259,2.15 2.15,2.15c1.18741,0 2.15,-0.96259 2.15,-2.15c0,-1.18741 -0.96259,-2.15 -2.15,-2.15zM124.7,101.05c-1.18741,0 -2.15,0.96259 -2.15,2.15c0,1.18741 0.96259,2.15 2.15,2.15c1.18741,0 2.15,-0.96259 2.15,-2.15c0,-1.18741 -0.96259,-2.15 -2.15,-2.15zM47.3,109.65c-1.18741,0 -2.15,0.96259 -2.15,2.15c0,1.18741 0.96259,2.15 2.15,2.15c1.18741,0 2.15,-0.96259 2.15,-2.15c0,-1.18741 -0.96259,-2.15 -2.15,-2.15zM124.7,109.65c-1.18741,0 -2.15,0.96259 -2.15,2.15c0,1.18741 0.96259,2.15 2.15,2.15c1.18741,0 2.15,-0.96259 2.15,-2.15c0,-1.18741 -0.96259,-2.15 -2.15,-2.15zM47.3,118.25c-1.18741,0 -2.15,0.96259 -2.15,2.15c0,1.18741 0.96259,2.15 2.15,2.15c1.18741,0 2.15,-0.96259 2.15,-2.15c0,-1.18741 -0.96259,-2.15 -2.15,-2.15zM124.7,118.25c-1.18741,0 -2.15,0.96259 -2.15,2.15c0,1.18741 0.96259,2.15 2.15,2.15c1.18741,0 2.15,-0.96259 2.15,-2.15c0,-1.18741 -0.96259,-2.15 -2.15,-2.15zM47.3,126.85c-1.18741,0 -2.15,0.96259 -2.15,2.15c0,1.18741 0.96259,2.15 2.15,2.15c1.18741,0 2.15,-0.96259 2.15,-2.15c0,-1.18741 -0.96259,-2.15 -2.15,-2.15zM124.7,126.85c-1.18741,0 -2.15,0.96259 -2.15,2.15c0,1.18741 0.96259,2.15 2.15,2.15c1.18741,0 2.15,-0.96259 2.15,-2.15c0,-1.18741 -0.96259,-2.15 -2.15,-2.15zM47.3,135.45c-1.18741,0 -2.15,0.96259 -2.15,2.15c0,1.18741 0.96259,2.15 2.15,2.15c1.18741,0 2.15,-0.96259 2.15,-2.15c0,-1.18741 -0.96259,-2.15 -2.15,-2.15zM55.9,135.45c-1.18741,0 -2.15,0.96259 -2.15,2.15c0,1.18741 0.96259,2.15 2.15,2.15c1.18741,0 2.15,-0.96259 2.15,-2.15c0,-1.18741 -0.96259,-2.15 -2.15,-2.15zM64.5,135.45c-1.18741,0 -2.15,0.96259 -2.15,2.15c0,1.18741 0.96259,2.15 2.15,2.15c1.18741,0 2.15,-0.96259 2.15,-2.15c0,-1.18741 -0.96259,-2.15 -2.15,-2.15zM73.1,135.45c-1.18741,0 -2.15,0.96259 -2.15,2.15c0,1.18741 0.96259,2.15 2.15,2.15c1.18741,0 2.15,-0.96259 2.15,-2.15c0,-1.18741 -0.96259,-2.15 -2.15,-2.15zM81.7,135.45c-1.18741,0 -2.15,0.96259 -2.15,2.15c0,1.18741 0.96259,2.15 2.15,2.15c1.18741,0 2.15,-0.96259 2.15,-2.15c0,-1.18741 -0.96259,-2.15 -2.15,-2.15zM90.3,135.45c-1.18741,0 -2.15,0.96259 -2.15,2.15c0,1.18741 0.96259,2.15 2.15,2.15c1.18741,0 2.15,-0.96259 2.15,-2.15c0,-1.18741 -0.96259,-2.15 -2.15,-2.15zM98.9,135.45c-1.18741,0 -2.15,0.96259 -2.15,2.15c0,1.18741 0.96259,2.15 2.15,2.15c1.18741,0 2.15,-0.96259 2.15,-2.15c0,-1.18741 -0.96259,-2.15 -2.15,-2.15zM107.5,135.45c-1.18741,0 -2.15,0.96259 -2.15,2.15c0,1.18741 0.96259,2.15 2.15,2.15c1.18741,0 2.15,-0.96259 2.15,-2.15c0,-1.18741 -0.96259,-2.15 -2.15,-2.15zM116.1,135.45c-1.18741,0 -2.15,0.96259 -2.15,2.15c0,1.18741 0.96259,2.15 2.15,2.15c1.18741,0 2.15,-0.96259 2.15,-2.15c0,-1.18741 -0.96259,-2.15 -2.15,-2.15zM124.7,135.45c-1.18741,0 -2.15,0.96259 -2.15,2.15c0,1.18741 0.96259,2.15 2.15,2.15c1.18741,0 2.15,-0.96259 2.15,-2.15c0,-1.18741 -0.96259,-2.15 -2.15,-2.15z"></path></g></g></svg>'
+					+ 'TSK : <a class="showDetailsTask" onclick="showDetailsTask('+elm["id"]+')" style="color: black;"><span class="tasksubject element">'+elm["sujet"]+' { </span><span class="taskdevis element">'+elm["quotenumber"]+'</span> } <span class="statustask element">'+elm["statut"]+'</span></a>'
+					+ "</div>");
+				}
+				else if(elm["type"]=="rdv"){
+					$("#generalrecap").append('<div class="row pad"><svg style="margin-bottom: -6px; margin-right: 4px;" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="20" height="20" viewBox="0 0 172 172" style=" fill:#000000;"><g fill="none" fill-rule="nonzero" stroke="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="10" stroke-dasharray="" stroke-dashoffset="0" font-family="none" font-weight="none" font-size="none" text-anchor="none" style="mix-blend-mode: normal"><path d="M0,172v-172h172v172z" fill="none"></path><g fill="#4e41ad"><path d="M86,0c-7.56531,0 -13.76,6.19469 -13.76,13.76c0,1.77375 0.34938,3.49375 0.9675,5.0525c-19.35,5.02563 -31.9275,21.83594 -31.9275,43.1075c0,26.94219 -6.61125,39.21063 -12.9,46.1175c-3.14437,3.45344 -6.24844,5.54969 -8.9225,7.525c-1.34375,0.98094 -2.56656,1.96188 -3.655,3.225c-1.08844,1.26313 -2.0425,3.06375 -2.0425,5.0525c0,4.73 2.9025,8.74781 6.9875,11.395c4.085,2.64719 9.44656,4.35375 15.91,5.6975c8.385,1.73344 18.73188,2.64719 30.1,3.1175c-0.86,2.28438 -1.3975,4.74344 -1.3975,7.31c0,11.35469 9.28531,20.64 20.64,20.64c11.35469,0 20.64,-9.28531 20.64,-20.64c0,-2.58 -0.52406,-5.03906 -1.3975,-7.31c11.36813,-0.47031 21.715,-1.38406 30.1,-3.1175c6.46344,-1.34375 11.825,-3.05031 15.91,-5.6975c4.085,-2.64719 6.9875,-6.665 6.9875,-11.395c0,-1.98875 -0.95406,-3.78937 -2.0425,-5.0525c-1.08844,-1.26312 -2.31125,-2.24406 -3.655,-3.225c-2.67406,-1.97531 -5.77812,-4.07156 -8.9225,-7.525c-6.28875,-6.90687 -12.9,-19.17531 -12.9,-46.1175c0,-21.25812 -12.60437,-38.055 -31.9275,-43.1075c0.61813,-1.55875 0.9675,-3.27875 0.9675,-5.0525c0,-7.56531 -6.19469,-13.76 -13.76,-13.76zM86,6.88c3.84313,0 6.88,3.03688 6.88,6.88c0,3.84313 -3.03687,6.88 -6.88,6.88c-3.84312,0 -6.88,-3.03687 -6.88,-6.88c0,-3.84312 3.03688,-6.88 6.88,-6.88zM94.0625,24.725c18.34219,3.26531 29.7775,17.44188 29.7775,37.195c0,28.09781 7.14875,42.52969 14.62,50.74c3.73563,4.09844 7.51156,6.665 9.9975,8.4925c1.23625,0.91375 2.16344,1.67969 2.58,2.15c0.41656,0.47031 0.3225,0.43 0.3225,0.5375c0,2.15 -0.99437,3.72219 -3.87,5.59c-2.87562,1.86781 -7.55187,3.60125 -13.545,4.8375c-11.98625,2.48594 -29.05187,3.3325 -47.945,3.3325c-18.89312,0 -35.95875,-0.84656 -47.945,-3.3325c-5.99312,-1.23625 -10.66937,-2.96969 -13.545,-4.8375c-2.87562,-1.86781 -3.87,-3.44 -3.87,-5.59c0,-0.1075 -0.09406,-0.06719 0.3225,-0.5375c0.41656,-0.47031 1.34375,-1.23625 2.58,-2.15c2.48594,-1.8275 6.26188,-4.39406 9.9975,-8.4925c7.47125,-8.21031 14.62,-22.64219 14.62,-50.74c0,-19.73969 11.44875,-33.80875 29.7775,-37.0875c2.28438,1.67969 5.03906,2.6875 8.0625,2.6875c3.05031,0 5.77813,-1.08844 8.0625,-2.795zM74.175,144.265c3.85656,0.08063 7.78031,0.215 11.825,0.215c4.04469,0 7.96844,-0.13437 11.825,-0.215c1.22281,2.06938 1.935,4.515 1.935,7.095c0,7.64594 -6.11406,13.76 -13.76,13.76c-7.64594,0 -13.76,-6.11406 -13.76,-13.76c0,-2.60687 0.68531,-5.02562 1.935,-7.095z"></path></g></g></svg>'
+					+ 'RDV : <a class="showDetailsRdv" onclick="showDetailsRdv('+elm["id"]+')" style="color: black;">RDV : <span class="cmdstates element">'+elm["action"]+" "+'</span><span class="cmdstates element">'+elm["type"]+'</span> <span class="cmdstates element">'+elm["statut"]+'</span> pour <span class="cmdstates element">'+elm["expertname"]+'</span> avec le contact <span class="cmdstates badge element"><i class="fa fa-phone" style="font-size: 11px; margin-right: 6px;"></i>'+elm["phone"]+'</span> le <span class="cmdstates element">'+elm["date"]+'</span> à <span class="cmdstates element">'+elm["date"]+'</span></a>'
+					+ "</div>");
+				}
+			});
+		});
+
+		$("#wrapper").hide();
+		$("#blr").css("filter","");
+	}
+}
+
+function delayedAlert() {
+	window.setTimeout(slowAlert, 4000);
+}
+
+delayedAlert();
+
+/** on change of filter **/ 
+$(document).ready(function () {
+    $('#devis').change(function () {
+        if (!this.checked){
+			$('#generalrecap #recapDevis').fadeOut('slow');
+		}else{
+			if(devisarray.length==0){
+				Swal.fire({
+					title: "Il n'y a pas de devis!",
+					text: "Vous voulez créer un devis ?",
+					icon: 'info',
+					showCancelButton: true,
+					confirmButtonColor: '#3085d6',
+					cancelButtonColor: '#d33',
+					confirmButtonText: 'oui, créer!',
+					cancelButtonText: 'Non'
+				}).then((result) => {
+					if (result.isConfirmed) {
+						window.location.href='/edit_devis/0';
+					}
+				})
+			}else{
+				$('#generalrecap #recapDevis').fadeIn('slow');
+			}
+		}
+    });
+
+    $('#cmd').change(function () {
+        if (!this.checked){
+			$('#generalrecap #recapCommande').fadeOut('slow');
+		}else{
+			if(cmdarray.length==0){
+				Swal.fire({
+					title: "Il n'y a pas de commande!",
+					text: "Vous voulez créer une commande ?",
+					icon: 'info',
+					showCancelButton: true,
+					confirmButtonColor: '#3085d6',
+					cancelButtonColor: '#d33',
+					confirmButtonText: 'oui, créer!',
+					cancelButtonText: 'Non'
+				}).then((result) => {
+					if (result.isConfirmed) {
+						window.location.href='/index_catalogue';
+					}
+				})
+			}else{
+				$('#generalrecap #recapCommande').fadeIn('slow');
+			}
+		}
+    });
+    
+    $('#comment').change(function () {
+        if (!this.checked){
+			$('#generalrecap #recapComment').fadeOut('slow');
+			$('#generalrecap #recapEvent').fadeOut('slow');
+		}
+        else{
+			if(commentarray.length==0){
+				Swal.fire({
+					title: "Il n'y a pas de commantaire!",
+					text: "Vous voulez créer une commande ?",
+					icon: 'info',
+					showCancelButton: true,
+					confirmButtonColor: '#3085d6',
+					cancelButtonColor: '#d33',
+					confirmButtonText: 'oui, créer!',
+					cancelButtonText: 'Non'
+				}).then((result) => {
+					if (result.isConfirmed) {
+						$('#btn_tab_cmnt').click();
+					}
+				})
+			}else{
+				$('#generalrecap #recapComment').fadeIn('slow');
+				$('#generalrecap #recapEvent').fadeIn('slow');
+			}
+		}
+    });
+
+	$('#rdv').change(function () {
+        if (!this.checked){
+			$('#generalrecap #recaprdv').fadeOut('slow');
+		}else{
+			if(rdvarray.length==0){
+				Swal.fire({
+					title: "Il n'y a pas de rendez vous!",
+					text: "Vous voulez créer un rendez vous ?",
+					icon: 'info',
+					showCancelButton: true,
+					confirmButtonColor: '#3085d6',
+					cancelButtonColor: '#d33',
+					confirmButtonText: 'oui, créer!',
+					cancelButtonText: 'Non'
+				}).then((result) => {
+					if (result.isConfirmed) {
+						getFormTask(0,3);
+					}
+				})
+			}else{
+				$('#generalrecap #recaprdv').fadeIn('slow');
+			}
+		}
+    });
+
+	$('#tsk').change(function () {
+        if (!this.checked){
+			$('#generalrecap #recapTask').fadeOut('slow');
+		}else{
+			if(taskarray.length==0){
+				Swal.fire({
+					title: "Il n'y a pas de tache!",
+					text: "Vous voulez créer une tache ?",
+					icon: 'info',
+					showCancelButton: true,
+					confirmButtonColor: '#3085d6',
+					cancelButtonColor: '#d33',
+					confirmButtonText: 'oui, créer!',
+					cancelButtonText: 'Non'
+				}).then((result) => {
+					if (result.isConfirmed) {
+						getFormTask(0,0)
+					}
+				})
+			}else{
+				$('#generalrecap #recapTask').fadeIn('slow');
+			}
+		}
+    });
+
+	//il me reste le compte rendu 
+});
+
+/** filtre **/
+$(document).on('submit', '.formfollow', function(e) {
+
+	//get request 
+	var datedebut = $("#datedebut").val();
+	var datefin = $("#datefin").val();
+	var totalysearch = $("#totalysearch").val();
+	
+
+	//input search
+	if(totalysearch.length == 0){
+		$(".element").css('border','none');
+	}else{
+		$(".element").each(function () { 
+			if (!$(this).text().search(new RegExp(totalysearch, "i")) ) {
+				$(this).css('border', 'solid 2px #9533c140');    
+			}
+		});
+	}
+
+	if(datedebut.length != 0 && datefin.length != 0){
+		var dates = [];
+		var splittedArray = [];
+		$(".date:visible").each(function(){
+			if(($.trim($(this).text()).length>0)){
+				dates.push($(this).text());
+			}
+		});
+		splittedArray = [...new Set(dates)];
+
+		for (i = 0; i < splittedArray.length; i ++ ) {
+			if(splittedArray[i] >= datedebut && splittedArray[i] <= datefin){
+				$(".element").each(function () { 
+					if (!$(this).text().search(new RegExp(splittedArray[i], "i")) ) {
+						$(this).css('border', 'solid 2px #9533c140');    
+					}
+				});
+			}
+		}
+	}
+
+	e.preventDefault();
+});
+
+
+//select filtre 
+$(document).on('change', '#SELECT_CONTACTS', function() {
+	var selected = $(this).find("option:selected").text();
+	$("span:contains(" + selected + ")").each(function () {
+		$(this).css('border', 'solid 2px #9533c140');    
+	});
+});
+
+$(document).on('change', '#SELECT_REPRESENTATIVE', function() {
+	var selected = $(this).find("option:selected").text();
+	$("span:contains(" + selected + ")").each(function () {
+		$(this).css('border', 'solid 2px #9533c140');    
+	});
+});
+
+
+//create devis 
+$( "#createdevis" ).click(function() {
+	window.location.href='/edit_devis/0';
+});
+
+//create commande 
+$( "#createcmd" ).click(function() {
+	window.location.href='/index_catalogue';
+});
+
+//create comment 
+$( "#createcomment" ).click(function() {
+	$('#btn_tab_cmnt').click();
+});
+
+
+var form1 = $('#TASK_FORM');
+var error1 = $('.alert-danger', form1);
+var success1 = $('.alert-success', form1);
+
+form1.validate({
+	errorElement: 'span', 
+	errorClass: 'help-block help-block-error', 
+	focusInvalid: true, 
+	ignore: ".ignore :input",  
+	messages: {
+	"ID_ENSEIGNE": '<span class="col-md-12 alert alert-warning" ><i class="fa fa-warning"></i> Veuillez sélectionner d\'abord une boutique.</span>',
+	},
+	rules: {
+		'ID_ENSEIGNE': {
+			required: true
+		},
+		'Type':{
+			required: true
+		},
+		'Sujet' : {
+			required: true
+		},
+		'Date' : {
+			required: true
+		}
+	},
+	invalidHandler: function (event, validator) {      
+		success1.hide();
+		error1.show();
+		Metronic.scrollTo(error1, -200);
+		for (var i=0;i<validator.errorList.length;i++){
+			$(validator.errorList[i].element).parents('.tab-pane').each( function(){
+				var id = $(this).attr('id');
+				$("#span_errors_"+id).html('<span class="label label-danger"><i class="fa fa-warning"></i></span>');//<i class="fa fa-times alert-danger"></i>
+				
+			});
+		}  
+	},
+	highlight: function (element) { 
+		$(element)
+			.closest('.form-group').addClass('has-error'); 
+	},
+	unhighlight: function (element) { 
+		$(element)
+			.closest('.form-group').removeClass('has-error'); 
+	},
+	success: function (label) {
+		label
+			.closest('.form-group').removeClass('has-error'); 
+	},
+	submitHandler: function (form) {
+		error1.hide();
+		$(form).attr('action', "/get_task_form/AddTask/0");	
+		$('#modal_loading_body').show().html(loader_modal_html);
+		var formData = $(form).serializeArray();
+		$.ajax({			
+			url: $(form).attr("action"),          
+			type : "POST",
+			dataType: 'json',
+			data:  formData,
+			success : function(response) {
+				setTimeout(function(){
+					$('#modal_loading_body').html(response.message);
+				}, 100);
+				if(response.success){
+					toastr.success('Votre demande a été créé avec succès', 'Succès');
+					setTimeout(function(){
+						window.location.href='/taches';
+					}, 100);
+				}
+			}
+		});         			
+		return false;
+	}
+});
+
+</script>

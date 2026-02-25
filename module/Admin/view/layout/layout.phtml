@@ -1,0 +1,603 @@
+<?php echo $this->doctype(); ?>
+<html lang="en" class="no-js">
+<!-- BEGIN HEAD -->
+<head>
+<meta charset="utf-8" />
+		<?php echo $this->headTitle ( 'Admin HD DIGITAL' )->setSeparator ( ' - ' )->setAutoEscape ( false );?>
+        <?php
+								
+								echo $this->headMeta ()->appendName ( 'viewport', 'width=device-width, initial-scale=1.0' )->appendHttpEquiv ( 'X-UA-Compatible', 'IE=edge' )?>
+		<!-- BEGIN GLOBAL MANDATORY STYLES -->
+<link href='/css/fonts/font-oswald.css' rel='stylesheet' type='text/css'>
+<link href="/css/fonts/font-open-sans.css" rel="stylesheet"
+	type="text/css" />
+		<?php
+		
+		echo $this->headLink ( array (
+				'rel' => 'shortcut icon',
+				'type' => 'image/vnd.microsoft.icon',
+				'href' => $this->basePath () . '/img/favicon-96x96.png' 
+		) )->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/admin/layout5/css/custom.css' ) )
+		->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.css' ) )
+		->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/admin/layout5/css/layout.css' ) )
+		->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/css/plugins.css' ) )
+		->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/css/components-rounded.css' ) )
+		->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-switch/css/bootstrap-switch.min.css' ) )
+		->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/uniform/css/uniform.default.css' ) )
+		->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap/css/bootstrap.min.css' ) )
+		->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/simple-line-icons/simple-line-icons.min.css' ) )
+		->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/font-awesome/css/font-awesome.min.css' ) )                  
+		->prependStylesheet ( $this->basePath ( 'ressources_myhd/css/myhdstyle.css' ) )?>                       
+<!-- BEGIN CORE PLUGINS -->
+<?php
+
+echo $this->headScript ()->prependFile ( $this->basePath ( 'ressources_myhd/assets/admin/layout5/scripts/layout.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/media/js/jquery.dataTables.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/scripts/metronic.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-switch/js/bootstrap-switch.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/uniform/jquery.uniform.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jquery.blockui.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jquery-slimscroll/jquery.slimscroll.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-hover-dropdown/bootstrap-hover-dropdown.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap/js/bootstrap.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jquery-migrate.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jquery.min.js' ) );
+?> 
+<!-- END CORE PLUGINS -->
+<style type="text/css">
+@media ( min-width :768px) {
+	.navbar-nav {
+		float: none;
+		margin: 0
+	}
+}
+
+.popover {
+	max-width: 1500px !important;
+}
+</style>
+</head>
+<!-- END HEAD -->
+<!-- BEGIN BODY -->
+<body class="page-header-fixed page-quick-sidebar-over-content">
+	<!-- BEGIN MAIN LAYOUT -->
+	<div class="wrapper">
+		<!-- Header BEGIN -->
+		<header class="page-header">
+			<nav class="navbar mega-menu" role="navigation">
+				<div class="container-fluid">
+					<div class="clearfix navbar-fixed-top virt-logo">
+						<!-- Brand and toggle get grouped for better mobile display -->
+						<button type="button" class="navbar-toggle" data-toggle="collapse"
+							data-target=".navbar-responsive-collapse">
+							<span class="sr-only">Toggle navigation</span> <span
+								class="toggle-icon"> <span class="icon-bar"></span> <span
+								class="icon-bar"></span> <span class="icon-bar"></span>
+							</span>
+						</button>
+						<!-- End Toggle Button -->
+
+						<!-- BEGIN LOGO -->
+						<a id="index" class="page-logo img-responsive" href="#"> <img
+							src="<?php echo $this->basePath('img/logo_virt.png') ?>"
+							alt="Logo HD DIGITAL">
+						</a>
+						<!-- END LOGO -->
+						<?php if ($this->layout()->isPreProd==1):?>
+						<span style="background-color: #FDC300;">VERSION PREPROD</span>
+						<?php endif;?>
+						<div id="BLOCK_INFOS_FRS"
+							style="position: absolute; margin-left: 20%;"
+							class="page-logo img-responsive"></div>
+						<!-- BEGIN TOPBAR ACTIONS -->
+						<div class="topbar-actions" style="display: flex;">
+							<?php if (in_array($this->loggedUser->getRankuser(),array(3,5,6))):?>
+							<span id="id_block_search"
+								style="padding: 12px; font-size: 11px;"></span>
+							<div class="input-group pull-left"
+								style="width: 600px; padding: 10px 100px 0 0;">
+								<form id="form_search_global" style="display: inherit;">
+									<div class="input-cont">
+										<input
+											placeholder="Client, Code, Contact, Tél, Devis, Commande, Titre ..."
+											name="search_value" id="search_value"
+											class="form-control input-sm" type="text" required="required">
+									</div>
+									<span class="input-group-btn"> <select
+										class="form-control input-sm" id="module" name="module"
+										style="width: 100px;">
+											<option value="Customer">Client</option>
+											<option value="Contact">Contact</option>
+											<option value="Job">Commande</option>
+											<option value="HdQuote">Devis</option>
+											<option value="HdSupplier">Fournisseur</option>
+									</select>
+										<button type="submit" class="btn btn-success btn-sm btn-rscr"
+											onclick="">
+											<i class="fa fa-search"></i>
+										</button>
+										<button type="button" class="btn btn-sm grs" title="Créer une nouvelle ressource (valeur sélectionnée)"
+											onclick="redirCreate()">
+											<i class="fa fa-plus-square add"></i>
+										</button>
+									</span>
+								</form>
+							</div>
+							<button type="button" class="quick-sidebar-toggler"
+								onclick="GET_APP_IWEIGHT()" title="I weigh by HD"
+								style="background-color: unset;">
+								<img width="35px; height=35px;" style="margin-top:-4px" src="<?php echo $this->basePath('img/iweigh.png') ?>">
+							</button>
+							<button type="button" id="" class="quick-sidebar-toggler"
+								title="" style="background-color: #6069A1; margin-right: 2px; border-radius:5px;">
+								<a target="_blanck" href="/taches"><i class="fa fa-calendar"></i></a>
+							</button>
+							<button type="button" id="btn_get_log_mail"
+								class="quick-sidebar-toggler"
+								title="Historique d'envoi des emails"
+								style="background-color: #6069A1; margin-left: 0px; border-radius:5px;">
+								<i class="fa fa-history"></i>
+							</button>
+			                <?php endif;?>
+							<!-- BEGIN GROUP NOTIFICATION -->
+							<div style="padding-right: 8px;"
+								class="btn-group-notification btn-group"
+								id="header_notification_bar"></div>
+							<!-- END GROUP NOTIFICATION -->
+
+							<!-- BEGIN GROUP INFORMATION -->
+							<!-- END GROUP INFORMATION -->
+
+							<!-- BEGIN USER PROFILE -->
+							<div class="btn-group-img btn-group">
+								<button type="button" class="btn btn-sm dropdown-toggle"
+									data-toggle="dropdown" data-hover="dropdown"
+									data-close-others="true">
+									
+									<?php if( $this->loggedUser ): ?>
+										<?php if ( base64_decode($this->loggedUser->getUseravatarpath()) ):?>
+											<img style="margin-top: -1px;"
+										src="<?php echo $this->basePath(base64_decode($this->loggedUser->getUseravatarpath())) ?>"
+										alt="">
+										<?php else :?>
+											<img style="margin-top: -1px;"
+										src="<?php echo $this->basePath('img/user.png') ?>"
+										alt="">	
+										<?php endif;?>
+									<?php endif;?>
+									
+									<span>
+									<?php if( $this->loggedUser ): ?>
+										<?php echo $this->loggedUser->getFirstnameuser();?> <i
+										class="fa fa-angle-down"></i>
+									<?php endif;?>
+									</span>
+								</button>
+								<ul class="dropdown-menu-v2 v2-menu" role="menu">
+									<li>
+										<div style="padding: 8px 20px; color: #3C3C3B;"><?php echo $this->loggedUser->getFirstnameuser().' '.$this->loggedUser->getLastnameuser();?></div>
+									</li>
+									<li class="divider"></li>
+									<li class="active"><a href="/profil"><i class="icon-user"></i>
+											Mon profil</a></li>
+									<li class="divider"></li>
+									<li><a href="/logout"><i class="icon-key"></i> Déconnexion</a>
+									</li>
+								</ul>
+							</div>
+							<!-- END USER PROFILE -->
+
+							<!-- BEGIN QUICK SIDEBAR TOGGLER 						
+			                <button type="button" class="quick-sidebar-toggler">
+			                    <span class="sr-only">Toggle Quick Sidebar</span>
+			                    <i class="icon-logout"></i>
+			                </button>
+							-->
+							<!-- END QUICK SIDEBAR TOGGLER -->
+						</div>
+						<!-- END TOPBAR ACTIONS -->
+					</div>
+
+					<!-- Collect the nav links, forms, and other content for toggling -->
+					<div
+						class="nav-collapse collapse navbar-collapse navbar-responsive-collapse">
+	                    	<?php echo $this->partial('navigation_bo_mywebtoprint'); ?>
+	                </div>
+					<!-- END NAVBAR COLLAPSE -->
+				</div>
+				<!--/container-->
+			</nav>
+		</header>
+		<!-- Header END -->
+
+		<!-- Page Content BEGIN -->
+		<div class="container-fluid">
+			<div class="page-content">  		
+	    			<?php echo $this->content; ?>
+	    		</div>
+		</div>
+		<!-- Page Content END -->
+
+		<!-- BEGIN QUICK SIDEBAR -->
+		<!-- END QUICK SIDEBAR -->
+
+		<!-- Copyright BEGIN -->
+		<p class="copyright">
+		
+		
+		<center><?php echo date('Y') ?> © My Havet digital. <span
+				id="BLOCK_VERSION"></span>
+		</center>
+		</p>
+		<!-- Copyright END -->
+
+		<!-- MODAL NOTIFICATIONS -->
+		<!-- /.modal add offre de prix-->
+		<div class="modal fade bs-modal-lg" id="modal_notifications"
+			tabindex="-1" role="dialog" aria-hidden="true">
+			<div class="modal-dialog modal-lg" style="width: 60%;">
+				<div class="modal-content" id="modal_notifications_content"></div>
+				<!-- /.modal-content -->
+			</div>
+			<!-- /.modal-dialog -->
+		</div>
+		<!-- END NOTIFICATIONS -->
+		<div class="modal fade" id="modal_logs_mails" tabindex="-1"
+			role="dialog" aria-hidden="true">
+			<div class="modal-dialog modal-full">
+				<div class="modal-content">
+					<div class="modal-header">
+						<button type="button" class="close" data-dismiss="modal"
+							aria-hidden="true"></button>
+						<button class="btn btn-primary btn-xs pull-right"
+							style="margin-right: 22px;" onclick="sendMail()">
+							<i class="fa fa-history"></i> Renvoyer
+						</button>
+						<span class="pull-right" id="span_loading"
+							style="padding-right: 20px;"></span>
+						<h4 class="modal-title">Historique d'envoi de Mails
+							<?php if (in_array($this->loggedUser->getRankuser(),array(3,6))):?>
+							<form id="filtre_log" style="display: contents;">
+								<div class="md-checkbox pull-right"
+									style="padding-right: 100px;">
+									<input type="checkbox" class="md-check md_filtre" name="devis"
+										id="devis"> <label for="devis"> <span id="inc_" class="inc"></span>
+										<span class="check"></span> <span class="box"></span> Devis
+									</label>
+								</div>
+								<div class="md-checkbox pull-right" style="padding-right: 50px;">
+									<input type="checkbox" class="md-check md_filtre"
+										name="commande" id="commande"> <label for="commande"> <span
+										id="inc_" class="inc"></span> <span class="check"></span> <span
+										class="box"></span> Commande
+									</label>
+								</div>
+								<div class="md-checkbox pull-right" style="padding-right: 50px;">
+									<input type="checkbox" class="md-check md_filtre"
+										name="facture" id="facture"> <label for="facture"> <span
+										id="inc_" class="inc"></span> <span class="check"></span> <span
+										class="box"></span> Facture
+									</label>
+								</div>
+								<div class="md-checkbox pull-right" style="padding-right: 50px;">
+									<input type="checkbox" class="md-check md_filtre" name="erreur"
+										id="erreur"> <label for="erreur"> <span id="inc_" class="inc"></span>
+										<span class="check"></span> <span class="box"></span> Erreur
+									</label>
+								</div>
+							</form>
+							<?php endif;?>
+						</h4>
+
+					</div>
+					<div class="modal-body">
+
+						<!--  -->
+						<table id="datatable_logs_mails"
+							class="table table-striped table-hover table-bordered">
+							<thead>
+								<tr>
+									<th>ID</th>
+									<th>Date d'envoi</th>
+									<th width="75"><input type="checkbox" class="group-checkable"
+										data-set="#datatable_logs_mails .checkboxes" />Etat</th>
+									<th>Type</th>
+									<th>Destinataire</th>
+									<th>Sujet</th>
+									<th>Copie cachée</th>
+									<th>Expéditeur</th>
+								</tr>
+							</thead>
+							<tbody id="body_datatable_logs_mails">
+							</tbody>
+						</table>
+						<!--  -->
+
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn default" data-dismiss="modal">
+							<i class="fa fa-times"></i> Fermer
+						</button>
+					</div>
+				</div>
+				<!-- /.modal-content -->
+			</div>
+			<!-- /.modal-dialog -->
+		</div>
+	</div>
+	</div>
+	<!-- END MAIN LAYOUT -->
+	<a href="#index" class="go2top"><i class="icon-arrow-up"></i></a>
+	<!-- END PAGE LEVEL SCRIPTS -->
+
+
+	<!--DOC: Aplly "modal-cached" class after "modal" class to enable ajax content caching-->
+	<div class="modal fade" id="modal_iweight_by_hd" role="basic" aria-hidden="true">
+		<div class="modal-dialog">
+			<div id="content_modal_iweight_by_hd" class="modal-content">
+				
+			</div>
+		</div>
+	</div>
+	<!-- /.modal -->
+
+	<script>
+	var loader_datatable_log_mail = "<tr><td colspan='8' align='center'><i style='font-size:20px;color:#1abc9c' class='fa fa-spinner fa-spin'></i> Chargement en cours ...Veuillez patienter</td></tr>";
+jQuery(document).ready(function() {    
+   	Metronic.init(); // init metronic core componets
+   	Layout.init(); // init layout
+   	var datatable_logs_mails= $('#datatable_logs_mails');
+	$('#btn_get_log_mail').click(function() {
+		$('#span_loading').html('');
+		$('#body_datatable_logs_mails').html(loader_datatable_log_mail);
+		$('#modal_logs_mails').modal('show');
+		datatable_logs_mails.DataTable().ajax.url( '/get_form/dt_history_mail' ).load();
+	});
+	datatable_logs_mails.DataTable({
+	    "language": {
+	        "url":"<?php echo $this->basePath('ressources_myhd/json/French.json') ?>",
+	    },
+	    "bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+		"ordering": false,
+	    "lengthMenu": [
+	        [5, 10, 15, 20, -1],
+	        [5, 10, 15, 20, "All"] // change per page values here
+	    ],
+	    // set the initial value
+	    "pageLength": 10,
+	});
+	$('.md_filtre').click(function() {
+		 $('#body_datatable_logs_mails').html(loader_datatable_log_mail);
+	
+		var formData = $('#filtre_log').serializeArray();
+		$.ajax({
+			type : "POST",
+			dataType: 'json',
+			data : formData,
+			url : "/get_form/dt_history_mail",
+			 success : function(response){
+			   	$('#datatable_logs_mails').dataTable().fnClearTable();
+	      		$("#datatable_logs_mails").dataTable().fnAddData(response.aaData, true);
+			 },
+			 error : function(){
+			 		$('#datatable_logs_mails').dataTable().fnClearTable();
+			 }
+		});
+		 
+   });
+	datatable_logs_mails.find('.group-checkable').change(function () {
+		//alert('ok');
+	    var set = jQuery(this).attr("data-set");
+	    var checked = jQuery(this).is(":checked");
+	    jQuery(set).each(function () {
+	        if (checked) {
+	            $(this).attr("checked", true);
+	        } else {
+	            $(this).attr("checked", false);
+	        }
+	    });
+	    jQuery.uniform.update(set);
+	});
+	
+});
+
+<?php if( $this->loggedUser ): ?>
+	<?php if( $this->loggedUser->getIdfksupplier()>0 ): ?>
+		get_infos_fournisseur(<?=$this->loggedUser->getIdfksupplier();?>);
+	<?php endif;?>
+	
+	<?php if( $this->loggedUser->getIdcustomer()>0 ): ?>
+	    get_infos_customer(<?=$this->loggedUser->getIdcustomer();?>);
+	<?php endif;?>
+	
+<?php endif;?>
+$("#form_search_global").submit(function(event){
+//	alert('ok');
+//	$('#resultSearch').click();
+	$('.popovers').popover('destroy');
+	$('#id_block_search').html('<i style="font-size:20px;color:#1abc9c" class="fa fa-spinner fa-spin"></i>');
+//	var module = $( "#module option:selected" ).val();
+//	var searchVal = $( "#search_value" ).val();
+	var formData = $('#form_search_global').serializeArray();
+	$.ajax({
+        url : "/search/global/0",
+        type: 'POST',
+        dataType: 'json',
+        data: formData,
+        success : function(data){
+        	$('#id_block_search').html(data.msg);
+    //    	$('#body_datatable_logs_mails').html(loader_datatable_log_mail);
+    //    	$('#datatable_logs_mails').DataTable().ajax.reload();
+        }
+	}).done(function( data ) {
+		Metronic.init();
+		$('#resultSearch').click();
+	//	$('#id_block_search').html('');
+    });	
+    return false;
+});
+function redirCreate(){
+	var module = $( "#module option:selected" ).val();
+	if(module=='Customer')
+		window.location.href = "/new_client";
+	else if(module=='HdQuote')
+		window.location.href = "/index_catalogue";
+	else if(module=='HdSupplier')
+		window.location.href = "/fournisseur/0";
+}
+function get_infos_fournisseur(idFrs){
+	if(idFrs>0){
+		$.ajax({
+			url : '/get_infos_fournisseur/'+idFrs,
+			 success : function(data){
+			 	$('#BLOCK_INFOS_FRS').html(data);
+			 }
+		});
+	}
+}
+function get_infos_customer(idCustomer){
+	if(idCustomer>0){
+		$.ajax({
+			url : '/get_infos_customer/'+idCustomer,
+			 success : function(data){
+			 	$('#BLOCK_INFOS_FRS').html(data);
+			 }
+		});
+	}
+}
+
+//load_last_notification();
+//setInterval(function(){load_last_notification();}, 30000);
+function load_last_notification(){
+	$('#header_notification_bar').html("<i class='fa fa-spinner fa-spin'></i>");
+	$.ajax({
+		url : '/fetch',
+		 success : function(data){
+		 	$('#header_notification_bar').html(data);
+		 }
+	});
+}
+
+function SHOW_ALL_NOTIFICATIONS(id){
+	var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+	$('#modal_notifications_content').html(loader_modal_html);
+	$('#modal_notifications').modal('show');
+	//return false;
+	$.ajax({
+		url : "/get_notifications/"+id,
+		success : function(data){
+			$('#modal_notifications_content').html(data);
+		}
+	});
+}
+
+function REDIRECT_NOTIFICATIONS(IdNotif,Typenotification,IdQuote,IdJob){
+
+	var type_notifs_array = [
+			'CREATION_DEVIS',
+			'ACCEPTATION_DEVIS',
+			'DEMANDE_PRIX_FOURNISSEUR',
+			'OFFRE_PRIX_FOURNISSEUR',
+			'REFUS_DEVIS',
+			'TRANSMISSION_DEVIS' 
+	];
+	
+	var type_demandes_offres_array = [
+			'DEMANDE_PRIX_FOURNISSEUR',
+			'OFFRE_PRIX_FOURNISSEUR' 
+	];
+	
+	<?php if (!in_array($this->loggedUser->getRankuser(),array(3,5,6))):?>
+		SHOW_ALL_NOTIFICATIONS(IdNotif); 
+	<?php else:?>
+		if(IdJob>0){
+			window.location.href = "/commande/"+IdJob+'?n='+IdNotif;
+		}else if(IdQuote>0){
+
+			var r = type_notifs_array.indexOf(Typenotification);
+			if(r>-1){
+				var x = type_demandes_offres_array.indexOf(Typenotification);
+				if(x==-1){
+					window.location.href = "/edit_devis/"+IdQuote+'?n='+IdNotif;
+				}else{
+					window.location.href = "/edit_devis/"+IdQuote+'?t=1'+'&n='+IdNotif;
+				}
+			}
+			
+			
+		}else{
+			SHOW_ALL_NOTIFICATIONS(IdNotif);
+		}
+	<?php endif;?>
+}
+getConfigsApp();
+function getConfigsApp(){
+	$('#BLOCK_VERSION').html("<i class='fa fa-spinner fa-spin'></i>");
+	$.ajax({
+		url : '/get_app_configs',
+		dataType:'json',
+		 success : function(data){
+		 	$('#BLOCK_VERSION').html(data.APP_VERSION);
+		 }
+	});
+}
+function sendMail(){
+	
+	var TableauIdMail = new Array();
+	var j = 0;
+	$('#datatable_logs_mails input[type="checkbox"]').each(function(){
+		var checked = jQuery(this).is(":checked");
+		if(checked && $(this).val()>0){
+			TableauIdMail[j] = jQuery(this).val();
+			j++;
+		}
+	});
+	if(TableauIdMail.length<1){
+		bootbox.dialog({
+	                title: "<i class='fa fa-warning'></i> Avertissement",
+	                message: 'Attention aucun mail n\'est sélectionné',
+	                buttons: {
+	                    CANCEL: {
+	                        label: "<i class='fa fa-times'></i> Ok"
+	                    }
+	                }
+	            });
+	}else{
+		bootbox.confirm("Souhaitez-vous renvoyer les emails ? --{ "+j+" email(s) }--", function(result) {
+					//console.log(TableauIdMail);
+					if(result==true){
+						$('#span_loading').html('<i style="font-size:20px;color:#1abc9c" class="fa fa-spinner fa-spin"></i>');
+						$.ajax({
+					        url : "/get_form/Renvoyer",
+					        type: 'POST',
+					        dataType: 'json',
+					        data: {selection:TableauIdMail},
+					        success : function(data){
+					        	$('#span_loading').html(data.msg);
+					        	$('#body_datatable_logs_mails').html(loader_datatable_log_mail);
+					        	$('#datatable_logs_mails').DataTable().ajax.reload();
+					        }
+				    	}).done(function( data ) {
+				    		$('#span_loading').html('');
+					    });	
+					}
+		});
+		
+	}
+
+}
+
+
+function GET_APP_IWEIGHT(){
+	$('#modal_iweight_by_hd').modal('show');
+	block_id='content_modal_iweight_by_hd';
+	Metronic.setAssetsPath("/ressources_myhd/assets/");
+	Metronic.blockUI({
+					target: '#'+block_id,
+					message: 'Veuillez patienter...',
+					boxed: true
+	});
+	$.ajax({
+		url : "/get_form_app",
+		success : function(data){
+			$('#'+block_id).html(data);
+		}
+	}).done(function( data ) {Metronic.unblockUI('#'+block_id);});
+}
+
+</script>
+	<!-- END JAVASCRIPTS -->    
+<?php echo $this->inlineScript()?>    
+</body>
+<!-- END BODY -->
+</html>

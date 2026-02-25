@@ -1,0 +1,126 @@
+<div class="modal-header " style="background-color: #fcf8e3;">
+	<h4 class="modal-title">
+		<i class="fa fa-plus-circle"></i> <?=($t==null)?'Nouvel':'Edition';?> équipe
+	</h4>
+</div>
+
+<div class="modal-body form">
+	<div class="form-body">
+
+		<input type="hidden" name="idTeam" value="<?=($t==null)?0:$t->getId();?>">
+
+		<div class="panel panel-body">
+
+			<div class="row">
+				<div class="form-group">
+					<div class="md-checkbox">
+						<input type="checkbox"
+							<?=($t==null)?'checked="checked"':(($t->getIsactive()==1)?'checked="checked"':'');?>
+							name="isActiveTeam" value="1" id="checkbox_activer_team"
+							class="md-check"> <label for="checkbox_activer_team"> <span></span>
+							<span class="check"></span> <span class="box"></span> Activer
+						</label>
+					</div>
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="form-group col-md-12">
+					<label>Nom de l'équipe:
+					</label> <input type="text" name="teamName"
+						class="form-control input-sm"
+						value="<?=($t==null)?'':$t->getTeamname();?>">
+				</div>
+			</div>
+		</div>
+	</div>
+
+</div>
+<div class="modal-footer">
+	<button type="button" id="BTN_CLOSE_MODAL" class="btn default btn-xs"
+		data-dismiss="modal">
+		<i class="fa fa-times"></i> Fermer
+	</button>
+	<button type="submit" id="BTN_SUBMIT_FORM_TEAM"
+		class="btn blue btn-xs">
+		<i class="fa fa-save"></i> Ajouter
+	</button>
+
+</div>
+
+<script type="text/javascript">
+
+var form_team = $('#FORM_TEAM');
+var error3 = $('.alert-danger', form_team);
+var success3 = $('.alert-success', form_team);
+
+form_team.validate({
+    errorElement: 'span', //default input error message container
+    errorClass: 'help-block help-block-error', // default input error message class
+    focusInvalid: false, // do not focus the last invalid input
+    ignore: "",  // validate all fields including form hidden input
+    messages: {
+    },
+    rules: {
+  	  	'teamName':{
+            required: true,
+        },
+    },
+
+    invalidHandler: function (event, validator) { //display error alert on form submit              
+        success3.hide();
+        error3.show();
+        Metronic.scrollTo(error3, -200);
+    },
+
+    highlight: function (element) { // hightlight error inputs
+        $(element)
+            .closest('.form-group').addClass('has-error'); // set error class to the control group
+    },
+
+    unhighlight: function (element) { // revert the change done by hightlight
+        $(element)
+            .closest('.form-group').removeClass('has-error'); // set error class to the control group
+    },
+
+    success: function (label) {
+        label
+            .closest('.form-group').removeClass('has-error'); // set success class to the control group
+    },
+
+    submitHandler: function (form) {
+        	error3.hide();
+       		$(form).attr('action', "/form_team_processing");
+
+	        Metronic.setAssetsPath("/ressources_myhd/assets/");
+		   	Metronic.blockUI({
+		   		target: '#modal_team_content',
+		   		message: 'Veuillez patienter...',
+		   		boxed: true
+		   	});
+		   	
+			var formData = $(form).serializeArray();
+			$.ajax({			
+		        url: $(form).attr("action"),          
+		        type : "POST",
+		        dataType:'json',
+		        data:  formData,
+		        success : function(data) {
+
+		        	if(data.success==true){
+			        	$('#modal_team').modal('hide');
+			        	reload_table_teams();
+		        		toastr.success('Edition avec succès', 'Succès');
+		        	 }else if(data.success==false){
+		        		toastr.error('Erreur de modification', 'Erreur');
+		        	 }
+		        	 
+		         },
+		        error:function(err){
+		        	toastr.error('Erreur...', 'Erreur');
+			    }
+			}).done(function( data ) {Metronic.unblockUI('#modal_team_content');});     			
+			return false;
+    }
+});
+</script>

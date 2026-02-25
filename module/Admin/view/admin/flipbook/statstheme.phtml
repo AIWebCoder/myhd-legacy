@@ -1,0 +1,271 @@
+<div class="row">
+	<div class="col-md-12">
+		<div class="tiles">
+			<div class="tile selected bg-blue">
+				<div class="tile-body">
+					<i class="fa fa-smile-o"></i>
+				</div>
+				<div class="tile-object">
+					<div class="name">
+							 <?=$nameTheme;?>
+						</div>
+				</div>
+			</div>
+			<div class="tile selected bg-purple-studio">
+				<div class="tile-body">
+					<i class="fa fa fa-calendar"></i>
+				</div>
+				<div class="tile-object">
+					<div class="name"><?=$date->format('d/m/Y');?></div>
+					<div class="number"></div>
+				</div>
+			</div>
+			<div class="tile selected bg-yellow-casablanca">
+				<div class="tile-body">
+					<i class="fa fa-question-circle"></i>
+				</div>
+				<div class="tile-object">
+					<div class="name">Questions</div>
+					<div class="number"><?=$NB_QUESTIONS;?></div>
+				</div>
+			</div>
+			<div class="tile selected bg-green-seagreen">
+				<div class="tile-body">
+					<i class="fa fa-users"></i>
+				</div>
+				<div class="tile-object">
+					<div class="name">Participants</div>
+					<div class="number"><?=$nbParticipants;?></div>
+				</div>
+			</div>
+			<?php if (count($TAB_LAST_CUSTOMER)>0):?>
+				<div class="tile double selected bg-blue-madison">
+				<div class="corner"></div>
+				<div class="check"></div>
+				<div class="tile-body">
+					<h4><?=$TAB_LAST_CUSTOMER['namecustomer'].' ('.$TAB_LAST_CUSTOMER['intraprintcode'].')';?></h4>
+					<p>
+								 <?=$TAB_LAST_CUSTOMER['firstname'].' '.$TAB_LAST_CUSTOMER['lastname'];?>
+							</p>
+					<p>
+								 Dernier client qui a répondu au questionnaire le <?=($dateLastTest!=null)?$dateLastTest->format('d-m-Y').' à '.$dateLastTest->format('H:i:s') :'';?>.
+							</p>
+				</div>
+				<div class="tile-object">
+					<div class="name">
+						<i class="fa fa-bell-o"></i>
+					</div>
+					<div class="number">
+								 Remplissage : <?=$tRemplissageLastCustomer;?> %
+							</div>
+				</div>
+			</div>
+			<?php endif;?>
+		</div>
+	</div>
+</div>
+<div class="row">
+	<div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+		<div class="dashboard-stat <?=$classCss;?>">
+			<div class="visual">
+				<i class="fa fa-bar-chart-o"></i>
+			</div>
+			<div class="details">
+				<div class="number"><?=$tauxSatisfactionGlobal;?> %</div>
+				<div class="desc">Taux de satisfaction global</div>
+			</div>
+			<a class="more" href="javascript:;"> &nbsp; <i
+				class="m-icon-swapright m-icon-white"></i></a>
+		</div>
+	</div>
+</div>
+<p></p>
+<div class="row">
+	<div class="col-md-12">
+		<div class="portlet light bordered">
+			<div class="portlet-title">
+				<div class="caption">
+					<span aria-hidden="true" class="icon-pin font-blue-madison"></span>
+					<span class="caption-subject font-blue-madison "></span> 
+					<span class="font-blue-steel">Analyse des résultats par thème</span>
+				</div>
+				<div class="actions"></div>
+			</div>
+			<div class="portlet-body">
+				<table class="table table-striped table-hover" id="table_taux">
+					<thead>
+						<tr>
+							<th>Thème</th>
+							<th>Taux satisfaction global (%)</th>
+						</tr>
+					</thead>
+					<tbody>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!--  
+<?php if (count($tabQuestionsAnswers)>0):?>
+<?php foreach ($tabQuestionsAnswers as $TB):?>
+<?php foreach ($TB as $T):?>
+<div class="portlet light bordered">
+	<div class="portlet-title">
+		<div class="caption">
+			<span aria-hidden="true" class="icon-pin font-blue-madison"></span> <span
+				class="caption-subject font-blue-madison"><?=$T['CONTENT_QUESTION'];?></span>
+		</div>
+		<div class="actions"></div>
+	</div>
+	<div class="portlet-body">
+										
+										
+										<?php if (count($T['SOUS_QUESTIONS'])>0):?>
+											<?php foreach ($T['SOUS_QUESTIONS'] as $TAB_SOUS_Q):?>
+											
+												
+												<div class="panel panel-default">
+			<div class="panel-heading">
+				<h3 class="panel-title"><?=$TAB_SOUS_Q['CONTENT_QUESTION'];?></h3>
+			</div>
+			<div class="panel-body">
+														 <?php if (count($TAB_SOUS_Q['ANSWERS'])>0):?>
+															<div class="row">
+															<?php foreach ($TAB_SOUS_Q['ANSWERS'] as $A):?>
+																<div class="col-md-3">
+						<div class="easy-pie-chart">
+							<div class="number result"
+								data-percent="<?=$A['PERCENTAGE_ANSWER'];?>"
+								data-bar-color="<?=($A['COLOR_ANSWER'])?$A['COLOR_ANSWER']:'#fdc300';?>">
+								<span>
+																			<?=$A['PERCENTAGE_ANSWER'];?> </span> %
+								<canvas height="75" width="75"></canvas>
+							</div>
+							<a class="title color-answer-<?=$A['CONTENT_ANSWER'];?>"
+								href="javascript:;">
+																			<?=$A['FORMAT_CONTENT_ANSWER'];?>
+																		</a>
+						</div>
+					</div>
+															<?php endforeach;?>
+															</div>
+														<?php endif;?>
+													</div>
+		</div>
+											
+											
+												
+											<?php endforeach;?>
+										<?php endif;?>
+										
+										<?php if (count($T['ANSWERS'])>0):?>
+											<div class="row">
+											<?php foreach ($T['ANSWERS'] as $A):?>
+												<div class="col-md-3">
+				<div class="easy-pie-chart">
+					<div class="number result"
+						data-percent="<?=$A['PERCENTAGE_ANSWER'];?>"
+						data-bar-color="<?=($A['COLOR_ANSWER'])?$A['COLOR_ANSWER']:'#fdc300';?>">
+						<span style="text-align: center;"><?=$A['PERCENTAGE_ANSWER'];?> %</span>
+						<canvas height="75" width="75"></canvas>
+					</div>
+					<a class="title color-answer-<?=$A['CONTENT_ANSWER'];?>"
+						href="javascript:;">
+															<?=$A['FORMAT_CONTENT_ANSWER'];?>
+														</a>
+				</div>
+			</div>
+											<?php endforeach;?>
+											</div>
+										<?php endif;?>
+										
+										
+										<?php if ($T['REQUIRE_FIELDS']==1):?>
+											<div class="row">
+			<div class="col-md-3">
+				<div class="easy-pie-chart">
+					<div class="number result"
+						data-percent="<?=$T['PERCENTAGE_AVIS'];?>"
+						data-bar-color="#fdc300">
+						<span style="text-align: center;"><?=$T['PERCENTAGE_AVIS'];?> %</span>
+						<canvas height="75" width="75"></canvas>
+					</div>
+					<a class="title" href="javascript:;"> Commentaire </a>
+				</div>
+			</div>
+		</div>
+										<?php endif;?>
+
+									</div>
+</div>
+<?php endforeach;?>
+<?php endforeach;?>
+<?php endif;?>
+-->
+<script type="text/javascript">
+$('.easy-pie-chart .number.result').easyPieChart({
+    animate: 1000,
+    size: 75,
+    lineWidth: 3,
+});
+
+var urlTaux='/sdt_taux/<?=$idTheme;?>';
+var table_taux = $('#table_taux');
+table_taux.dataTable({
+"language": {
+	             "processing":"Traitement en cours...",
+	             "aria": {
+	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+	             },
+	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+	             "infoPostFix":    "",
+	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+	             "search": "Filtrer&nbsp;:",
+	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+	             "paginate": {
+	                 "previous":"Pr&eacute;c&eacute;dent",
+	                 "next": "Suivant",
+	                 "last": "Dernier",
+	                 "first": "Premier"
+	             }
+			},
+	    "ajax": {
+			"url": urlTaux,
+	     },		
+	  	"processing": true,
+	  	"ordering":false,
+	  	"searching":false,
+	  	"paging":false,
+	  	"info":false,
+		"bStateSave": true,
+		"lengthMenu": [
+		 [5, 15, 20, -1],
+		 [5, 15, 20, "All"]
+		],
+		"pageLength": 15,            
+		"pagingType": "bootstrap_full_number",
+		"columnDefs": [{
+		 'orderable': false,
+		 'targets': [0]
+		}, {
+		 "searchable": false,
+		 "targets": [0]
+		}],
+		"drawCallback": function( settings ) {
+    		$('[data-toggle="tooltip"]').tooltip();
+    		$('.popovers').popover();        	
+		},
+		"fnInitComplete" : function(settings, json){ 
+    		$('[data-toggle="tooltip"]').tooltip();
+    		$('.popovers').popover();    		         
+		}
+});
+
+</script>

@@ -1,0 +1,91 @@
+<style>
+#table_cmds_<?=$idFacture;?> thead>tr>th {
+	color: #333333;
+}
+
+#table_cmds_<?=$idFacture;?> thead tr th {
+    font-size: 12px !important;
+    font-weight: 500;
+    background-color: #fcf8e3 !important;
+    color: #31708f !important;
+}
+#table_cmds_<?=$idFacture;?> tbody > tr > td:first-child {
+    font-size: 1.09em !important;
+    font-weight: 300;
+}
+#table_cmds_<?=$idFacture;?> tbody > tr > td {
+    font-size: 13px !important;
+}
+</style>
+<table id="table_cmds_<?=$idFacture;?>" class="table table-bordered" style="margin-top: 5px;margin-bottom: 5px;left: 50px">
+	<thead>
+	<tr>
+		<th style="width:100px;"></th>
+		<th>Commande</th>
+		<th>Etat</th>
+		<th>Date état</th>
+		<th>Client</th>
+		<th>Date validation</th>
+		<th>Prix de vente (&euro;)</th>
+		<th>Prix d'achat (&euro;)</th>
+		<th>PAO (&euro;)</th>
+		<th>Commission (&euro;)</th>
+		<th></th>
+	</tr>
+	</thead>
+	<tbody>
+	</tbody>
+</table>
+
+<script type="text/javascript">
+//$(document).ready(function() {
+	
+var table_cmds_<?=$idFacture;?> = $('#table_cmds_<?=$idFacture;?>');
+
+    // begin first table
+    table_cmds_<?=$idFacture;?>.dataTable({
+
+        // Internationalisation. For more info refer to http://datatables.net/manual/i18n
+        "language": {
+	             "processing":"Traitement en cours...",
+	             "aria": {
+	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+	             },
+	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+	             "infoPostFix":    "",
+	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+	             "search": "Filtrer&nbsp;:",
+	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+	             "paginate": {
+	                 "previous":"Pr&eacute;c&eacute;dent",
+	                 "next": "Suivant",
+	                 "last": "Dernier",
+	                 "first": "Premier"
+	             }
+			},
+			"ajax": {
+				    "url": '/dt_commandes_facture/<?=$idFacture;?>',
+			},	
+			"processing": true,
+	         "bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+			 "ordering":false,
+			 "searching": false,
+			 "lengthChange": false,
+			 "paging": false,
+			 "info":false,
+			 "lengthMenu": [
+			                [5, 15, 20, -1],
+			                [5, 15, 20, "All"] // change per page values here
+			            ],      	 
+        // set the initial value
+        "pageLength": 5,            
+        "pagingType": "bootstrap_full_number",
+        
+    });
+
+</script>

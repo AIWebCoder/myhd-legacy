@@ -1,0 +1,212 @@
+<style>
+.maTableClass .table-scrollable {
+    border: 0px solid #dddddd !important;
+}
+.maTableClass thead>tr>th {
+	color: #333333 !important;
+}
+
+.maTableClass thead tr th {
+	font-size: 12px !important;
+	font-weight: bold !important;
+	/*background-color: #fcf8e3 !important;*/
+	color: #333333 !important;
+}
+
+.maTableClass tbody>tr>td:first-child {
+	font-size: 1.09em !important;
+	font-weight: 300;
+}
+
+.maTableClass tbody>tr>td {
+	font-size: 11px !important;
+}
+
+.maTableClass > tbody>tr:nth-of-type(odd) {
+	background-color: #f9f9f9 !important;
+}
+
+.maTableClass > tbody>tr:hover {
+	background-color: #f5f5f5 !important;
+}
+.maTableClass tbody>tr>td, 
+.maTableClass>tbody>tr>th, 
+.maTableClass>tfoot>tr>td, 
+.maTableClass>tfoot>tr>th, 
+.maTableClass>thead>tr>td, 
+.maTableClass>thead>tr>th 
+{
+    border: 1px solid #ddd !important;
+}
+
+.maTableClass tr:nth-child(odd) td, .maTableClass tr:nth-child(odd) th {
+    background-color: none !important;
+}
+.maClassHdTd{
+	background: #fcf8e3 !important;
+}
+</style>
+<div class="table-toolbar" style="margin-bottom: 0px;">
+	<div class="row">
+		<div class="col-md-6"></div>
+		<div class="col-md-6">
+			<div class="row">
+				<div class="col-md-6">
+					<form class="form-inline" role="form">
+						<input id="INPUT_HIDDEN_SEARCHED_ID_DEVIS_<?=$idClient;?>" type="hidden" value="0">
+						<button id="BTN_GET_SEARCHED_DEVIS_<?=$idClient;?>" style="display: none;" type="button" onclick="refresh_table_with_id_devis_<?=$idClient;?>();">click</button>
+						<div class="form-group">
+							<label class="" for="exampleInputEmail2">Filtrer par état du devis : </label>
+						</div>
+						<div class="form-group">
+							<select id="SELECT_STATUS_DEVIS_<?=$idClient;?>" class="form-control input-sm">
+								<option value="TOUT">Tout</option>
+								<option value="Enregistré">Enregistré</option>
+								<option value="Refusé">Refusé</option>
+								<option value="Transmis">Validé</option>
+								<option value="Accepté">Accepté</option>
+							</select>
+						</div>
+					</form>
+				</div>
+				<div class="col-md-6">
+					<div class="btn-group pull-right">
+						<button id="BTN_ACTUALISER_DEVIS_<?=$idClient;?>" type="button"
+							onclick="reload_table_devis_client_<?=$idClient;?>();"
+							class="btn btn-default btn-xs">
+							<i class="fa fa-refresh"></i> Actualiser
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<table id="table_devis_cl_<?=$idClient;?>" class="table maTableClass"
+	style="margin-top: 5px; margin-bottom: 5px; left: 50px;">
+	<thead>
+		<tr>
+			<th class="maClassHdTd"></th>
+			<th class="maClassHdTd">N° devis</th>
+			<th class="maClassHdTd">Date création</th>
+			<!--  <th>Client</th>-->
+			<th class="maClassHdTd">Titre</th>
+			<th class="maClassHdTd">Quantité</th>
+			<th class="maClassHdTd">Infos</th>
+			<th class="maClassHdTd">Fournisseur</th>
+			<th class="maClassHdTd">Prix (&euro;)</th>
+			<!--  
+			<th class="maClassHdTd">Prix PAO (&euro;)</th>
+			<th class="maClassHdTd">Prix fournisseur (&euro;)</th>
+			<th class="maClassHdTd">Prix validé (&euro;)</th>
+			-->
+			<th class="maClassHdTd">Infos</th>
+			<th class="maClassHdTd">Etat</th>
+			<th class="maClassHdTd">Action</th>
+		</tr>
+	</thead>
+	<tbody>
+	</tbody>
+</table>
+
+<script type="text/javascript">
+//$(document).ready(function() {
+	
+var table_devis_cl_<?=$idClient;?> = $('#table_devis_cl_<?=$idClient;?>');
+
+    // begin first table
+    table_devis_cl_<?=$idClient;?>.dataTable({
+
+        // Internationalisation. For more info refer to http://datatables.net/manual/i18n
+        "language": {
+	             "processing":"Traitement en cours...",
+	             "aria": {
+	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+	             },
+	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+	             "infoPostFix":    "",
+	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+	             "search": "Filtrer&nbsp;:",
+	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+	             "paginate": {
+	                 "previous":"Pr&eacute;c&eacute;dent",
+	                 "next": "Suivant",
+	                 "last": "Dernier",
+	                 "first": "Premier"
+	             }
+			},
+			"ajax": {
+				    "url": '/source_dt_devis_clients/<?=$idClient;?>',
+			},	
+			"processing": true,
+	         "bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+			 "ordering":false,
+			 "searching": true,
+			 "lengthChange": true,
+			 "paging": true,
+			 "info":false,
+			 "lengthMenu": [
+			                [5, 15, 20, -1],
+			                [5, 15, 20, "All"] // change per page values here
+			            ],      	 
+        // set the initial value
+        "pageLength": 5,            
+        "pagingType": "bootstrap_full_number",
+        "drawCallback": function( settings ) {
+      		$('[data-toggle="tooltip"]').tooltip();
+      		$('.popovers').popover();        	
+  		},
+  		"fnInitComplete" : function(settings, json){ 
+      		$('[data-toggle="tooltip"]').tooltip();
+      		$('.popovers').popover();         
+  		}
+        
+    });
+
+    function reload_table_devis_client_<?=$idClient;?>(){
+        table_devis_cl_<?=$idClient;?>.api().ajax.url('/source_dt_devis_clients/<?=$idClient;?>').load();
+    }
+	
+	function refresh_table_with_id_devis_<?=$idClient;?>(){
+		var idDevis=$('#INPUT_HIDDEN_SEARCHED_ID_DEVIS_<?=$idClient;?>').val();
+		if(idDevis>0){
+			table_devis_cl_<?=$idClient;?>.api().ajax.url('/source_dt_devis_clients/<?=$idClient;?>/'+idDevis).load();
+		}
+	}
+    $('#SELECT_STATUS_DEVIS_<?=$idClient;?>').on('change', function() {
+  	  var val=this.value;
+
+  	  if(val=="TOUT"){
+  		reload_table_devis_client_<?=$idClient;?>();
+  		  return 0;
+  	  }
+
+  	  $.ajax({			        
+  	        type : "POST",
+  	        dataType: 'json',
+  	        data:  {STATUS_DEVIS:val},
+  	        url: "/source_dt_devis_clients/<?=$idClient;?>",
+  	        success : function(response) {
+  		        	if (response.aaData.length==0) {
+  		        		$('#table_devis_cl_<?=$idClient;?>').dataTable().fnClearTable();
+  		        		
+  		        		return 0;
+  		        	}  	    
+  	        		$('#table_devis_cl_<?=$idClient;?>').dataTable().fnClearTable();
+  					$("#table_devis_cl_<?=$idClient;?>").dataTable().fnAddData(response.aaData, true);
+  					
+  	   	        	},
+  	   	     error : function(){
+  	   	        		$('#table_devis_cl_<?=$idClient;?>').dataTable().fnClearTable();
+  	   	        	}
+  	            
+  			});
+  	  
+  });
+    
+</script>

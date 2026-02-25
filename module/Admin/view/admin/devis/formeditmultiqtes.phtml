@@ -1,0 +1,156 @@
+<form id="FORM_ADD_QTES_VARS" role="form">
+<div class="modal-header " style="background-color: #fcf8e3;">
+	<h4 class="modal-title">
+		<i class="fa fa-plus-circle"></i> <?=(count($listQvs)<1)?'Nouvel':'Edition';?> quantités variantes
+		<button type="submit" class="btn btn-primary btn-xs pull-right">
+			<i class="fa fa-save"></i> Enregistrer
+		</button>
+	</h4>
+</div>
+	<div class="modal-body form">
+		<div class="form-body">
+		
+			<input type="hidden" name="ID_DEVIS" value="<?=$idDevis;?>">
+
+			<?php if (count($listQvs)>0):?>
+				<div class="row">
+				<?php foreach ($listQvs as $qv):?>
+					<div class="col-md-4">
+						<div class="well well-lg">
+							<div class="form-group">
+								<label>Quantité <span style="color: red;"> * </span>: </label> <input type="text" id="" name="TAB[<?=($qv==null)?0:$qv->getId();?>][]" required="required"
+									class="form-control input-sm" value="<?=($qv==null)?'':$qv->getQte();?>">
+							</div>
+							<div class="form-group">
+								<label>Prix d'achat : </label> <input readonly="readonly" type="text" id="pa_<?=($qv==null)?0:$qv->getId();?>" name="TAB[<?=($qv==null)?0:$qv->getId();?>][]" class="form-control input-sm" value="<?=($qv==null)?'':$qv->getPa();?>">
+							</div>
+							<div class="form-group">
+								<label>Prix de vente  <span style="color: red;"> * </span>: </label> <input type="text" name="TAB[<?=($qv==null)?0:$qv->getId();?>][]" required="required" class="form-control input-sm" value="<?=($qv==null)?'':$qv->getPv();?>">
+							</div>
+							<div class="form-group">
+								<label>Prix PAO  <span style="color: red;"> * </span>: </label> <input type="text" name="TAB[<?=($qv==null)?0:$qv->getId();?>][]" required="required" class="form-control input-sm" value="<?=($qv==null)?'':$qv->getPao();?>">
+							</div>
+						</div>
+					</div>
+				<?php endforeach;?>
+				</div>
+			<?php else :?>
+					<div class="row">
+						<div class="col-md-12">
+							<div class="well well-lg">
+								<div class="form-group">
+									<label>Quantité <span style="color: red;"> * </span>: </label> <input type="text" id="" name="TAB[0][]" required="required" class="form-control input-sm" value="">
+								</div>
+								<div class="form-group">
+									<label>Prix d'achat : </label> <input readonly="readonly" type="text" name="TAB[0][]" class="form-control input-sm" value="">
+								</div>
+								<div class="form-group">
+									<label>Prix de vente <span style="color: red;"> * </span>: </label> <input type="text" name="TAB[0][]" required="required" class="form-control input-sm" value="">
+								</div>
+								<div class="form-group">
+									<label>Prix PAO <span style="color: red;"> * </span>: </label> <input type="text" name="TAB[0][]" required="required" class="form-control input-sm" value="">
+								</div>
+							</div>
+						</div>
+					</div>
+			<?php endif;?>
+			
+		</div>
+	</div>
+	<div class="modal-footer">
+		<button type="button" id="BTN_CLOSE_MODAL" class="btn btn-danger btn-xs"
+			data-dismiss="modal">
+			<i class="fa fa-times"></i> Fermer
+		</button>
+		
+	</div>
+</form>
+<script type="text/javascript">
+
+var form_qtesVars = $('#FORM_ADD_QTES_VARS');
+var error3 = $('.alert-danger', form_qtesVars);
+var success3 = $('.alert-success', form_qtesVars);
+
+form_qtesVars.validate({
+    errorElement: 'span', //default input error message container
+    errorClass: 'help-block help-block-error', // default input error message class
+    focusInvalid: false, // do not focus the last invalid input
+    ignore: "",  // validate all fields including form hidden input
+    messages: {
+    },
+    rules: {
+		/*
+  	  	'QTE_VAR':{
+            required: true,
+            number: true,
+        },
+        'QTE_VAR_PV':{
+            required: true,
+            number: true,
+        },
+        'QTE_VAR_PAO':{
+            required: true,
+            number: true,
+        },
+        */
+    },
+
+    invalidHandler: function (event, validator) { //display error alert on form submit              
+        success3.hide();
+        error3.show();
+        Metronic.scrollTo(error3, -200);
+    },
+
+    highlight: function (element) { // hightlight error inputs
+        $(element)
+            .closest('.form-group').addClass('has-error'); // set error class to the control group
+    },
+
+    unhighlight: function (element) { // revert the change done by hightlight
+        $(element)
+            .closest('.form-group').removeClass('has-error'); // set error class to the control group
+    },
+
+    success: function (label) {
+        label
+            .closest('.form-group').removeClass('has-error'); // set success class to the control group
+    },
+
+    submitHandler: function (form) {
+        	error3.hide();
+       		$(form).attr('action', "/sdt_qtes_variantes/<?=$idDevis;?>");
+
+	        Metronic.setAssetsPath("/ressources_myhd/assets/");
+		   	Metronic.blockUI({
+		   		target: '#content_modal',
+		   		message: 'Veuillez patienter...',
+		   		boxed: true
+		   	});
+		   	
+			var formData = $(form).serializeArray();
+			$.ajax({			
+		        url: $(form).attr("action"),          
+		        type : "POST",
+		        dataType:'json',
+		        data:  formData,
+		        success : function(data) {
+
+		        	if(data.success==true){
+			        	$('#modal').modal('hide');
+			        	reload_table_qtes_variantes();
+			        	LOAD_VUE_QTES_VARIANTES(<?=$idDevis;?>);
+		        		toastr.success('Edition avec succès', 'Succès');
+		        		//location.reload();
+		        	 }else if(data.success==false){
+		        		toastr.error('Erreur de modification', 'Erreur');
+		        	 }
+		        	 
+		         },
+		        error:function(err){
+		        	toastr.error('Erreur...', 'Erreur');
+			    }
+			}).done(function( data ) {Metronic.unblockUI('#content_modal');});     			
+			return false;
+    }
+});
+</script>

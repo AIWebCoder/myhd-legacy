@@ -1,0 +1,51 @@
+<div class="page-content cover-background text-center">
+	<div class="row">
+		<div class="col-md-12">
+			<div class="wizard-card-hd card-hd">
+					<div class="cover-heading margin-bottom-1">
+						<img width="300px" class="responsive"
+							src="/ressources_myhd/img/LOGO_HAVET_DIGITAL.png">
+					</div>
+					<h1 class="h1-hd"><?=$userTab['firstnameuser'].' '.$userTab['lastnameuser'];?></h1>
+					<p class="lead">Votre reflet d’Havet Digital est notre réalité !</p>
+					<p class="sous-lead">Une minute, un avis et un meilleur service pour
+						vous ...</p>
+					<button type="button" onclick="START(<?=$userTab['iduser'];?>,<?=$idTheme;?>,<?=$idTest;?>)"
+						class="btn btn-start position-btn-start" style="bottom: -11;left: 34%;">
+						COMMENCEZ <span aria-hidden="true" class="icon-arrow-right"></span>
+					</button>
+			</div>
+		</div>
+	</div>
+	<div style="margin-top: 100px;margin-bottom: 105px;"></div>
+	<div class="row">
+		<div class="col-md-12">
+			<?php echo $this->partial('footer_app'); ?>
+		</div>
+	</div>
+</div>
+<?=exit();?>
+<!--  
+<header class="masthead mb-auto">
+	<div class="inner"></div>
+</header>
+<main role="main" class="inner cover">
+	<div class="wizard-card-hd card-hd">
+		<div class="cover-heading margin-bottom-1">
+			<img width="300px" class="responsive"
+				src="/ressources_myhd/img/LOGO_HAVET_DIGITAL.png">
+		</div>
+		<h1 class="h1-hd"><?=$userTab['firstnameuser'].' '.$userTab['lastnameuser'];?></h1>
+		<p class="lead">Votre reflet d’Havet Digital est notre réalité !</p>
+		<p class="sous-lead">Une minute, un avis et un meilleur service pour
+			vous ...</p>
+		<button type="button" onclick="START(<?=$userTab['iduser'];?>,<?=$idTheme;?>,<?=$idTest;?>)"
+			class="btn btn-start position-btn-start">
+			COMMENCEZ <span aria-hidden="true" class="icon-arrow-right"></span>
+		</button>
+	</div>
+</main>
+<?php echo $this->partial('footer_app'); ?>
+-->
+
+

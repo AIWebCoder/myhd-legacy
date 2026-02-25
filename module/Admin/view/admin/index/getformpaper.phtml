@@ -1,0 +1,230 @@
+<div class="modal-header">
+	<h4 class="modal-title">
+		<i class="fa fa-plus-circle"></i> <?=($p==null)?'Nouveau':'Edition';?> papier
+	</h4>
+</div>
+<form id="FORM_PAPIER">
+	<div class="modal-body form">
+		<div class="form-body">
+
+			<div class="row">
+				<div class="col-md-12" id="BLOCK_MSG_FORM"></div>
+			</div>
+			<input type="hidden" name="idPaper"
+				value="<?=($p==null)?0:$p->getIdpaper();?>">
+
+			<div class="row">
+				<div class="col-md-12">
+					<div class="form-group form-md-checkboxes">
+						<div class="md-checkbox-list">
+							<div class="md-checkbox">
+								<input value="1" name="enabled"
+									<?=($p==null)?'':($p->getEnabled()==1)?'checked="checked"':'';?>
+									class="md-check" id="actif_checkbox_paper" type="checkbox"> <label
+									for="actif_checkbox_paper"> <span class="inc"></span> <span
+									class="check"></span> <span class="box"></span> Actif
+								</label>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-md-6">
+					<div class="form-group">
+						<label>codePaper <span style="color: red;"> * </span>:
+						</label> <input type="text" name="codePaper"
+							class="form-control input-sm"
+							value="<?=($p==null)?'':$p->getCodepaper();?>">
+					</div>
+				</div>
+				<div class="col-md-6">
+					<div class="form-group">
+						<label>cfamPaper <span style="color: red;"> * </span>:
+						</label> <input type="text" name="cfamPaper"
+							class="form-control input-sm"
+							value="<?=($p==null)?'':$p->getCfampaper();?>">
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-md-6">
+					<div class="form-group">
+						<label>lfamPaper <span style="color: red;"> * </span>:
+						</label> <input type="text" name="lfamPaper"
+							class="form-control input-sm"
+							value="<?=($p==null)?'':$p->getLfampaper();?>">
+					</div>
+				</div>
+				<div class="col-md-6">
+					<div class="form-group">
+						<label>coulPaper <span style="color: red;"> * </span>:
+						</label> <input type="text" name="coulPaper"
+							class="form-control input-sm"
+							value="<?=($p==null)?'':$p->getCoulpaper();?>">
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-md-6">
+					<div class="form-group">
+						<label>lcoulpaper <span style="color: red;"> * </span>:
+						</label> <input type="text" name="lcoulpaper"
+							class="form-control input-sm"
+							value="<?=($p==null)?'':$p->getLcoulpaper();?>">
+					</div>
+				</div>
+				<div class="col-md-6">
+					<div class="form-group">
+						<label>grammPaper <span style="color: red;"> * </span>:
+						</label> <input type="text" name="grammPaper"
+							class="form-control input-sm"
+							value="<?=($p==null)?'':$p->getGrammpaper();?>">
+					</div>
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="col-md-6">
+					<div class="form-group">
+						<label>crapidePaper <span style="color: red;"> * </span>:
+						</label> <input type="text" name="crapidePaper"
+							class="form-control input-sm"
+							value="<?=($p==null)?'':$p->getCrapidepaper();?>">
+					</div>
+				</div>
+				<div class="col-md-6">
+					<div class="form-group">
+						<label>ctypePaper <span style="color: red;"> * </span>:
+						</label> <input type="text" name="ctypePaper"
+							class="form-control input-sm"
+							value="<?=($p==null)?'':$p->getCtypepaper();?>">
+					</div>
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="col-md-12">
+					<div class="form-group">
+						<label>ltypePaper <span style="color: red;"> * </span>:
+						</label> <input type="text" name="ltypePaper"
+							class="form-control input-sm"
+							value="<?=($p==null)?'':$p->getLtypePaper();?>">
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</div>
+	<div class="modal-footer">
+		<button type="button" id="BTN_CLOSE_MODAL" class="btn default btn-sm"
+			data-dismiss="modal">
+			<i class="fa fa-times"></i> Fermer
+		</button>
+		<button type="submit" id="BTN_SUBMIT_FORM" class="btn blue btn-sm">
+			<i class="fa fa-save"></i> Valider
+		</button>
+	</div>
+</form>
+
+<script>
+//VALIDATION FORM CONTACT
+var form3 = $('#FORM_PAPIER');
+var error3 = $('.alert-danger', form3);
+var success3 = $('.alert-success', form3);
+	
+form3.validate({
+    errorElement: 'span', //default input error message container
+    errorClass: 'help-block help-block-error', // default input error message class
+    focusInvalid: false, // do not focus the last invalid input
+    ignore: "",  // validate all fields including form hidden input
+    messages: {
+    },
+    rules: {
+    	codePaper:{
+            required: true,
+        },
+        cfamPaper:{
+            required: true,
+        },
+        lfamPaper:{
+            required: true,
+        },
+        coulPaper:{
+            required: true,
+        },
+        lcoulpaper:{
+            required: true,
+        },
+        grammPaper:{
+            required: true,
+            number:true,
+        },
+        crapidePaper:{
+            required: true,
+        },
+        ctypePaper:{
+            required: true,
+        },
+        ltypePaper:{
+            required: true,
+        },
+    },
+
+    invalidHandler: function (event, validator) { //display error alert on form submit              
+        success3.hide();
+        error3.show();
+        Metronic.scrollTo(error3, -200);
+    },
+
+    highlight: function (element) { // hightlight error inputs
+        $(element)
+            .closest('.form-group').addClass('has-error'); // set error class to the control group
+    },
+
+    unhighlight: function (element) { // revert the change done by hightlight
+        $(element)
+            .closest('.form-group').removeClass('has-error'); // set error class to the control group
+    },
+
+    success: function (label) {
+        label
+            .closest('.form-group').removeClass('has-error'); // set success class to the control group
+    },
+
+    submitHandler: function (form) {
+        //success1.show();
+        error3.hide();
+       $(form).attr('action', "/form_paper_processing");
+			$('#BTN_SUBMIT_FORM_TYPE_FILE,#BTN_CLOSE_MODAL').attr("disabled", true);
+			$('#BLOCK_MSG_FORM').html(loader_modal_html);
+			var formData = $(form).serializeArray();
+			$.ajax({			
+		        url: $(form).attr("action"),          
+		        type : "POST",
+		        dataType:'json',
+		        data:  formData,
+		        success : function(data) {
+		        	if(data.success==true){
+		        		$('#BTN_SUBMIT_FORM,#BTN_CLOSE_MODAL').attr("disabled", false);
+		        		reload_datatable_config_papers();
+		        		$('#BLOCK_MSG_FORM').html('<div class="alert alert-success">'+data.message+'</div>');
+	        			toastr.success(data.message, 'Succès');
+	        			$('#BTN_CLOSE_MODAL').click();
+		        	}else{
+		        		toastr.error(data.message, 'Erreur');
+		        		$('#BTN_SUBMIT_FORM,#BTN_CLOSE_MODAL').attr("disabled", false);
+		        		$('#BLOCK_MSG_FORM').html('<div class="alert alert-danger">'+data.message+'</div>');
+		        	}
+		         },
+		        error:function(err){
+		        	toastr.error('Erreur...', 'Erreur');
+		        	$('#BTN_SUBMIT_FORM,#BTN_CLOSE_MODAL').attr("disabled", false);
+		        	$('#BLOCK_MSG_FORM').html('<div class="alert alert-danger">Erreur ...</div>');
+			    }
+				});     			
+			return false;
+        
+    }
+});
+</script>

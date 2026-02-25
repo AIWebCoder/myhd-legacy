@@ -1,0 +1,1971 @@
+<?php
+$title = 'Liste des taches | HD DIGITAL';
+$this->headTitle($title);
+?>
+<?php
+
+echo $this->headLink()->prependStylesheet($this->basePath('ressources_myhd/assets/global/plugins/bootstrap-datepicker/css/bootstrap-datepicker3.min.css'))
+	->prependStylesheet($this->basePath('ressources_myhd/assets/global/plugins/bootstrap-daterangepicker/daterangepicker-bs3.css'))
+	->prependStylesheet($this->basePath('ressources_myhd/assets/global/plugins/bootstrap-datetimepicker/css/bootstrap-datetimepicker.min.css'))
+	->prependStylesheet($this->basePath('ressources_myhd/assets/global/plugins/select2/select2.css'))
+	->prependStylesheet($this->basePath('ressources_myhd/assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.css'))
+	->prependStylesheet($this->basePath('ressources_myhd/assets/global/plugins/bootstrap-modal/css/bootstrap-modal-bs3patch.css'))
+	->prependStylesheet($this->basePath('ressources_myhd/assets/global/plugins/bootstrap-modal/css/bootstrap-modal.css'))
+	->prependStylesheet($this->basePath('ressources_myhd/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.css'))
+	->prependStylesheet($this->basePath('ressources_myhd/assets/global/plugins/jstree/dist/themes/default/style.min.css'))
+	->prependStylesheet($this->basePath('ressources_myhd/assets/global/plugins/fullcalendar/fullcalendar.min.css'))
+	->prependStylesheet($this->basePath('ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.css'))
+	->prependStylesheet($this->basePath('ressources_myhd/css/style.css'));
+?>
+<style>
+	.table .btn {
+		margin-top: 1px;
+		margin-left: 0px;
+		margin-right: 2px;
+	}
+
+	.popover {
+		width: 400px !important;
+		max-width: 400px !important;
+	}
+
+	.page-bar {
+		padding: 0px;
+		background-color: #d9edf7;
+		/*	margin-bottom: 25px;*/
+		-webkit-border-radius: 4px;
+		-moz-border-radius: 4px;
+		-ms-border-radius: 4px;
+		-o-border-radius: 4px;
+		border-radius: 4px;
+	}
+
+	.page-bar:before,
+	.page-bar:after {
+		content: " ";
+		display: table;
+	}
+
+	.page-bar:after {
+		clear: both;
+	}
+
+	.page-bar .page-breadcrumb {
+		display: inline-block;
+		float: left;
+		padding: 8px;
+		margin: 0;
+		list-style: none;
+	}
+
+	.page-bar .page-breadcrumb>li {
+		display: inline-block;
+	}
+
+	.ie8 .page-bar .page-breadcrumb>li {
+		margin-right: 1px;
+	}
+
+	.page-bar .page-breadcrumb>li>a,
+	.page-bar .page-breadcrumb>li>span {
+		color: #888;
+		font-size: 14px;
+		text-shadow: none;
+	}
+
+	.page-bar .page-breadcrumb>li>i {
+		color: #aaa;
+		font-size: 14px;
+		text-shadow: none;
+	}
+
+	.page-bar .page-breadcrumb>li>i[class^="icon-"],
+	.page-bar .page-breadcrumb>li>i[class*="icon-"] {
+		color: gray;
+	}
+
+	.page-bar .page-toolbar {
+		display: inline-block;
+		float: right;
+		padding: 0;
+	}
+
+	.page-bar .page-toolbar .btn-fit-height {
+		-webkit-border-radius: 0 4px 4px 0;
+		-moz-border-radius: 0 4px 4px 0;
+		-ms-border-radius: 0 4px 4px 0;
+		-o-border-radius: 0 4px 4px 0;
+		border-radius: 0 4px 4px 0;
+		padding-top: 8px;
+		padding-bottom: 8px;
+	}
+
+	.page-md .page-bar .page-toolbar .btn-fit-height {
+		padding-top: 9px;
+		padding-bottom: 9px;
+		box-shadow: none !important;
+	}
+
+	.page-container-bg-solid .page-bar {
+		position: relative;
+		padding: 0px 20px;
+		background-color: #ffffff;
+		margin: -25px -20px 0 -20px;
+	}
+
+	.page-container-bg-solid .page-bar .page-breadcrumb {
+		padding: 11px 0;
+	}
+
+	.page-container-bg-solid .page-bar .page-breadcrumb>li>a,
+	.page-container-bg-solid .page-bar .page-breadcrumb>li>span {
+		color: #888;
+	}
+
+	.page-container-bg-solid .page-bar .page-breadcrumb>li>i {
+		color: #aaa;
+	}
+
+	.page-container-bg-solid .page-bar .page-breadcrumb>li>i[class^="icon-"],
+	.page-container-bg-solid .page-bar .page-breadcrumb>li>i[class*="icon-"] {
+		color: #8c8c8c;
+	}
+
+	.page-container-bg-solid .page-bar .page-toolbar {
+		padding: 6px 0;
+	}
+
+	.page-container-bg-solid .page-bar .page-toolbar .btn {
+		margin-top: -2px;
+	}
+
+	.page-container-bg-solid .page-bar .page-toolbar .btn.btn-sm {
+		margin-top: 0px;
+	}
+
+	tr>td.details2 {
+		background-color: #fce6cc !important;
+	}
+</style>
+<div style="display: flex;align-items: baseline;width: 300px;justify-content: space-between;">
+	<div>
+		<label for="new">Nouvelle version</label>
+		<input type="radio" name="version" checked id="new" value="new_version" onclick="toggleVersion()">
+	</div>
+	<div>
+		<label for="old">Ancienne version</label>
+		<input type="radio" name="version"  id="old" value="old_version" onclick="toggleVersion()">
+	</div>
+</div>
+<div class="row" id="new_version">
+	<div class="col-md-12">
+		<iframe src="https://task.havetdigital.fr/tasks" width="100%" style="height: 1000px;" frameborder="0" allowfullscreen id="myIframe"></iframe>
+	</div>
+</div>
+<div class="row hidden" id="old_version">
+
+	<div class="col-md-12">
+		<div class="panel panel-ehcg">
+			<div class="page-bar">
+				<ul class="page-breadcrumb">
+					<li><i class="fa fa-bar-chart-o"></i> Liste des tâches ..</li>
+				</ul>
+
+				<div class="page-toolbar">
+					<div id="dashboard-report-range" class="pull-right tooltips btn btn-fit-height blue" data-placement="top" data-original-title="Modifier la plage de dates du fiche client">
+						<i class="icon-calendar"></i>&nbsp; <span class="thin uppercase visible-lg-inline-block"></span>&nbsp; <i class="fa fa-angle-down"></i>
+					</div>
+				</div>
+				<?php if ($loggedUser->getRankuser() == 3) : ?>
+					<div class="input-group pull-right" style="padding: 4px 20px;display: flex;">
+						<div class="input-cont">
+							<select id="AffectCom" class="form-control input-sm" name="AffectCom">
+							</select>
+						</div>
+						<span class="input-group-btn">
+							<button type="button" onclick="affectationCharge()" class="btn btn-sm btn-success" title="Affecter les taches à un commercial">
+								<span id="id_block_icone_search"><i class="fa fa-arrows-h"></i></span>
+								Affecter les taches
+							</button>
+						</span>
+					</div>
+				<?php endif; ?>
+			</div>
+			<div class="panel-body">
+				<div class="row">
+					<div class="col-md-12" id="BODY_PANEL">
+						<div class="row">
+							<form id="form_filtre_tache">
+								<div class="col-md-9">
+									<div class="panel panel-warning">
+										<div class="panel-body" style="zoom:1;padding: 8px;">
+											<div class="col-md-2" style="">
+												<div id="tree_type" class="tree-demo">
+													<!-- 	<ul>
+													<li data-jstree='{ "icon" : "fa fa-unlink", "multiple": false}'>
+														Tâches transférées  <span style="margin-bottom: 10px;" class="badge badge-danger <?= $nbTransfert > 0 ? 'pulsate-regular' : '' ?>" id="nbTransfert"><?= $nbTransfert ?></span> 
+													</li>
+													<li data-jstree='{ "icon" : "fa fa-unlink","opened" : true,"multiple": false }'>
+														 Tâches
+														<ul>
+															<li data-jstree='{ "icon" : "fa fa-spotify" }'>
+																<span class="badge" style="background-color: #ff5722;">Appel</span>
+															</li>
+															<li data-jstree='{ "icon" : "fa fa-spotify" }'>
+																 <span class="badge" style="background-color: #607D8B;">Relance devis</span>
+															</li>
+															<li data-jstree='{ "icon" : "fa fa-spotify" }'>
+																 <span class="badge" style="background-color: #4caf50;">Anomalie</span>
+															</li>
+														</ul>
+													</li>
+													
+												</ul> -->
+												</div>
+												<!-- 			<div class="form-group form-md-radios">
+													<div class="md-radio-list">
+														<div class="md-radio">
+															<input type="radio" id="t3" name="type" value="Transfert" class="md-radiobtn radiobtn2">
+															<label for="t3">
+															<span class="inc"></span>
+															<span class="check" style=""></span>
+															<span class="box" style=""></span>
+															<a data-toggle="tooltip" title="" style="margin: 0px;padding-top: 10px;height: 0px;min-width: 45px;cursor:pointer;border: 0px solid #ddd;background-color: #fff;" class="icon-btn" onclick="showChatsCompany(794)" data-original-title="">
+																 Tâches transférées  <span class="badge badge-danger <?= $nbTransfert > 0 ? 'pulsate-regular' : '' ?>" id="nbTransfert"><?= $nbTransfert ?></span> 
+															</a>
+															 </label>
+														</div>
+														<div class="md-radio">
+															<input type="radio" id="t1" name="type" checked value="Tache" class="md-radiobtn radiobtn2">
+															<label for="t1">
+															<span class="inc"></span>
+															<span class="check"></span>
+															<span class="box"></span>
+															Tâches </label>
+														</div>
+														<div style="margin-left: 30px" id="div-filtre-tache">
+															<div class="md-radio">
+																<input type="radio" id="t11" name="type" value="Appel" class="md-radiobtn">
+																<label for="t11" style="color: #ff5722">
+																<span class="inc"></span>
+																<span class="check"></span>
+																<span class="box"></span>
+																Appel </label>
+															</div>
+															<div class="md-radio">
+																<input type="radio" id="t12" name="type" value="Relance" class="md-radiobtn">
+																<label for="t12" style="color: #607D8B">
+																<span class="inc"></span>
+																<span class="check"></span>
+																<span class="box"></span>
+																Relance devis </label>
+															</div>
+															<div class="md-radio">
+																<input type="radio" id="t13" name="type" value="Anomalie" class="md-radiobtn">
+																<label for="t13" style="color: #4caf50">
+																<span class="inc"></span>
+																<span class="check"></span>
+																<span class="box"></span>
+																Anomalie </label>
+															</div>
+														</div>
+														
+													</div>
+												</div> -->
+											</div>
+											<div class="col-md-2">
+												<div id="tree_source" class="tree-demo"></div>
+												<!-- 			<div class="form-group form-md-radios">
+													<div class="md-radio-list">
+														<div class="md-radio">
+															<input type="radio" id="s1" name="source" checked value="" class="md-radiobtn">
+															<label for="s1">
+															<span class="inc"></span>
+															<span class="check"></span>
+															<span class="box"></span>
+															Source </label>
+														</div>
+														<div style="margin-left: 30px">
+															<div class="md-radio">
+																<input type="radio" id="s2" name="source" value="Appel" class="md-radiobtn">
+																<label for="s2">
+																<span class="inc"></span>
+																<span class="check"></span>
+																<span class="box"></span>
+																Appel client </label>
+															</div>
+															<div class="md-radio ">
+																<input type="radio" id="s3" name="source" value="Auto" class="md-radiobtn">
+																<label for="s3">
+																<span class="inc"></span>
+																<span class="check"></span>
+																<span class="box"></span>
+																Auto </label>
+															</div>
+															<div class="md-radio">
+																<input type="radio" id="s4" name="source" value="Manuel" class="md-radiobtn">
+																<label for="s4">
+																<span class="inc"></span>
+																<span class="check"></span>
+																<span class="box"></span>
+																Manuel </label>
+															</div>
+															<div class="md-radio">
+																<input type="radio" id="s5" name="source" value="Marketing" class="md-radiobtn">
+																<label for="s5">
+																<span class="inc"></span>
+																<span class="check"></span>
+																<span class="box"></span>
+																Marketing </label>
+															</div>
+														</div>
+													</div>
+												</div> -->
+											</div>
+											<div class="col-md-2" style="width: 14%">
+												<div id="tree_statut" class="tree-demo"></div>
+												<!-- 			<div class="form-group form-md-radios">
+													<div class="md-radio-list">
+														<div class="md-radio">
+															<input type="radio" id="st1" name="statut" checked value="" class="md-radiobtn">
+															<label for="st1">
+															<span class="inc"></span>
+															<span class="check"></span>
+															<span class="box"></span>
+															Statut à faire </label>
+														</div>
+														<div style="margin-left: 30px">
+															<div class="md-radio has-info">
+																<input type="radio" id="st5" name="statut" value="Encours" class="md-radiobtn">
+																<label for="st5">
+																<span class="inc"></span>
+																<span class="check"></span>
+																<span class="box"></span>
+																Statut Encours </label>
+															</div>
+															<div class="md-radio has-warning">
+																<input type="radio" id="st2" name="statut" value="Planifié" class="md-radiobtn">
+																<label for="st2">
+																<span class="inc"></span>
+																<span class="check"></span>
+																<span class="box"></span>
+																Statut Planifié </label>
+															</div>
+															<div class="md-radio has-error ">
+																<input type="radio" id="st3" name="statut" value="Reporté" class="md-radiobtn">
+																<label for="st3">
+																<span class="inc"></span>
+																<span class="check"></span>
+																<span class="box"></span>
+																Statut Reporté </label>
+															</div>
+														</div>
+														<div class="md-radio has-success">
+															<input type="radio" id="st4" name="statut" value="Terminé" class="md-radiobtn">
+															<label for="st4">
+															<span class="inc"></span>
+															<span class="check"></span>
+															<span class="box"></span>
+															Statut Terminé </label>
+														</div>
+														
+													</div>
+												</div> -->
+											</div>
+											<div class="col-md-1" style="width: 15%">
+												<div id="tree_rdv" class="tree-demo"></div>
+												<!-- 		<div class="form-group form-md-radios">
+													<div class="md-radio-list">
+														<div class="md-radio">
+															<input type="radio" id="t2" name="type" value="RDV" class="md-radiobtn radiobtn2">
+															<label for="t2">
+															<span class="inc"></span>
+															<span class="check"></span>
+															<span class="box"></span>
+															RDV </label>
+														</div>
+														<div style="margin-left: 30px" id="div-filtre-rdv">
+															<div class="md-radio">
+																<input type="radio" id="st21" name="type" value="Planifié" class="md-radiobtn">
+																<label for="st21">
+																<span class="inc"></span>
+																<span class="check"></span>
+																<span class="box"></span>
+																Planifié </label>
+															</div>
+															<div class="md-radio">
+																<input type="radio" id="st24" name="type" value="Téléphonique" class="md-radiobtn">
+																<label for="st24">
+																<span class="inc"></span>
+																<span class="check"></span>
+																<span class="box"></span>
+																Téléphonique </label>
+															</div>
+															<div class="md-radio">
+																<input type="radio" id="st22" name="type" value="ACreer" class="md-radiobtn">
+																<label for="st22">
+																<span class="inc"></span>
+																<span class="check"></span>
+																<span class="box"></span>
+																À créer </label>
+															</div>
+															<div class="md-radio">
+																<input type="radio" id="st23" name="type" value="sansRDV" class="md-radiobtn">
+																<label for="st23">
+																<span class="inc"></span>
+																<span class="check"></span>
+																<span class="box"></span>
+																Sans RDV </label>
+															</div>
+														</div>
+													</div>
+												</div> -->
+											</div>
+
+											<div class="col-md-2" style="width: 12%;overflow-x: hidden;height: 150px;">
+												<?php if ($loggedUser->getRankuser() == 3) : ?>
+													<div id="tree_commercial" class="tree-demo">
+														<ul>
+															<?php foreach ($rep as $r) : if (strlen($r->getRepresentativename()) > 3) : ?>
+																	<li id="<?= $r->getRepresentativecode() ?>">
+																		<?= substr($r->getRepresentativename(), 0, strpos($r->getRepresentativename(), " ")) ?>
+																	</li>
+															<?php endif;
+															endforeach; ?>
+														</ul>
+													</div>
+													<!--	<div class="form-group">
+													<select name="commercial[]" id="SELECT_REPRESENTATIVE" multiple="" class="form-control" style="height: 160px;">
+												 		<option>Léa</option>
+														<option>Ran</option>
+														<option>Sarah</option>
+														<option>Sophie</option>
+														<option>PAO</option> 
+													</select>
+												</div>-->
+												<?php endif; ?>
+											</div>
+
+											<div class="col-md-3" id="">
+												<div class="form-group" style="margin-bottom: 25px;">
+													<input type="hidden" id="FILTER_CLIENT" style="width: 80%;" name="client" class="form-control select2 input-sm">
+													<span style="cursor:pointer; padding: 2px 6px 6px 6px;" class="label label-default init_select"><i class="fa fa-times"></i></span>
+												</div>
+												<div class="form-group">
+													<!--  			<input type="hidden" id="FILTER_CONTACT" style="width: 80%;"
+															name="contact" class="form-control select2">
+													<span style="cursor:pointer; padding: 2px 6px 6px 6px;" class="label label-default init_select"><i class="fa fa-times"></i></span>-->
+													<select name="FILTER_CONTACT" id="SELECT_CONTACT" class="form-control input-sm">
+														<option value="">-- Veuillez sélectionner un contact --</option>
+													</select>
+												</div>
+												<div class="" style="padding-top: 25px;">
+													<input type="checkbox" name="ignore" class="form-control" value="1" /> <b>Ignorer les filtres</b>
+													<a type="button" onclick="reload_table_tasks()" class="col-md-4 btn purple btn-xs pull-right btn-success">
+														<i class="fa fa-filter"> </i> Filtrer <span id="filtre_loader"></span>
+													</a>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</form>
+							<div class="col-md-3">
+								<div class="panel-group accordion" id="accordion" style="min-height: 135px;">
+									<div class="panel panel-warning">
+										<div class="panel-heading ll" style="display: inline-block;width: 92%;">
+											<h4 class="panel-title ">
+												<a id="BTN_ACCORDION_FILTRE_AVANCE" class="accordion-toggle accordion-toggle-styled collapsed" data-toggle="collapse" style="color: #3C3C3B" data-parent="#accordion" href="#collapse"><i class="fa fa-bar-chart-o"></i> Activités du jour </a>
+											</h4>
+										</div><button id="btn_refresh" class="btn btn-primary btn-xs pull-right" style="width: 8%; height: 36px;"><i class="fa fa-refresh"></i></button>
+										<div id="collapse" class="panel-collapse collapse">
+											<div class="panel-body" id="panel_stats">
+												<center><span><i class="fa fa-spinner fa-spin"></i> Chargement en cours</span></center>
+											</div>
+											<div class="fileinput fileinput-new pull-right" data-provides="fileinput">
+												<div class="input-group input-large">
+													<div class="form-control uneditable-input input-fixed" style="" data-trigger="fileinput">
+														<i class="fa fa-file fileinput-exists"></i>&nbsp; <span class="fileinput-filename" id="filename"> </span>
+													</div>
+													<span class="input-group-addon btn btn-file alert-success">
+														<span class="fileinput-new"> <i class="fa fa-file-excel-o"></i>
+															Importer
+														</span> <span class="fileinput-exists"> <i class="fa fa-retweet"></i>
+														</span> <input type="file" name="..." id="filexls">
+													</span> <a href="javascript:;" class="input-group-addon btn red fileinput-exists" data-dismiss="fileinput"> <i class="fa fa-trash"></i>
+													</a> <span class="input-group-addon btn green btn-file fileinput-exists">
+														&nbsp;<span id="btn_file_import_xls" class="fileinput-exists" onclick="dataImport()"> Importer </span>
+
+												</div>
+											</div>
+											<div class="form-group" id="block_loading">
+												<span class="help-block pull-right" id="block_import_xls"></span><span id="import_success" style="display: none;" class="help-block pull-right"></span>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div id="loading_msg" class="modal-content loading-message loading-message-boxed col-md-12 note note-success"></div>
+								<a title="Créer une tâche" class="btn btn-xs btn-primary pull-right" onclick="getFormTask(0,0)" style="margin-left: 5px;"><i class="fa fa-plus"></i> Tâche</a>
+								<a title="Créer un rendez-vous" class="btn btn-xs btn-success pull-right" onclick="getFormTask(0,3)"><i class="fa fa-plus"></i> RDV</a>
+								<a title="Créer un rendez-vous" class="btn btn-xs btn-success pull-right" onclick="showDispo()"><i class="fa fa-star"></i> Dispo</a>
+								<!-- 		<a title="Créer un rendez-vous" class="btn btn-xs btn-info pull-right" onclick=""><i class="fa fa-cubes"></i> Mark</a>
+						 --> <a title="Reporter l'ensemble des taches sélectionnées" class="btn btn-xs red-sunglo ref-btn" onclick="reportTask()"><i class="fa fa-send-o"></i> Reporter</a>
+								<a title="Terminer l'ensemble des taches sélectionnées" class="btn btn-xs btn-success" onclick="closeTask(this,0)"><i class="fa fa-check"></i> Terminer</a>
+
+
+							</div>
+						</div>
+						<div class="row">
+							<!-- <div class="col-md-12">test</div> -->
+							<div class="col-md-12" style="display: none;" id="table_taches_iframe">
+								<!-- <iframe src="https://task.havetdigital.fr/tasks" width="100%" style="height: 1000px;" frameborder="0" allowfullscreen></iframe> -->
+							</div>
+							<div class="col-md-12">
+								<table class="table table-striped table-hover" id="table_taches">
+									<thead>
+										<tr>
+											<th class="table-checkbox"><input type="checkbox" class="group-checkable" data-set="#table_taches .checkboxes" /></th>
+											<th>ID</th>
+											<th width="240">Type</th>
+											<th>Source</th>
+											<th>Statut</th>
+											<th>Sujet</th>
+											<th>Date début</th>
+											<!-- 	<th>Date échéance</th> -->
+											<th>Nom compte</th>
+											<th>Nom contact</th>
+											<th>Chargé</th>
+											<!--		<th>Téléphone</th>  -->
+											<!--		<th>Taches</th>
+											<th>Date création</th> -->
+											<th width="57">Détail</th>
+											<th width="150">Actions</th>
+										</tr>
+									</thead>
+									<tbody id="datatable_body">
+									</tbody>
+								</table>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<div id="modal_disponibilite" class="modal modal2 fade bs-modal-lg" tabindex="-1" data-backdrop="static" data-keyboard="false" style="width:60%">
+	<div class="modal-header" style="padding: 10px 15px;">
+		<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+		<h4 style="margin: 0px">Dispo</h4>
+	</div>
+
+	<div class="modal-body" id="">
+		<div class="row">
+			<div class="col-md-12">
+				<div id="calendar">
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="modal-footer" style="padding: 8px 15px;">
+		<button type="button" data-dismiss="modal" class="btn btn-default btn-xs">Annuler</button>
+	</div>
+</div>
+<div id="modal_transmission" class="modal modal2 fade bs-modal-lg" tabindex="-1" data-backdrop="static" data-keyboard="false" style="width:80%">
+	<form id="TASK_FORM" action="">
+		<div class="modal-header" style="padding: 10px 15px;">
+			<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+			<h4 style="margin: 0px">Gestion des tâches ..</h4>
+		</div>
+
+		<div class="modal-body" id="modal_body">
+
+		</div>
+		<div id="modal_loading_body" class="modal-content loading-message loading-message-boxed col-md-12 note note-success">
+
+		</div>
+		<div class="modal-footer" style="padding: 8px 15px;">
+			<button type="button" data-dismiss="modal" class="btn btn-default btn-xs">Annuler</button>
+			<button id="btn-save" type="submit" class="btn blue btn-xs">Enregistrer</button>
+			<button id="btn-send" type="button" class="btn btn-primary btn-xs">Envoyer</button>
+		</div>
+	</form>
+</div>
+<div class="modal fade bs-modal-lg" id="modal_detail" tabindex="-1" role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-lg" style="width: 80%;">
+		<div class="modal-content" id="content_detail"></div>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+</div>
+<!-- Modal loading -->
+<div class="modal fade bs-modal-sm" id="modal_loading" tabindex="-1" data-backdrop="static" role="basic" aria-hidden="true">
+	<div class="modal-dialog modal-sm">
+		<div id="modal_loading_body2" class="modal-content loading-message loading-message-boxed"></div>
+	</div>
+</div>
+<!--  End loading -->
+<?php
+echo $this->headScript()->prependFile($this->basePath('ressources_myhd/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.js'))
+	->prependFile($this->basePath('ressources_myhd/assets/global/plugins/bootstrap-daterangepicker/daterangepicker.js'))
+	->prependFile($this->basePath('ressources_myhd/assets/global/plugins/select2/select2_locale_fr.js'))
+	->prependFile($this->basePath('ressources_myhd/assets/global/plugins/select2/select2.min.js'))
+	->prependFile($this->basePath('ressources_myhd/assets/global/plugins/bootstrap-datepicker/locales/bootstrap-datepicker.fr.min.js'))
+	->prependFile($this->basePath('ressources_myhd/assets/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js'))
+	->prependFile($this->basePath('ressources_myhd/assets/global/plugins/bootbox/bootbox.min.js'))
+	->prependFile($this->basePath('ressources_myhd/assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.js'))
+	->prependFile($this->basePath('ressources_myhd/assets/global/plugins/bootstrap-modal/js/bootstrap-modal.js'))
+	->prependFile($this->basePath('ressources_myhd/assets/global/plugins/bootstrap-modal/js/bootstrap-modalmanager.js'))
+	->prependFile($this->basePath('ressources_myhd/assets/global/plugins/datatables/media/js/jquery.dataTables.min.js'))
+	->prependFile($this->basePath('ressources_myhd/assets/global/plugins/bootstrap-datetimepicker/js/bootstrap-datetimepicker.min.js'))
+	->prependFile($this->basePath('ressources_myhd/assets/admin/pages/scripts/index.js'))
+	->prependFile($this->basePath('ressources_myhd/scripts/task.js'))
+	->prependFile($this->basePath('ressources_myhd/assets/global/plugins/fullcalendar/fullcalendar.min.js'))
+	->prependFile($this->basePath('ressources_myhd/assets/global/plugins/bootstrap-daterangepicker/moment.min.js'))
+	->prependFile($this->basePath('ressources_myhd/assets/global/plugins/jquery.pulsate.min.js'))
+	->prependFile($this->basePath('ressources_myhd/assets/global/plugins/jstree/dist/jstree.min.js'))
+	->prependFile($this->basePath('ressources_myhd/assets/global/plugins/jquery-validation/js/jquery.validate.min.js'))
+	->prependFile($this->basePath('ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.js'));
+
+?>
+<script type="text/javascript">
+	Metronic.init();
+	//UIGeneral.init();
+	$('.pulsate-regular').pulsate({
+		color: "#bf1c56"
+	});
+
+	function click_rafraichir() {
+
+	}
+
+	function showDispo() {
+		$('#modal_disponibilite').modal('show');
+		Index.initCalendar();
+	}
+	$('li').removeClass('open');
+	$('#menu_admin_crm').addClass('active-wtp');
+	$('#modal_loading_body').hide();
+	$('#loading_msg').hide();
+	$('#div-filtre-rdv').hide();
+	getRepresentativesList($('#AffectCom'));
+
+	$('.radiobtn2').click(function() {
+		var radio = $(this).val();
+		$('#div-filtre-rdv').hide();
+		$('#div-filtre-tache').show();
+		if (radio == 'RDV') { // || radio == 'Planifié' || radio == 'ACreer' || radio == 'sansRDV'
+			$('#div-filtre-rdv').show();
+			$('#div-filtre-tache').hide();
+		} else if (radio == 'Transfert') {
+			$('#div-filtre-rdv').hide();
+			$('#div-filtre-tache').hide();
+		}
+	});
+	var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+	$('.date-picker').datepicker({
+		autoclose: true,
+		language: 'fr'
+	});
+	$('#dashboard-report-range').daterangepicker({
+			opens: (Metronic.isRTL() ? 'right' : 'left'),
+			startDate: moment(), //'01/05/2018',//moment().subtract('days', 29),
+			endDate: moment(),
+			minDate: '01/04/2018',
+			//maxDate: '12/31/2025',
+			dateLimit: {
+				days: 90
+			},
+			showDropdowns: false,
+			showWeekNumbers: true,
+			timePicker: false,
+			timePickerIncrement: 1,
+			timePicker12Hour: true,
+			ranges: {
+				'Aujourd\'hui': [moment(), moment()],
+				'Demain': [moment().add('days', 1), moment().add('days', 1)],
+				'Après-demain': [moment().add('days', 2), moment().add('days', 2)],
+				'7 prochains jours': [moment(), moment().add('days', 6)], //.subtract('days', 6)
+				'30 prochains jours': [moment(), moment().add('days', 29)],
+				'Mois encours': [moment().startOf('month'), moment().endOf('month')],
+				'Dernier mois': [moment().subtract('month', 1).startOf('month'), moment().subtract('month', 1).endOf('month')]
+			},
+			buttonClasses: ['btn btn-sm'],
+			applyClass: ' blue',
+			cancelClass: 'default',
+			format: 'DD/MM/YYYY',
+			separator: ' to ',
+			locale: {
+				cancelLabel: 'Annuler',
+				applyLabel: 'Appliquer',
+				fromLabel: 'De',
+				toLabel: 'à',
+				customRangeLabel: 'Calendrier',
+				daysOfWeek: ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'],
+				monthNames: ['Janvier', 'Fevrier', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Aout', 'Septembre', 'Octobre', 'Novembre', 'Decembre'],
+				firstDay: 1
+			}
+		},
+		function(start, end) {
+			$('#dashboard-report-range span').html(getDateFrForDateRangePicker(start) + ' - ' + getDateFrForDateRangePicker(end));
+			//$('#dashboard-report-range span').html(start.format('DD MMMM YYYY') + ' - ' + end.format('DD MMMM YYYY'));
+		}
+	);
+	$('#dashboard-report-range').on('apply.daterangepicker', function(ev, picker) {
+		/*   var startDate=picker.startDate.format('YYYY-MM-DD');
+    var endDate=picker.endDate.format('YYYY-MM-DD');
+    LoaderBlockUI();
+	//Reload datatable type devis
+	var id = $('#SELECT_FRS').val();*/
+		reload_table_tasks(); //id,startDate,endDate);
+		Metronic.unblockUI();
+	});
+
+	function getDateFrForDateRangePicker(d) {
+		day = d.format('DD');
+		month = getMonthFr(d.format('YYYY MM DD'));
+		year = d.format('YYYY');
+		date = day + ' ' + month + ' ' + year;
+		return date;
+	}
+
+	function getMonthFr($d) {
+		var moisFormated = '';
+		// les noms de jours / mois
+		var jours = new Array("dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi");
+		var mois = new Array("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre");
+		// on recupere la date
+		var date = new Date($d);
+		// on construit le message
+		var message = jours[date.getDay()] + " "; // nom du jour
+		message += date.getDate() + " "; // numero du jour
+		message += mois[date.getMonth()] + " "; // mois
+		moisFormated = mois[date.getMonth()];
+		message += date.getFullYear();
+		//return message;
+		return moisFormated;
+	}
+
+	function LoaderBlockUI() {
+		Metronic.setAssetsPath("/ressources_myhd/assets/");
+		Metronic.blockUI({
+			message: 'Veuillez patienter...',
+			boxed: true
+		});
+	}
+	var table_tasks = $('#table_taches');
+	//begin first table
+	var oTable = table_tasks.dataTable({
+		"language": {
+			"processing": "Traitement en cours...",
+			"aria": {
+				"sortAscending": ": activer pour trier la colonne par ordre croissant",
+				"sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+			},
+			"emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+			"info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+			"infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+			"infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+			"infoPostFix": "",
+			"loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+			"lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+			"search": "Filtrer&nbsp;:",
+			"zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+			"paginate": {
+				"previous": "Pr&eacute;c&eacute;dent",
+				"next": "Suivant",
+				"last": "Dernier",
+				"first": "Premier"
+			}
+		},
+		"ajax": {
+			"url": "/dt_tache", // ajax source
+		},
+		"processing": true,
+		//  	"ordering":false,
+		"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+		"lengthMenu": [
+			[5, 15, 20, -1],
+			[5, 15, 20, "All"] // change per page values here
+		],
+		//set the initial value
+		"pageLength": 15,
+		"pagingType": "bootstrap_full_number",
+		"order": [
+			[7, "asc"],
+			[8, "asc"]
+		],
+		"columnDefs": [{ // set default column settings
+				'orderable': false,
+				'targets': [0]
+			}, {
+				"searchable": false,
+				"targets": [0]
+			},
+			{
+				"targets": [1],
+				"visible": false,
+				"searchable": false
+			}
+		],
+		"drawCallback": function(settings) {
+			$('.popovers').popover();
+			$('[data-toggle="tooltip"]').tooltip();
+			//$('.popovers [data-toggle="tooltip"]').tooltip({'placement': 'top'});        	
+		},
+		"initComplete": function(settings, json) {
+			$('.popovers').popover();
+			$('[data-toggle="tooltip"]').tooltip();
+		}
+	});
+	/*
+	var form1 = $('#TASK_FORM');
+	var error1 = $('.alert-danger', form1);
+	var success1 = $('.alert-success', form1);
+	//$('#modal_loading_body').hide();
+
+	form1.validate({
+	       errorElement: 'span', //default input error message container
+	       errorClass: 'help-block help-block-error', // default input error message class
+	       focusInvalid: true, // do not focus the last invalid input
+	       ignore: ".ignore :input",  // validate all fields including form hidden input
+	       messages: {
+	       	"ID_ENSEIGNE": '<span class="col-md-12 alert alert-warning" ><i class="fa fa-warning"></i> Veuillez sélectionner d\'abord une boutique.</span>',
+	       },
+	       rules: {
+		        'ID_ENSEIGNE': {
+	          	 	required: true
+		        },
+		        'Type':{
+	               required: true
+	           },
+	           'Sujet' : {
+	         	 	required: true
+		        },
+	           'Date' : {
+	          	 	required: true
+		        }
+	       },
+
+	       invalidHandler: function (event, validator) { //display error alert on form submit              
+	           success1.hide();
+	           error1.show();
+	           Metronic.scrollTo(error1, -200);
+	           for (var i=0;i<validator.errorList.length;i++){
+	           	$(validator.errorList[i].element).parents('.tab-pane').each( function(){
+	           		var id = $(this).attr('id');
+	           		$("#span_errors_"+id).html('<span class="label label-danger"><i class="fa fa-warning"></i></span>');//<i class="fa fa-times alert-danger"></i>
+	           		
+	           	});
+	           }
+		       
+	       },
+
+	       highlight: function (element) { // hightlight error inputs
+	           $(element)
+	               .closest('.form-group').addClass('has-error'); // set error class to the control group
+	       },
+
+	       unhighlight: function (element) { // revert the change done by hightlight
+	           $(element)
+	               .closest('.form-group').removeClass('has-error'); // set error class to the control group
+	       },
+
+	       success: function (label) {
+	           label
+	               .closest('.form-group').removeClass('has-error'); // set success class to the control group
+	       },
+
+	       submitHandler: function (form) {
+		            	error1.hide();
+	       			$(form).attr('action', "/get_task_form/AddTask/0");	
+	       			$('#modal_loading_body').show().html(loader_modal_html);
+	         			var formData = $(form).serializeArray();
+	         			$.ajax({			
+		          	        url: $(form).attr("action"),          
+		          	        type : "POST",
+		          	      	dataType: 'json',
+		          	        data:  formData,
+		          	        success : function(response) {
+
+		          		       	setTimeout(function(){
+		          	        		$('#modal_loading_body').html(response.message);
+					        	}, 100);
+								if(response.success)
+			          	        	setTimeout(function(){
+			          	        		$('#modal_loading_body').hide();
+			          	        		$('#modal_transmission').modal('hide');
+			          	        		reload_table_tasks();
+			          	        	//	table_tasks.DataTable().ajax.reload();
+						        	}, 1000);
+		          	        }
+							
+	         			});         			
+	         			return false;
+	       }
+	   });
+	   */
+
+	window.addEventListener('message', function(event) {
+		if (event.data && event.data.type === 'callParentFunction') {
+
+			if (event.data.functionName === 'reportTask') {
+				reportTask2(event.data.ids)
+			}
+		}
+	});
+
+	function reportTask2(ids) {
+		var TableauIdProcess = [];
+		if (ids)
+			var TableauIdProcess = ids.split(',');
+		//	}
+		// console.log(TableauIdProcess);
+		// console.log(TableauIdProcess.length);
+		var select = '<select id="motifGr" class="form-control edited" name="Motif">';
+		<?php if (isset($motifs) && is_array($motifs)) : ?>
+			<?php foreach ($motifs as $m) : ?>
+				var valu = "<?php echo $m->getLibelle() ?>";
+				var texte = "<?php echo $m->getLibelle() ?>";
+				select += '<option value="' + valu + '">' + texte + '</option>';
+			<?php endforeach; ?>
+		<?php endif; ?>
+		select += '</select>';
+		htmlMessageAction = '<div class="row">  ' +
+			//	'<div class="col-md-4">Date <div class="input-group date-picker input-daterange" data-date="0d" data-date-start-date="+0d" data-date-format="dd-mm-yyyy"><input type="text" class="form-control" name="Date" id="date_report" autocomplete="off" value=""></div></div>' +
+			'<div class="col-md-5">Date <div class="input-group input-medium date date-picker" data-date="0d" data-date-start-date="+0d" data-date-format="dd-mm-yyyy">' +
+			'<input type="text" class="form-control" name="Date" autocomplete="off" id="date_report"><span class="input-group-btn"><button class="btn default" type="button"><i class="fa fa-calendar"></i></button></span></div></div>' +
+			'<div class="col-md-7">Motif ' + select + '</div><div class="col-md-12">Motif<input name="Motif_suite" type="text" class="form-control" id="Motif_suite" value=""></div>'
+			+'<div class="col-md-12 margin-top-10"><div class="form-check"><input class="form-check-input" type="checkbox" id="priorityCheckboxGrp" name="priorityCheckboxGrp" ><label class="form-check-label" for="priorityCheckboxGrp">Priorité </label></div></div>'+'</div>';
+		
+
+		
+		if (TableauIdProcess.length < 1) {
+			bootbox.dialog({
+				title: "<i class='fa fa-warning'></i> Avertissement",
+				message: 'Attention aucune ligne n\'est sélectionnée',
+				buttons: {
+					CANCEL: {
+						label: "<i class='fa fa-times'></i> Ok"
+					}
+				}
+			});
+			if (TableauIdProcess.length > 1){
+				$(elem).html("<i class='fa fa-check'></i> Terminer");
+			}
+
+				
+		} else {
+			bootbox.dialog({
+				title: "Voulez-vous reporter l'ensemble des taches sélectionnées ?",
+				message: htmlMessageAction,
+				buttons: {
+					CONFIRM: {
+						label: "<i class='fa fa-check'></i> Confirmer",
+						className: "btn-success",
+						callback: function() {
+							var date_report = $('#date_report').val();
+							var motif_report = $('#motifGr').val() + ($('#Motif_suite').val() != '' ? ' : ' + $('#Motif_suite').val() : '');
+							if (motif_report != '' && date_report != '') {
+								$.ajax({
+									url: '/get_task_form/reportAll/0',
+									type: "POST",
+									dataType: 'json',
+									data: {
+										selection: TableauIdProcess,
+										motif_report: motif_report,
+										date_report: date_report
+									},
+									success: function(response) {
+
+										alert(response.message)
+
+										document.getElementById('myIframe').src = "https://task.havetdigital.fr/tasks";
+
+
+										setTimeout(function() {
+											$('#loading_msg').show().html(response.message);
+										}, 100);
+										setTimeout(function() {
+											$('#loading_msg').hide();
+											//   		$('#modal_transmission').modal('hide');
+											reload_table_tasks();
+											//	table_tasks.DataTable().ajax.reload();
+										}, 1000);
+									}
+								});
+							} else {
+								alert('Date et motif sont obligatoires');
+							}
+
+						}
+					},
+					CANCEL: {
+						label: "<i class='fa fa-times'></i> Annuler"
+					}
+				}
+			});
+			$('.date-picker').datepicker({
+				autoclose: true,
+				language: 'fr'
+			});
+			/*	bootbox.confirm("Voulez vous vraiment terminer l'etat des taches sélectionnées ?", function(result) {
+					$.ajax({
+						url: "/get_task_form/CloseTask/"+id,
+						type : "POST",
+						  dataType: 'json',
+						  data: {selection:TableauIdProcess},
+						success : function(response) {
+							reload_table_tasks();
+							if(TableauIdProcess.length>1)
+								$(elem).html("<i class='fa fa-check'></i> Terminer");
+						//	table_tasks.DataTable().ajax.reload();
+						}
+					});
+				});*/
+		}
+
+
+			$('#date_report').change(function() {
+				$('#priorityCheckboxGrp').prop('checked', false).trigger('click');
+			});
+
+			$.ajax({
+				url: 'https://task.havetdigital.fr/tasks/get-tasks-priority.php',
+				method: 'GET', 
+				data: {
+					ids: TableauIdProcess,
+				},
+				success: function(response) {
+					var mydata = JSON.parse(response);
+					var allPriorityOne = mydata.every(function(item) {
+						return item.priority == '1';
+					});
+
+					if (allPriorityOne) {
+						$('#priorityCheckboxGrp').prop('checked', true);
+					} else {
+						$('#priorityCheckboxGrp').prop('checked', false);
+					}
+				},
+				error: function(xhr, status, error) {
+					console.error('Error:', error);
+					console.log('Status:', status);
+					console.log('XHR:', xhr);
+				}
+			});
+// 			$('#myModal').on('hidden.bs.modal', function () {
+//   // Your code to execute when the modal is closed
+//   alert('Modal is closed!');
+// });
+
+			$('#priorityCheckboxGrp').click(function() {
+				$.ajax({
+					url: 'https://task.havetdigital.fr/tasks/update-task-priority.php',
+					method: 'POST', 
+					data: {
+						ids: TableauIdProcess,
+						priority: $('#priorityCheckboxGrp').is(':checked') ? 1 : 0
+					},
+					success: function(response) {
+						//console.log(response);
+						// localStorage.setItem('lastupdatepriority', new Date());
+						// console.log('locaaaaaaaaaaaaal 22');
+						// console.log(
+						// 	localStorage.getItem('lastupdatepriority')
+						// 	);
+						document.cookie = "lastupdatepriority=" + new Date().toString() + "; path=/; domain=havetdigital.fr";
+
+						$('.modal').on('hidden.bs.modal', function () {
+							// Your code to execute when any modal is closed
+							document.cookie = "lastupdatepriority=" + new Date().toString() + "; path=/; domain=havetdigital.fr";
+						});
+					},
+					error: function(xhr, status, error) {
+						// Handle errors
+						console.error('Error:', error);
+						console.log('Status:', status);
+						console.log('XHR:', xhr);
+					}
+				});
+			});
+	}
+
+
+	function reportTask() {
+
+
+		$('#loading_msg').html(loader_modal_html);
+		//	$(elem).html("<i class='fa fa-spinner fa-spin'></i>");
+		var TableauIdProcess = new Array();
+		var j = 0;
+		/*	if(id>0){
+				TableauIdProcess[0]=id;
+			}else{	*/
+		table_tasks.$('input[class="checkboxes"]').each(function() {
+			var checked = jQuery(this).is(":checked");
+			if (checked) {
+				TableauIdProcess[j] = jQuery(this).val();
+				j++;
+			}
+		});
+		//	}
+		var select = '<select id="motifGr" class="form-control edited" name="Motif">';
+		<?php if (isset($motifs) && is_array($motifs)) : ?>
+			<?php foreach ($motifs as $m) : ?>
+				var valu = "<?php echo $m->getLibelle() ?>";
+				var texte = "<?php echo $m->getLibelle() ?>";
+				select += '<option value="' + valu + '">' + texte + '</option>';
+			<?php endforeach; ?>
+		<?php endif; ?>
+		select += '</select>';
+		htmlMessageAction = '<div class="row">  ' +
+			//	'<div class="col-md-4">Date <div class="input-group date-picker input-daterange" data-date="0d" data-date-start-date="+0d" data-date-format="dd-mm-yyyy"><input type="text" class="form-control" name="Date" id="date_report" autocomplete="off" value=""></div></div>' +
+			'<div class="col-md-5">Date <div class="input-group input-medium date date-picker" data-date="0d" data-date-start-date="+0d" data-date-format="dd-mm-yyyy">' +
+			'<input type="text" class="form-control" name="Date" autocomplete="off" id="date_report"><span class="input-group-btn"><button class="btn default" type="button"><i class="fa fa-calendar"></i></button></span></div></div>' +
+			'<div class="col-md-7">Motif ' + select + '</div><div class="col-md-12">Motif<input name="Motif_suite" type="text" class="form-control" id="Motif_suite" value=""></div></div>';
+		if (TableauIdProcess.length < 1) {
+			bootbox.dialog({
+				title: "<i class='fa fa-warning'></i> Avertissement",
+				message: 'Attention aucune ligne n\'est sélectionnée',
+				buttons: {
+					CANCEL: {
+						label: "<i class='fa fa-times'></i> Ok"
+					}
+				}
+			});
+			if (TableauIdProcess.length > 1)
+				$(elem).html("<i class='fa fa-check'></i> Terminer");
+		} else {
+			bootbox.dialog({
+				title: "Voulez-vous reporter l'ensemble des taches sélectionnées ?",
+				message: htmlMessageAction,
+				buttons: {
+					CONFIRM: {
+						label: "<i class='fa fa-check'></i> Confirmer",
+						className: "btn-success",
+						callback: function() {
+							var date_report = $('#date_report').val();
+							var motif_report = $('#motifGr').val() + ($('#Motif_suite').val() != '' ? ' : ' + $('#Motif_suite').val() : '');
+							if (motif_report != '' && date_report != '') {
+								$.ajax({
+									url: '/get_task_form/reportAll/0',
+									type: "POST",
+									dataType: 'json',
+									data: {
+										selection: TableauIdProcess,
+										motif_report: motif_report,
+										date_report: date_report
+									},
+									success: function(response) {
+
+
+										setTimeout(function() {
+											$('#loading_msg').show().html(response.message);
+										}, 100);
+										setTimeout(function() {
+											$('#loading_msg').hide();
+											//   		$('#modal_transmission').modal('hide');
+											reload_table_tasks();
+											//	table_tasks.DataTable().ajax.reload();
+										}, 1000);
+									}
+								});
+							} else {
+								alert('Date et motif sont obligatoires');
+							}
+
+						}
+					},
+					CANCEL: {
+						label: "<i class='fa fa-times'></i> Annuler"
+					}
+				}
+			});
+			$('.date-picker').datepicker({
+				autoclose: true,
+				language: 'fr'
+			});
+			/*	bootbox.confirm("Voulez vous vraiment terminer l'etat des taches sélectionnées ?", function(result) {
+					$.ajax({
+				        url: "/get_task_form/CloseTask/"+id,
+				        type : "POST",
+				      	dataType: 'json',
+				      	data: {selection:TableauIdProcess},
+				        success : function(response) {
+				        	reload_table_tasks();
+				        	if(TableauIdProcess.length>1)
+				        		$(elem).html("<i class='fa fa-check'></i> Terminer");
+				        //	table_tasks.DataTable().ajax.reload();
+				        }
+					});
+				});*/
+		}
+	}
+
+	function reload_table_tasks() { //id='',startDate='',endDate=''){
+		var startDate = $('#dashboard-report-range').data('daterangepicker').startDate.format('YYYY-MM-DD');
+		var endDate = $('#dashboard-report-range').data('daterangepicker').endDate.format('YYYY-MM-DD');
+		$('#filtre_loader').html("<i class='fa fa-spinner fa-spin'></i>");
+		Metronic.setAssetsPath("/ressources_myhd/assets/");
+		Metronic.blockUI({
+			target: '#BODY_PANEL',
+			message: 'Veuillez patienter...',
+			boxed: true
+		});
+		var formData = $("#form_filtre_tache").serializeArray();
+		formData.push({
+			name: 'START_DATE',
+			value: startDate
+		}, {
+			name: 'END_DATE',
+			value: endDate
+		});
+		$("#tree_statut").find(".jstree-clicked").parent('li').each(function(i, element) {
+			if ($(element).attr("id") == 0)
+				return false;
+			formData.push({
+				name: "statut",
+				value: $(element).attr("id")
+			});
+		});
+		$("#tree_source").find(".jstree-clicked").parent('li').each(function(i, element) {
+			if ($(element).attr("id") == 0)
+				return false;
+			formData.push({
+				name: "source",
+				value: $(element).attr("id")
+			});
+		});
+		$("#tree_type").find(".jstree-clicked").parent('li').each(function(i, element) {
+			formData.push({
+				name: "type",
+				value: $(element).attr("id")
+			});
+			if ($(element).attr("id") == 'Transfert' || $(element).attr("id") == 'Tache')
+				return false;
+		});
+		$("#tree_rdv").find(".jstree-clicked").parent('li').each(function(i, element) {
+			formData.push({
+				name: "type",
+				value: $(element).attr("id")
+			});
+			if ($(element).attr("id") == 'RDV')
+				return false;
+		});
+		$("#tree_commercial").find(".jstree-clicked").parent('li').each(function(i, element) {
+			formData.push({
+				name: "commercial[]",
+				value: $(element).attr("id")
+			});
+		});
+		console.log('formData:', formData);
+		$.ajax({
+			type: "POST",
+			dataType: 'json',
+			data: formData,
+			url: "/dt_tache",
+			success: function(response) {
+				console.log("1.3.2024:", response);
+				$("#nbTransfert").html(response.nbTransfert);
+				$('.pulsate-regular').pulsate("destroy");
+				if (response.nbTransfert > 0) {
+					$("#nbTransfert").addClass("pulsate-regular");
+					$('.pulsate-regular').pulsate({
+						color: "#bf1c56"
+					});
+				} else {
+					//		$("#nbTransfert").removeClass("pulsate-regular");
+					//		$('.pulsate-regular').pulsate("destroy");
+					//$("#nbTransfert").removeAttr("style");
+				}
+				if (response.aaData.length == 0) {
+					$('#table_taches').dataTable().fnClearTable();
+					return 0;
+				}
+				$('#table_taches').dataTable().fnClearTable();
+				$("#table_taches").dataTable().fnAddData(response.aaData, true);
+				$('#filtre_loader').html("");
+			},
+			error: function() {
+				$('#table_taches').dataTable().fnClearTable();
+				$('#filtre_loader').html("");
+			}
+
+		}).done(function(data) {
+			Metronic.unblockUI('#BODY_PANEL');
+			$('#filtre_loader').html("");
+		});
+	}
+
+	table_tasks.find('.group-checkable').change(function() {
+		var set = jQuery(this).attr("data-set");
+		var checked = jQuery(this).is(":checked");
+		jQuery(set).each(function() {
+			if (checked) {
+				$(this).attr("checked", true);
+				$(this).parents('tr').find('td:first,td:nth-child(2),td:nth-child(7),td:nth-child(8)').addClass("active");
+			} else {
+				$(this).attr("checked", false);
+				$(this).parents('tr').find('td:first,td:nth-child(2),td:nth-child(7),td:nth-child(8)').removeClass("active");
+			}
+		});
+		jQuery.uniform.update(set);
+	});
+
+	table_tasks.on('change', 'tbody tr .checkboxes', function() {
+		$(this).parents('tr').find('td:first,td:nth-child(2),td:nth-child(7),td:nth-child(8)').toggleClass("active");
+	});
+
+
+	/*function ACTIONS_DEVIS(idDevis,numero,variante,type){
+		if(idDevis>0){
+		var param=0;
+		var msg="Voulez vous vraiment faire cette action sur le devis n° ";
+		var htmlMessageAction='<div class="row"><div class="col-md-12"></div></div>';
+		if(type=='VALIDATION'){
+			var msg="Voulez vous vraiment renvoyer le client pour le devis n° ";
+			param=1;
+		}else if(type=='REFUS'){
+			var msg="Voulez vous vraiment refuser le devis n° ";
+
+			var htmlniveauRefus='<div class="row"><div class="col-md-12"><div class="form-group"><label>Niveau de refus</label><select id="SELECT_TYPE_REFUS" class="form-control"></select></div></div></div>';
+			var jsScriptForLoadingTypeRefus='<script type="text/javascript">getNiveauRefusDevis();<\/script>';
+			
+			htmlMessageAction=htmlniveauRefus+jsScriptForLoadingTypeRefus+'<div class="row">' +
+	        '<div class="col-md-12"> ' +
+	        '<div class="alert alert-info">Veuillez expliquer la ou les raisons de refus du devis</div>'+                       
+	        '<ul class="media-list">'+
+					'<li class="media">'+
+						'<div class="media-body">'+
+							'<textarea id="CONFIRM_COMMENT" placeholder="Ajouter un commentaire" rows="4"'+
+									'class="form-control todo-taskbody-taskdesc"></textarea>'+
+						'</div></li></ul></div></div>';
+		}else if(type=='ANNULATION'){
+			var msg="Voulez vous vraiment annuler le devis n° ";
+			htmlMessageAction='<div class="row">  ' +
+	        '<div class="col-md-12"> ' +
+	        '<div class="alert alert-info">Veuillez expliquer la ou les raisons d\'annulation du devis</div>'+                       
+	        '<ul class="media-list">'+
+					'<li class="media">'+
+						'<div class="media-body">'+
+							'<textarea id="CONFIRM_COMMENT" placeholder="Ajouter un commentaire" rows="4"'+
+									'class="form-control todo-taskbody-taskdesc"></textarea>'+
+						'</div></li></ul></div></div>';
+		}
+
+		bootbox.dialog({
+	        title: msg+numero+"/"+variante+" ?",
+	        message:htmlMessageAction,
+	        buttons: {
+	        	CONFIRM: {
+	                label: "<i class='fa fa-check'></i> Confirmer",
+	                className: "btn-success",
+	                callback: function () {
+
+	                	var confirm_comment ='';
+	                	if(type=='ACCEPTATION' || type=='REFUS' || type=='ANNULATION'){                       	
+	                    	confirm_comment = $('#CONFIRM_COMMENT').val();
+	                	}
+
+	                	var select_type_refus='';
+	                	if(type=='REFUS'){                       	
+	                		select_type_refus = $('#SELECT_TYPE_REFUS').val();
+	                	}
+	               	
+	                	$('#modal_loading_body2').html(loader_modal_html);
+	        			$('#modal_loading').modal('show');
+	        			$.ajax({
+	        				type : "POST",
+	        		        dataType:'json',
+	        		        data:  {TYPE_ACTION:type,ID_DEVIS:idDevis,PARAM:param,COMMENT_ACTION:confirm_comment,TYPE_REFUS:select_type_refus},
+	        				url : "/manage_actions_devis",
+	        				success : function(data){
+	        					if(data.success){
+	        						$('#modal_loading_body2').html('');
+	        						$('#modal_loading').modal('hide');
+	        						toastr.success('Action effectuée avec succès', 'Succès');
+	        						getDevisTache(null,idDevis);
+	        					}else {
+	        						toastr.error(data.message,'Erreur');
+	        						$('#modal_loading_body2').html('');
+	        						$('#modal_loading').modal('hide');
+	        						
+	        					}
+	        				}
+	        			});
+	                    
+	                }
+	            },
+	            CANCEL: {
+	                label: "<i class='fa fa-times'></i> Annuler"
+	            }
+	        }
+	    });
+
+
+		}
+			
+	}
+	function getNiveauRefusDevis(){
+		var select = $('#SELECT_TYPE_REFUS');
+		$.ajax({
+	        url: '/get_type_refus_devis',
+	        dataType: 'json',
+	        success: function(json) {
+	        	select.empty();
+	            $.each(json, function(index, value) {
+	            	var selected='';
+	            	select.append('<option '+selected+' value='+ index +'>'+ value +'</option>');
+	            });
+	        }
+	    }).done(function( data ) {
+	    	
+		});
+	}
+	/*
+	function reload_table_facture(){
+		table_tasks.api().ajax.url( "/dt_tache").load();
+	}
+	function getContacts(idCustomer,select,idcontact=0){
+	//	var select = $('#SELECT_CONTACT,#SELECT_CONTACT2');
+	//	var select_renvoi = $('#SELECT_CONTACT_RENVOI');		
+		$.ajax({
+	        url: '/get_contacts/'+idCustomer,
+	        dataType: 'json',
+	        success: function(json) {
+	        	select.empty();
+	        	select.html('<option  value="0">-- Veuillez sélectionner un contact --</option>');
+	            $.each(json, function(index, value) {
+	            	var selected='';
+	            	if('"'+idcontact+'"'==index){
+	            		selected='selected="selected"';
+					}
+	            	if(value !== 'Autre')
+	            		select.append('<option '+selected+' value='+ index +'>'+ value +'</option>');
+	            });
+	        }
+	    }).done(function( data ) {
+	    	
+		});
+	}*/
+	/*getRepresentatives($('#SELECT_REPRESENTATIVE'));
+	//getRepresentatives($('#tree_commercial'),0,1);
+	function getRepresentatives(select,codeCommercial=0,filtre=0){
+	//	var select = $('#SELECT_REPRESENTATIVE');
+		$.ajax({
+	        url: '/get_representatives',
+	        dataType: 'json',
+	        success: function(json) {
+	        	select.empty();
+	      //  	select.html('<option  value="TOUT">-- Tout les commerciaux --</option>');
+	            $.each(json, function(index, value) {
+	            	var selected='';
+	            	if('"'+codeCommercial+'"'==index){
+	            		selected='selected="selected"';
+					}
+	            	if(value.length>3){
+	            /*		if(filtre>0)
+	            			select.append('<ul><li data-jstree="{'+'id'+' : '+ index +'}">'+ value.slice(0, value.indexOf(" ")) +'</li></ul>');
+	            		else*
+	            			select.append('<option '+selected+' value='+ index +'>'+ value.slice(0, value.indexOf(" ")) +'</option>');
+	            	}
+	            });
+	           
+	        }
+	    });
+	}
+	function getFormTask(id,type){
+		$('#btn-save').show();
+		$('#btn-send').hide();
+		var $groupes = $('#modal_body');
+		$('#modal_loading_body').hide();
+		if(type==0)
+				 type='Add';
+		else if(type==1)
+			 	type='Report';
+		else if(type==2)
+				 type='Transfert';
+		else if(type==3)
+				 type='AddRDV';
+		else if(type==4){
+			type='HistoriqueReport';
+			$('#btn-save').hide();
+		}else if(type==5){
+			type='SendMail';
+			$('#btn-save').hide();
+			$('#btn-send').show();
+		}else if(type==6)
+			type='CRM';
+		$.ajax({
+			        url: '/get_task_form/'+type+'/'+id,
+			        success: function(response) {
+			        	$groupes.html(response);
+			        	$('#modal_transmission').modal('show');
+			        	//getContacts($( "#FILTER_CLIENT2" ).value);
+			        	$("#FILTER_CLIENT2").select2({
+			        		language: "fr",
+			        	    placeholder: "--- Choisissez un client ---",
+			        	    minimumInputLength: 1,
+			        	    ajax: { // instead of writing the function to execute the request we use Select2's convenient helper
+			        	        url: "/get_customers_filtre",
+			        	        dataType: 'json',
+			        	        data: function (term, page) {
+			        	            return {
+			        	                q: term, // search term
+			        	                page_limit: 10
+			        	            };
+			        	        },
+			        	        results: function (data, page) { // parse the results into the format expected by Select2.
+			        	            // since we are using custom formatting functions we do not need to alter remote JSON data
+			        	            return {
+			        	                results: data.results,
+			        	                pagination: {
+			        	                    more: (page) < data.total_count
+			        	                }
+			        	            };
+			        	        }
+			        	    },
+			        	    initSelection: function (element, callback) {
+			        	    	
+			        	    },
+				        });
+			        }
+			    });
+
+	}
+	function getDevisTache(idTache,idDevis){
+
+		 $.ajax({
+		        url: '/get_task_form/DetailDevis/'+idDevis,
+		        success: function(data) {
+		        	$('#table_devis_'+idDevis).html(data);
+		        }
+		    });
+	}
+	function fnFormatDetails(oTable, nTr) {
+	    var aData = oTable.fnGetData(nTr);
+	    var sOut = '<div id="table_devis_' + aData[1] + '"></div>';
+	    return sOut;
+	}
+	*/
+	/**
+	 * Les fonctions chargées dans le filtre
+	 */
+
+	$('.init_select').click(function() {
+		$('#FILTER_CLIENT').select2('val', '');
+		//	$(this).parent().find('.select2-chosen').html('Choisissez un client');
+	});
+	$("#FILTER_CLIENT,#FILTER_CLIENT2").change(function() {
+		var idCustomer = this.value;
+		if (idCustomer > 0) {
+			//		autoSynchroniseClient(idCustomer);  
+			//		getCodeCommercial(idCustomer);
+			getContacts(idCustomer, $('#SELECT_CONTACT'));
+			//getAdressesFacturation(idCustomer);
+		}
+	});
+	$("#FILTER_CLIENT,#FILTER_CONTACT").select2({
+		language: "fr",
+		placeholder: "--- Choisissez un client ---",
+		minimumInputLength: 1,
+		ajax: { // instead of writing the function to execute the request we use Select2's convenient helper
+			url: "/get_customers_filtre",
+			dataType: 'json',
+			data: function(term, page) {
+				return {
+					q: term, // search term
+					page_limit: 10
+				};
+			},
+			results: function(data, page) { // parse the results into the format expected by Select2.
+				// since we are using custom formatting functions we do not need to alter remote JSON data
+				return {
+					results: data.results,
+					pagination: {
+						more: (page) < data.total_count
+					}
+				};
+			}
+		},
+		initSelection: function(element, callback) {
+
+		},
+	});
+	$('#BTN_ACCORDION_FILTRE_AVANCE,#btn_refresh').click(function() {
+		$('#panel_stats').html(loader_modal_html);
+		var startDate = $('#dashboard-report-range').data('daterangepicker').startDate.format('YYYY-MM-DD');
+		var endDate = $('#dashboard-report-range').data('daterangepicker').endDate.format('YYYY-MM-DD');
+		//	var ids = $('#SELECT_REPRESENTATIVE').val();
+		//	alert(ids);
+		//	alert(startDate+' '+endDate);
+		var formData = $("#form_filtre_tache").serializeArray();
+		formData.push({
+			name: 'START_DATE',
+			value: startDate
+		}, {
+			name: 'END_DATE',
+			value: endDate
+		});
+		$.ajax({
+			url: "/get_task_form/stats/0",
+			type: 'POST',
+			data: formData,
+			dataType: 'json',
+			success: function(response) {
+				$('#panel_stats').html(response.msg);
+			}
+		});
+	});
+
+	function affectationCharge() {
+		var TableauIdProcess = new Array();
+		var j = 0;
+
+		msg = "Voulez vous affecter l'ensemble des taches sélectionnées à ce commercial ?";
+
+		table_tasks.$('input[class="checkboxes"]').each(function() {
+			var checked = jQuery(this).is(":checked");
+			if (checked) {
+				TableauIdProcess[j] = jQuery(this).val();
+				j++;
+			}
+		});
+		var code = $('#AffectCom').val();
+		if (TableauIdProcess.length < 1) {
+			bootbox.dialog({
+				title: "<i class='fa fa-warning'></i> Avertissement",
+				message: 'Attention aucune ligne n\'est sélectionnée',
+				buttons: {
+					CANCEL: {
+						label: "<i class='fa fa-times'></i> Ok"
+					}
+				}
+			});
+		} else {
+			bootbox.confirm(msg, function(result) {
+				if (result == true) {
+					$.ajax({
+						url: "/get_task_form/AffectationCom/" + code,
+						type: "POST",
+						dataType: 'json',
+						data: {
+							selection: TableauIdProcess
+						},
+						success: function(response) {
+							reload_table_tasks();
+						}
+					});
+				}
+			});
+		}
+	}
+
+	function dataImport() {
+		var data = new FormData();
+		var extensionsValides = new Array('xls', 'xlsx');
+
+		$.each($('#filexls')[0].files, function(i, file) {
+			data.append('file', file);
+		});
+
+		if ($('#filexls').val()) {
+			if (verifFileExtension($('#filexls').val(), extensionsValides)) {
+				$('#block_import_xls').html("<i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...");
+				$.ajax({
+					url: '/get_task_form/importExcelMarketing',
+					data: data,
+					mimeType: "multipart/form-data",
+					cache: false,
+					contentType: false,
+					processData: false,
+					dataType: 'json',
+					type: 'POST',
+					success: function(data) {
+						if (data.success) {
+
+							// 			    		$('#import_success').html("<span style='background-color:#F08200;' class='badge badge-success'><i class='fa fa-check'></i> "+data.message+"</span>");
+							// 				     	$('#import_success').show();
+							$('#block_import_xls').html(data.message);
+							// 				    	setTimeout(function(){
+							// 				        		$('#import_success').hide();
+							// 				        	}, 5000);
+							// 				    	table.DataTable().ajax.reload();
+						} else {
+							// 			    		$('#import_success').html("<span class='badge badge-danger'><i class='fa fa-time'></i> Erreur</span>");
+							// 				     	$('#import_success').show();
+							// 				    	$('#block_import_xls').html('');
+							// 				    	setTimeout(function(){
+							// 				        		$('#import_success').hide();
+							// 				        	}, 5000);
+						}
+						$('.fileinput').fileinput('clear');
+					}
+				});
+			} else {
+				// 			$('#modal_transmission_body').addClass('note note-warning note-bordered');
+				// 			$('#title_message').html("<i class='fa fa-warning'></i> Avertissement");
+				// 			$('#details_message').html("<p>- Veuillez vérifier bien que c'est un fichier Excel (xls ou xlsx).</p>");
+				//  	       	$('#modal_transmission').modal('show');
+				//		$('#modal_xls_extention').modal('show');
+
+			}
+
+		} else {
+			// 		$('#modal_transmission_body').addClass('note note-warning note-bordered');
+			// 		$('#title_message').html("<i class='fa fa-warning'></i> Avertissement");
+			//        	$('#details_message').html("<p>- Veuillez sélectionner un fichier Excel et une enseigne afin de modifier les données des utilisateurs.</p>");
+			// 	   	$('#modal_transmission').modal('show');
+			//	$('#modal_xls').modal('show');
+		}
+	}
+
+	function getExtension(filename) {
+		var parts = filename.split(".");
+		return (parts[(parts.length - 1)]);
+	}
+
+	function verifFileExtension(champ, listeExt) {
+
+		filename = champ;
+		fileExt = getExtension(filename);
+		for (i = 0; i < listeExt.length; i++) {
+			if (fileExt == listeExt[i]) {
+				//alert("OK");
+				return (true);
+			}
+		}
+		return (false);
+	}
+	$('#tree_commercial').jstree({
+		"plugins": ["wholerow", "checkbox", "types"],
+		"core": {
+			"themes": {
+				"responsive": false
+			}
+		},
+		"types": {
+			"default": {
+				"icon": "fa fa-user icon-state-success icon-lg"
+			},
+			"file": {
+				"icon": "fa fa-file icon-state-warning icon-lg"
+			}
+		},
+		//                "plugins": ["types"]
+	});
+	$('#tree_type').jstree({
+		"plugins": ["wholerow", "checkbox", "types"],
+		"core": {
+			"themes": {
+				"responsive": false
+			},
+			"multiple": false,
+			'data': [{
+				"id": "Transfert",
+				"text": "Transferts <span style='margin-bottom: 10px;' class='badge badge-danger <?= $nbTransfert > 0 ? 'pulsate-regular' : '' ?>' id='nbTransfert'><?= $nbTransfert ?></span>", //Tâches transférées
+				"icon": "fa fa-unlink"
+			}, {
+				"id": "Tache",
+				"text": "Tâches",
+				"multiple": false,
+				"icon": "fa fa-unlink",
+				"state": {
+					//    	"selected": true,
+					"opened": true
+				},
+				"children": [{
+					"id": "Appel",
+					"text": '<span class="badge" style="background-color: #ff5722;">Appel</span>',
+					"icon": "fa fa-spotify"
+				}, {
+					"id": "Relance devis",
+					"text": '<span class="badge" style="background-color: #607D8B;">Relance devis</span>',
+					"icon": "fa fa-spotify"
+				}, {
+					"id": "Relance BAT",
+					"text": '<span class="badge" style="background-color: #607D8B;">Relance BAT</span>',
+					"icon": "fa fa-spotify"
+				}, {
+					"id": "Anomalie",
+					"text": '<span class="badge" style="background-color: #4caf50;">Anomalie</span>',
+					"icon": "fa fa-spotify"
+				}]
+			}]
+		},
+		"types": {
+			"default": {
+				"icon": "fa fa-folder icon-state-warning icon-lg"
+			},
+			"file": {
+				"icon": "fa fa-file icon-state-warning icon-lg"
+			}
+		},
+		//    "plugins": ["types"]
+	});
+	$('#tree_statut').jstree({
+		'plugins': ["wholerow", "checkbox", "types"],
+		'core': {
+			"themes": {
+				"responsive": false
+			},
+			"multiple": false,
+			'data': [{
+				"id": "Encours",
+				"text": "<span class='badge badge-primary'>Statut Encours</span>",
+				"icon": "fa fa-stumbleupon-circle icon-state-info"
+			}, {
+				"id": "0",
+				"text": "Statut à faire",
+				"multiple": false,
+				"icon": "fa fa-stumbleupon-circle",
+				"state": {
+					"selected": true,
+					"opened": true
+				},
+				"children": [{
+					"id": "Planifié",
+					"text": "<span class='badge badge-warning'>Statut Planifié</span>",
+					"icon": "fa fa-stumbleupon-circle icon-state-warning"
+				}, {
+					"id": "Reporté",
+					"text": "<span class='badge badge-danger'>Statut Reporté</span>",
+					"icon": "fa fa-stumbleupon-circle icon-state-danger"
+				}]
+			}, {
+				"id": "Terminé",
+				"text": "<span class='badge badge-success'>Statut Terminé</span>",
+				"icon": "fa fa-stumbleupon-circle icon-state-success"
+			}]
+		},
+		"types": {
+			"default": {
+				"icon": "fa fa-folder icon-state-warning icon-lg"
+			},
+			"file": {
+				"icon": "fa fa-file icon-state-warning icon-lg"
+			}
+		}
+	});
+	$('#tree_source').jstree({
+		'plugins': ["wholerow", "checkbox", "types"],
+		'core': {
+			"themes": {
+				"responsive": false
+			},
+			"multiple": false,
+			'data': [{
+				"id": "0",
+				"text": "Source de la tache",
+				"multiple": false,
+				"icon": "fa fa-stack-exchange",
+				"state": {
+					//    	"selected": true,
+					"opened": true
+				},
+				"children": [{
+					"id": "Appel",
+					"text": "Appel client",
+					"icon": "fa fa-stack-exchange"
+				}, {
+					"id": "Auto",
+					"text": "Auto",
+					"icon": "fa fa-stack-exchange"
+				}, {
+					"id": "Manuel",
+					"text": "Manuel",
+					"icon": "fa fa-stack-exchange"
+				}, {
+					"id": "Marketing",
+					"text": "Marketing",
+					"icon": "fa fa-stack-exchange"
+				}]
+			}]
+		},
+		"types": {
+			"default": {
+				"icon": "fa fa-folder icon-state-warning icon-lg"
+			},
+			"file": {
+				"icon": "fa fa-file icon-state-warning icon-lg"
+			}
+		}
+	});
+	$('#tree_rdv').jstree({
+		'plugins': ["wholerow", "checkbox", "types"],
+		'core': {
+			"themes": {
+				"responsive": false
+			},
+			"multiple": false,
+			'data': [{
+				"id": "RDV",
+				"text": "RDV",
+				"multiple": false,
+				"icon": "fa fa-unlink",
+				"state": {
+					//    	"selected": true,
+					"opened": true
+				},
+				"children": [{
+					"id": "Planifié",
+					"text": "Planifié",
+					"icon": "fa fa-spotify"
+				}, {
+					"id": "Téléphonique",
+					"text": "Téléphonique",
+					"icon": "fa fa-spotify"
+				}, {
+					"id": "ACreer",
+					"text": "À créer",
+					"icon": "fa fa-spotify"
+				}, {
+					"id": "sansRDV",
+					"text": "Sans RDV",
+					"icon": "fa fa-spotify"
+				}]
+			}]
+		},
+		"types": {
+			"default": {
+				"icon": "fa fa-folder icon-state-warning icon-lg"
+			},
+			"file": {
+				"icon": "fa fa-file icon-state-warning icon-lg"
+			}
+		}
+	});
+</script>
+
+<script>
+	function toggleVersion() {
+		var oldVersionDiv = document.getElementById('old_version');
+		var newVersionDiv = document.getElementById('new_version');
+		var oldRadio = document.getElementById('old');
+		var newRadio = document.getElementById('new');
+
+		if (oldRadio.checked) {
+			oldVersionDiv.classList.remove('hidden');
+			newVersionDiv.classList.add('hidden');
+		} else if (newRadio.checked) {
+			oldVersionDiv.classList.add('hidden');
+			newVersionDiv.classList.remove('hidden');
+		}
+	}
+	// console.log('start ajax');
+	// $.ajax({
+	// 	url: 'https://jsonplaceholder.typicode.com/posts',
+	// 	type: 'GET',
+	// 	dataType: 'json',
+	// 	success: function(posts) {
+	// 		// Handle the successful response
+	// 		console.log(posts);
+	// 	},
+	// 	error: function(error) {
+	// 		// Handle errors
+	// 		console.error('Error fetching posts:', error);
+	// 	}
+	// });
+	// console.log('end ajax');
+</script>

@@ -1,0 +1,185 @@
+<div class="panel panel-info">
+	<div class="panel-heading">
+		<h3 class="panel-title">
+			<i class="fa fa-money"></i> Demandes / offres de prix
+		</h3>
+	</div>
+	<div class="panel-body">
+		<div class="row">
+			<div class="col-md-12">
+				<div style="margin-bottom: 0px;" class="table-toolbar">
+					<div class="panel panel-default">
+						<div class="panel-body alert alert-info"
+							style="margin-bottom: 0px;">
+
+							<div class="row">
+								<div class="col-md-12" id="BLOCK_INFOS_PRIX"></div>
+							</div>
+							  
+							<div class="row">
+								<div class="col-md-4">
+									<div class="form-group col-md-8">
+										<label style="font-size: 12px;">Délai souhaité (Après BAT): </label>
+										<input type="text" id="INPUT_DELAI_1"
+											class="form-control input-sm"
+											value="<?=($d==null)?'':$d->getDelai();?>">
+									</div>
+									<div class="form-group col-md-4">
+										<button style="margin-top: 25px;<?php if ($d!=null):?><?=(in_array($d->getQuotestatus(), array('Accepté')))?'display: none;':'';?><?php endif;?>" type="button"
+																				data-toggle="tooltip"
+																				title="Valider les prix et calculer le ca MyHD"
+																				onclick="SAVE_PRICE_DATAS(<?=($d==null)?0:$d->getId();?>)" class="btn btn-info btn-xs pull-right">
+											<i class="fa fa-check"></i> Enregistrer
+										</button>
+									</div>
+								</div>
+								<div class="col-md-8">
+									<div style="margin-top: 20px;" class="btn-group pull-right">
+										<button type="button" style="<?=($d!=null)?((in_array($d->getQuotestatus(), array('Accepté')))?'display: none;':''):'';?>"
+																						onclick="RESET_RFQ(0,<?=($d==null)?0:$d->getId();?>);" title="Réinitialiser les demandes et offres de prix a l'état initiale."
+																						class="btn btn-warning btn-xs">
+											<i class="fa fa-recycle"></i> Réinitialiser
+										</button>
+										<button type="button" data-toggle="tooltip"
+											title="Actualiser le tableau des demandes de prix"
+											onclick="reload_table_demandes_offres_prix();"
+											class="btn btn-info btn-xs">
+											<i class="fa fa-refresh"></i> Actualiser
+										</button>
+										<button type="button" data-toggle="tooltip"
+											title="Imprimer la demande de prix"
+											onclick="SHOW_DETAILS_DEVIS(<?=($d==null)?0:$d->getId();?>)"
+											class="btn btn-primary btn-xs">
+											<i class="fa fa-print"></i> Imprimer
+										</button>
+																					<?php if ($autoriseDemandePrix):?>
+																					<button style="<?php if ($d!=null):?><?php endif;?>" id="BTN_NEW_RFQ" type="button" onclick="NEW_RFQ();"
+																						class="btn btn-success btn-xs">
+											<i class="fa fa-plus"></i> Nouvel demande de prix
+										</button>
+																					<?php endif;?>
+																				</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div style="margin-bottom: 0px;" class="panel panel-default">
+					<div class="panel-body alert alert-info"
+						style="margin-bottom: 0px;">
+						<table class="table table-striped table-bordered table-hover"
+							id="table_demandes_offres_prix">
+							<thead>
+								<tr>
+									<th class="table-checkbox"><input type="checkbox"
+										class="group-checkable"
+										data-set="#table_demandes_offres_prix .checkboxes" /></th>
+									<th>N° demande</th>
+									<th>Fournisseur</th>
+									<th>Date demande</th>
+									<th>Etat demande</th>
+									<th>Offre de prix</th>
+									<th>Livraison</th>
+									<th>Date offre</th>
+									<th>Etat offre</th>
+									<th>Action</th>
+								</tr>
+							</thead>
+							<tbody>
+							</tbody>
+						</table>
+					</div>
+				</div>
+
+			</div>
+		</div>
+	</div>
+</div>
+<script type="text/javascript">
+
+	var urlRfqOffres="/source_datatable_demandes_offres_prix/<?=($d==null)?0:$d->getId ();?>";
+	
+	var table_demandes_offres_prix = $('#table_demandes_offres_prix');
+	//begin first table
+	table_demandes_offres_prix.dataTable({
+	//Internationalisation. For more info refer to http://datatables.net/manual/i18n
+	"language": {
+		             "processing":"Traitement en cours...",
+		             "aria": {
+		                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+		                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+		             },
+		             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+		             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+		             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+		             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+		             "infoPostFix":    "",
+		             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+		             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+		             "search": "Filtrer&nbsp;:",
+		             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+		             "paginate": {
+		                 "previous":"Pr&eacute;c&eacute;dent",
+		                 "next": "Suivant",
+		                 "last": "Dernier",
+		                 "first": "Premier"
+		             }
+				},
+		    "ajax": {
+				"url": urlRfqOffres, // ajax source
+		     },		
+		  	"processing": true,
+		  	"ordering":false,
+			"bStateSave": true, // save datatable state(pagination, sort, etc) in cookie.
+			"lengthMenu": [
+			 [5, 15, 20, -1],
+			 [5, 15, 20, "All"] // change per page values here
+			],
+			//set the initial value
+			"pageLength": 15,            
+			"pagingType": "bootstrap_full_number",
+			"columnDefs": [{  // set default column settings
+			 'orderable': false,
+			 'targets': [0]
+			}, {
+			 "searchable": false,
+			 "targets": [0]
+			}],
+			"drawCallback": function( settings ) {
+	        	$('[data-toggle="tooltip"]').tooltip();       	
+	    	},
+	    	"fnInitComplete" : function(settings, json){ 
+	        	$('[data-toggle="tooltip"]').tooltip();        
+	    	}
+	});
+
+	var tableWrapper = jQuery('#table_demandes_offres_prix_wrapper');
+
+	table_demandes_offres_prix.find('.group-checkable').change(function () {
+	var set = jQuery(this).attr("data-set");
+	var checked = jQuery(this).is(":checked");
+	jQuery(set).each(function () {
+	 if (checked) {
+	     $(this).attr("checked", true);
+	     $(this).parents('tr').addClass("active");
+	 } else {
+	     $(this).attr("checked", false);
+	     $(this).parents('tr').removeClass("active");
+	 }
+	});
+	jQuery.uniform.update(set);
+	});
+
+	table_demandes_offres_prix.on('change', 'tbody tr .checkboxes', function () {
+	$(this).parents('tr').toggleClass("active");
+	});
+
+	tableWrapper.find('.dataTables_length select').addClass("form-control input-xsmall input-inline");
+
+	function reload_table_demandes_offres_prix(){
+		table_demandes_offres_prix.api().ajax.url( urlRfqOffres ).load();
+	}
+
+	setInterval(function(){reload_table_demandes_offres_prix();}, 30000);
+	</script>

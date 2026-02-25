@@ -1,0 +1,158 @@
+<form id="FORM_ORDRE">
+<div class="modal-header">
+	<button type="button" class="close" data-dismiss="modal"
+		aria-hidden="true"></button>
+	<h4 class="modal-title">Modifier ordre d'affichage</h4>
+</div>
+<div class="modal-body">
+	<div class="row">
+		<div class="col-md-12">
+			<input type="hidden" name="INPUT_HIDDEN_TYPE" value="<?=$type;?>">
+			<input type="hidden" name="INPUT_HIDDEN_ID" value="<?=($type==6)?($rp==null)?0:$rp->getIdproductElementPaper ():(($l==null)?'':$l->getId());?>">
+			<div class="form-group">
+				<label>Ordre: </label> <input type="text" name="INPUT_ORDRE"
+					class="form-control input-sm"
+					value="<?=($type==6)?(($rp==null)?'':$rp->getOrderconfigpaper()):(($l==null)?'':$l->getOrdreshow());?>">
+			</div>
+		</div>
+	</div>
+</div>
+<div class="modal-footer">
+	<button type="button" id="BTN_CLOSE_MODAL" class="btn default btn-sm"
+		data-dismiss="modal">
+		<i class="fa fa-times"></i> Fermer
+	</button>
+	<button type="submit" class="btn default btn-sm">
+		<i class="fa fa-save"></i> Enregistrer <span id="ID_LOADER_BTN"></span>
+	</button>
+</div>
+</form>
+<script type="text/javascript">
+//JQUERY VALIDATION FORM FOURNISSUER
+var form2 = $('#FORM_ORDRE');
+var error2 = $('.alert-danger', form2);
+var success2 = $('.alert-success', form2);
+	
+form2.validate({
+    errorElement: 'span', //default input error message container
+    errorClass: 'help-block help-block-error', // default input error message class
+    focusInvalid: false, // do not focus the last invalid input
+    ignore: "",  // validate all fields including form hidden input
+    messages: {
+    },
+    rules: {
+    	INPUT_ORDRE: {
+            required: true,
+            number:true,
+        },
+    },
+
+    invalidHandler: function (event, validator) { //display error alert on form submit              
+        success2.hide();
+        error2.show();
+        Metronic.scrollTo(error2, -200);
+    },
+
+    highlight: function (element) { // hightlight error inputs
+        $(element)
+            .closest('.form-group').addClass('has-error'); // set error class to the control group
+    },
+
+    unhighlight: function (element) { // revert the change done by hightlight
+        $(element)
+            .closest('.form-group').removeClass('has-error'); // set error class to the control group
+    },
+
+    success: function (label) {
+        label
+            .closest('.form-group').removeClass('has-error'); // set success class to the control group
+    },
+
+    submitHandler: function (form) {
+	        error2.hide();
+	       	$(form).attr('action', "/form_edit_order_processing");
+	       	var block_id='modal_edit_order_content';
+	       	var type=<?=$type;?>;
+	       	var btn_id='';
+	       	/**
+			 * $type = 1 ==> HD_FORMAT
+			 * $type = 2 ==> HD_PRINT
+			 * $type = 3 ==> HD_PAGE
+			 * $type = 4 ==> HD_FINITION
+			 * $type = 5 ==> HD_FACONNAGE
+			 * $type = 6 ==> papier
+			 
+			 * $type = 7 ==> EMBALLAGE
+			 * $type = 8 ==> ASSEMBLAGE
+			 * $type = 9 ==> NBMODEL
+			 * $type = 10 ==> TRANSPORT
+			 * $type = 11 ==> HD_FORMAT_OUVERT
+			 * $type = 13 ==> HD_PAO
+			 */
+	       	if(type==6){
+	       		btn_id='BTN_REFRESH_TPAPERS_<?=($rp==null)?0:$rp->getIdfkproductelement ()->getIdproductelement();?>';
+	       	}else if(type==1){
+		       	//Format
+	       		btn_id='BTN_REFRESH_TFORMAT_<?=($l==null)?0:$l->getIdfkelement ();?>';
+	       	}else if(type==2){
+		       	//print
+	       		btn_id='BTN_REFRESH_TPRINT_<?=($l==null)?0:$l->getIdfkelement ();?>';
+	       	}else if(type==3){
+		       	//page
+	       		btn_id='BTN_REFRESH_TPAGES_<?=($l==null)?0:$l->getIdfkelement ();?>';
+	       	}else if(type==4){
+		       	//finition
+	       		btn_id='BTN_REFRESH_TFINITIONS_<?=($l==null)?0:$l->getIdfkelement ();?>';
+	       	}else if(type==5){
+		       	//faconnage
+	       		btn_id='BTN_REFRESH_TFACONNAGES_<?=($l==null)?0:$l->getIdfkelement ();?>';
+	       	}else if(type==7){
+		       	//EMBALLAGE
+	       		btn_id='BTN_REFRESH_TEMBALLAGE';
+	       	}else if(type==8){
+		       	//ASSEMBLAGE
+	       		btn_id='BTN_REFRESH_TASSEMBLAGE';
+	       	}else if(type==9){
+		       	//NBMODEL
+	       		btn_id='BTN_REFRESH_TNBMODEL';
+	       	}else if(type==10){
+		       	//TRANSPORT
+	       		btn_id='BTN_REFRESH_TRANSPORT';
+	       	}else if(type==11){
+		       	//Format OUVERT
+	       		btn_id='BTN_REFRESH_TFORMAT_OUVERT_<?=($l==null)?0:$l->getIdfkelement ();?>';
+	       	}else if(type==13){
+		       	//PAO
+	       		btn_id='BTN_REFRESH_TPAO';
+	       	}
+		       	
+	       	Metronic.setAssetsPath("/ressources_myhd/assets/");
+			Metronic.blockUI({
+							target: '#'+block_id,
+							message: 'Veuillez patienter...',
+							boxed: true
+			});	
+		   	//return false;
+			var formData = $(form).serializeArray();
+			$.ajax({			
+		        url: $(form).attr("action"),          
+		        type : "POST",
+		        dataType:'json',
+		        data:  formData,
+		        success : function(data) {
+		        	if(data.success==true){
+		        		toastr.success('L\'ordre à été bien enregistré', 'Succès');
+		        		$('#'+btn_id).click();
+		        		$('#modal_edit_order').modal('hide');
+		        	}
+		         },
+		        error:function(err){
+		        	toastr.error('Erreur d\'enregistrement d\'ordre d\'affichage', 'Erreur');
+		        	Metronic.unblockUI('#'+block_id);
+			    }
+				}).done(function( data ) {Metronic.unblockUI('#'+block_id);});     			
+			return false;
+        
+    }
+});
+</script>

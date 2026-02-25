@@ -1,0 +1,166 @@
+<div class="modal-header">
+	<h4 class="modal-title">
+		<i class="fa fa-plus-circle"></i> <?=($TemplateEmail==null)?'Nouveau':'Edition';?> Template Email
+	</h4>
+</div>
+<form id="FORM_TemplateEmail">
+	<div class="modal-body form">
+		<div class="form-body">
+			
+			<div class="row">
+				<div class="col-md-12" id="BLOCK_MSG_FORM">
+				</div>
+			</div>
+		
+			<input type="hidden" name="ID_TemplateEmail"
+				value="<?=($TemplateEmail==null)?0:$TemplateEmail->getId();?>">
+			<div class="form-group">
+				<label>Libellé <span style="color: red;"> * </span>:
+				</label> <input type="text" name="LABEL_NAME"
+					class="form-control input-sm"
+					value="<?=($TemplateEmail==null)?'':$TemplateEmail->getNameEmail();?>">
+			</div>
+			<div class="form-group">
+				<label>Type <span style="color: red;"> * </span>:
+				</label> <input type="text" name="LABEL_TYPE"
+					class="form-control input-sm"
+					value="<?=($TemplateEmail==null)?'':$TemplateEmail->getTypeEmail();?>">
+			</div>
+			<div class="form-group">
+				<label>Source <span style="color: red;"> * </span>:
+				</label> <input type="email" name="LABEL_SRC"
+					class="form-control input-sm" placeholder="L'origine de l'email à envoyer"
+					value="<?=($TemplateEmail==null)?'':$TemplateEmail->getSourceMail();?>">
+			</div>
+			<div class="form-group">
+				<label>Subject <span style="color: red;"> * </span>:
+				</label> <input type="text" name="LABEL_Subject"
+					class="form-control input-sm"
+					value="<?=($TemplateEmail==null)?'':$TemplateEmail->getSubjectEmail();?>">
+			</div>
+			<div class="form-group">
+					<label class="control-label">Contenu : </label>
+					<textarea id="editor_tpl_mail" name="CONTENT_TPL_EMAIL" class="ckeditor form-control" rows="6"><?=($TemplateEmail==null)?'':($TemplateEmail->getContentEmail());?></textarea>
+														
+			</div>
+		
+
+		</div>
+	</div>
+	<div class="modal-footer">
+	
+		<button type="submit" id="BTN_SUBMIT_FORM_TYPE_FILE"
+			class="btn blue btn-sm">
+			<i class="fa fa-save"></i> Enregistrer
+		</button>
+	</div>
+</form>
+<?php
+echo $this->headScript ()->prependFile ( 
+    $this->basePath ( 'ressources_myhd/assets/global/plugins/ckeditor/ckeditor.js' ) );
+?>
+<script>
+
+
+
+//VALIDATION FORM CONTACT
+var form3 = $('#FORM_TemplateEmail');
+var error3 = $('.alert-danger', form3);
+var success3 = $('.alert-success', form3);
+	
+form3.validate({
+    errorElement: 'span', //default input error message container
+    errorClass: 'help-block help-block-error', // default input error message class
+    focusInvalid: false, // do not focus the last invalid input
+    ignore: "",  // validate all fields including form hidden input
+    messages: {
+    },
+    rules: {
+    	LABEL_NAME:{
+            required: true,
+        },
+        LABEL_TYPE:{
+            required: true,
+        },
+        LABEL_Subject:{
+            required: true,
+        },
+        LABEL_SRC:{
+            required: true,
+            email: true
+        },
+    },
+
+    invalidHandler: function (event, validator) { //display error alert on form submit              
+        success3.hide();
+        error3.show();
+        Metronic.scrollTo(error3, -200);
+    },
+
+    highlight: function (element) { // hightlight error inputs
+        $(element)
+            .closest('.form-group').addClass('has-error'); // set error class to the control group
+    },
+
+    unhighlight: function (element) { // revert the change done by hightlight
+        $(element)
+            .closest('.form-group').removeClass('has-error'); // set error class to the control group
+    },
+
+    success: function (label) {
+        label
+            .closest('.form-group').removeClass('has-error'); // set success class to the control group
+    },
+
+    submitHandler: function (form) {
+        //success1.show();
+        error3.hide();
+       $(form).attr('action', "/manage_templat_email/0/edite");
+			$('#BLOCK_MSG_FORM').html(loader_modal_html);
+			var formData = $(form).serializeArray();
+			$.ajax({			
+		        url: $(form).attr("action"),          
+		        type : "POST",
+		        dataType:'json',
+		        data:  formData,
+		        success : function(data) {
+		        	if(data.success==true){
+		        		$('#BLOCK_MSG_FORM').html('<div class="alert alert-success">'+data.message+'</div>');
+	        			toastr.success(data.message, 'Succès');
+	        		
+		        	}else{
+		        		toastr.error(data.message, 'Erreur');
+		        	
+		        		$('#BLOCK_MSG_FORM').html('<div class="alert alert-danger">'+data.message+'</div>');
+		        	}
+		         },
+		        error:function(err){
+		        	toastr.error('Erreur...', 'Erreur');
+		        	$('#BLOCK_MSG_FORM').html('<div class="alert alert-danger">Erreur ...</div>');
+			    }
+				});     			
+			return false;
+        
+    }
+});
+CKEDITOR.replace( 'editor_tpl_mail',
+    	{
+    	 			language : 'fr',
+    	 			fullPage: true,
+    		        toolbar: [
+    		          		{ name: 'document', items : [ 'Source','-','NewPage','DocProps','Print','-','Templates' ] },
+				            { name: 'clipboard', items : [ 'Cut','Copy','Paste','PasteText','PasteFromWord','-','Undo','Redo' ] },
+				            { name: 'editing', items : [ 'Find','Replace','-','SelectAll','-','SpellChecker', 'Scayt' ] },				           
+				            //'/',
+				            { name: 'basicstyles', items : [ 'Bold','Italic','Underline','Strike','Subscript','Superscript','-','RemoveFormat' ] },
+				            { name: 'paragraph', items : [ 'NumberedList','BulletedList','-','Outdent','Indent','-','Blockquote','CreateDiv',
+				                '-','JustifyLeft','JustifyCenter','JustifyRight','JustifyBlock','-','BidiLtr','BidiRtl' ] },
+				            { name: 'links', items : [ 'Link','Unlink','Anchor' ] },
+				            '/',
+				            { name: 'styles', items : [ 'Styles','Format','Font','FontSize' ] },
+				            { name: 'colors', items : [ 'TextColor','BGColor' ] },
+				            { name: 'tools', items : [ 'Maximize', 'ShowBlocks'] },
+				            { name: 'insert', items: ['Image', 'Table', 'HorizontalRule', 'SpecialChar'] }
+    		          	]
+    });
+</script>

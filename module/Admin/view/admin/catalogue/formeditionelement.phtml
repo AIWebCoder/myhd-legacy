@@ -1,0 +1,130 @@
+<form id="FORM_ELEMENT">
+<div class="modal-header">
+	<h4 class="modal-title">
+		<i class="fa fa-plus-circle"></i> <?php if ($e==null):?>Nouveau élement<?php else:?>Edition élement : <span
+			class="label label-danger"><?=$e->getTitleelement();?></span> <?php endif;?>
+	</h4>
+</div>
+<div class="modal-body form">
+	<div class="form-body">
+		<div class="row">
+			<div class="col-md-12">
+				<div class="alert alert-warning">
+					<div class="row">
+						<input type="hidden" name="FORM_HIDDEN_IDPRODUCT" value="<?=$idProduit;?>">
+						<input type="hidden" name="FORM_HIDDEN_IDELEMENT" value="<?=($e==null)?0:$e->getIdproductelement();?>">
+						<div class="col-md-6">
+							<div class="form-group">
+								<label>Titre :</label> <input type="text"
+									name="FORM_TITRE_ELEMENT"
+									id="" class="form-control input-sm"
+									value="<?=($e==null)?'':$e->getTitleelement();?>">
+							</div>
+						</div>
+						<div class="col-md-4">
+							<div class="form-group">
+								<label>Code :</label> <input type="text"
+									name="FORM_CODE_ELEMENT" <?=($e==null)?'':'readonly="readonly"';?>
+									id="" class="form-control input-sm"
+									value="<?=($e==null)?'':$e->getElementcode();?>">
+							</div>
+						</div>
+						<div class="col-md-2">
+							<div class="form-group">
+								<label>Numéro :</label> <input type="text" readonly="readonly"
+									name="FORM_NUM_ELEMENT"
+									id="" class="form-control input-sm"
+									value="<?=($e==null)?$i:$e->getNumelem();?>">
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="modal-footer">
+	<button type="button" class="btn default btn-sm" data-dismiss="modal">
+		<i class="fa fa-times"></i> Fermer
+	</button>
+	<button type="submit" class="btn blue btn-sm">
+		<i class="fa fa-save"></i> Enregistrer
+	</button>
+</div>
+</form>
+
+<script type="text/javascript">
+//JQUERY VALIDATION FORM FOURNISSUER
+var form2 = $('#FORM_ELEMENT');
+var error2 = $('.alert-danger', form2);
+var success2 = $('.alert-success', form2);
+	
+form2.validate({
+    errorElement: 'span', //default input error message container
+    errorClass: 'help-block help-block-error', // default input error message class
+    focusInvalid: false, // do not focus the last invalid input
+    ignore: "",  // validate all fields including form hidden input
+    messages: {
+    },
+    rules: {
+    	FORM_TITRE_ELEMENT: {
+            required: true,
+        },
+    },
+
+    invalidHandler: function (event, validator) { //display error alert on form submit              
+        success2.hide();
+        error2.show();
+        Metronic.scrollTo(error2, -200);
+    },
+
+    highlight: function (element) { // hightlight error inputs
+        $(element)
+            .closest('.form-group').addClass('has-error'); // set error class to the control group
+    },
+
+    unhighlight: function (element) { // revert the change done by hightlight
+        $(element)
+            .closest('.form-group').removeClass('has-error'); // set error class to the control group
+    },
+
+    success: function (label) {
+        label
+            .closest('.form-group').removeClass('has-error'); // set success class to the control group
+    },
+
+    submitHandler: function (form) {
+	        error2.hide();
+	       	$(form).attr('action', "/form_element_processing");
+
+	       	var block_id='content_modal';
+	       	Metronic.setAssetsPath("/ressources_myhd/assets/");
+			Metronic.blockUI({
+							target: '#'+block_id,
+							message: 'Veuillez patienter...',
+							boxed: true
+			});	
+		   	//return false;
+			var formData = $(form).serializeArray();
+			$.ajax({			
+		        url: $(form).attr("action"),          
+		        type : "POST",
+		        dataType:'json',
+		        data:  formData,
+		        success : function(data) {
+		        	if(data.success==true){
+		        		toastr.success('L\'élement à été bien enregistré', 'Succès');
+		        		get_elements_product(<?=$idProduit;?>);
+		        		$('#modal').modal('hide');
+		        	}
+		         },
+		        error:function(err){
+		        	toastr.error('Erreur d\'enregistrement d\'élement', 'Erreur');
+		        	Metronic.unblockUI('#'+block_id);
+			    }
+				}).done(function( data ) {Metronic.unblockUI('#'+block_id);});     			
+			return false;
+        
+    }
+});
+</script>

@@ -1,0 +1,225 @@
+<div class="modal-header">
+	<button style="margin-left: 8px;" type="button" id="BTN_CLOSE_MODAL_1" class="btn red btn-xs pull-right"
+		data-dismiss="modal">
+		<i class="fa fa-times"></i> Fermer
+	</button>
+	<button type="button" onclick="ADD_NEW_RFQ(0,<?= ($devis == null) ? 0 : $devis->getId(); ?>)" id="BTN_ADD_NEW_RFQ_1"
+		class="btn blue btn-xs pull-right">
+		<i class="fa fa-save"></i> Enregistrer <span id="ID_LOADER_BTN_1"></span>
+	</button>
+	<h4 class="modal-title">
+		<i class="fa fa-plus-circle"></i> Nouvel demande de prix
+	</h4>
+</div>
+<div class="modal-body form">
+	<div class="form-body">
+		<div class="panel panel-ehcg">
+			<div class="panel-body">
+				<table class="table table-striped table-bordered table-hover" id="table_fournisseurs">
+					<thead>
+						<tr>
+							<th class="table-checkbox"><input type="checkbox" class="group-checkable"
+									data-set="#table_fournisseurs .checkboxes" /></th>
+							<th>Fournisseur</th>
+							<th>Offre</th>
+							<th>Type</th>
+						</tr>
+					</thead>
+					<tbody>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="modal-footer">
+	<button type="button" id="BTN_CLOSE_MODAL" class="btn red btn-xs" data-dismiss="modal">
+		<i class="fa fa-times"></i> Fermer
+	</button>
+	<button type="button" onclick="ADD_NEW_RFQ(0,<?= ($devis == null) ? 0 : $devis->getId(); ?>)" id="BTN_ADD_NEW_RFQ"
+		class="btn blue btn-xs">
+		<i class="fa fa-save"></i> Enregistrer <span id="ID_LOADER_BTN"></span>
+	</button>
+</div>
+<script type="text/javascript">
+	var table_fournisseurs = $('#table_fournisseurs');
+	//begin first table
+	table_fournisseurs.dataTable({
+		//Internationalisation. For more info refer to http://datatables.net/manual/i18n
+		"language": {
+			"processing": "Traitement en cours...",
+			"aria": {
+				"sortAscending": ": activer pour trier la colonne par ordre croissant",
+				"sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+			},
+			"emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+			"info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+			"infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+			"infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+			"infoPostFix": "",
+			"loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+			"lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+			"search": "Filtrer&nbsp;:",
+			"zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+			"paginate": {
+				"previous": "Pr&eacute;c&eacute;dent",
+				"next": "Suivant",
+				"last": "Dernier",
+				"first": "Premier"
+			}
+		},
+		"ajax": {
+			"url": "/source_datatable_fournisseurs_demandes/<?= ($devis == null) ? 0 : 0; ?>/<?= ($devis == null) ? 0 : $devis->getId(); ?>", // ajax source
+		},
+		"processing": true,
+		"ordering": false,
+		"bStateSave": true, // save datatable state(pagination, sort, etc) in cookie.
+		"lengthMenu": [
+			[5, 15, 20, -1],
+			[5, 15, 20, "All"] // change per page values here
+		],
+		//set the initial value
+		"pageLength": 20,
+		"pagingType": "bootstrap_full_number",
+		"columnDefs": [{  // set default column settings
+			'orderable': false,
+			'targets': [0]
+		}, {
+			"searchable": false,
+			"targets": [0]
+		}],
+	});
+
+	var tableWrapper = jQuery('#table_fournisseurs_wrapper');
+
+	table_fournisseurs.find('.group-checkable').change(function () {
+		var set = jQuery(this).attr("data-set");
+		var checked = jQuery(this).is(":checked");
+		jQuery(set).each(function () {
+			if (checked) {
+				$(this).attr("checked", true);
+				$(this).parents('tr').addClass("active");
+			} else {
+				$(this).attr("checked", false);
+				$(this).parents('tr').removeClass("active");
+			}
+		});
+		jQuery.uniform.update(set);
+	});
+
+	table_fournisseurs.on('change', 'tbody tr .checkboxes', function () {
+		$(this).parents('tr').toggleClass("active");
+	});
+
+	tableWrapper.find('.dataTables_length select').addClass("form-control input-xsmall input-inline");
+
+
+	//AJOUTER UNE NOUVEL DEMANDE DE PRIX
+	function ADD_NEW_RFQ(id, idDevis) {
+		var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+		var TableauIdProcess = new Array();
+		var TableauForcerOffre = new Array();
+		var j = 0;
+		if (id > 0) {
+			TableauIdProcess[0] = id;
+		} else {
+			table_fournisseurs.$('input[class="checkboxes"]').each(function () {
+				var checked = jQuery(this).is(":checked");
+				if (checked) {
+					TableauIdProcess[j] = jQuery(this).val();
+					j++;
+				}
+			});
+
+			var valRadioForcer = $('input[name=OPTION_FORCER_OFFRE]:checked').val();
+			var isTrue = true;
+			if (valRadioForcer > 0) {
+				if (TableauIdProcess.indexOf(valRadioForcer) != -1) {
+					//INPUT_OFFRE_DELAI INPUT_OFFRE_DELAI
+					var PRIX = $('#INPUT_OFFRE_PRIX_' + valRadioForcer).val();
+					var DELAI = $('#INPUT_OFFRE_DELAI_' + valRadioForcer).val();
+					var REFERENCE = $('#INPUT_OFFRE_REFERENCE_' + valRadioForcer).val();
+
+					//console.log('PRIX = '+PRIX+' DELAI='+DELAI);
+					TableauForcerOffre[0] = { ID_SUPPLIER: valRadioForcer, OFFRE_PRIX: PRIX, OFFRE_DELAI: DELAI, OFFRE_REFERENCE: REFERENCE };
+				} else {
+					isTrue = false;
+				}
+			}
+		}
+
+		if (TableauIdProcess.length < 1 || isTrue == false) {
+			if (TableauIdProcess.length < 1) {
+				bootbox.dialog({
+					title: "<i class='fa fa-warning'></i> Avertissement",
+					message: 'Attention aucune ligne n\'est sélectionnée',
+					buttons: {
+						CANCEL: {
+							label: "<i class='fa fa-times'></i> Ok"
+						}
+					}
+				});
+
+			} else {
+				bootbox.dialog({
+					title: "<i class='fa fa-warning'></i> Avertissement",
+					message: 'Merci de forcer l\'offre de prix pour un fournisseur sélectionné',
+					buttons: {
+						CANCEL: {
+							label: "<i class='fa fa-times'></i> Ok"
+						}
+					}
+				});
+			}
+		} else {
+			bootbox.confirm("Voulez vous vraiment enregistrer la demande pour les fournisseurs sélectionnées ?", function (result) {
+				if (result == true) {
+					Metronic.setAssetsPath("/ressources_myhd/assets/");
+					Metronic.blockUI({
+						target: '#modal_content_new_rfq',
+						message: 'Veuillez patienter...',
+						boxed: true
+					});
+					//$('#ID_LOADER_BTN').html("<i class='fa fa-spinner fa-spin'></i>");//
+					//$('#BTN_ADD_NEW_RFQ,#BTN_ADD_NEW_RFQ_1,#BTN_CLOSE_MODAL,#BTN_CLOSE_MODAL_1').attr("disabled", true);
+
+					$.ajax({
+						url: "/add_new_rfq_processing",
+						type: 'POST',
+						dataType: 'json',
+						data: { DEVIS_ID: idDevis, SELECTION: TableauIdProcess, DATA_OFFRE_PRIX_FORCAGE: TableauForcerOffre },
+						success: function (data) {
+							if (data.success) {
+								//$('#ID_LOADER_BTN').html("");
+								//$('#BTN_ADD_NEW_RFQ,#BTN_ADD_NEW_RFQ_1,#BTN_CLOSE_MODAL,#BTN_CLOSE_MODAL_1').attr("disabled", false);
+								toastr.success('Demande de prix créer avec succès', 'Succès');
+								reload_table_demandes_offres_prix();
+								$('#modal_new_rfq').modal('hide');
+								$('#BTN_SAVE').click();//Forcer le suavegard du formulaire devis
+								//window.location.href = "/edit_devis/"+idDevis;
+							} else {
+								//$('#ID_LOADER_BTN').html("");
+								//$('#BTN_ADD_NEW_RFQ,#BTN_ADD_NEW_RFQ_1,#BTN_CLOSE_MODAL,#BTN_CLOSE_MODAL_1').attr("disabled", false);
+								toastr.error('Erreur de création du demande de prix', 'Erreur');
+								$('#modal_new_rfq').modal('hide');
+							}
+						}
+					}).done(function (data) { Metronic.unblockUI('#modal_content_new_rfq'); });
+				}
+			});
+		}
+	}
+	//OPTION_FORCER_OFFRE
+	function handleClickOnChange(myRadio) {
+		var id = myRadio.value;
+		$('.div-form-forcer-offre').hide();
+		if (id > 0) {
+			var x = document.getElementById("BLOCK_FORM_FORCER_OFFRE_" + id);
+			if (x.style.display === "none") {
+				x.style.display = "block";
+			} else {
+				x.style.display = "none";
+			}
+		}
+	}
+</script>

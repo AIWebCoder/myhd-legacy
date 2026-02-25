@@ -1,0 +1,191 @@
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Satisfaction client | Havet Digital</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta http-equiv="Content-type" content="text/html; charset=utf-8">
+<meta content="" name="description"/>
+<meta content="" name="author"/>
+<!-- BEGIN GLOBAL MANDATORY STYLES -->
+<link href="https://fonts.googleapis.com/css?family=Maven+Pro" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css?family=PT+Serif&display=swap" rel="stylesheet">
+<?php 
+	echo $this->headLink ( array ('rel' => 'shortcut icon','type' => 'image/vnd.microsoft.icon','href' => $this->basePath () . '/img/favicon-96x96.png' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/admin/layout5/css/custom.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/simple-line-icons/simple-line-icons.min.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/font-awesome/css/font-awesome.min.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/admin/layout/css/layout.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/css/plugins.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/css/components.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap/css/bootstrap.min.css' ) )
+?>                       
+
+<!-- END THEME STYLES -->
+<style type="text/css">
+body {
+  background-color: #e2e2e2;
+  font-family: 'Maven Pro', sans-serif !important;
+}
+
+@media (min-width: 992px){
+.page-content-wrapper .page-content {
+    margin-left: 0px !important;
+    }
+}
+.container {
+	/*width:600px;*/
+	max-width: 42em;
+    padding-right: 0px !important;
+    padding-left: 0px !important;
+}
+
+.page-header-fixed .page-container {
+    margin-top: 0px !important;
+}
+
+.App-header {
+	background-color: #fff;
+	background: url(<?=$this->basePath ( 'ressources_myhd/img/img_app_satisfaction/IMG_HEADER_1.png' );?>) no-repeat;
+	background-size: cover;
+	min-height: 400px;
+}
+.cover-background-result{
+  background: url(<?=$this->basePath ( 'ressources_myhd/img/img_app_satisfaction/bg_result_app.png' );?>) no-repeat;
+  background-size: cover;
+}
+.cover-background{
+  background: url(<?=$this->basePath ( 'ressources_myhd/img/img_app_satisfaction/bg_homepage_satisfaction.png' );?>) no-repeat;
+  background-size: cover;
+  background-position-x: 78%;
+}
+
+.wizard-card-hd {
+	margin-top:90%;
+    min-height: 310px;
+    box-shadow: 0 16px 24px 2px rgba(0, 0, 0, 0.14), 0 6px 30px 5px rgba(0, 0, 0, 0.12), 0 8px 10px -5px rgba(0, 0, 0, 0.2);
+}
+.card-hd {
+	opacity:0.8;
+    background-color: #FFFFFF;
+    padding: 40px 40px 0 40px;
+    width: 100%;
+    border-radius: 10px !important;
+    color: rgba(0,0,0, 0.87);
+    background: #fff;
+}
+.btn-start {
+	color:#fff;
+    background-color: #f6cc07;
+    border-color: #fdc300;
+    border-radius: 6px !important;
+}
+.btn-start:hover {
+    color: #212529;
+    background-color: #e0a800;
+    border-color: #d39e00;
+}
+.position-btn-start{
+	position:absolute;
+    bottom: -5;
+    left: 39%;
+}
+
+.center-social-icons {
+	
+}
+
+.social-icons {
+	padding-left: 33.33%;
+}
+
+.social-icons li a {
+	border-radius: 15px 15px 15px 15px !important;
+	-moz-border-radius: 15px 15px 15px 15px !important;
+	-webkit-border-radius: 15px 15px 15px 15px !important;
+}
+</style>
+</head>
+<!-- END HEAD -->
+<!-- BEGIN BODY -->
+<body class="page-header-fixed page-quick-sidebar-over-content page-boxed page-sidebar-closed-hide-logo">
+<!-- BEGIN HEADER -->	
+<!-- END HEADER -->
+<div class="container">
+	<!-- BEGIN CONTAINER -->
+	<div class="page-container">
+		<!-- BEGIN SIDEBAR -->
+		<!-- END SIDEBAR -->
+		<!-- BEGIN CONTENT -->
+		<div class="page-content-wrapper" id="ID_CONTENT">
+		</div>
+		<!-- END CONTENT -->
+	</div>
+	<!-- END CONTAINER -->
+</div>	
+<?php
+	echo $this->headScript ()
+	->prependFile ( $this->basePath ( 'ressources_myhd/assets/admin/layout5/scripts/layout.js' ) )
+	->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/scripts/metronic.js' ) )
+	->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap/js/bootstrap.min.js' ) )
+	->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jquery-migrate.min.js' ) )
+	->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jquery.min.js' ) );
+?>
+	
+	<!-- END CORE PLUGINS -->
+	<script>
+	jQuery(document).ready(function() {    
+	   	Metronic.init(); // init metronic core componets
+	   	Layout.init(); // init layout
+	});
+	
+	var loderHtml="<div class='page-content' style='padding-top: 50%;text-align: center;'><i style='font-size:80px;color:#fdc300;' class='fa fa-spinner fa-spin'></i></div>";
+
+	LOAD_DATA_HOME(<?=$userTab['iduser'];?>,<?=$idTheme;?>,<?=$idTest;?>);
+	function LOAD_DATA_HOME(idUser,idTheme,idTest){
+		$('#ID_CONTENT').html(loderHtml);
+		$.ajax({
+			url : "/get_infos_user",
+	        type : "POST",
+	        data:  {ID_USER:idUser,ID_THEME:idTheme,ID_TEST:idTest},
+			success : function(data){
+				$('#ID_CONTENT').html(data);
+			}
+		});
+	}
+	function START(idUser,idTheme,idTest){
+		nextQuestion(idTheme,idTest,1);
+	}
+
+	function nextQuestion(idTheme,idTest,ordre,data){
+		
+		$( "#ID_CONTENT" ).html("<div style='padding-top: 60%;text-align: center;'><i style='font-size:80px;color:#fdc300;' class='fa fa-spinner fa-spin'></i></div>");
+		//$( "body" ).removeClass( "text-center" );
+		//$( "#ID_CONTENT" ).removeClass( "cover-background" );
+		//return false;
+		if(!data){
+			var data=[];
+		}
+		
+		data.push({name: "ID_THEME", value: idTheme});
+		data.push({name: "ID_TEST", value: idTest});
+		data.push({name: "ORDRE_QUESTION", value: ordre});
+
+		//console.log(data);
+		
+		$.ajax({
+			url : "/start_quiz",
+	        type : "POST",
+	        //data:  {ID_THEME:idTheme,ID_TEST:idTest,ORDRE_QUESTION:ordre},
+	        data:data,
+			success : function(data){
+				$('#ID_CONTENT').html(data);
+			}
+		});
+	}
+	
+	</script>
+	<!-- END JAVASCRIPTS -->
+	</body>
+	<!-- END BODY -->
+	</html>

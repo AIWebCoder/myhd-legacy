@@ -1,0 +1,14 @@
+<?php if(count($tab_img)>0):?>
+	<nav class="scrl">
+	 <?php foreach ($tab_img as $key=>$el):?>
+      <a href="#page-<?=$key?>"><?=$key?></a>
+      <?php endforeach;?>
+    </nav>
+    <scroll-container>
+      <?php foreach ($tab_img as $key=>$el):?>
+          <scroll-page id="page-<?=$key?>"><img src="<?=$el?>"></scroll-page>
+      <?php endforeach;?>
+    </scroll-container>
+<?php else:?>
+  <div>contacter votre administrateur</div>
+<?php endif;?>

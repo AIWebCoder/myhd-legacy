@@ -1,0 +1,108 @@
+
+
+<div class="col-md-12">
+		<div class="row">
+    			<div class="col-md-12 ">
+    				<div class="col-md-12 btn-group pull-right" style="bottom: 5px;">
+                	<!-- 	<a
+                			onclick="action_traitement('adresse_contact')"
+                			class="btn btn-info btn-sm col-md-4">
+                			 <i class="fa  fa-truck"></i> Adresse/<i class="fa  fa-male"></i>contact
+                		</a>
+                	-->
+                		<a
+                			onclick="action_traitement('commande')"
+                			class="btn btn-success btn-sm col-md-4">
+                			<i class="fa  fa-plus-square"></i> commande
+                		</a>
+                	    <a
+                			onclick="action_traitement('adresse')"
+                			class="btn btn-primary btn-sm col-md-4">
+                			<i class="fa  fa-truck"></i> Adresse 
+                		</a>
+            		</div>
+            		<div class="col-md-12 alert alert-info ">
+<!-- 						<strong>Adresse/contact !</strong> regroupement avec adresse et contact livraison<br> -->
+						<strong>commande !</strong> regroupement avec commande<br>
+						<strong>Adresse !</strong> regroupement avec adresse livraison
+					
+					</div>
+            		
+            	</div>	
+            </div>
+    			<div id="id_mode_regp_rep" >
+    			</div>
+</div>
+<script type="text/javascript">
+ function action_traitement(action){
+		var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+			var TableauIdProcess = new Array();
+			var j = 0;
+			var tabstrbon='';
+		
+			
+	   			table.$('input[class="checkboxes"]').each(function(){
+	   			var checked = jQuery(this).is(":checked");
+	   			if(checked){
+	   				TableauIdProcess[j] = jQuery(this).val();
+	   				//tabstrbon=tabstrbon+jQuery(this).val()+"__";
+	   				j++;
+	   			}
+	   			});
+		
+		
+			if(TableauIdProcess.length<1){
+				bootbox.dialog({
+			                title: "<i class='fa fa-warning'></i> Avertissement",
+			                message: 'Attention aucune Commande n\'est sélectionnée',
+			                buttons: {
+			                    CANCEL: {
+			                        label: "<i class='fa fa-times'></i> Ok"
+			                    }
+			                }
+			            });
+			}else{
+		 	
+		   			if(action =='commande'){
+		
+		   				var msg="Voulez vous vraiment regrouper par commande ?";
+		   				
+		   			}
+		   			if(action =='adresse'){
+		   				
+		   				var msg="Voulez vous vraiment regrouper par adresse ?";
+		   				
+		   			}
+		   			if(action =='adresse_contact'){
+		   				
+		   				var msg="Voulez vous vraiment regrouper par adresse et contact ?";
+		   				
+		   			}
+						bootbox.confirm(msg, function(result) {
+							if(result==true){   	
+ 			   						$('#id_mode_regp_rep').html(loader_modal_html);
+// 									$('#modal_loading').modal('show');
+									$.ajax({
+		   					        url : "/regroupement_mode",
+		   					        
+		   					        type: 'POST',
+		   					        data: {selection:TableauIdProcess,action:action},
+		   					        success : function(response){
+		   					        	
+		   					         $('#id_mode_regp_rep').html(response); 
+		   					        	//alert("ici");
+// 		   					        	 $('#modal_loading').modal('hide'); 
+// 		   					        	 if(response.success==true){
+			   					        		
+				   					         
+// 				   					    }else{
+// 				   					        	toastr.error('Erreur','Erreur');
+// 				   					    }
+		   					        }
+						    		}); 
+							}
+						});
+				
+			}
+}
+</script>

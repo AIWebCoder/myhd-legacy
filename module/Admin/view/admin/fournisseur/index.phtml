@@ -1,0 +1,563 @@
+<?php
+$title = 'Gestion des fournisseurs | Admin HD DIGITAL';
+$this->headTitle ( $title );
+?>
+<?php
+
+echo $this->headLink ()
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.css' ) )
+    ->prependStylesheet ( $this->basePath('ressources_myhd/css/style.css'));
+?>
+<div class="row">
+	<div class="col-md-12">
+		<div class="panel panel-ehcg">
+			<div class="panel-heading">
+				<h3 class="panel-title">
+					<i style="color: #3C3C3B;" class="fa fa-chevron-right"></i> Gestion
+					des fournisseurs
+				</h3>
+			</div>
+			<div class="panel-body">
+
+				<div class="row">
+					<div class="col-md-12">
+						<div class="panel panel-default">
+							<div class="panel-body">
+
+								<div class="row">
+
+									<div class="col-md-6">
+										<form id="form_search_suppliers" style="margin-bottom: 0px;"
+											class="alert alert-warning alert-borderless">
+											<div class="input-group">
+												<div class="input-cont">
+													<input
+														placeholder="Rechercher par code, raison social, contact ..."
+														name="search_value" class="form-control input-sm search-int"
+														type="text" required="required">
+												</div>
+												<span class="input-group-btn">
+													<button type="submit" class="btn yellow-crusta btn-sm search-devis">
+														<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search bi-svg" viewBox="0 0 16 16">
+															<path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
+														</svg>
+														Rechercher &nbsp; 
+													</button>
+												</span>
+											</div>
+										</form>
+									</div>
+									<div class="col-md-6">
+										<form id="FORM_IMPORT_SUPPLIERS">
+											<div class="form-group">
+												<div class="col-md-9">
+													<div class="fileinput fileinput-new"
+														data-provides="fileinput">
+														<div class="input-group input-sm">
+															<div
+																class="form-control uneditable-input input-fixed input-sm"
+																data-trigger="fileinput">
+																<i class="fa fa-file fileinput-exists"></i>&nbsp; <span
+																	class="fileinput-filename"> </span>
+															</div>
+															<span class="input-group-addon btn default btn-file btn-sm"> <span
+																class="fileinput-new"> Sélectionner un fichier excel</span>
+																<span class="fileinput-exists"> Changer </span> <input
+																accept=".xlsx,.xls" type="file" name="FILE_XLS_SUPPLIER">
+															</span> <a href="javascript:;"
+																id="BTN_SUPPR_FILE_XLS_SUPPLIER"
+																class="input-group-addon btn red fileinput-exists btn-sm"
+																data-dismiss="fileinput"> Supprimer </a>
+														</div>
+													</div>
+												</div>
+												<label class="control-label col-md-3"><button type="submit"
+														class="btn btn-default btn-sm btn-srch1">
+														<i class="fa fa-upload up" style="color: #6069A1;"></i> Importer
+													</button></label>
+											</div>
+										</form>
+									</div>
+								</div>
+
+							</div>
+						</div>
+					</div>
+				</div>
+
+
+
+				<div class="row">
+					<div class="col-md-12">
+
+						<div class="panel panel-default">
+							<div class="panel-body">
+								<div class="table-toolbar" style="margin-bottom: 0px;">
+									<div class="row">
+										<div class="col-md-6">
+											<div class="btn-group">
+												<a href="/fournisseur/0" id="" 
+												class="btn btn-success btn-sm tooltips btn-nw"><i class="fa fa-plus"></i>
+												Nouveau fournisseur </a>
+												<button type="button" onclick="DLF(0)"
+												class="btn btn-danger btn-sm ref-btn"><i class="fa fa-trash"></i> Supprimer</button>
+												<button type="button" onclick="ACTIVATION(0)" 
+													class="btn btn-info btn-sm tooltips btn-srch11" style="margin-left: 4px;">
+													<i class="fa fa-refresh"></i> Activer / Désactiver
+												</button>
+												<button type="button" onclick="reload_datatable_suppliers();" 
+													class="btn btn-info btn-sm tooltips btn-srch1">
+													<i class="fa fa-refresh"></i> Actualiser
+												</button>
+											</div>
+										</div>
+										<div class="col-md-6">
+											<div class="btn-group pull-right">
+												<button type="button" onclick="EXPORT(0);"  class="btn red btn-sm tooltips btn-srch" style="margin-bottom: 6px;">
+													<i class="fa fa-cloud-download"></i> Exporter
+												</button>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<table class="table table-striped table-bordered table-hover"
+							id="table_suppliers">
+							<thead>
+								<tr>
+									<th class="table-checkbox"><input type="checkbox"
+										class="group-checkable"
+										data-set="#table_suppliers .checkboxes" /></th>
+									<th>Ordre</th>	
+									<th>Code</th>
+									<th>Date de création</th>
+									<th>Nom</th>
+									<th>Tél</th>
+									<th>Email</th>
+									<th>Contact</th>
+									<th>Actif</th>
+									<th>Statistiques</th>
+									<th>Action</th>
+								</tr>
+							</thead>
+							<tbody>
+							</tbody>
+						</table>
+					</div>
+				</div>
+
+
+			</div>
+		</div>
+	</div>
+</div>
+
+
+<!-- Modal loading -->
+<div class="modal fade bs-modal-sm" id="modal_loading" tabindex="-1"
+	data-backdrop="static" role="basic" aria-hidden="true">
+	<div class="modal-dialog modal-sm">
+		<div id="modal_loading_body"
+			class="modal-content loading-message loading-message-boxed"></div>
+	</div>
+</div>
+<!--  End loading -->
+
+<!-- /.modal -->
+<div class="modal fade bs-modal-sm" id="modal_edit_order" tabindex="-1"
+	role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-sm">
+		<div class="modal-content" id="modal_edit_order_content">
+			
+		</div>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+</div>
+<!-- /.modal -->
+
+<?php
+echo $this->headScript ()->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootbox/bootbox.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/media/js/jquery.dataTables.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2.min.js' ) )
+->prependFile ( $this->basePath ( 'js/localization_js_validation/messages_fr.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jquery-validation/js/jquery.validate.min.js' ) )
+;
+?>
+
+<script type="text/javascript">
+	$('li').removeClass('open');
+	$('#menu_admin_fournisseurs').addClass('active-wtp');
+
+
+	var table = $('#table_suppliers');
+
+    // begin first table
+    table.dataTable({
+
+        // Internationalisation. For more info refer to http://datatables.net/manual/i18n
+        "language": {
+        	"processing":"Traitement en cours...",
+            "aria": {
+                "sortAscending": ": activer pour trier la colonne par ordre croissant",
+                "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+            },
+            "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+            "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+            "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+            "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+            "infoPostFix":    "",
+            "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+            "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+            "search": "Filtrer&nbsp;:",
+            "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+            "paginate": {
+                "previous":"Pr&eacute;c&eacute;dent",
+                "next": "Suivant",
+                "last": "Dernier",
+                "first": "Premier"
+            }
+		},
+		"ajax": {
+			    "url": "/sourcedatatablesuppliers", // ajax source
+		},	
+		 "processing": true,
+		 "ordering":false,
+        "bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+        "lengthMenu": [
+            [5, 15, 20, -1],
+            [5, 15, 20, "All"] // change per page values here
+        ],
+        // set the initial value
+        "pageLength": 20,            
+        "pagingType": "bootstrap_full_number",
+        "columnDefs": [{  // set default column settings
+            'orderable': false,
+            'targets': [0]
+        }, {
+            "searchable": false,
+            "targets": [0]
+        }],
+        /* "order": [
+            [1, "asc"]
+        ] */ // set first column as a default sort by asc
+    });
+
+    var tableWrapper = jQuery('#table_suppliers_wrapper');
+
+    table.find('.group-checkable').change(function () {
+        var set = jQuery(this).attr("data-set");
+        var checked = jQuery(this).is(":checked");
+        jQuery(set).each(function () {
+            if (checked) {
+                $(this).attr("checked", true);
+                $(this).parents('tr').addClass("active");
+            } else {
+                $(this).attr("checked", false);
+                $(this).parents('tr').removeClass("active");
+            }
+        });
+        jQuery.uniform.update(set);
+    });
+
+    table.on('change', 'tbody tr .checkboxes', function () {
+        $(this).parents('tr').toggleClass("active");
+    });
+
+    tableWrapper.find('.dataTables_length select').addClass("form-control input-xsmall input-inline"); // modify table per page dropdown
+
+
+    function reload_datatable_suppliers(){
+  	  table.api().ajax.url( "/sourcedatatablesuppliers").load();
+  	}
+
+    $("#form_search_suppliers").submit(function(event){
+        $("#id_block_icone_search").html('<i class="fa fa-spinner fa-spin"></i>');			
+		$('#form_search_suppliers').attr('action', "/sourcedatatablesuppliers");	  								
+			var formData = $(this).serializeArray();
+			$.ajax({			        
+	        type : "POST",
+	        dataType: 'json',
+	        data:  formData,
+	        url: $(this).attr("action"),
+	        success : function(response) {
+	        		$("#id_block_icone_search").html('<i class="m-icon-swapright m-icon-white"></i>');
+	        	//console.log(response.aaData.length);
+		        	if (response.aaData.length==0) {
+		        		$('#table_suppliers').dataTable().fnClearTable();
+		        		
+		        		return 0;
+		        	}  	    
+	        		$('#table_suppliers').dataTable().fnClearTable();
+					$("#table_suppliers").dataTable().fnAddData(response.aaData, true);
+					
+	   	        	},
+	   	     error : function(){
+	   	    		$("#id_block_icone_search").html('<i class="m-icon-swapright m-icon-white"></i>');
+	   	        		$('#table_suppliers').dataTable().fnClearTable();
+	   	        	}
+	            
+			});
+			return false;
+		});
+
+    function DLF(id){
+		var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+		var TableauIdProcess = new Array();
+		var j = 0;
+		if(id>0){
+			TableauIdProcess[0]=id;
+		}else{	
+			table.$('input[class="checkboxes"]').each(function(){
+			var checked = jQuery(this).is(":checked");
+			if(checked){
+				TableauIdProcess[j] = jQuery(this).val();
+				j++;
+			}
+			});
+		}
+			
+			if(TableauIdProcess.length<1){
+				bootbox.dialog({
+			                title: "<i class='fa fa-warning'></i> Avertissement",
+			                message: 'Attention aucune ligne n\'est sélectionnée',
+			                buttons: {
+			                    CANCEL: {
+			                        label: "<i class='fa fa-times'></i> Ok"
+			                    }
+			                }
+			            });
+			}else{
+				bootbox.confirm("Voulez vous vraiment supprimer la sélection ?", function(result) {
+					if(result==true){
+							$('#modal_loading_body').html(loader_modal_html);
+							$('#modal_loading').modal('show');
+							$.ajax({
+					        url : "/delete_supplier",
+					        type: 'POST',
+					        dataType: 'json',
+					        data: {selection:TableauIdProcess},
+					        success : function(response){
+					        	 $('#modal_loading').modal('hide'); 
+					        	 if(response.success==true){
+					        		 reload_datatable_suppliers();
+					        		toastr.success('Suppression avec succès', 'Succès');
+					        	 }else if(response.success==false){
+					        		 reload_datatable_suppliers();
+					        		toastr.error('Erreur de suppression', 'Erreur');
+					        	 }
+					           }
+				    		});
+					}
+				});
+			}
+	}
+
+    function ACTIVATION(id){
+		var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+		var TableauIdProcess = new Array();
+		var j = 0;
+		if(id>0){
+			TableauIdProcess[0]=id;
+		}else{	
+			table.$('input[class="checkboxes"]').each(function(){
+			var checked = jQuery(this).is(":checked");
+			if(checked){
+				TableauIdProcess[j] = jQuery(this).val();
+				j++;
+			}
+			});
+		}
+			
+			if(TableauIdProcess.length<1){
+				bootbox.dialog({
+			                title: "<i class='fa fa-warning'></i> Avertissement",
+			                message: 'Attention aucune ligne n\'est sélectionnée',
+			                buttons: {
+			                    CANCEL: {
+			                        label: "<i class='fa fa-times'></i> Ok"
+			                    }
+			                }
+			            });
+			}else{
+				bootbox.confirm("Voulez vous vraiment activer/désactiver la sélection ?", function(result) {
+					if(result==true){
+							$('#modal_loading_body').html(loader_modal_html);
+							$('#modal_loading').modal('show');
+							$.ajax({
+					        url : "/activation_supplier",
+					        type: 'POST',
+					        dataType: 'json',
+					        data: {selection:TableauIdProcess},
+					        success : function(response){
+					        	 $('#modal_loading').modal('hide'); 
+					        	 if(response.success==true){
+					        		 reload_datatable_suppliers();
+					        		toastr.success('Activation/désactivation avec succès', 'Succès');
+					        	 }else if(response.success==false){
+					        		 reload_datatable_suppliers();
+					        		toastr.error('Erreur activation', 'Erreur');
+					        	 }
+					           }
+				    		});
+					}
+				});
+			}
+	}
+//IMPORTER UN FICHIER XLS
+	   var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+       var formxls = $('#FORM_IMPORT_SUPPLIERS');
+	   var error2 = $('.alert-danger', formxls);
+	   var success2 = $('.alert-success', formxls);
+		
+	   formxls.validate({
+	       errorElement: 'span', //default input error message container
+	       errorClass: 'help-block help-block-error', // default input error message class
+	       focusInvalid: false, // do not focus the last invalid input
+	       ignore: "",  // validate all fields including form hidden input
+	       messages: {
+	    	   FILE_XLS_SUPPLIER: { required: "Merci de sélectionner un fichier" }
+	       },
+	       rules: {
+	    	   FILE_XLS_SUPPLIER: {
+	               required: true,
+	           }
+	       },
+
+	       invalidHandler: function (event, validator) { //display error alert on form submit              
+	           success2.hide();
+	           error2.show();
+	           Metronic.scrollTo(error2, -200);
+	       },
+
+	       highlight: function (element) { // hightlight error inputs
+	           $(element)
+	               .closest('.form-group').addClass('has-error'); // set error class to the control group
+	       },
+
+	       unhighlight: function (element) { // revert the change done by hightlight
+	           $(element)
+	               .closest('.form-group').removeClass('has-error'); // set error class to the control group
+	       },
+
+	       success: function (label) {
+	           label
+	               .closest('.form-group').removeClass('has-error'); // set success class to the control group
+	       },
+
+	       submitHandler: function (form) {
+	           //success1.show();
+	           error2.hide();
+	           
+	            $(form).attr('action', "/import_suppliers");
+				$('#modal_loading_body').html(loader_modal_html);
+				$('#modal_loading').modal('show');
+			
+				var $form    = $(form),
+		        formData = new FormData(),
+		        params   = $form.serializeArray(),
+		        files    = $form.find('[name="FILE_XLS_SUPPLIER"]')[0].files;
+				
+			    $.each(files, function(i, file) {
+			        formData.append('UPLOADED_FILES', file);
+			    });
+			
+			    $.each(params, function(i, val) {
+			        formData.append(val.name, val.value);
+			    });
+
+				$.ajax({			
+			        url: $(form).attr("action"),          
+			        type : "POST",
+			        data:  formData,
+			        mimeType: "multipart/form-data",
+			        async: false,
+			        cache: false,
+			        contentType: false,
+			        processData: false,
+			        dataType: 'json',
+			        success : function(json) {
+			        	//var json=jQuery.parseJSON(data);
+			        	if(json.success==true){
+		   	        		$('#modal_loading').modal('hide');   	   	    
+		   	        		reload_datatable_suppliers();
+		   	        		$('#BTN_SUPPR_FILE_XLS_SUPPLIER').click();
+			        		toastr.success('Import terminé avec succès', 'Succès');
+		   	   	        	}
+			         }
+					});			     			
+	 			return false;
+	           
+	       }
+	   });
+
+	   //EXPORTER LA SELECTION FOURNISSEURS
+	     function EXPORT(id){     	   
+	     		var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+	     		var TableauIdProcess = new Array();
+	     		var j = 0;
+	     		if(id>0){
+	     			TableauIdProcess[0]=id;
+	     		}else{	
+	     			table.$('input[class="checkboxes"]').each(function(){
+	     			var checked = jQuery(this).is(":checked");
+	     			if(checked){
+	     				TableauIdProcess[j] = jQuery(this).val();
+	     				j++;
+	     			}
+	     			});
+	     		}
+	     		
+	     		if(TableauIdProcess.length<1){
+	     			bootbox.dialog({
+	     		                title: "<i class='fa fa-warning'></i> Avertissement",
+	     		                message: 'Attention aucune ligne n\'est sélectionnée',
+	     		                buttons: {
+	     		                    CANCEL: {
+	     		                        label: "<i class='fa fa-times'></i> Ok"
+	     		                    }
+	     		                }
+	     		            });
+	     		}else{
+	     			bootbox.confirm("Voulez vous vraiment exporter les fournisseurs sélectionnées ?", function(result) {
+	     				if(result==true){
+	      					//console.log(TableauIdProcess);
+	      					//return false;
+	      						$('#modal_loading_body').html(loader_modal_html);
+	     						$('#modal_loading').modal('show');
+	     						$.ajax({
+	     					        url : "/export_suppliers",
+	     					        type: 'POST',
+	     					        dataType: 'json',
+	     					        data: {selection:TableauIdProcess},
+	     					        success : function(data){
+	     					        	 $('#modal_loading').modal('hide'); 
+	     					        }
+	     			    		}).done(function(data){
+	     			    	     var $a = $("<a>");
+	     			    	     $a.attr("href",data.file);
+	     			    	     $("body").append($a);
+	     			    	     $a.attr("download","export_fournisseurs.xls");
+	     			    	     $a[0].click();
+	     			    	     $a.remove();
+	     			    	 }); 
+	     				}
+	     			});
+	     		}
+	     }
+
+	     function GET_MODAL_UPDATE_ORDER(id){
+	    		$('#modal_edit_order_content').html("<i class='fa fa-spinner fa-spin'></i>");
+	    		$('#modal_edit_order').modal('show');
+	    		$.ajax({
+	    			url : "/get_form_edit_order_frs/"+id,
+	    			success : function(data){
+	    				$('#modal_edit_order_content').html(data);
+	    			}
+	    		});
+	    	}
+	
+</script>

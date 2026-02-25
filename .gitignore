@@ -1,0 +1,83 @@
+# Dependencies
+vendor/
+node_modules/
+
+# Cache
+cache/
+data/cache/
+data/logs/
+data/tmp/
+
+# Environment & Config
+config/autoload/local.php
+config/development.config.php
+*.local.php
+
+# PDF related
+*.pdf
+pdftoppm.exe.stackdump
+wkhtmltopdf
+Runas
+
+# Images
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.webp
+*.svg
+*.bmp
+*.ico
+images/
+public/images/
+uploads/
+storage/images/
+
+# Large/Binary files
+*.exe
+*.zip
+*.rar
+*.tar
+*.gz
+*.7z
+
+# Database
+*.sql
+*.sqlite
+*.db
+
+# Logs
+*.log
+logs/
+data/logs/
+
+# OS Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE / Editor
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Vagrant
+.vagrant/
+
+# Composer
+composer.phar
+
+# nbproject
+# ._*
+# .vagrant
+# .~lock.*
+# .buildpath
+# .DS_Store
+# .idea
+# .project
+# .settings
+# vendor
+# composer.phar
+# /data/
+# cache

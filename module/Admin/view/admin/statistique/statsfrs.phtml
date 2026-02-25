@@ -1,0 +1,473 @@
+<?php
+$title = 'Statistiques fournisseurs | Admin HD DIGITAL';
+$this->headTitle ( $title );
+?>
+<?php
+
+echo $this->headLink ()
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-daterangepicker/daterangepicker-bs3.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/amcharts/amcharts/plugins/export/export.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.css' ) )
+	->prependStylesheet($this->basePath('ressources_myhd/css/style.css'));
+?>
+<style>
+/* Page breadcrumb */
+.page-bar {
+	padding: 0px;
+	background-color: #d9edf7;
+	margin-bottom: 25px;
+	-webkit-border-radius: 4px;
+	-moz-border-radius: 4px;
+	-ms-border-radius: 4px;
+	-o-border-radius: 4px;
+	border-radius: 4px;
+}
+
+.page-bar:before, .page-bar:after {
+	content: " ";
+	display: table;
+}
+
+.page-bar:after {
+	clear: both;
+}
+
+.page-bar .page-breadcrumb {
+	display: inline-block;
+	float: left;
+	padding: 8px;
+	margin: 0;
+	list-style: none;
+}
+
+.page-bar .page-breadcrumb>li {
+	display: inline-block;
+}
+
+.ie8 .page-bar .page-breadcrumb>li {
+	margin-right: 1px;
+}
+
+.page-bar .page-breadcrumb>li>a, .page-bar .page-breadcrumb>li>span {
+	color: #888;
+	font-size: 14px;
+	text-shadow: none;
+}
+
+.page-bar .page-breadcrumb>li>i {
+	color: #aaa;
+	font-size: 14px;
+	text-shadow: none;
+}
+
+.page-bar .page-breadcrumb>li>i[class^="icon-"], .page-bar .page-breadcrumb>li>i[class*="icon-"]
+	{
+	color: gray;
+}
+
+.page-bar .page-toolbar {
+	display: inline-block;
+	float: right;
+	padding: 0;
+}
+
+.page-bar .page-toolbar .btn-fit-height {
+	-webkit-border-radius: 0 4px 4px 0;
+	-moz-border-radius: 0 4px 4px 0;
+	-ms-border-radius: 0 4px 4px 0;
+	-o-border-radius: 0 4px 4px 0;
+	border-radius: 0 4px 4px 0;
+	padding-top: 8px;
+	padding-bottom: 8px;
+}
+
+.page-md .page-bar .page-toolbar .btn-fit-height {
+	padding-top: 9px;
+	padding-bottom: 9px;
+	box-shadow: none !important;
+}
+
+.page-container-bg-solid .page-bar {
+	position: relative;
+	padding: 0px 20px;
+	background-color: #ffffff;
+	margin: -25px -20px 0 -20px;
+}
+
+.page-container-bg-solid .page-bar .page-breadcrumb {
+	padding: 11px 0;
+}
+
+.page-container-bg-solid .page-bar .page-breadcrumb>li>a,
+	.page-container-bg-solid .page-bar .page-breadcrumb>li>span {
+	color: #888;
+}
+
+.page-container-bg-solid .page-bar .page-breadcrumb>li>i {
+	color: #aaa;
+}
+
+.page-container-bg-solid .page-bar .page-breadcrumb>li>i[class^="icon-"],
+	.page-container-bg-solid .page-bar .page-breadcrumb>li>i[class*="icon-"]
+	{
+	color: #8c8c8c;
+}
+
+.page-container-bg-solid .page-bar .page-toolbar {
+	padding: 6px 0;
+}
+
+.page-container-bg-solid .page-bar .page-toolbar .btn {
+	margin-top: -2px;
+}
+
+.page-container-bg-solid .page-bar .page-toolbar .btn.btn-sm {
+	margin-top: 0px;
+}
+</style>
+
+
+<!-- BEGIN PAGE HEADER-->
+<div class="page-bar">
+	<ul class="page-breadcrumb">
+		<li><i class="fa fa-bar-chart-o"></i> Statistiques des fournisseurs</li>
+	</ul>
+	<div class="page-toolbar">
+		<div id="dashboard-report-range"
+			class="pull-right tooltips btn btn-fit-height blue"
+			data-placement="top"
+			data-original-title="Modifier la plage de dates du fiche client">
+			<i class="icon-calendar"></i>&nbsp; <span
+				class="thin uppercase visible-lg-inline-block"></span>&nbsp; <i
+				class="fa fa-angle-down"></i>
+		</div>
+	</div>
+</div>
+<!-- END PAGE HEADER-->
+
+
+<div class="row">
+	<div class="col-md-12 col-sm-12">
+		<div class="portlet light bordered">
+			<div class="portlet-title">
+				<div class="caption">
+					<i class="icon-bar-chart font-purple-intense"></i> <span
+						class="caption-subject font-purple-intense ">Statistiques des
+						commandes par fournisseur</span>
+				</div>
+				<div class="actions">
+					<div class="row">
+						<div class="col-md-4">
+							<button type="button" onclick="BTN_REFRESH();"
+								title="Actualiser les statistiques"
+								class="btn btn-warning btn-xs btn-srch1">
+								<i class="fa fa-refresh"></i> Actualiser
+							</button>
+						</div>
+						<div class="col-md-8">
+							<input type="hidden" value="0" id="INPUT_HIDDEN_ID_SUPPLIER"> <select
+								id="SELECT_FRS" class="form-control input-sm"></select>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="portlet-body" id="BODY_PANEL_STATS_FRS">
+				<div style="margin: 5px">
+					<div class="row">
+						<table class="table table-striped table-bordered table-hover"
+							id="table_stats_jobs_frs">
+							<thead>
+								<tr>
+									<th style="display: none;"></th>
+									<th class="warning"></th>
+									<th colspan="3" class="info"><span class="badge badge-info">A
+											prendre en charge</span></th>
+									<th colspan="3" class="warning"><span
+										class="badge badge-primary">Encours</span></th>
+									<th colspan="3" class="success"><span
+										class="badge badge-success">En production</span></th>
+
+									<!--  <th class="warning"><span class="badge badge-default">Livré</span></th>-->
+									<th colspan="3" class="warning"><span
+										class="badge badge-warning">Expédiées</span></th>
+
+									<th colspan="3" class="success"><span class="badge badge-success">Terminées</span></th>
+
+									<th colspan="3" class="danger"><span
+										class="badge badge-danger">Annulées</span></th>
+									<th colspan="4" class="warning">Total</th>
+									<th colspan="4" class="info">Facturées</th>
+								</tr>
+								<tr>
+									<th style="display: none;"></th>
+									<th class="warning">Fournisseurs</th>
+
+									<th class="info"><span class="badge badge-info">NB CMD</span></th>
+									<th class="info"><span class="badge badge-info">CA MYHD</span></th>
+									<th class="info"><span class="badge badge-info">SURMARGE</span></th>
+
+									<th class="warning"><span class="badge badge-primary">NB CMD</span></th>
+									<th class="warning"><span class="badge badge-primary">CA MYHD</span></th>
+									<th class="warning"><span class="badge badge-primary">SURMARGE</span></th>
+
+									<th class="success"><span class="badge badge-success">NB CMD</span></th>
+									<th class="success"><span class="badge badge-success">CA MYHD</span></th>
+									<th class="success"><span class="badge badge-success">SURMARGE</span></th>
+
+									<th class="warning"><span class="badge badge-warning">NB CMD</span></th>
+									<th class="warning"><span class="badge badge-warning">CA MYHD</span></th>
+									<th class="warning"><span class="badge badge-warning">SURMARGE</span></th>
+
+									<th class="success"><span class="badge badge-success">NB CMD</span></th>
+									<th class="success"><span class="badge badge-success">CA MYHD</span></th>
+									<th class="success"><span class="badge badge-success">SURMARGE</span></th>
+
+									<th class="danger"><span class="badge badge-danger">NB CMD</span></th>
+									<th class="danger"><span class="badge badge-danger">CA MYHD</span></th>
+									<th class="danger"><span class="badge badge-danger">SURMARGE</span></th>
+
+									<th class="warning"><span class="badge badge-warning">NB CMD</span></th>
+									<th class="warning"><span class="badge badge-warning">CA MYHD</span></th>
+									<th class="warning"><span class="badge badge-warning">SURMARGE</span></th>
+									<th class="warning"><span class="badge badge-warning">PAO</span></th>
+
+									<th class="info"><span class="badge badge-primary">NB CMD</span></th>
+									<th class="info"><span class="badge badge-primary">CA MYHD</span></th>
+									<th class="info"><span class="badge badge-primary">SURMARGE</span></th>
+									<th class="info"><span class="badge badge-primary">PAO</span></th>
+
+								</tr>
+							</thead>
+							<tbody>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<?php
+echo $this->headScript ()->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-daterangepicker/daterangepicker.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-daterangepicker/moment.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/amcharts/amcharts/lang/fr.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/amcharts/amcharts/dataloader.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/amcharts/amcharts/plugins/export/examples/export.config.default.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/amcharts/amcharts/plugins/export/export.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/amcharts/amcharts/themes/light.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/amcharts/amcharts/serial.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/amcharts/amcharts/amcharts.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootbox/bootbox.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/media/js/jquery.dataTables.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2_locale_fr.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2.min.js' ) )->prependFile ( $this->basePath ( 'js/localization_js_validation/messages_fr.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jquery-validation/js/jquery.validate.min.js' ) );
+?>
+
+
+<script type="text/javascript">
+$('li').removeClass('open');
+$('#menu_admin_statistiques').addClass('active-wtp');
+
+var table_stats_jobs_frs = $('#table_stats_jobs_frs');
+var url_dt_jobs_frs='/sdt_stats_jobs_frs_admin';
+//begin first table
+table_stats_jobs_frs.dataTable({
+ "language": {
+          "processing":"Traitement en cours...",
+          "aria": {
+              "sortAscending": ": activer pour trier la colonne par ordre croissant",
+              "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+          },
+          "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+          "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+          "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+          "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+          "infoPostFix":    "",
+          "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+          "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+          "search": "Filtrer&nbsp;:",
+          "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+          "paginate": {
+              "previous":"Pr&eacute;c&eacute;dent",
+              "next": "Suivant",
+              "last": "Dernier",
+              "first": "Premier"
+          }
+		},
+		"ajax": {
+		    "url": url_dt_jobs_frs, // ajax source
+		},	
+	 "processing": true,
+	 "paging":false,
+	 "info":false,
+	 "ordering":false,
+	 "searching": false,
+     "bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+     "createdRow": function (row, data, index) {
+		 $(row).addClass(data[0]);
+	 },
+	 "columnDefs": [
+	                {
+	                    "targets": [ 0 ],
+	                    "visible": false,
+	                }
+	  ],
+});
+
+function reload_table_stats_jobs_frs(id,startDate='',endDate=''){
+	Metronic.setAssetsPath("/ressources_myhd/assets/");
+	 Metronic.blockUI({
+		target: '#BODY_PANEL_STATS_FRS',
+		message: 'Veuillez patienter...',
+		boxed: true
+	 });
+	$.ajax({			        
+      type : "POST",
+      dataType: 'json',
+      data: {ID_SUPPLIER:id,START_DATE:startDate,END_DATE:endDate},
+      url: url_dt_jobs_frs,
+     	 success : function(response) {
+     			if (response.aaData.length==0) {
+	        		$('#table_stats_jobs_frs').dataTable().fnClearTable();
+	        		return 0;
+        		}   	    
+      			$('#table_stats_jobs_frs').dataTable().fnClearTable();
+				$("#table_stats_jobs_frs").dataTable().fnAddData(response.aaData, true);
+	        	},
+	     	error : function(){
+	        		$('#table_stats_jobs_frs').dataTable().fnClearTable();
+	        	}
+      
+	}).done(function(data){
+    	Metronic.unblockUI('#BODY_PANEL_STATS_FRS');
+    });
+}
+
+getSuppliers();
+function getSuppliers(){
+	var select = $('#SELECT_FRS');
+	$.ajax({
+        url: '/get_fournisseurs_filtre',
+        dataType: 'json',
+        success: function(json) {
+        	select.empty();
+        	select.html('<option  value="TOUT">-- Tout les fournisseurs --</option>');
+            $.each(json, function(index, value) {
+            	var selected='';
+            	select.append('<option '+selected+' value='+ index +'>'+ value +'</option>');
+            });
+        }
+    });
+}
+
+function BTN_REFRESH(){
+	var id=$('#INPUT_HIDDEN_ID_SUPPLIER').val();
+	reload_table_stats_jobs_frs(id);
+}
+
+$('#SELECT_FRS').on('change', function() {
+	 
+	  var id=this.value;
+	  if(id=="TOUT"){
+		  id=0;
+	  }
+	  $('#INPUT_HIDDEN_ID_SUPPLIER').val(id);
+
+	  var startDate = $('#dashboard-report-range').data('daterangepicker').startDate.format('YYYY-MM-DD');
+	  var endDate = $('#dashboard-report-range').data('daterangepicker').endDate.format('YYYY-MM-DD');
+	  
+	  reload_table_stats_jobs_frs(id,startDate,endDate);
+});
+
+
+function getMonthFr($d)
+{
+	var moisFormated='';
+     // les noms de jours / mois
+     var jours = new Array("dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi");
+     var mois = new Array("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre");
+     // on recupere la date
+     var date = new Date($d);
+     // on construit le message
+     var message = jours[date.getDay()] + " ";   // nom du jour
+     message += date.getDate() + " ";   // numero du jour
+     message += mois[date.getMonth()] + " ";   // mois
+     moisFormated=mois[date.getMonth()];
+     message += date.getFullYear();
+     //return message;
+     return moisFormated;
+}
+
+//alert(dateFr('2019/04/13'));
+$('#dashboard-report-range').daterangepicker({
+        opens: (Metronic.isRTL() ? 'right' : 'left'),
+        startDate: '01/05/2018',//moment().subtract('days', 29),
+        endDate: moment(),
+        minDate: '01/01/2017',
+        //maxDate: '12/31/2025',
+        /*dateLimit: {
+            days: 60
+        },*/
+        showDropdowns: false,
+        showWeekNumbers: true,
+        timePicker: false,
+        timePickerIncrement: 1,
+        timePicker12Hour: true,
+        ranges: {
+            'Aujourd\'hui': [moment(), moment()],
+            'Hier': [moment().subtract('days', 1), moment().subtract('days', 1)],
+            '7 derniers jours': [moment().subtract('days', 6), moment()],
+            '30 derniers jours': [moment().subtract('days', 29), moment()],
+            'Mois encours': [moment().startOf('month'), moment().endOf('month')],
+            'Dernier mois': [moment().subtract('month', 1).startOf('month'), moment().subtract('month', 1).endOf('month')]
+        },
+        buttonClasses: ['btn btn-sm'],
+        applyClass: ' blue',
+        cancelClass: 'default',
+        format: 'DD/MM/YYYY',
+        separator: ' to ',
+        locale: {
+        	cancelLabel: 'Annuler',
+            applyLabel: 'Appliquer',
+            fromLabel: 'De',
+            toLabel: 'à',
+            customRangeLabel: 'Calendrier',
+            daysOfWeek: ['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'],
+            monthNames: ['Janvier','Fevrier','Mars','Avril','Mai','Juin','Juillet','Aout','Septembre','Octobre','Novembre','Decembre'],
+            firstDay: 1
+        }
+    },
+    function (start, end) {
+    	$('#dashboard-report-range span').html(getDateFrForDateRangePicker(start) + ' - ' + getDateFrForDateRangePicker(end));
+        //$('#dashboard-report-range span').html(start.format('DD MMMM YYYY') + ' - ' + end.format('DD MMMM YYYY'));
+    }
+);
+
+//$('#dashboard-report-range span').html(moment().subtract('days', 29).format('DD MMMM YYYY') + ' - ' + moment().format('DD MMMM YYYY'));
+//var firstDateLancementMyhd=new Date('2018 05 01');
+//console.log(firstDateLancementMyhd);
+
+var firstDateLancementMyhd=moment("2018-05-01", "YYYY-MM-DD");
+
+//console.log(moment());
+$('#dashboard-report-range span').html(getDateFrForDateRangePicker(firstDateLancementMyhd) + ' - ' + getDateFrForDateRangePicker(moment()));
+$('#dashboard-report-range').show();
+
+
+function getDateFrForDateRangePicker(d){
+	day=d.format('DD');
+	month=getMonthFr(d.format('YYYY MM DD'));
+	year=d.format('YYYY');
+	date=day+' '+month+' '+year;
+	return date;
+}
+
+$('#dashboard-report-range').on('apply.daterangepicker', function(ev, picker) {
+    var startDate=picker.startDate.format('YYYY-MM-DD');
+    var endDate=picker.endDate.format('YYYY-MM-DD');
+    LoaderBlockUI();
+	//Reload datatable type devis
+	var id = $('#SELECT_FRS').val();
+    reload_table_stats_jobs_frs(id,startDate,endDate);
+    Metronic.unblockUI();
+});
+
+function LoaderBlockUI(){
+	Metronic.setAssetsPath("/ressources_myhd/assets/");
+	Metronic.blockUI({
+		message: 'Veuillez patienter...',
+		boxed: true
+	});
+}
+</script>

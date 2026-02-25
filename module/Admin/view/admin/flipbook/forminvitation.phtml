@@ -1,0 +1,118 @@
+<div class="modal-header">
+	<h4 class="modal-title">
+		<i class="fa fa-envelope-o"></i> Mail d'invitation au questionnaire
+	</h4>
+</div>
+<form id="FORM_SEND_INVITATION">
+	<div class="modal-body form alert alert-info" style="margin-bottom: 0px;">
+		<div class="form-body">
+			<input type="hidden" name="ID_USER" value="<?=$userTab['iduser'];?>">
+		
+			<div class="form-group">
+				<label>Choix du questionnaire : </label> <select name="ID_THEME"
+					id="SELECT_QTHEMES_INVITATION" class="form-control"></select>
+			</div>
+
+			<div class="form-group">
+				<label>Client : </label> <input type="text" class="form-control" name="ID_CLIENT"
+					value="<?=$userTab['namecustomer'].' ('.$userTab['intraprintcode'].')';?>" placeholder="Disabled"
+					disabled="">
+			</div>
+			<div class="form-group">
+				<label>Contact : </label> <input type="text" class="form-control" name="CONTACT_NAME"
+					value="<?=$userTab['firstnameuser'];?> <?=$userTab['lastnameuser'];?>"
+					placeholder="Disabled" disabled="">
+			</div>
+			<div class="form-group">
+				<label>Adresse mail : </label> <input type="email" name="EMAIL_USER"
+					class="form-control" value="<?=$userTab['emailuser'];?>"
+					placeholder="Disabled" disabled="">
+			</div>
+		</div>
+	</div>
+	<div class="modal-footer">
+		<button type="submit" id="" class="btn blue btn-sm">
+			<i class="fa fa-send-o"></i> Envoyer
+		</button>
+		<button type="button" class="btn btn-danger btn-sm" data-dismiss="modal">
+		<i class="fa fa-times"></i> Fermer
+	</button>
+	</div>
+</form>
+<script type="text/javascript">
+getQthemes();
+function getQthemes(){
+	var select = $('#SELECT_QTHEMES_INVITATION');
+	$.ajax({
+        url: '/get_qthemes',
+        dataType: 'json',
+        success: function(json) {
+        	select.empty();
+        	//select.html('<option  value="TOUT">-- Tout les commerciaux --</option>');
+            $.each(json, function(index, value) {
+            	var selected='';
+            	select.append('<option '+selected+' value='+ index +'>'+ value +'</option>');
+            });
+        }
+    });
+}
+
+//JQUERY VALIDATION FORM
+var form2 = $('#FORM_SEND_INVITATION');
+var error2 = $('.alert-danger', form2);
+var success2 = $('.alert-success', form2);
+	
+form2.validate({
+    errorElement: 'span', //default input error message container
+    errorClass: 'help-block help-block-error', // default input error message class
+    focusInvalid: false, // do not focus the last invalid input
+    ignore: "",  // validate all fields including form hidden input
+    messages: {
+    },
+    rules: {
+    	ID_THEME: {
+            required: true,
+        },
+        ID_USER: {
+            required: true,
+        },
+        EMAIL_USER: {
+            required: true,
+        },
+    },
+    errorElement: 'span',
+    errorClass: 'class-error',
+    errorPlacement: function(error, element) {
+    },
+    submitHandler: function (form) {
+
+    	Metronic.setAssetsPath("/ressources_myhd/assets/");
+		Metronic.blockUI({
+			target: '#modal_content',
+			message: 'Veuillez patienter...',
+			boxed: true
+		});
+        
+    	var formData = $(form).serializeArray();
+		$.ajax({			
+	        url: '/form_invitation_processing',          
+	        type : "POST",
+	        dataType:'json',
+	        data:  formData,
+	        success : function(data) {
+	        	$('#modal').modal('hide');
+	        	 if(data.success==true){
+	        		toastr.success('L\'inviaton à été bien enregistré', 'Succès');
+	        	 }else if(response.success==false){
+	        		toastr.error('Erreur', 'Erreur');
+	        	 }
+	         },
+	        error:function(err){
+	        	toastr.error('Erreur', 'Erreur');
+		    }
+			}).done(function( data ) {Metronic.unblockUI('#modal_content');});
+			return false;   
+    }
+});
+
+</script>

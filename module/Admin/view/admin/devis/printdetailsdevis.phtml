@@ -1,0 +1,306 @@
+<link
+	href="<?php echo $this->basePath('ressources_myhd/assets/global/plugins/bootstrap/css/bootstrap.min.css') ?>"
+	rel="stylesheet" type="text/css" media="print" />
+<style>
+.panel-title {
+	font-weight: bold !important;
+}
+
+@media print {
+	body * {
+		visibility: hidden;
+	}
+	#printSection, #printSection * {
+		visibility: visible;
+	}
+	#printSection {
+		position: absolute;
+		left: 0;
+		top: 0;
+	}
+	.panel-heading {
+		color: #8a6d3b !important;
+		background-color: #fcf8e3 !important;
+		border-color: #faebcc !important;
+	}
+	.panel-title {
+		color: #8a6d3b !important;
+	}
+	#thead_choix_frs {
+		display: none !important;
+	}
+}
+</style>
+
+<div id="printSection" class="invoice">
+
+	<div class="row">
+		<div style="margin-bottom: 10px;" class="col-md-12">
+			<center>
+				<img width="160px;" class="img-responsive" alt="logo havet digital"
+					src="/img/LOGO_HAVET_DIGITAL.png">
+			</center>
+		</div>
+	</div>
+
+	<div class="row">
+		<div class="col-md-12">
+			<div class="panel panel-warning">
+				<div class="panel-heading">
+					<h3 class="panel-title">Demande de prix pour le devis n° : <?=$d->getQuotenumber();?></h3>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+	<div class="row">
+		<div class="col-md-12">
+			<div class="panel panel-warning">
+				<div class="panel-heading">
+					<h3 class="panel-title">Informations générales</h3>
+				</div>
+				<div class="panel-body">
+					<div class="row">
+						<div class="col-md-6">
+							<ul class="list-unstyled">
+								<li>Désignation : <strong><?=$d->getQuotetitle();?></strong></li>
+								<li>Devis n° : <strong><?=$d->getQuotenumber();?></strong></li>
+								<li>Date création : <?=$d->getDatecreationquote ()->format ( 'd-m-Y' );?></li>
+								<li>Famille de produit : <strong><?=(isset($p)&&$p!=null)?$p->getNamefamily():'';?></strong></li>
+								<?php if (!count ( $rqtesVars ) > 0):?>
+								<li>Quantité : <strong><?=($d->getQuantityselect()>0)?$d->getQuantityselect():$d->getQuantity();?> ex</strong></li>
+								<?php elseif (count ( $rqtesVars ) > 0):?>
+										<li>Quantités : <strong>
+										<?php foreach ($rqtesVars as $qv):?>
+											<?=$qv->getQte();?> ex;
+										<?php endforeach;?>
+											</strong>
+										</li>
+									<?php endif;?>
+								<li>Délai de réalisation souhaité (Après BAT): <?=$d->getDelai();?> jours</li>
+							</ul>
+						</div>
+						<div class="col-md-6">
+								<ul class="list-unstyled">
+									<li>Délai de réalisation souhaité (Après BAT): <?=$d->getDelai();?> jours</li>
+									
+									<?php if ($this->loggedUser->getRankuser ()!=11):?> 
+									<li>Client: <?=$nameCustomer;?></li>
+									<li>Contact : <?=($contact)?$contact['firstname'].' '.$contact['lastname']:'';?></li>
+									<li>Adresse : <?=($contact)?$contact['adress'].' '.$contact['zipcode'].' '.$contact['city'].' '.$contact['country']:'';?></li>
+									<li>Email : <?=$d->getEmailcontact();?></li>
+									<?php endif;?>
+									
+								</ul>
+							</div>
+					</div>
+					<?php if ($d!=null && $d->getTxtdescription()!=''):?>
+					<div class="row">
+						<div class="col-md-12">
+							<h4>Description générale :</h4>
+							<p align="justify"><?=($d==null)?'':$d->getTxtdescription();?></p>
+						</div>
+					</div>
+					<?php endif;?>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="row">
+		<div class="col-md-12">
+			<div class="panel panel-warning">
+				<div class="panel-heading">
+					<h3 class="panel-title">Description technique</h3>
+				</div>
+				<div class="panel-body">
+				
+					<?php if ($d->getTxtoptionpao()!=''):?>
+						<div class="row">
+							<div class="col-md-4">
+								<p>Fichier : <?=(isset($optionPaoPrepress[$d->getTxtoptionpao()]))?$optionPaoPrepress[$d->getTxtoptionpao()]:'--';?></p>
+							</div>
+							<div class="col-md-8">
+								<?php if ($d->getTxtprepresspao()!=''):?><p>Détails : <?=$d->getTxtprepresspao();?></p><?php endif;?>
+							</div>
+						</div>
+					<?php endif;?>
+					
+					<div class="row">
+						<div class="col-md-12">
+								<?php 
+								$txtNbModel = $d->getTxtautrenbmodel ();
+								if ($d->getTxtnbmodel ()!='AUTRE' && $d->getTxtnbmodel ()!=null){
+									$txtNbModel=$d->getTxtnbmodel ();
+								}
+								?>
+								<?php if ($txtNbModel!='' && $txtNbModel!='SANS'):?><p>Modèles : <?=$txtNbModel;?></p><?php endif;?>
+							</div>
+					</div>
+					<div class="row">
+						<div class="col-md-12">
+
+							<h3 style="font-size: 14px; font-weight: bold;">Eléments du
+								produit :</h3>
+							<table style="font-size: 12px; margin: 0px;"
+								class="table table-striped table-hover">
+								<thead>
+									<tr>
+										<th>Titre</th>
+										<th>Format / Support / Impression /Options</th>
+									</tr>
+								</thead>
+								<tbody>
+										<?php if (count($elements)>0):?>
+											<?php foreach ($elements as $e):?>
+											<tr>
+										<td><?=$e->getElementtitle();?></td>
+										<td>
+											<?php 
+													$format=$e->getTxtformat ();
+													if ($e->getTxtFormatSelect ()!='AUTRE' && $e->getTxtFormatSelect ()!=null){
+														$format=$e->getTxtFormatSelect ();
+													}
+													$fmtOuvert='';
+													$labelFmtFerme='';
+													if ($e->getTxtelementformatouvertselect()!='AUTRE' && $e->getTxtelementformatouvertselect()!=null){
+														$labelFmtFerme='fermé ';
+														$fmtOuvert='<p>Format ouvert : '.$e->getTxtelementformatouvertselect().'</p>';
+													}else
+													if ($e->getTxtelementformatouvert()!=null){
+														$labelFmtFerme='fermé ';
+														$fmtOuvert='<p>Format ouvert : '.$e->getTxtelementformatouvert().'</p>';
+													}
+													$elementdescription=$e->getTxtelementdescription ();
+													if ($e->getTxtelementdescriptionselect ()!='AUTRE' && $e->getTxtelementdescriptionselect ()!=null){
+														$elementdescription=$e->getTxtelementdescriptionselect ();
+													}
+												?>
+											<p>Format <?=$labelFmtFerme;?>: <?=$format;?></p>
+												<?php if ($fmtOuvert!=null):?>
+													<?=$fmtOuvert;?>
+												<?php endif;?>
+											<p><?=$elementdescription;?></p>
+											<p>Support : <?=$TAB_PAPERS[$e->getId()];?></p>
+											<p>Impression : <?=($e->getTxtprintselect ()!='AUTRE' && $e->getTxtprintselect ()!=null)?$e->getTxtprintselect ():$e->getTxtprint();?></p>
+											<?php 
+														$txtFaconnage=$e->getTxtfaconnage ();
+														if ($e->getTxtfaconnageselect ()!='AUTRE' && $e->getTxtfaconnageselect ()!=null){
+															$txtFaconnage=$e->getTxtfaconnageselect ();
+														}
+														$txtFinEl=$e->getTxtfinition ();
+														if ($e->getTxtfinitionselect ()!='AUTRE' && $e->getTxtfinitionselect ()!=null){
+															$txtFinEl=$e->getTxtfinitionselect ();
+														}
+														
+													?>
+													<?php if ($txtFaconnage!='' && $txtFaconnage != 'SANS'):?><p>Assemblage et façonnage : <?=$txtFaconnage;?><?php endif;?></p>
+													<?php if ($txtFinEl!='' && $txtFinEl != 'SANS'):?><p>Finition : <?=$txtFinEl;?><?php endif;?></p>
+										</td>
+										
+									</tr>
+											<?php endforeach;?>
+										<?php endif;?>	
+									</tbody>
+							</table>
+
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-md-12">
+								<?php
+								$txtAssemblage = $d->getTxtassemblage ();
+								if ($d->getTxtassemblageselect () != 'AUTRE' && $d->getTxtassemblageselect () != null) {
+									$txtAssemblage = $d->getTxtassemblageselect ();
+								}
+								$txtTransport = '';
+								if ($d->getTxttransportselect () != null) {
+									$txtTransport = $d->getTxttransportselect ();
+								}
+								?>
+								<?php if ($txtAssemblage!='' && $txtAssemblage != 'SANS'):?><p>Assemblage et façonnage général : <?=$txtAssemblage;?></p><?php endif;?>
+							</div>
+					</div>
+					<div class="row">
+						<div class="col-md-12">
+								<?php 
+								$txtFinitionGeneral = $d->getTxtfaconnagefingenral ();
+								if ($d->getTxtfinitiongenralselect()!='AUTRE' && $d->getTxtfinitiongenralselect()!=null){
+									$txtFinitionGeneral = $d->getTxtfinitiongenralselect();
+								}
+								?>
+								<?php if ($txtFinitionGeneral!=''):?><p>Finition général : <?=$txtFinitionGeneral;?></p><?php endif;?>
+							</div>
+					</div>
+
+					<div class="row">
+						<div class="col-md-12">
+									<?php if ($txtEmballage!=''):?><p align="justify">Emballage <?=$txtEmballage;?></p><?php endif;?>
+									<?php if ($d->getTxtremgeneral()!=''):?><p align="justify">Remarque générale : <?=$d->getTxtremgeneral();?></p><?php endif;?>
+									
+									<?php if ($txtTransport!=''):?><p align="justify">Transport : <?=$txtTransport;?></p><?php endif;?>
+									
+									<?php 
+										$adrExp=$d->getTxtexpedition();
+										$adrFact=$adrFacturation;
+									/*	if ($this->loggedUser->getRankuser ()==11){
+											$adrExp=($customer!=null)?$customer->getZipcode().' '.$customer->getCity():'';
+											$adrFact=$adrExp;
+										}*/
+									?>
+									
+									<?php if ($adrExp!=''):?><p align="justify">Expédition : <?=$adrExp;?></p><?php endif;?>
+									
+									<?php if (trim($adrFact)!=''):?><p align="justify">Adresse de facturation : <?=$adrFact;?></p><?php endif;?>
+									
+							</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- CAS ADMIN POUR CHOISIR LE FOURNISSEUR -->
+		<?php if (in_array($this->loggedUser->getRankuser (),array(3,6,5))):?> 
+		<div class="row">
+		<div class="col-md-12">
+			<div class="panel panel-warning">
+				<div class="panel-heading">
+					<h3 class="panel-title">Choix des fournisseurs pour la demande de
+						prix (Administration)</h3>
+				</div>
+				<div class="panel-body">
+					<table class="table table-striped table-bordered table-hover"
+						id="table_choix_frs">
+						<thead id="thead_choix_frs">
+							<tr>
+								<th>Choix</th>
+								<th>Fournisseur</th>
+							</tr>
+						</thead>
+						<tbody>
+						<?php if (count ( $TAB_FOURNISSEURS ) > 0):?>
+							<?php foreach ($TAB_FOURNISSEURS as $s):?>
+								<tr>
+								<td><input type="checkbox" class="checkboxes"
+									value="<?=$s ['id'];?>" /></td>
+								<td><?=$s ['name'] . ' (' . $s ['code'] . ')' ;?></td>
+							</tr>
+							<?php endforeach;?>
+						<?php endif;?>
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</div>
+  <?php endif;?>
+
+
+
+	</div>
+<script type="text/javascript">
+$(document).ready(function () {
+    window.print();
+});
+</script>

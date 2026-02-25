@@ -1,0 +1,202 @@
+<div class="modal-header">
+	<h4 class="modal-title">
+		<i class="fa fa-plus-circle"></i> <?=($row==null)?'Nouvel':'Edition';?> configuration
+	</h4>
+</div>
+<form id="FORM_WC_SETTING">
+	<div class="modal-body form">
+		<div class="form-body">
+			
+			<div class="row">
+				<div class="col-md-12" id="BLOCK_MSG_FORM">
+				</div>
+			</div>
+			<input type="hidden" name="id"
+				value="<?=($row==null)?0:$row->getId();?>">
+			
+			<div class="form-group">
+				<label>Type</label>
+				<select name="type" class="form-control">
+					<option value="CSP" <?=($row==null)?'':(($row->getType()=='CSP')?'selected':'');?>>CSP</option>
+					<option value="SST" <?=($row==null)?'':(($row->getType()=='SST')?'selected':'');?>>SST</option>
+				</select>
+			</div>
+			
+			<div class="form-group">
+				<label>ID WC produit <?php if ($row==null):?><span style="color: red;"> * </span><?php endif;?>:
+				</label> <input type="text" name="wc_id_product"
+					class="form-control input-sm"
+					value="<?=($row==null)?'':$row->getWcIdProduct();?>">
+			</div>
+
+			<div class="form-group">
+				<label>Produit <?php if ($row==null):?><span style="color: red;"> * </span><?php endif;?>:
+				</label> <input type="text" name="wc_name_product"
+					class="form-control input-sm"
+					value="<?=($row==null)?'':$row->getWcNameProduct();?>">
+			</div>
+
+			<div class="form-group">
+				<label>Fournisseur</label>
+				<select id="SELECT_FRS" name="code_frs" class="form-control">
+					
+				</select>
+			</div>
+			<div class="form-group">
+				<label>Client</label>
+				<select id="SELECT_CLIENTS" name="code_client" class="form-control">
+					
+				</select>
+			</div>
+
+			<div class="form-group">
+				<label>Sous-traitant</label>
+				<select id="SELECT_FRS_SOUS_TRAITANT" name="code_frs_sous_traitant" class="form-control">
+					
+				</select>
+			</div>
+
+			<div class="form-group">
+				<label>Entité manager</label>
+				<select id="SELECT_PROJECT_MANAGER" name="code_project_manager" class="form-control">
+					
+				</select>
+			</div>
+
+			<div class="form-group">
+				<label>Devise</label>
+				<select id="SELECT_CURRENCIES" name="currency_id" class="form-control">
+					
+				</select>
+			</div>
+
+
+		</div>
+	</div>
+	<div class="modal-footer">
+		<button type="button" id="BTN_CLOSE_MODAL" class="btn default btn-sm"
+			data-dismiss="modal">
+			<i class="fa fa-times"></i> Fermer
+		</button>
+		<button type="submit" id="BTN_SUBMIT_FORM_WC_SETTING"
+			class="btn blue btn-sm">
+			<i class="fa fa-save"></i> Valider
+		</button>
+	</div>
+</form>
+
+<script>
+
+
+var codeFrs="<?=($row == null) ?1:$row->getCodeFrs();?>";//1
+var codeClient="<?=($row == null) ?1:$row->getCodeClient();?>";//2
+var codefrsSousSraitant="<?=($row == null) ?1:$row->getCodeFrsSousTraitant();?>";//3
+var codeProjectManager="<?=($row == null) ?1:$row->getCodeProjectManager();?>";//4
+
+var idCurrency="<?=($row == null) ?1:$row->getCurrencyId();?>";
+
+getJsonSelects('SELECT_FRS',codeFrs,1);
+getJsonSelects('SELECT_CLIENTS',codeClient,2);
+getJsonSelects('SELECT_FRS_SOUS_TRAITANT',codefrsSousSraitant,3);
+getJsonSelects('SELECT_PROJECT_MANAGER',codeProjectManager,4);
+getJsonSelects('SELECT_CURRENCIES',idCurrency,0);
+
+function getJsonSelects(idSelect,param,type){
+	var select = $('#'+idSelect);
+	var url='/get_json_selects_wc_settings/'+type;
+	if(type==0){
+		url='/get_currencies';
+	}
+	$.ajax({
+        url: url,
+        dataType: 'json',
+        success: function(json) {
+        	select.empty();
+            $.each(json, function(index, value) {
+            	var selected='';            	
+            	if('"'+param+'"'==index){
+            		selected='selected="selected"';
+            	}
+            	select.append('<option '+selected+' value='+ index +'>'+ value +'</option>');
+            });
+        }
+    });
+}
+
+//VALIDATION FORM CONTACT
+var form3 = $('#FORM_WC_SETTING');
+var error3 = $('.alert-danger', form3);
+var success3 = $('.alert-success', form3);
+	
+form3.validate({
+    errorElement: 'span', //default input error message container
+    errorClass: 'help-block help-block-error', // default input error message class
+    focusInvalid: false, // do not focus the last invalid input
+    ignore: "",  // validate all fields including form hidden input
+    messages: {
+    },
+    rules: {
+    	wc_id_product:{
+            required: true,
+        },
+        wc_name_product:{
+            required: true,
+        },
+    },
+
+    invalidHandler: function (event, validator) { //display error alert on form submit              
+        success3.hide();
+        error3.show();
+        Metronic.scrollTo(error3, -200);
+    },
+
+    highlight: function (element) { // hightlight error inputs
+        $(element)
+            .closest('.form-group').addClass('has-error'); // set error class to the control group
+    },
+
+    unhighlight: function (element) { // revert the change done by hightlight
+        $(element)
+            .closest('.form-group').removeClass('has-error'); // set error class to the control group
+    },
+
+    success: function (label) {
+        label
+            .closest('.form-group').removeClass('has-error'); // set success class to the control group
+    },
+
+    submitHandler: function (form) {
+        //success1.show();
+        error3.hide();
+       $(form).attr('action', "/form_wc_settings_processing");
+			$('#BTN_SUBMIT_FORM_WC_SETTING,#BTN_CLOSE_MODAL').attr("disabled", true);
+			$('#BLOCK_MSG_FORM').html(loader_modal_html);
+			var formData = $(form).serializeArray();
+			$.ajax({			
+		        url: $(form).attr("action"),          
+		        type : "POST",
+		        dataType:'json',
+		        data:  formData,
+		        success : function(data) {
+					$('#BLOCK_MSG_FORM').html('');
+		        	if(data.success==true){
+		        		$('#BTN_SUBMIT_FORM_WC_SETTING,#BTN_CLOSE_MODAL').attr("disabled", false);
+		        		reload_table_wc_settings();
+	        			toastr.success('La devise a été ajoutée avec succès', 'Succès');
+	        			$('#BTN_CLOSE_MODAL').click();
+		        	}else{
+		        		toastr.error(data.message, 'Erreur');
+		        		$('#BTN_SUBMIT_FORM_WC_SETTING,#BTN_CLOSE_MODAL').attr("disabled", false);
+		        	}
+		         },
+		        error:function(err){
+		        	toastr.error('Erreur...', 'Erreur');
+		        	$('#BTN_SUBMIT_FORM_WC_SETTING,#BTN_CLOSE_MODAL').attr("disabled", false);
+		        	$('#BLOCK_MSG_FORM').html('');
+			    }
+				});     			
+			return false;
+        
+    }
+});
+</script>

@@ -1,0 +1,1745 @@
+<?php
+$title = 'Edition du produit | Admin HD DIGITAL';
+$this->headTitle ( $title );
+?>
+<?php
+
+echo $this->headLink ()->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jstree/dist/themes/default/style.min.css' ) )->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jquery-nestable/jquery.nestable.css' ) )->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-wysihtml5/bootstrap-wysihtml5.css' ) )->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.css' ) )->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.css' ) )->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/fancybox/source/jquery.fancybox.css' ) )->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2.css' ) )->
+// ->prependStylesheet ( $this->basePath ( 'ressources_myhd/plupload/js/jquery.ui.plupload/css/jquery.ui.plupload.css' ) )
+// ->prependStylesheet ( $this->basePath ( 'ressources_myhd/plupload/theme/default.css' ) )
+// prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-editable/bootstrap-editable/css/bootstrap-editable.css' ) )->
+prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.css' ) );
+?>
+<style>
+.dd-handle {
+	/*cursor: pointer !important;*/
+	pointer-events: none;
+}
+</style>
+<div class="row">
+	<div class="col-md-12">
+		<form id="FORM_PRODUCT">
+			<div class="portlet box blue-ebonyclay">
+				<div class="portlet-title">
+					<div class="caption" style="font-size: 14px;">
+						<i class="fa fa-edit"></i> <?php if ($p==null):?>Nouveau produit<?php else:?>Edition produit : <span
+							class="label label-<?=($p->getEnabledproduct()==1)?'success':'danger';?>"><?=$p->getNameproduct();?></span>
+						<span
+							class="label label-<?=($p->getEnabledproduct()==1)?'success':'danger';?>"><?=($p->getEnabledproduct()==1)?'Activé':'Désactivé';?></span><?php endif;?>
+		</div>
+					<div class="actions">
+						<a href="/gestion_produits" data-toggle="tooltip"
+							title="Retourner à la liste des produits"
+							class="btn default yellow-stripe pnl"> <i class="fa fa-angle-left"></i>
+							<span class="hidden-480"> Retour </span>
+						</a>
+						<button data-toggle="tooltip" title="Enregistrer le produit"
+							type="submit" id="BTN_SAVE" class="btn default blue-stripe pnl">
+							<i class="fa fa-save"></i> <span class="hidden-480"> Enregistrer
+							</span>
+						</button>
+					</div>
+				</div>
+				<div class="portlet-body ">
+					<!--  -->
+					<div class="tabbable-custom ">
+						<ul class="nav nav-tabs ">
+							<li class="active"><a href="#tab_5_1" data-toggle="tab"> <i
+									class="fa fa-info-circle"></i> Informations produit
+							</a></li>
+							<li <?php if ($p==null):?> style="display: none;" <?php endif;?>><a
+								href="#tab_5_2" data-toggle="tab"><i class="fa fa-file-text-o"></i>
+									Paramétrage des quantités </a></li>
+							<li <?php if ($p==null):?> style="display: none;" <?php endif;?>><a
+								href="#tab_5_5" data-toggle="tab"><i class="fa fa-gears"></i>
+									Familles & Catalogues </a></li>
+							<li <?php if ($p==null):?>style="display: none;"<?php elseif ($p->getIsgeneric()==1):?>style="display: none;"<?php endif;?>><a
+								href="#tab_5_3" data-toggle="tab"><i class="fa fa-folder-open"></i>
+									Paramétrage des éléments </a></li>
+							<li <?php if ($p==null):?> style="display: none;"<?php elseif ($p->getIsgeneric()==1):?>style="display: none;"<?php endif;?>><a
+								href="#tab_5_4" data-toggle="tab"><i class="fa fa-cubes"></i>
+									Paramétrage des emballages / Assemblages </a></li>
+
+						</ul>
+						<div class="tab-content">
+							<div class="tab-pane active" id="tab_5_1">
+								<div class="panel panel-ehcg">
+									<div class="panel-body">
+										<div style="margin-bottom: 0px;" class="alert alert-warning">
+											<div class="row">
+												<div class="col-md-4">
+													<input type="hidden" name="ID_PRODUCT"
+														id="INPUT_HIDDEN_ID_PRODUCT"
+														value="<?=($p==null)?0:$p->getIdproduct();?>">
+													
+													<div class="form-group">
+														<div class="md-checkbox">
+															<input type="checkbox"
+																<?=($p==null)?'':($p->getIsgeneric()==1)?'checked="checked"':'';?>
+																name="IS_GENERIC_PRODUCT" value="1" id="checkboxG1"
+																class="md-check"> <label for="checkboxG1"> <span></span>
+																<span class="check"></span> <span class="box"></span>
+																Produit génerale
+															</label>
+														</div>
+													</div>	
+														
+													<div class="form-group">
+														<label>Nom du produit:</label> <input type="text"
+															name="NAME_PRODUCT" id="" class="form-control input-sm"
+															value="<?=($p==null)?'':$p->getNameproduct();?>">
+													</div>
+
+
+													<div class="form-group">
+														<label>Ordre d'affichage: </label> <input type="text"
+															name="NUMORDER_PRODUCT" id=""
+															class="form-control input-sm"
+															value="<?=($p==null)?'':$p->getNumorderproduct();?>">
+													</div>
+
+													<div class="form-group">
+														<label>Code: </label> <input type="text"
+															name="CODE_PRODUCT" id="" class="form-control input-sm"
+															value="<?=($p==null)?'':$p->getCodeproduct();?>">
+													</div>
+
+													<div class="form-group">
+														<label>Prix Modèle : </label> <input type="text"
+															name="PRICE_MODEL_PRODUCT" id=""
+															class="form-control input-sm"
+															value="<?=($p==null)?'':$p->getPricemodel();?>">
+													</div>
+
+													<div class="form-group">
+														<label>Délai: </label> <input type="text"
+															name="DELAI_PRODUCT" id="" class="form-control input-sm"
+															value="<?=($p==null)?'':$p->getDelai();?>">
+													</div>
+
+													<div class="form-group">
+														<div class="md-checkbox">
+															<input type="checkbox"
+																<?=($p==null)?'':($p->getEnabledproduct()==1)?'checked="checked"':'';?>
+																name="ACTIVE_PRODUCT" value="1" id="checkbox5"
+																class="md-check"> <label for="checkbox5"> <span></span>
+																<span class="check"></span> <span class="box"></span>
+																Activé
+															</label>
+														</div>
+													</div>
+
+													<div class="form-group">
+														<div class="md-checkbox">
+															<input type="checkbox"
+																<?=($p==null)?'':($p->getIsbestsellersproduct()==1)?'checked="checked"':'';?>
+																name="TOPVENTE_PRODUCT" value="1" id="checkbox6"
+																class="md-check"> <label for="checkbox6"> <span></span>
+																<span class="check"></span> <span class="box"></span>
+																Top ventes
+															</label>
+														</div>
+													</div>
+
+													<div class="form-group">
+														<div class="md-checkbox">
+															<input type="checkbox"
+																<?=($p==null)?'':($p->getManageformatouvert()==1)?'checked="checked"':'';?>
+																name="MANAGE_FORMAT_OUVERT_PRODUCT" value="1"
+																id="checkbox7" class="md-check"> <label for="checkbox7">
+																<span></span> <span class="check"></span> <span
+																class="box"></span> Gérer le format ouvert
+															</label>
+														</div>
+													</div>
+
+													<div class="form-group">
+														<div class="md-checkbox">
+															<input type="checkbox"
+																<?=($p==null)?'':($p->getIsupdatenbpli()==1)?'checked="checked"':'';?>
+																name="MANAGE_NBPLI_PRODUCT" value="1" id="checkbox8"
+																class="md-check"> <label for="checkbox8"> <span></span>
+																<span class="check"></span> <span class="box"></span>
+																Autoriser la modification des nombre de plis
+															</label>
+														</div>
+													</div>
+
+													<div style="display: none;" class="form-group">
+														<div class="md-checkbox">
+															<input type="checkbox"
+																<?=($p==null)?'':($p->getGestionrainage()==1)?'checked="checked"':'';?>
+																name="MANAGE_RAINAGE_PRODUCT" value="1" id="checkbox9"
+																class="md-check"> <label for="checkbox9"> <span></span>
+																<span class="check"></span> <span class="box"></span>
+																Autoriser la gestion du rainage
+															</label>
+														</div>
+													</div>
+
+
+												</div>
+												<div class="col-md-8">
+													<div class="form-group">
+														<label>Type de produit <span style="color: red;"> * </span>:
+														</label> <select name="TYPE_PRODUCT" id=""
+															class="form-control input-sm">
+															<option
+																<?=($p==null)?'':($p->getTypeproduct()=='Mono élément')?'selected=""':'';?>
+																value="Mono élément">Mono élément</option>
+															<option
+																<?=($p==null)?'':($p->getTypeproduct()=='Multi éléments')?'selected=""':'';?>
+																value="Multi éléments">Multi éléments</option>
+														</select>
+													</div>
+													<div class="form-group">
+														<label>Description : </label>
+														<textarea class="wysihtml5 form-control input-sm"
+															name="DESC_PRODUCT" rows="8"><?=($p==null)?'':$p->getDescproduct();?></textarea>
+													</div>
+													<div class="form-group">
+														<div class="fileinput fileinput-new"
+															data-provides="fileinput">
+															<div class="fileinput-new thumbnail"
+																style="width: 200px; height: 150px;">
+																<img
+																	src="<?php echo $this->basePath(($pathImg!='')?$pathImg:'img/no_image.png') ?>"
+																	alt="" />
+															</div>
+															<div class="fileinput-preview fileinput-exists thumbnail"
+																style="max-width: 200px; max-height: 150px;"></div>
+															<div>
+																<span class="btn default btn-file"> <span
+																	class="fileinput-new"> Sélectionner une image </span> <span
+																	class="fileinput-exists"> Changer </span> <input
+																	type="file" accept=".jpg,.png" name="IMG_PRODUCT">
+																</span> <a href="javascript:;"
+																	class="btn default fileinput-exists"
+																	data-dismiss="fileinput"> Supprimer </a>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+
+
+									</div>
+								</div>
+							</div>
+							<div class="tab-pane" id="tab_5_2">
+								<div class="panel panel-ehcg">
+									<div class="panel-body">
+
+										<div class="row">
+											<div class="col-md-6">
+
+												<div class="panel panel-ehcg">
+													<div class="panel-heading">
+														<h3 class="panel-title">Quantités & Nb modèles & PAO</h3>
+													</div>
+													<div class="panel-body">
+														<div class="row">
+															<div class="col-md-12">
+																<div style="margin-bottom: 5px;" id="BLOCK_QTES"
+																	class="alert alert-warning">
+																	<div class="table-toolbar">
+																		<div class="row">
+																			<div class="col-md-4">
+																				<strong>Qunatités :</strong>
+																			</div>
+																			<div class="col-md-8">
+																				<div class="btn-group pull-right">
+																					<a style="cursor: pointer;"
+																						title="Ajouter une quantité global"
+																						onclick="GET_FORM_GROUPES_TECHNIQUES(0,2);"
+																						class="btn btn-default btn-sm tooltips"><i
+																						class="fa fa-plus"></i></a>
+																					<button type="button"
+																						title="Sélectionner une ou plusieurs quantité(s) parmi la liste des quantités"
+																						onclick="ADD_OPTIONS_LINES_PRODUCT(1);"
+																						class="btn btn-default btn-sm tooltips">
+																						<i class="fa fa-check-square-o"></i>
+																					</button>
+																					<button type="button"
+																						title="Actualiser la table quantités du produit"
+																						onclick="reload_table_qtes();"
+																						class="btn btn-default btn-sm tooltips">
+																						<i class="fa fa-refresh"></i>
+																					</button>
+																				</div>
+																			</div>
+																		</div>
+																	</div>
+																	<table
+																		class="table table-striped table-bordered table-hover"
+																		id="table_qtes">
+																		<thead>
+																			<tr style="">
+																				<!--  <th>Defaut</th> -->
+																				<th>Quantité</th>
+																				<th>Actions</th>
+																			</tr>
+																		</thead>
+																		<tbody>
+																		</tbody>
+																	</table>
+																</div>
+															</div>
+
+														</div>
+														<?php if ($p!=null && $p->getIsgeneric()!=1):?>
+														<div class="row">
+															<div class="col-md-12">
+																<div style="margin-bottom: 5px;" id="BLOCK_NB_MODEL"
+																	class="alert alert-warning">
+																	<div class="table-toolbar">
+																		<div class="row">
+																			<div class="col-md-12">
+																				<div class="form-group">
+																					<div class="md-checkbox">
+																						<input type="checkbox"
+																							<?=($p==null)?'':($p->getIsactivenbmodel()==1)?'checked="checked"':'';?>
+																							name="IS_ACTIVE_NBMODEL_PRODUCT" value="1"
+																							id="checkbox_nb_model" class="md-check"> <label
+																							for="checkbox_nb_model"> <span></span> <span
+																							class="check"></span> <span class="box"></span>
+																							Activer le groupe nombre de modèle sur ce produit
+																						</label>
+																					</div>
+																				</div>
+																			</div>
+																		</div>
+																		<div class="row">
+																			<div class="col-md-4">
+																				<strong>Nb modèles :</strong>
+																			</div>
+																			<div class="col-md-8">
+																				<div class="btn-group pull-right">
+																					<a style="cursor: pointer;"
+																						title="Ajouter un modèle global"
+																						onclick="GET_FORM_GROUPES_TECHNIQUES(0,9);"
+																						class="btn btn-default btn-sm tooltips"><i
+																						class="fa fa-plus"></i></a>
+																					<button type="button"
+																						title="Sélectionner un ou plusieurs modèle(s) parmi la liste des modèles"
+																						onclick="ADD_OPTIONS_LINES_PRODUCT(4);"
+																						class="btn btn-default btn-sm tooltips">
+																						<i class="fa fa-check-square-o"></i>
+																					</button>
+																					<button type="button" id="BTN_REFRESH_TNBMODEL"
+																						title="Actualiser la table modèles du produit"
+																						onclick="reload_table_nb_models();"
+																						class="btn btn-default btn-sm tooltips">
+																						<i class="fa fa-refresh"></i>
+																					</button>
+																				</div>
+																			</div>
+																		</div>
+																	</div>
+																	<table
+																		class="table table-striped table-bordered table-hover"
+																		id="table_nb_models">
+																		<thead>
+																			<tr style="">
+																				<th>Ordre</th>
+																				<th>Modèle</th>
+																				<th>Actions</th>
+																			</tr>
+																		</thead>
+																		<tbody>
+																		</tbody>
+																	</table>
+																</div>
+															</div>
+														</div>
+
+														<!-- PAO -->
+														<div class="row">
+															<div class="col-md-12">
+																<div style="margin-bottom: 0px;" id="BLOCK_PAO"
+																	class="alert alert-warning">
+																	<div class="table-toolbar">
+																		<div class="row">
+																			<div class="col-md-4">Détail Pao :</div>
+																			<div class="col-md-8">
+																				<textarea style="margin-bottom: 10px;"
+																					name="DETAILS_PAO_PRODUCT" class="form-control"
+																					rows="3"><?=($p==null)?'':$p->getDetailspaoproduct();?></textarea>
+																			</div>
+																		</div>
+
+																		<div class="row">
+																			<div class="col-md-4">
+																				<strong>Fichier PAO :</strong>
+																			</div>
+																			<div class="col-md-8">
+																				<div class="btn-group pull-right">
+																					<a style="cursor: pointer;"
+																						title="Ajouter un type de fichier PAO global"
+																						onclick="GET_FORM_GROUPES_TECHNIQUES(0,13);"
+																						class="btn btn-default btn-sm tooltips"><i
+																						class="fa fa-plus"></i></a>
+																					<button type="button"
+																						title="Sélectionner un ou plusieurs type(s) parmi la liste des types"
+																						onclick="ADD_OPTIONS_LINES_PRODUCT(13);"
+																						class="btn btn-default btn-sm tooltips">
+																						<i class="fa fa-check-square-o"></i>
+																					</button>
+																					<button type="button" id="BTN_REFRESH_TPAO"
+																						title="Actualiser la table type de fichier pao du produit"
+																						onclick="reload_table_pao();"
+																						class="btn btn-default btn-sm tooltips">
+																						<i class="fa fa-refresh"></i>
+																					</button>
+																				</div>
+																			</div>
+																		</div>
+																	</div>
+																	<table
+																		class="table table-striped table-bordered table-hover"
+																		id="table_conf_pao">
+																		<thead>
+																			<tr style="">
+																				<th>Ordre</th>
+																				<th>Type fichier</th>
+																				<th>Actions</th>
+																			</tr>
+																		</thead>
+																		<tbody>
+																		</tbody>
+																	</table>
+																</div>
+															</div>
+														</div>
+														<!-- END PAO CONFIG -->
+														<?php endif;?>		
+													</div>
+												</div>
+
+											</div>
+											<div class="col-md-6"></div>
+										</div>
+
+									</div>
+								</div>
+							</div>
+							<div class="tab-pane" id="tab_5_3">
+
+								<div class="portlet box blue-ebonyclay">
+									<div class="portlet-title">
+										<div class="caption" style="font-size: 12px;">
+											<i class="fa fa-edit"></i> Liste des élements
+										</div>
+										<div class="actions">
+											<button data-toggle="tooltip"
+												title="Ajouter un nouveau élement"
+												onclick="FORM_NEW_ELEMENT(<?=($p==null)?0:$p->getIdproduct();?>,0);"
+												type="button" class="btn default green-stripe">
+												<i class="fa fa-plus"></i> <span class="hidden-480"></span>
+											</button>
+										</div>
+									</div>
+									<div class="portlet-body" id="BLOCK_ELEMENTS"></div>
+								</div>
+
+							</div>
+							<div class="tab-pane" id="tab_5_4">
+								<div class="panel panel-ehcg">
+									<div class="panel-body">
+										<div class="row">
+											<div class="col-md-6">
+												<div class="panel panel-ehcg">
+													<div class="panel-heading">
+														<h3 class="panel-title">Emballages</h3>
+													</div>
+													<div class="panel-body">
+
+														<div style="margin-bottom: 0px;" id="BLOCK_PACKINGS"
+															class="alert alert-warning">
+															<div class="table-toolbar">
+																<div class="row">
+																	<div class="col-md-12">
+																		<div class="btn-group pull-right">
+																			<a style="cursor: pointer;"
+																				title="Ajouter un type d'emballage"
+																				onclick="GET_FORM_GROUPES_TECHNIQUES(0,7);"
+																				class="btn btn-default btn-sm tooltips"><i
+																				class="fa fa-plus"></i></a>
+																			<button type="button"
+																				title="Sélectionner un ou plusieurs type(s) d'emballage parmi la liste des types"
+																				onclick="ADD_OPTIONS_LINES_PRODUCT(2);"
+																				class="btn btn-default btn-sm tooltips">
+																				<i class="fa fa-check-square-o"></i>
+																			</button>
+																			<button type="button" id="BTN_REFRESH_TEMBALLAGE"
+																				title="Actualiser la table des types d'emballage du produit"
+																				onclick="reload_table_packings();"
+																				class="btn btn-default btn-sm tooltips">
+																				<i class="fa fa-refresh"></i>
+																			</button>
+																		</div>
+																	</div>
+																</div>
+															</div>
+															<table
+																class="table table-striped table-bordered table-hover"
+																id="table_packings">
+																<thead>
+																	<tr style="">
+																		<th>Ordre</th>
+																		<th>Type d'emballage</th>
+																		<th>Actions</th>
+																	</tr>
+																</thead>
+																<tbody>
+																</tbody>
+															</table>
+														</div>
+													</div>
+												</div>
+											</div>
+											<div class="col-md-6">
+												<div class="panel panel-ehcg">
+													<div class="panel-heading">
+														<h3 class="panel-title">Assemblage et façonnage général</h3>
+													</div>
+													<div class="panel-body">
+
+														<div style="margin-bottom: 0px;" id="BLOCK_ASSEMBLAGES"
+															class="alert alert-warning">
+															<div class="table-toolbar">
+																<div class="row">
+																	<div class="col-md-12">
+																		<div class="form-group">
+																			<div class="md-checkbox">
+																				<input type="checkbox"
+																					<?=($p==null)?'':($p->getIsshowautreassemblagefaconnange()==1)?'checked="checked"':'';?>
+																					name="IS_SHOW_AUTRE_ASSEMBLAGE_FACONNAGE" value="1"
+																					id="checkbox_show_autre_af" class="md-check"> <label
+																					for="checkbox_show_autre_af"> <span></span> <span
+																					class="check"></span> <span class="box"></span>
+																					Apparaitre le choix autre pour l'assemblage et
+																					façonnage général
+																				</label>
+																			</div>
+																		</div>
+																	</div>
+																</div>
+																<div class="row">
+																	<div class="col-md-12">
+																		<div class="btn-group pull-right">
+																			<a style="cursor: pointer;"
+																				title="Ajouter un groupe technique de type assemblage"
+																				onclick="GET_FORM_GROUPES_TECHNIQUES(0,6);"
+																				class="btn btn-default btn-sm tooltips"><i
+																				class="fa fa-plus"></i></a>
+																			<button type="button"
+																				title="Sélectionner un ou plusieurs assemblage(s) parmi la liste"
+																				onclick="ADD_OPTIONS_LINES_PRODUCT(3);"
+																				class="btn btn-default btn-sm tooltips">
+																				<i class="fa fa-check-square-o"></i>
+																			</button>
+																			<button type="button" id="BTN_REFRESH_TASSEMBLAGE"
+																				title="Actualiser la table des assemblages du produit"
+																				onclick="reload_table_assemblages();"
+																				class="btn btn-default btn-sm tooltips">
+																				<i class="fa fa-refresh"></i>
+																			</button>
+																		</div>
+																	</div>
+																</div>
+															</div>
+															<table
+																class="table table-striped table-bordered table-hover"
+																id="table_assemblages">
+																<thead>
+																	<tr style="">
+																		<th>Ordre</th>
+																		<th>Assemblage</th>
+																		<th>Actions</th>
+																	</tr>
+																</thead>
+																<tbody>
+																</tbody>
+															</table>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="row">
+											<div class="col-md-6">
+												<div class="panel panel-ehcg">
+													<div class="panel-heading">
+														<h3 class="panel-title">Transport</h3>
+													</div>
+													<div class="panel-body">
+
+														<div style="margin-bottom: 0px;" id="BLOCK_TRANSPORT"
+															class="alert alert-warning">
+															<div class="table-toolbar">
+																<div class="row">
+																	<div class="col-md-12">
+																		<div class="btn-group pull-right">
+																			<a style="cursor: pointer;"
+																				title="Ajouter un type de transport"
+																				onclick="GET_FORM_GROUPES_TECHNIQUES(0,10);"
+																				class="btn btn-default btn-sm tooltips"><i
+																				class="fa fa-plus"></i></a>
+																			<button type="button"
+																				title="Sélectionner un ou plusieurs type(s) parmi la liste"
+																				onclick="ADD_OPTIONS_LINES_PRODUCT(5);"
+																				class="btn btn-default btn-sm tooltips">
+																				<i class="fa fa-check-square-o"></i>
+																			</button>
+																			<button type="button" id="BTN_REFRESH_TRANSPORT"
+																				title="Actualiser la table des types de transport"
+																				onclick="reload_table_transport();"
+																				class="btn btn-default btn-sm tooltips">
+																				<i class="fa fa-refresh"></i>
+																			</button>
+																		</div>
+																	</div>
+																</div>
+															</div>
+															<table
+																class="table table-striped table-bordered table-hover"
+																id="table_transport">
+																<thead>
+																	<tr style="">
+																		<th>Ordre</th>
+																		<th>Type transport</th>
+																		<th>Actions</th>
+																	</tr>
+																</thead>
+																<tbody>
+																</tbody>
+															</table>
+														</div>
+													</div>
+												</div>
+											</div>
+											<div class="col-md-6">
+												<div class="panel panel-ehcg">
+													<div class="panel-heading">
+														<h3 class="panel-title">Finition général</h3>
+													</div>
+													<div class="panel-body">
+
+														<div style="margin-bottom: 0px;" id="BLOCK_FINITION"
+															class="alert alert-warning">
+															<div class="table-toolbar">
+																<div class="row">
+																	<div class="col-md-12">
+																		<div class="form-group">
+																			<div class="md-checkbox">
+																				<input type="checkbox"
+																					<?=($p==null)?'':($p->getIsshowautrefinition()==1)?'checked="checked"':'';?>
+																					name="IS_SHOW_AUTRE_FININTION" value="1"
+																					id="checkbox_show_autre_fin" class="md-check"> <label
+																					for="checkbox_show_autre_fin"> <span></span> <span
+																					class="check"></span> <span class="box"></span>
+																					Apparaitre le choix autre pour le groupe finition
+																				</label>
+																			</div>
+																		</div>
+																	</div>
+																</div>
+																<div class="row">
+																	<div class="col-md-12">
+																		<div class="btn-group pull-right">
+																			<a style="cursor: pointer;"
+																				title="Ajouter un groupe technique de type finition"
+																				onclick="GET_FORM_GROUPES_TECHNIQUES(0,12);"
+																				class="btn btn-default btn-sm tooltips"><i
+																				class="fa fa-plus"></i></a>
+																			<button type="button"
+																				title="Sélectionner un ou plusieurs finition(s) parmi la liste"
+																				onclick="ADD_OPTIONS_LINES_PRODUCT(12);"
+																				class="btn btn-default btn-sm tooltips">
+																				<i class="fa fa-check-square-o"></i>
+																			</button>
+																			<button type="button" id="BTN_REFRESH_TFINITIONS"
+																				title="Actualiser la table des finitions du produit"
+																				onclick="reload_table_finitions();"
+																				class="btn btn-default btn-sm tooltips">
+																				<i class="fa fa-refresh"></i>
+																			</button>
+																		</div>
+																	</div>
+																</div>
+															</div>
+															<table
+																class="table table-striped table-bordered table-hover"
+																id="table_finitions">
+																<thead>
+																	<tr style="">
+																		<th>Ordre</th>
+																		<th>Finition</th>
+																		<th>Actions</th>
+																	</tr>
+																</thead>
+																<tbody>
+																</tbody>
+															</table>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="tab-pane" id="tab_5_5">
+								<div class="row">
+									<div class="col-md-6">
+										<div class="panel panel-ehcg">
+											<div class="panel-heading">
+												<h3 class="panel-title">Familles associées</h3>
+											</div>
+											<div class="panel-body">
+												<div style="margin-bottom: 0px;" id="BLOCK_FAMILLES"
+													class="alert alert-warning">
+													<div class="dd" id="nestable_list_1">
+														<ol class='dd-list'>
+																	<?=$htmltriFamilies;?>
+																</ol>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="col-md-6">
+										<div class="panel panel-ehcg">
+											<div class="panel-heading">
+												<h3 class="panel-title">Catalogues associées</h3>
+											</div>
+											<div class="panel-body">
+												
+												<button type="button" data-toggle="tooltip"
+													title="Raffraichir" class="btn btn-danger btn-xs"
+													onclick="resfreshJSTreeCatalogues()">
+													<i class="fa fa-refresh"></i>
+												</button>
+												<button type="button" onclick="ResetSelections()" data-toggle="tooltip"
+													title="Réinitialiser la sélection" class="btn btn-danger btn-xs"
+													id="button_deselect">
+													<i class="fa fa-times"></i>
+												</button>
+												
+												<div style="margin-top: 5px;" id="tree_catalogue"
+													class="tree-demo alert alert-warning"></div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<!--  -->
+				</div>
+			</div>
+		</form>
+	</div>
+</div>
+<div class="modal fade bs-modal-lg" id="modal" tabindex="-1"
+	role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-lg">
+		<div class="modal-content" id="content_modal"></div>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+</div>
+<!-- /.modal -->
+<!-- /.modal -->
+<div class="modal fade bs-modal-sm" id="modal_edit_order" tabindex="-1"
+	role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-sm">
+		<div class="modal-content" id="modal_edit_order_content"></div>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+</div>
+<!-- /.modal -->
+<?php
+	echo $this->headScript ()->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jstree/dist/jstree.min.js' ) )->
+	// ->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-editable/bootstrap-editable/js/bootstrap-editable.js' ) )
+	prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/admin/pages/scripts/ui-nestable.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jquery-nestable/jquery.nestable.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-wysihtml5/bootstrap-wysihtml5.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-wysihtml5/wysihtml5-0.3.0.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootbox/bootbox.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/fancybox/source/jquery.fancybox.pack.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/media/js/jquery.dataTables.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2_locale_fr.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2.min.js' ) )->prependFile ( $this->basePath ( 'js/localization_js_validation/messages_fr.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jquery-validation/js/jquery.validate.min.js' ) );
+
+	?>
+	<script type="text/javascript">
+	$('li').removeClass('open');
+	$('#menu_admin_devis').addClass('active-wtp');
+
+	$('.wysihtml5').wysihtml5({
+		"stylesheets": ["<?php echo $this->basePath('ressources_myhd/assets/global/plugins/bootstrap-wysihtml5/wysiwyg-color.css') ?>"],
+		"link": false,
+		"image": false,
+	});
+
+	$('.tooltips').tooltip();
+
+	$('#nestable_list_1').nestable({
+		group: 1
+	});
+	//$('.dd').nestable('collapseAll');
+
+	var loader_html = "<div class='loading-message loading-message-boxed'><center><i style='font-size:20px;color:#444868' class='fa fa-spinner fa-spin'></i> Traitement en cours ...veuillez patientez</center></div>";
+	var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+
+	//JQUERY VALIDATION FORM FOURNISSUER
+	var form2 = $('#FORM_PRODUCT');
+	var error2 = $('.alert-danger', form2);
+	var success2 = $('.alert-success', form2);
+	
+	form2.validate({
+		errorElement: 'span', //default input error message container
+		errorClass: 'help-block help-block-error', // default input error message class
+		focusInvalid: false, // do not focus the last invalid input
+		ignore: "",  // validate all fields including form hidden input
+		messages: {
+		},
+		rules: {
+			NAME_PRODUCT: {
+				required: true,
+			},
+			NUMORDER_PRODUCT: {
+				required: true,
+				number:true
+			},
+			CODE_PRODUCT: {
+				required: true,
+			},
+			DELAI_PRODUCT: {
+				number:true,
+			},
+			PRICE_MODEL_PRODUCT: {
+				number:true,
+			},
+		},
+
+		invalidHandler: function (event, validator) { //display error alert on form submit              
+			success2.hide();
+			error2.show();
+			Metronic.scrollTo(error2, -200);
+		},
+
+		highlight: function (element) { // hightlight error inputs
+			$(element).closest('.form-group').addClass('has-error'); // set error class to the control group
+		},
+
+		unhighlight: function (element) { // revert the change done by hightlight
+			$(element).closest('.form-group').removeClass('has-error'); // set error class to the control group
+		},
+
+		success: function (label) {
+			label.closest('.form-group').removeClass('has-error'); // set success class to the control group
+		},
+
+		submitHandler: function (form) {
+			error2.hide();
+			$(form).attr('action', "/form_product_processing");
+			Metronic.setAssetsPath("/ressources_myhd/assets/");
+			Metronic.blockUI({
+				message: 'Veuillez patienter...',
+				boxed: true
+			});	
+			//return false;
+			//var formData = $(form).serializeArray();
+
+			var $form    = $(form),
+			formData = new FormData(),
+			params   = $form.serializeArray(),
+			files    = $form.find('[name="IMG_PRODUCT"]')[0].files;
+			
+			$.each(files, function(i, file) {
+				formData.append('UPLOADED_FILES', file);
+			});
+
+			$.each(params, function(i, val) {
+				formData.append(val.name, val.value);
+			});
+					
+			$("#tree_catalogue").find(".jstree-clicked").parent('li').each(function(i, element){
+				//formData.push({name:"CATALOGUES[]",value:$(element).attr("id")});
+				formData.append('CATALOGUES[]', $(element).attr("id"));	
+			});
+					
+			$.ajax({			
+				url: $(form).attr("action"),          
+				type : "POST",
+				data:  formData,
+				mimeType: "multipart/form-data",
+				async: false,
+				cache: false,
+				contentType: false,
+				processData: false,
+				dataType: 'json',
+				success : function(data) {
+					if(data.success==true){
+						Metronic.unblockUI();
+						toastr.success('Le produit à été bien enregistré', 'Succès');
+						setTimeout(function(){ window.location.href = "/product/"+data.id; }, 2000);
+					}
+					},
+				error:function(err){
+					toastr.error('Erreur d\'enregistrement du produit', 'Erreur');
+					setTimeout(function(){ location.reload(); }, 3000);
+				}
+			}).done(function( data ) {Metronic.unblockUI();});     			
+			return false;
+				
+		}
+	});
+
+	var table_qtes = $('#table_qtes');
+	var urlQtes="/source_Datatable_Configured_Options_Product/<?=($p==null)?0:$p->getIdproduct ();?>/1";
+	//begin first table
+	table_qtes.dataTable({
+		//Internationalisation. For more info refer to http://datatables.net/manual/i18n
+		"language": {
+			"processing":"Traitement en cours...",
+			"aria": {
+				"sortAscending": ": activer pour trier la colonne par ordre croissant",
+				"sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+			},
+			"emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+			"info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+			"infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+			"infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+			"infoPostFix":    "",
+			"loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+			"lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+			"search": "Filtrer&nbsp;:",
+			"zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+			"paginate": {
+				"previous":"Pr&eacute;c&eacute;dent",
+				"next": "Suivant",
+				"last": "Dernier",
+				"first": "Premier"
+			}
+		},
+	    "ajax": {
+			"url": urlQtes, // ajax source
+		},		
+	  	"processing": true,
+	  	"ordering":false,
+		"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+		"lengthMenu": [
+			[5, 15, 20, -1],
+			[5, 15, 20, "All"] // change per page values here
+		],
+		//set the initial value
+		"pageLength": 20,            
+		"pagingType": "bootstrap_full_number",
+		"columnDefs": [{  // set default column settings
+			'orderable': false,
+			'targets': [0]
+		}, {
+			"searchable": false,
+			"targets": [0]
+		}],
+		"drawCallback": function( settings ) {
+  			$('[data-toggle="tooltip"]').tooltip();       	
+		},
+		"fnInitComplete" : function(settings, json){ 
+  		$('[data-toggle="tooltip"]').tooltip();        
+		}
+	});
+	function reload_table_qtes(){
+		table_qtes.api().ajax.url(urlQtes).load();
+	}
+
+	//table_nb_models
+	var table_nb_models = $('#table_nb_models');
+	var urlNbModel="/source_Datatable_Configured_Options_Product/<?=($p==null)?0:$p->getIdproduct ();?>/4";
+	//begin first table
+	table_nb_models.dataTable({
+		//Internationalisation. For more info refer to http://datatables.net/manual/i18n
+		"language": {
+			"processing":"Traitement en cours...",
+			"aria": {
+				"sortAscending": ": activer pour trier la colonne par ordre croissant",
+				"sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+			},
+			"emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+			"info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+			"infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+			"infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+			"infoPostFix":    "",
+			"loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+			"lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+			"search": "Filtrer&nbsp;:",
+			"zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+			"paginate": {
+				"previous":"Pr&eacute;c&eacute;dent",
+				"next": "Suivant",
+				"last": "Dernier",
+				"first": "Premier"
+			}
+		},
+		"ajax": {
+			"url": urlNbModel, // ajax source
+		},		
+	  	"processing": true,
+	  	"ordering":false,
+		"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+		"lengthMenu": [
+		 [5, 15, 20, -1],
+		 [5, 15, 20, "All"] // change per page values here
+		],
+		//set the initial value
+		"pageLength": 20,            
+		"pagingType": "bootstrap_full_number",
+		"columnDefs": [{  // set default column settings
+		 'orderable': false,
+		 'targets': [0]
+		}, {
+		 "searchable": false,
+		 "targets": [0]
+		}],
+		"drawCallback": function( settings ) {
+  			$('[data-toggle="tooltip"]').tooltip();       	
+		},
+		"fnInitComplete" : function(settings, json){ 
+  		$('[data-toggle="tooltip"]').tooltip();        
+		}
+	});
+	function reload_table_nb_models(){
+		table_nb_models.api().ajax.url(urlNbModel).load();
+	}
+
+	//PAO
+	var table_conf_pao = $('#table_conf_pao');
+	var urlPao="/source_Datatable_Configured_Options_Product/<?=($p==null)?0:$p->getIdproduct ();?>/13";
+	//begin first table
+	table_conf_pao.dataTable({
+		//Internationalisation. For more info refer to http://datatables.net/manual/i18n
+		"language": {
+			"processing":"Traitement en cours...",
+			"aria": {
+				"sortAscending": ": activer pour trier la colonne par ordre croissant",
+				"sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+			},
+			"emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+			"info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+			"infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+			"infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+			"infoPostFix":    "",
+			"loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+			"lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+			"search": "Filtrer&nbsp;:",
+			"zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+			"paginate": {
+				"previous":"Pr&eacute;c&eacute;dent",
+				"next": "Suivant",
+				"last": "Dernier",
+				"first": "Premier"
+			}
+		},
+		"ajax": {
+			"url": urlPao, // ajax source
+			},		
+		"processing": true,
+		"ordering":false,
+		"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+		"lengthMenu": [
+			[5, 15, 20, -1],
+			[5, 15, 20, "All"] // change per page values here
+		],
+		//set the initial value
+		"pageLength": 20,            
+		"pagingType": "bootstrap_full_number",
+		"columnDefs": [{  // set default column settings
+			'orderable': false,
+			'targets': [0]
+		}, {
+			"searchable": false,
+			"targets": [0]
+		}],
+		"drawCallback": function( settings ) {
+			$('[data-toggle="tooltip"]').tooltip();       	
+		},
+		"fnInitComplete" : function(settings, json){ 
+		$('[data-toggle="tooltip"]').tooltip();        
+		}
+	});
+
+	function reload_table_pao(){
+		table_conf_pao.api().ajax.url(urlPao).load();
+	}
+
+	//table_transport
+	var table_transport = $('#table_transport');
+	var urlTransport="/source_Datatable_Configured_Options_Product/<?=($p==null)?0:$p->getIdproduct ();?>/5";
+	//begin first table
+	table_transport.dataTable({
+		//Internationalisation. For more info refer to http://datatables.net/manual/i18n
+		"language": {
+			"processing":"Traitement en cours...",
+			"aria": {
+				"sortAscending": ": activer pour trier la colonne par ordre croissant",
+				"sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+			},
+			"emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+			"info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+			"infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+			"infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+			"infoPostFix":    "",
+			"loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+			"lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+			"search": "Filtrer&nbsp;:",
+			"zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+			"paginate": {
+				"previous":"Pr&eacute;c&eacute;dent",
+				"next": "Suivant",
+				"last": "Dernier",
+				"first": "Premier"
+			}
+		},
+		"ajax": {
+			"url": urlTransport, // ajax source
+			},		
+		"processing": true,
+		"ordering":false,
+		"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+		"lengthMenu": [
+			[5, 15, 20, -1],
+			[5, 15, 20, "All"] // change per page values here
+		],
+		//set the initial value
+		"pageLength": 20,            
+		"pagingType": "bootstrap_full_number",
+		"columnDefs": [{  // set default column settings
+			'orderable': false,
+			'targets': [0]
+		}, {
+			"searchable": false,
+			"targets": [0]
+		}],
+		"drawCallback": function( settings ) {
+			$('[data-toggle="tooltip"]').tooltip();       	
+		},
+		"fnInitComplete" : function(settings, json){ 
+		$('[data-toggle="tooltip"]').tooltip();        
+		}
+	});
+	function reload_table_transport(){
+		table_transport.api().ajax.url(urlTransport).load();
+	}
+	
+	function ADD_OPTIONS_LINES_PRODUCT(type){
+		/*
+		* type == 1 ==> HD_QTE
+		* type == 2 ==> HD_G_EMBALLAGE
+		* type == 3 ==> HD_G_ASSEMBLAGE
+		* type == 4 ==> HD_G_MODEL
+		* type == 5 ==> HD_G_TRANSPORT
+		* type == 12 ==> HD_G_FINITION
+		* type == 13 ==> HD_PAO
+		*/
+		$('#content_modal').html(loader_modal_html);
+		$('#modal').modal('show');
+		//return false;
+		$.ajax({
+			url : "/get_list_options/"+type,
+			success : function(data){
+				$('#content_modal').html(data);
+			}
+		});
+	}
+
+	function ACTIONS_OPTIONS(id,type,type_options){
+		/*
+		* type_options == 1 ==> HD_QTE
+		* type_options == 2 ==> HD_G_EMBALLAGE
+		* type_options == 3 ==> HD_G_ASSEMBLAGE
+		* type == 4 ==> HD_G_MODEL
+		* type == 5 ==> HD_G_TRANSPORT
+		* type == 12 ==> HD_G_FINITION
+		*/
+		var block_id='BLOCK_QTES';
+		if(type_options == 2){
+			block_id='BLOCK_PACKINGS';
+		}else if(type_options == 3){
+			block_id='BLOCK_ASSEMBLAGES';
+		}else if(type_options == 4){
+			block_id='BLOCK_NB_MODEL';
+		}else if(type_options == 5){
+			block_id='BLOCK_TRANSPORT';
+		}else if(type_options == 12){
+			block_id='BLOCK_FINITION';
+		}else if(type_options == 13){
+			block_id='BLOCK_PAO';
+		}
+		var idProduit=<?=($p==null)?0:$p->getIdproduct ();?>;
+		if(id>0 && idProduit>0){
+			//BLOCK_QTES
+			Metronic.setAssetsPath("/ressources_myhd/assets/");
+			Metronic.blockUI({
+				target: '#'+block_id,
+				message: 'Veuillez patienter...',
+				boxed: true
+			});
+			$.ajax({
+				url : "/manage_actions_configs_options_product",
+				dataType: 'json',
+				type : "POST",
+				data : {ID_PRODUIT:idProduit,ID_LINE_TG:id,TYPE_ACTION:type,TYPE_OPTION:type_options},
+				success : function(data){
+					if(data.success){
+							toastr.success('Valeur mis a jour avec succès', 'Succès');
+							if(type_options == 1){
+								reload_table_qtes();
+							}else if(type_options == 2){
+								reload_table_packings();
+							}else if(type_options == 3){
+								reload_table_assemblages();
+							}else if(type_options == 4){
+								reload_table_nb_models();
+							}else if(type_options == 5){
+								reload_table_transport();
+							}else if(type_options == 12){
+								reload_table_finitions();
+							}else if(type_options == 13){
+								reload_table_pao();
+							}
+							
+					}else{
+							toastr.error('Erreur', 'Erreur');
+					} 
+				}
+			}).done(function( data ) {
+				Metronic.unblockUI('#'+block_id);
+			});
+		}
+	}
+
+	var table_packings = $('#table_packings');
+	var urlPackings="/source_Datatable_Configured_Options_Product/<?=($p==null)?0:$p->getIdproduct ();?>/2";
+	//begin first table
+	table_packings.dataTable({
+		//Internationalisation. For more info refer to http://datatables.net/manual/i18n
+		"language": {
+			"processing":"Traitement en cours...",
+			"aria": {
+				"sortAscending": ": activer pour trier la colonne par ordre croissant",
+				"sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+			},
+			"emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+			"info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+			"infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+			"infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+			"infoPostFix":    "",
+			"loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+			"lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+			"search": "Filtrer&nbsp;:",
+			"zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+			"paginate": {
+				"previous":"Pr&eacute;c&eacute;dent",
+				"next": "Suivant",
+				"last": "Dernier",
+				"first": "Premier"
+			}
+		},
+		"ajax": {
+			"url": urlPackings, // ajax source
+		},		
+		"processing": true,
+		"ordering":false,
+		"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+		"lengthMenu": [
+		[5, 15, 20, -1],
+		[5, 15, 20, "All"] // change per page values here
+		],
+		//set the initial value
+		"pageLength": 20,            
+		"pagingType": "bootstrap_full_number",
+		"columnDefs": [{  // set default column settings
+		'orderable': false,
+		'targets': [0]
+		}, {
+		"searchable": false,
+		"targets": [0]
+		}],
+		"drawCallback": function( settings ) {
+				$('[data-toggle="tooltip"]').tooltip();       	
+		},
+		"fnInitComplete" : function(settings, json){ 
+			$('[data-toggle="tooltip"]').tooltip();        
+		}
+	});
+
+	function reload_table_packings(){
+		table_packings.api().ajax.url(urlPackings).load();
+	}
+
+	var table_assemblages = $('#table_assemblages');
+	var urlAssemblage="/source_Datatable_Configured_Options_Product/<?=($p==null)?0:$p->getIdproduct ();?>/3";
+	//begin first table
+	table_assemblages.dataTable({
+		//Internationalisation. For more info refer to http://datatables.net/manual/i18n
+		"language": {
+				"processing":"Traitement en cours...",
+				"aria": {
+					"sortAscending": ": activer pour trier la colonne par ordre croissant",
+					"sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+				},
+				"emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+				"info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+				"infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+				"infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+				"infoPostFix":    "",
+				"loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+				"lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+				"search": "Filtrer&nbsp;:",
+				"zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+				"paginate": {
+					"previous":"Pr&eacute;c&eacute;dent",
+					"next": "Suivant",
+					"last": "Dernier",
+					"first": "Premier"
+				}
+			},
+		"ajax": {
+			"url": urlAssemblage, // ajax source
+		},		
+		"processing": true,
+		"ordering":false,
+		"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+		"lengthMenu": [
+		[5, 15, 20, -1],
+		[5, 15, 20, "All"] // change per page values here
+		],
+		//set the initial value
+		"pageLength": 20,            
+		"pagingType": "bootstrap_full_number",
+		"columnDefs": [{  // set default column settings
+		'orderable': false,
+		'targets': [0]
+		}, {
+		"searchable": false,
+		"targets": [0]
+		}],
+		"drawCallback": function( settings ) {
+				$('[data-toggle="tooltip"]').tooltip();       	
+		},
+		"fnInitComplete" : function(settings, json){ 
+			$('[data-toggle="tooltip"]').tooltip();        
+		}
+	});
+
+	function reload_table_assemblages(){
+		table_assemblages.api().ajax.url(urlAssemblage).load();
+	}
+
+	var table_finitions = $('#table_finitions');
+	var urlFinitions="/source_Datatable_Configured_Options_Product/<?=($p==null)?0:$p->getIdproduct ();?>/12";
+	//begin first table
+	table_finitions.dataTable({
+		//Internationalisation. For more info refer to http://datatables.net/manual/i18n
+		"language": {
+			"processing":"Traitement en cours...",
+			"aria": {
+				"sortAscending": ": activer pour trier la colonne par ordre croissant",
+				"sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+			},
+			"emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+			"info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+			"infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+			"infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+			"infoPostFix":    "",
+			"loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+			"lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+			"search": "Filtrer&nbsp;:",
+			"zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+			"paginate": {
+				"previous":"Pr&eacute;c&eacute;dent",
+				"next": "Suivant",
+				"last": "Dernier",
+				"first": "Premier"
+			}
+		},
+		"ajax": {
+			"url": urlFinitions, // ajax source
+		},		
+		"processing": true,
+		"ordering":false,
+		"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+		"lengthMenu": [
+		[5, 15, 20, -1],
+		[5, 15, 20, "All"] // change per page values here
+		],
+		//set the initial value
+		"pageLength": 20,            
+		"pagingType": "bootstrap_full_number",
+		"columnDefs": [{  // set default column settings
+		'orderable': false,
+		'targets': [0]
+		}, {
+		"searchable": false,
+		"targets": [0]
+		}],
+		"drawCallback": function( settings ) {
+				$('[data-toggle="tooltip"]').tooltip();       	
+		},
+		"fnInitComplete" : function(settings, json){ 
+			$('[data-toggle="tooltip"]').tooltip();        
+		}
+	});
+	function reload_table_finitions(){
+		table_finitions.api().ajax.url(urlFinitions).load();
+	}
+
+	/*
+	* LES ELEMENTS DES PRODUITS
+	*/
+	get_elements_product(<?=($p==null)?0:$p->getIdproduct ();?>);
+	function get_elements_product(id){
+		$('#BLOCK_ELEMENTS').html(loader_modal_html);
+		$.ajax({
+			url : "/get_elements_product/"+id,
+			success : function(data){
+				$('#BLOCK_ELEMENTS').html(data);
+			}
+		});
+	}
+
+	function ADD_OPTIONS_LINES_ELEMENT(id,type){
+		//alert(id+'==>'+type);
+		if(id>0 && type>0){
+			$('#content_modal').html(loader_modal_html);
+			$('#modal').modal('show');
+			//return false;
+			$.ajax({
+				url : "/get_list_options_element/"+id+"/"+type,
+				success : function(data){
+					$('#content_modal').html(data);
+				}
+			});
+		}
+	}
+
+	function ADD_OPTIONS_LINES_PAPERS(id){
+		if(id>0){
+			$('#content_modal').html(loader_modal_html);
+			$('#modal').modal('show');
+			$.ajax({
+				url : "/get_list_papers/"+id,
+				success : function(data){
+					$('#content_modal').html(data);
+				}
+			});
+		}
+	}
+
+	function ACTIONS_OPTIONS_ELEMENT(idElement,id,type,type_options){
+		/**
+		 * $type_options = 1 ==> HD_FORMAT
+		 * $type_options = 2 ==> HD_PRINT
+		 * $type_options = 3 ==> HD_PAGE
+		 * $type_options = 4 ==> HD_FINITION
+		 * $type_options = 5 ==> HD_FACONNAGE
+		 * $type_options = 6 ==> HD_FORMAT_OUVERT
+		*/
+		if(id>0 && idElement>0){
+
+			var block_id='BLOCK_FORMATS_'+idElement;
+			var btn_id='BTN_REFRESH_TFORMAT_'+idElement;
+			if(type_options == 2){
+				block_id='BLOCK_PRINTS_'+idElement;
+				btn_id='BTN_REFRESH_TPRINT_'+idElement;
+			}else if(type_options == 3){
+				block_id='BLOCK_PAGES_'+idElement;
+				btn_id='BTN_REFRESH_TPAGES_'+idElement;
+			}else if(type_options == 4){
+				block_id='BLOCK_FINITIONS_'+idElement;
+				btn_id='BTN_REFRESH_TFINITIONS_'+idElement;
+			}else if(type_options == 5){
+				block_id='BLOCK_FACONNAGES_'+idElement;
+				btn_id='BTN_REFRESH_TFACONNAGES_'+idElement;
+			}else if(type_options == 6){
+				block_id='BLOCK_FORMATS_OUVERT_'+idElement;
+				btn_id='BTN_REFRESH_TFORMAT_OUVERT_'+idElement;
+			}
+			//BLOCK_QTES
+			Metronic.setAssetsPath("/ressources_myhd/assets/");
+			Metronic.blockUI({
+				target: '#'+block_id,
+				message: 'Veuillez patienter...',
+				boxed: true
+			});
+			$.ajax({
+		        url : "/manage_actions_configs_options_element",
+		        dataType: 'json',
+		        type : "POST",
+		        data : {ID_ELEMENT:idElement,ID_LINE_TG:id,TYPE_ACTION:type,TYPE_OPTION:type_options},
+		        success : function(data){
+			        if(data.success){
+							toastr.success('Valeur mis a jour avec succès', 'Succès');
+							$('#'+btn_id).click();
+			        }else{
+							toastr.error('Erreur', 'Erreur');
+			        } 
+		        }
+			}).done(function( data ) {
+				Metronic.unblockUI('#'+block_id);
+			});
+		}
+	}
+
+	function ACTIONS_PAPERS_ELEMENT(idElement,id,type){
+
+		if(id>0 && idElement>0){
+
+			var block_id='BLOCK_PAPERS_'+idElement;
+			var btn_id='BTN_REFRESH_TPAPERS_'+idElement;
+			
+			//BLOCK_QTES
+			Metronic.setAssetsPath("/ressources_myhd/assets/");
+			Metronic.blockUI({
+				target: '#'+block_id,
+				message: 'Veuillez patienter...',
+				boxed: true
+			});
+			$.ajax({
+		        url : "/manage_actions_configs_papers_element",
+		        dataType: 'json',
+		        type : "POST",
+		        data : {ID_ELEMENT:idElement,ID_LINE_P:id,TYPE_ACTION:type},
+		        success : function(data){
+			        if(data.success){
+							toastr.success('Valeur mis a jour avec succès', 'Succès');
+							$('#'+btn_id).click();
+			        }else{
+							toastr.error('Erreur', 'Erreur');
+			        } 
+		        }
+			}).done(function( data ) {
+				Metronic.unblockUI('#'+block_id);
+			});
+		}
+	}
+
+	function FORM_NEW_ELEMENT(idProduit,idElement){
+		//alert(idProduit+'==>'+idElement);
+		if(idProduit>0){
+			$('#content_modal').html(loader_modal_html);
+			$('#modal').modal('show');
+			$.ajax({
+				url : "/get_form_edition_element/"+idProduit+"/"+idElement,
+				success : function(data){
+					$('#content_modal').html(data);
+				}
+			});
+		}
+	}
+
+	//getFamillesProduit();
+	function getFamillesProduit(){
+		var select = $('#SELECT_FAMILY_PRODUCT');
+		$.ajax({
+			url: '/get_familles_produits',
+			dataType: 'json',
+			success: function(json) {
+				$.each(json, function(index, value) {
+					var selected='';
+					select.append('<option '+selected+' value='+ index +'>'+ value +'</option>');
+				});
+			}
+		});
+	}
+
+	//Pour les elements ==> activation groupes techniques nb pages
+	function ActivateNbPagesElements(idProduct,idElement,param,block_id){
+		Metronic.setAssetsPath("/ressources_myhd/assets/");
+		Metronic.blockUI({
+						target: '#'+block_id,
+						message: 'Veuillez patienter...',
+						boxed: true
+		});
+		//alert(idProduct+'===>'+idElement);
+		//return false;	
+		$.ajax({			
+			url: "/form_element_processing",          
+			type : "POST",
+			dataType:'json',
+			data:  {FORM_HIDDEN_IDPRODUCT:idProduct,FORM_HIDDEN_IDELEMENT:idElement,IS_ACTIVE_NBPAGES:param},
+			success : function(data) {
+				if(data.success==true){
+					toastr.success('Mise a jour avec succès', 'Succès');
+				}
+			},
+			error:function(err){
+				toastr.error('Erreur mise a jour', 'Erreur');
+				Metronic.unblockUI('#'+block_id);
+			}
+			}).done(function( data ) {Metronic.unblockUI('#'+block_id);});     			
+		return false;
+	}
+
+	function GET_MODAL_UPDATE_ORDER(idConfig,type){
+		$('#modal_edit_order_content').html("<i class='fa fa-spinner fa-spin'></i>");
+		$('#modal_edit_order').modal('show');
+		$.ajax({
+			url : "/get_form_edit_order/"+idConfig+"/"+type,
+			success : function(data){
+				$('#modal_edit_order_content').html(data);
+			}
+		});
+	}
+
+	function GET_FORM_GROUPES_TECHNIQUES(id,type){
+		$('#content_modal').html(loader_modal_html);
+		$('#modal').modal('show');
+		$.ajax({
+			type : "POST",
+			url : "/get_form_groupes_techniques/"+id+"/"+type,
+			success : function(data){
+				$('#content_modal').html(data);
+			}
+		});
+	}
+
+	//SUPPRIMER ELEMENT 
+	function DELETE_ELEMENT(id){		
+		if(id<1){
+			bootbox.dialog({
+						title: "<i class='fa fa-warning'></i> Avertissement",
+						message: 'Attention erreur !',
+						buttons: {
+							CANCEL: {
+								label: "<i class='fa fa-times'></i> Ok"
+							}
+						}
+					});
+		}else{
+			bootbox.confirm("<i class='fa fa-warning'></i> Attention ! La suppression d'un élement supprime toutes ses configurations. Voulez vous vraiment continuer ?", function(result) {
+				if(result==true){
+						Metronic.setAssetsPath("/ressources_myhd/assets/");
+						Metronic.blockUI({
+							message: 'Veuillez patienter...',
+							boxed: true
+						});
+						$.ajax({
+							url : "/delete_element_product/"+id,
+							dataType: 'json',
+							success : function(response){
+									if(response.success==true){
+									toastr.success('Suppression avec succès', 'Succès');
+									location.reload();
+									}else if(response.success==false){
+									toastr.error('Erreur de suppression', 'Erreur');
+									}
+							}
+						}).done(function(data){
+							Metronic.unblockUI();
+							}); 
+				}
+			});
+		}
+	}
+
+	/**
+	 * GESTION DES ASSOCIATION CATALOGUES
+	 */
+
+	$('#tree_catalogue').jstree({
+		"core" : {
+			"themes" : {
+				"responsive": true
+			},
+			//"check_callback" : false,
+			'data' : {
+				'url' : function (node) {
+					return '/load_json_catalogues/4';
+				},
+				'data' : function (node) {
+					return { 'parent' : node.id };
+				}
+			},   
+		},
+		"checkbox": {
+			//"keep_selected_style": false,
+			"three_state" : false, // to avoid that fact that checking a node also check others
+			//"whole_node" : false,  // to avoid checking the box just clicking the node 
+			//"tie_selection" : true // for checking without selecting and selecting without checking
+		},
+		"plugins": ["state", "checkbox"]
+	});
+
+	//A la fin du chargement
+	$('#tree_catalogue').bind("ready.jstree", function () {initializeSelections();}).jstree();
+
+	function initializeSelections(){
+		var instance = $('#tree_catalogue').jstree(true);
+		instance.deselect_all();
+		<?php if (count($listIdsCats)>0):?>
+			<?php foreach ($listIdsCats as $id):?>
+				instance.select_node(<?=$id;?>);
+			<?php endforeach;?>	
+		<?php endif;?>	 
+	}
+
+	function ResetSelections(){
+		var instance = $('#tree_catalogue').jstree(true);
+		instance.deselect_all(); 
+	}
+
+	/* 
+		$('#tree_catalogue').jstree({
+			"core" : {
+				"themes" : {
+					"responsive": true
+				},
+				// so that create works
+				//"multiple": true,
+				"check_callback" : false,
+				'data' : {
+					'url' : function (node) {
+					return '/load_json_catalogues/4';
+					},
+					'data' : function (node) {
+					return { 'parent' : node.id };
+					}
+				},          
+			},
+			"types" : {
+				"default" : {
+					"icon" : "fa fa-folder icon-state-warning icon-lg"
+				},
+				"file" : {
+					"icon" : "fa fa-file icon-state-warning icon-lg"
+				}
+			},
+			"checkbox": {
+				"keep_selected_style": false,
+				//"three_state" : false, // to avoid that fact that checking a node also check others
+				//"whole_node" : false,  // to avoid checking the box just clicking the node 
+				//"tie_selection" : true // for checking without selecting and selecting without checking
+			},
+			"plugins": ["wholerow","types","dnd","state", "checkbox"]
+		});
+		*/
+		// handle link clicks in tree nodes(support target="_blank" as well)
+		/*
+		$('#tree_catalogue').on('select_node.jstree', function(e,data) { 
+			
+			var link = $('#' + data.selected).find('a');
+			if (link.attr("href") != "#" && link.attr("href") != "javascript:;" && link.attr("href") != "") {
+				if (link.attr("target") == "_blank") {
+					link.attr("href").target = "_blank";
+				}
+				document.location.href = link.attr("href");
+				return false;
+			}
+			
+		});
+	*/
+
+	function resfreshJSTreeCatalogues() {
+		$('#tree_catalogue').jstree(true).refresh();
+	}
+
+</script>

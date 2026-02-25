@@ -1,0 +1,26 @@
+<?php
+$defaultQte = ($d->getQuantityselect () > 0) ? $d->getQuantityselect () : $d->getQuantity ();
+?>
+<div class="form-group form-md-radios">
+	<label>Veuillez choisir une quantité : </label>
+	<div class="md-radio-list">
+	<?php if (count ( $rsVariantes ) < 1):?>
+		<div class="md-radio">
+			<input checked="checked" type="radio" id="radio0" value="0"
+				name="RADIO_QTE_VAR" class="md-radiobtn"> <label for="radio0"><span
+				class="inc"></span><span class="check"></span> <span class="box"></span>
+			Prix HT pour <?=$defaultQte;?> ex: <?=number_format ($d->getPrixpropose(),2);?> € </label>
+		</div>
+	<?php else:?>
+			<?php foreach ($rsVariantes as $qv):?>
+				<div class="md-radio">
+			<input <?php if ($defaultQte==$qv->getQte()):?> checked="checked"
+				<?php endif;?> type="radio" value="<?=$qv->getId();?>"
+				id="radio<?=$qv->getId();?>" name="RADIO_QTE_VAR"
+				class="md-radiobtn"><label for="radio<?=$qv->getId();?>"><span
+				class="inc"></span><span class="check"></span><span class="box"></span>Prix HT pour <?=$qv->getQte();?> ex: <?=number_format ($qv->getPv(),2);?> € </label>
+		</div>
+			<?php endforeach;?>
+	<?php endif;?>
+</div>
+</div>

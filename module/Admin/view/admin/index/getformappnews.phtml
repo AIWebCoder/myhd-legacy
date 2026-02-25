@@ -1,0 +1,327 @@
+<?php
+echo $this->headLink ()->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-wysihtml5/bootstrap-wysihtml5.css' ) )->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.css' ) )->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.css' ) )->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/fancybox/source/jquery.fancybox.css' ) )->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2.css' ) );
+?>
+
+<div class="modal-header">
+	<h4 class="modal-title">
+		<i class="fa fa-plus-circle"></i> <?=($type==null)?'Nouvelle':'Edition';?> My-HD News
+	</h4>
+</div>
+
+
+<form id="FORM_APP_NEWSE" enctype="multipart/form-data">
+	<div class="modal-body form">
+		<div class="form-body">
+			
+			<div class="row">
+				<div class="col-md-12" id="BLOCK_MSG_FORM">
+				</div>
+			</div>
+			
+			
+			<input type="hidden" name="id"
+				value="<?=($type==null)?0:$type->getId();?>">
+
+		
+			<div class="row">
+			
+			<div class="col-md-12">
+			<div class="col-md-6" style="padding-top: 3.5%">
+			<div class="row">
+				<div class="col-md-12">
+					<div class="form-group form-md-checkboxes">
+						<div class="md-checkbox-list">
+							<div class="md-checkbox">
+								<input value="1" name="clients"
+								<?=($type==null)?'':($type->getIsActifClients()==1)?'checked="checked"':'';?>
+									class="md-check" id="actif_clients" type="checkbox"> <label
+									for="actif_clients"> <span class="inc"></span> <span
+									class="check"></span> <span class="box"></span> Clients
+								</label>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			
+				<div class="row">
+				<div class="col-md-12">
+					<div class="form-group form-md-checkboxes">
+						<div class="md-checkbox-list">
+							<div class="md-checkbox">
+								<input value="1" name="fournisseurs"
+								<?=($type==null)?'':($type->getIsActifFournisseurs()==1)?'checked="checked"':'';?>
+									class="md-check" id="actif_fournisseurs" type="checkbox"> <label
+									for="actif_fournisseurs"> <span class="inc"></span> <span
+									class="check"></span> <span class="box"></span> Fournisseurs
+								</label>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			
+			
+				<div class="row">
+				<div class="col-md-12">
+					<div class="form-group form-md-checkboxes">
+						<div class="md-checkbox-list">
+							<div class="md-checkbox">
+								<input value="1" name="autres"
+								<?=($type==null)?'':($type->getIsActifAutres()==1)?'checked="checked"':'';?>
+									class="md-check" id="actif_autres" type="checkbox"> <label
+									for="actif_autres"> <span class="inc"></span> <span
+									class="check"></span> <span class="box"></span> Autres
+								</label>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			
+			</div>
+			<div class="col-md-6">
+				<div class="row">
+							<div class="col-md-6">
+								<label>Image : </label>
+								<div class="form-group">
+									<div class="fileinput fileinput-new" data-provides="fileinput">
+										<div class="fileinput-new thumbnail"
+											style="width: 200px; height: 150px;">
+											<img
+												src="<?=$this->basePath(($pathImg!='')?$pathImg:'img/no_image.png');
+												?>"
+												alt="" />
+												
+										</div>
+									
+										
+										<div class="fileinput-preview fileinput-exists thumbnail"
+											style="max-width: 200px; max-height: 150px;"></div>
+										<div>
+											<span class="btn default btn-file"> <span
+												class="fileinput-new"> Sélectionner une image </span> <span
+												class="fileinput-exists"> Changer </span> <input type="file"
+												accept=".jpg,.png" name="IMAGES_NEWS">
+											</span> <a href="javascript:;"
+												class="btn default fileinput-exists"
+												data-dismiss="fileinput"> Supprimer </a>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+			</div>
+			</div>
+			
+			</div>
+			
+			
+			
+			<div class="form-group">
+				<label>Code <?php if ($type==null):?><span style="color: red;"> * </span><?php endif;?>:
+				</label> <input type="text" <?=($type==null)?'':'readonly="readonly"';?> name="CODE_NEWS"
+					class="form-control input-sm"
+					value="<?=($type==null)?'':$type->getCode();?>">
+			</div>
+			<div class="form-group">
+				<label>Titre <span style="color: red;"> * </span>:
+				</label> <input type="text" name="TITRE_NEWS"
+					class="form-control input-sm"
+					value="<?=($type==null)?'':$type->getTitre();?>">
+			</div>
+			
+			
+		
+			
+			
+			<div class="form-group">
+				
+					<select class="bs-select form-control" name="TYPE_NEWS" id="" <?=($type==null)?'':'readonly';?>>
+					
+					
+					<?php if ($type != null)
+					{
+					 if ($type->getType() == 'Nouveauté'){?>
+						<option value="Nouveauté" selected>Nouveauté</option>
+						<option value="Modification">Modification</option>
+						<?php ;}
+						
+						elseif ($type->getType() == 'Modification'){?>
+						<option value="Nouveauté" >Nouveauté</option>
+						<option value="Modification" selected>Modification</option>
+						<?php ;}
+					}
+						else {?>
+						<option value="" disabled="disabled" selected>--- TYPE ---</option>
+						<option value="Nouveauté" >Nouveauté</option>
+						<option value="Modification">Modification</option>
+						<?php ;}?>
+						
+						
+					</select>
+			</div>
+			
+			
+			
+				<div class="form-group">
+				<label>Sonorisation <span style="color: red;"> * </span>:
+				</label> <input type="text" name="SONORISATION_NEWS"
+					class="form-control input-sm"
+					value="<?=($type==null)?'':$type->getSonorisation();?>">
+			</div>
+				<div class="form-group">
+				<label>Description <span style="color: red;"> * </span>:
+				</label> 
+					
+					<textarea rows="4" cols="4"  name="DESCRIPTION_NEWS"
+					class="form-control input-sm"><?=($type==null)?'':$type->getDescription();?></textarea>
+			</div>
+			
+			
+			
+			
+			</div>
+				
+
+		</div>
+	</div>
+	<div class="modal-footer">
+		<button type="button" id="BTN_CLOSE_MODAL_NEWS" class="btn btn-warning btn-sm"
+			data-dismiss="modal">
+			<i class="fa fa-times"></i> Fermer
+		</button>
+		<button type="submit" id="BTN_SUBMIT_FORM_APP_NEWS"
+			class="btn btn-success btn-sm">
+			<i class="fa fa-save"></i> Valider
+		</button>
+	</div>
+</form>
+
+<?php
+echo $this->headScript ()->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-wysihtml5/bootstrap-wysihtml5.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-wysihtml5/wysihtml5-0.3.0.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootbox/bootbox.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/fancybox/source/jquery.fancybox.pack.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2_locale_fr.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2.min.js' ) )->prependFile ( $this->basePath ( 'js/localization_js_validation/messages_fr.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jquery-validation/js/jquery.validate.min.js' ) );
+
+?>
+
+<script>
+$('.wysihtml5').wysihtml5({
+    "stylesheets": ["<?php echo $this->basePath('ressources_myhd/assets/global/plugins/bootstrap-wysihtml5/wysiwyg-color.css') ?>"],
+    "link": false,
+    "image": false,
+});
+//VALIDATION FORM CONTACT
+var form3 = $('#FORM_APP_NEWSE');
+var error3 = $('.alert-danger', form3);
+var success3 = $('.alert-success', form3);
+	
+form3.validate({
+    errorElement: 'span', //default input error message container
+    errorClass: 'help-block help-block-error', // default input error message class
+    focusInvalid: false, // do not focus the last invalid input
+    ignore: "",  // validate all fields including form hidden input
+    messages: {
+    },
+    rules: {
+    	CODE_NEWS:{
+            required: true,
+        },
+        TITRE_NEWS:{
+            required: true,
+        },
+        TYPE_NEWS:{
+            required: true,
+        },
+        SONORISATION_NEWS:{
+            required: true,
+        },
+        DESCRIPTION_NEWS:{
+            required: true,
+        },
+       
+    },
+
+    invalidHandler: function (event, validator) { //display error alert on form submit              
+        success3.hide();
+        error3.show();
+        Metronic.scrollTo(error3, -200);
+    },
+
+    highlight: function (element) { // hightlight error inputs
+        $(element)
+            .closest('.form-group').addClass('has-error'); // set error class to the control group
+    },
+
+    unhighlight: function (element) { // revert the change done by hightlight
+        $(element)
+            .closest('.form-group').removeClass('has-error'); // set error class to the control group
+    },
+
+    success: function (label) {
+        label
+            .closest('.form-group').removeClass('has-error'); // set success class to the control group
+    },
+
+    submitHandler: function (form) {
+        //success1.show();
+        error3.hide();
+       $(form).attr('action', "/form_app_news_processing");
+       Metronic.setAssetsPath("/ressources_myhd/assets/");
+	   	Metronic.blockUI({
+	   		message: 'Veuillez patienter...',
+	   		boxed: true
+	   	});	
+			//$('#BTN_SUBMIT_FORM_APP_NEWS,#BTN_CLOSE_MODAL_NEWS').attr("disabled", true);
+			$('#BLOCK_MSG_FORM').html(loader_modal_html);
+			
+			var $form    = $(form),
+	        formData = new FormData(),
+	        params   = $form.serializeArray(),
+	        files    = $form.find('[name="IMAGES_NEWS"]')[0].files;
+
+		
+			
+		    $.each(files, function(i, file) {
+		        formData.append('UPLOADED_FILES', file);
+		    });
+		    
+		    $.each(params, function(i, val) {
+		        formData.append(val.name, val.value);
+		    });
+			
+			$.ajax({			
+		        url: $(form).attr("action"),          
+		        type : "POST",
+		        dataType:'json',
+		        mimeType: "multipart/form-data",
+		        data:  formData,
+		        async: false,
+		        cache: false,
+		        contentType: false,
+		        processData: false,
+		    
+		        success : function(data) {
+		        	if(data.success==true){
+		        		Metronic.unblockUI();
+		        		$('#BTN_SUBMIT_FORM_APP_NEWS,#BTN_CLOSE_MODAL_NEWS').attr("disabled", false);
+		        		reload_datatable_app_news();
+		        		$('#BLOCK_MSG_FORM').html('<div class="alert alert-success">'+data.message+'</div>');
+	        			toastr.success(data.message, 'Succès');
+	        			$('#BTN_CLOSE_MODAL_NEWS').click();
+		        	}else{
+		        		toastr.error(data.message, 'Erreur');
+		        		$('#BTN_SUBMIT_FORM_APP_NEWS,#BTN_CLOSE_MODAL_NEWS').attr("disabled", false);
+		        		$('#BLOCK_MSG_FORM').html('<div class="alert alert-danger">'+data.message+'</div>');
+		        	}
+		         },
+		        error:function(err){
+		        	toastr.error('Erreur...', 'Erreur');
+		        	$('#BTN_SUBMIT_FORM_APP_NEWS,#BTN_CLOSE_MODAL_NEWS').attr("disabled", false);
+		        	$('#BLOCK_MSG_FORM').html('<div class="alert alert-danger">Erreur ...</div>');
+			    }
+				}).done(function( data ) {Metronic.unblockUI();});     			
+			return false;
+        
+    }
+});
+</script>
+

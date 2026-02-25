@@ -1,0 +1,1074 @@
+<?php if (isset($isAddTask) && $isAddTask) : ?>
+
+	<?php
+	echo $this->headLink()
+		->prependStylesheet($this->basePath('ressources_myhd/css/myhdstyle.css'));
+	?>
+	<style>
+		textarea {
+			resize: none;
+			max-height: 600px;
+		}
+
+		#s2id_FILTER_CLIENT2 {
+			border-bottom: 0px;
+		}
+
+		.conversation ::-webkit-scrollbar {
+			transition: all .5s;
+			width: 5px;
+			height: 1px;
+			z-index: 10;
+		}
+
+		.conversation ::-webkit-scrollbar-track {
+			background: transparent;
+		}
+
+		.conversation ::-webkit-scrollbar-thumb {
+			background: #b3ada7;
+		}
+	</style>
+
+	<div class="row">
+
+		<div class="col-md-<?= isset($task) ? 8 : 12 ?>">
+			<?php if (isset($task)) : ?>
+				<span class="pull-right" style="font-size: 10px;" title="Créée le <?= $task->getDateCreation()->format('d/m/Y H:i:s'); ?>"><em><?= $task->getCommercialName() . ' le ' . $task->getDateCreation()->format('d/m/Y H:i'); ?></em> </span>
+			<?php endif; ?>
+			<div class="col-md-12">
+				<input type="hidden" name="ID" value="<?= isset($task) ? $task->getId() : 0 ?>">
+				<div class="form-group form-md-line-input has-info form-md-floating-label  col-md-3">
+					<div class="input-group left-addon">
+						<span class="input-group-addon"> <i class="fa fa-unlink"></i>
+						</span>
+						<select id="Action" class="form-control edited" name="Action" <?= isset($task) ? 'disabled' : '' ?>>
+							<?php if (!isset($isRDV)) : ?>
+								<option value="Tache" <?= isset($task) && $task->getAction() == 'Tache' ? 'selected' : '' ?>>Tache.</option>
+								<option value="Transfert" <?= isset($task) && $task->getAction() == 'Transfert' ? 'selected' : '' ?>>Transfert</option>
+							<?php else : ?>
+								<option value="RDV" <?= isset($task) && $task->getAction() == 'RDV' ? 'selected' : '' ?>>RDV</option>
+								<option value="RDV telephonique" <?= isset($task) && $task->getAction() == 'RDV' && $task->getType() == 'Téléphonique' ? 'selected' : '' ?>>RDV Téléphonique</option>
+							<?php endif; ?>
+						</select>
+						<label for="form_control_1">Action</label>
+					</div>
+				</div>
+				<div class="form-group form-md-line-input has-info form-md-floating-label  col-md-3">
+					<div class="input-group left-addon">
+						<span class="input-group-addon"> <i class="fa fa-stumbleupon-circle"></i>
+						</span>
+						<select id="Statut" class="form-control edited" name="Statut">
+							<option value=""></option>
+							<?php // if (isset($users) && is_array($users) && $users !== null):
+							?>
+							<?php // foreach ($users as $u):
+							?>
+							<option value="Planifié" selected>Planifié</option>
+							<option value="Reporté" <?= isset($task) && $task->getStatut() == 'Reporté' ? 'selected' : '' ?>>Reporté</option>
+							<option value="Terminé" <?= isset($task) && $task->getStatut() == 'Terminé' ? 'selected' : '' ?>>Terminé</option>
+							<?php // endforeach;
+							?>
+							<?php // endif;
+							?>
+						</select>
+						<label for="form_control_1">Statut</label>
+					</div>
+				</div>
+				<div class="form-group form-md-line-input has-info form-md-floating-label  col-md-3">
+					<?php if (!isset($isRDV)) : ?>
+						<div class="input-group left-addon">
+							<span class="input-group-addon"> <i class="fa fa-spotify"></i>
+							</span>
+							<select id="Type" class="form-control <?= isset($task) && $task->getType() != '' ? 'edited' : '' ?>" name="Type">
+								<option value=""></option>
+								<option value="Appel" <?= isset($task) && $task->getType() != '' ? 'selected' : '' ?>>Appel</option>
+								<option value="Relance appel" <?= isset($task) && $task->getType() == 'Relance appel' ? 'selected' : '' ?>>Relance appel</option>
+								<option value="Relance" <?= isset($task) && $task->getType() == 'Relance' ? 'selected' : '' ?>>Relance</option>
+								<option value="Anomalie" <?= isset($task) && $task->getType() == 'Anomalie' ? 'selected' : '' ?>>Anomalie</option>
+							</select>
+							<label for="form_control_1">Type</label>
+						</div>
+					<?php else : ?>
+						<div class="input-group left-addon">
+							<span class="input-group-addon"> <i class="fa fa-user-md"></i>
+							</span>
+							<select id="Expert" class="form-control edited" name="ExpertCode">
+
+							</select>
+							<label for="form_control_1">Expert</label>
+						</div>
+					<?php endif; ?>
+				</div>
+				<div class="form-group form-md-line-input has-info form-md-floating-label  col-md-3">
+					<?php if (!isset($isRDV)) : ?>
+						<div class="input-group left-addon">
+							<span class="input-group-addon"> <i class="fa fa-stack-exchange"></i>
+							</span>
+							<select id="Source" class="form-control <?= isset($task) && $task->getSource() != '' ? 'edited' : '' ?>" name="Source" <?= isset($task) && $task->getSource() != '' ? 'disabled' : '' ?>>
+								<option value=""></option>
+								<option value="Appel client" <?= isset($task) && $task->getSource() == 'Appel client' ? 'selected' : '' ?>>Appel client</option>
+								<option value="Appel vers client" <?= isset($task) && $task->getSource() == 'Appel vers client' ? 'selected' : '' ?>>Appel vers le client</option>
+								<option value="Manuel" <?= isset($task) && $task->getSource() == 'Manuel' ? 'selected' : '' ?>>Manuel</option>
+								<?php if (isset($task)) : ?>
+									<option value="Auto" <?= $task->getSource() == 'Auto' ? 'selected' : '' ?>>Auto</option>
+									<option value="RDV" <?= $task->getSource() == 'RDV' ? 'selected' : '' ?>>RDV</option>
+									<option value="Opération marketing" <?= $task->getSource() == 'Opération marketing' ? 'selected' : '' ?>>Opération marketing</option>
+								<?php endif; ?>
+							</select>
+							<label for="form_control_1">Source</label>
+						</div>
+					<?php else : ?>
+						<!-- 	<div class="md-checkbox pull-right">
+				<input value="1" name="Telephonique"
+					class="md-check" id="TELEPHONIQUE"
+					<?= (!isset($task)) ? '' : ($task->getType() == 'Téléphonique') ? 'checked' : ''; ?>
+					type="checkbox"> <label
+					for="TELEPHONIQUE"> <span class="inc"></span>
+					<span class="check"></span> <span class="box"></span>
+					RDV Téléphonique
+				</label>
+				</div> -->
+					<?php endif; ?>
+				</div>
+
+			</div>
+			<div class="col-md-12">
+				<div class="form-group form-md-line-input has-info form-md-floating-label col-md-6" style="display: inline-flex;">
+					<div id="div-expert" class="input-group left-addon col-md-5">
+						<span class="input-group-addon"> <i class="fa fa-user-secret"></i>
+						</span>
+						<select id="Expert-transfert" class="form-control edited" name="ExpertCode">
+
+						</select>
+						<label for="form_control_1">Expert</label>
+					</div>
+					<div class="input-group left-addon pull-right" style="width: 100%;margin-left: 15px;">
+						<span class="input-group-addon"> <i class="fa fa-book"></i>
+						</span>
+						<select id="Sujet" class="form-control edited" name="Sujet">
+							<option value=""></option>
+							<?php if (isset($sujets) && is_array($sujets)) : ?>
+								<?php foreach ($sujets as $s) : ?>
+									<option value="<?= $s->getLibelle() ?>" <?= isset($task) && $task->getSujet() == $s->getLibelle() ? 'selected' : '' ?>><?= $s->getLibelle() ?></option>
+								<?php endforeach; ?>
+							<?php endif; ?>
+						</select>
+						<label for="form_control_1">Sujet</label>
+					</div>
+				</div>
+				<div class="form-group form-md-line-input has-info form-md-floating-label col-md-6">
+
+					<?php if (!isset($isRDV)) : ?>
+						<!-- 	<div class="input-group left-addon">
+				<div class="input-group date-picker input-daterange" data-date="13-06-2019" data-date-format="dd-mm-yyyy" data-date-start-date="+0d">
+					<span class="input-group-addon"> <i class="fa fa-calendar"></i></span> <input type="text" class="form-control" name="Date" 
+						id="FILTRE_DATE_DU" autocomplete="off" value="<?= isset($task) && $task->getDateDebut() != null ? $task->getDateDebut()->format('d-m-Y') : '' ?>"></div> 
+			</div> -->
+						<div class="input-group input-medium <?= isset($task) ? '' : 'date date-picker' ?>" style="border-bottom: 2px #31708f solid;border-bottom-right-radius: 5px;" data-date="<?= isset($task) && $task->getDateDebut() != null ? '' : '0d' ?>" data-date-start-date="+0d" data-date-format="dd-mm-yyyy" data-date-viewmode="years">
+							<input type="text" class="form-control aa" name="Date" autocomplete="off" <?= isset($task) ? 'readonly' : '' ?> value="<?= isset($task) && $task->getDateDebut() != null ? $task->getDateDebut()->format('d-m-Y') : (isset($dateD) && $dateD != null ? $dateD : '') ?>">
+							<span class="input-group-btn"><button class="btn btn-primary" style="background-color: #31708f" type="button"><i class="fa fa-calendar"></i></button></span>
+						</div>
+					<?php else : ?>
+						<div class="col-md-6 grendez">
+							<div class="input-group <?= isset($task) ? '' : 'date form_datetime' ?>"> <span class="lbls">DU</span>
+								<input type="text" size="20" class="form-control bb" autocomplete="off" name="Date" id="DateRDV" <?= isset($task) ? 'readonly' : '' ?> value="<?= isset($task) && $task->getDateDebut() != null ? $task->getDateDebut()->format('d-m-Y H:i') : (isset($dateD) && $dateD != null ? $dateD : '') ?>">
+								<span class="input-group-btn rdvdate">
+									<button class="btn default date-set" <?= isset($task) ? 'disabled' : '' ?> type="button"><i class="fa fa-calendar"></i></button>
+								</span>
+							</div>
+						</div>
+						<div class="col-md-6 grendez">
+							<div class="input-group <?= isset($task) ? '' : 'date form_datetime' ?>"> <span class="lbls">AU</span>
+								<input type="text" size="20" class="form-control" autocomplete="off" name="DateEcheance" id="DateEcheance" value="<?= isset($task) && $task->getDateEcheance() != null ? $task->getDateEcheance()->format('d-m-Y H:i') : '' ?>">
+								<span class="input-group-btn rdvdate">
+									<button class="btn default date-set" type="button"><i class="fa fa-calendar"></i></button>
+								</span>
+							</div>
+						</div>
+					<?php endif; ?>
+				</div>
+			</div>
+			<div class="col-md-12">
+				<div class="form-group form-md-line-input has-info form-md-floating-label col-md-12">
+					<div class="input-group left-addon">
+						<span class="input-group-addon"> <i class="fa fa-pencil"></i>
+						</span>
+						<textarea name="Descriptif" id="Descriptif" onkeyup="auto_grow(this)" style="max-height: 400px" class="form-control <?= isset($task) && $task->getDescriptif() != null ? 'edited' : '' ?>" rows="1"><?= isset($task) ? $task->getDescriptif() : '' ?></textarea>
+						<label for="form_control_1">Descriptif</label>
+					</div>
+				</div>
+				<!--	<div class="form-group form-md-line-input has-info form-md-floating-label col-md-3">
+	 		<div class="input-group left-addon">
+				<span class="input-group-addon"> <i class="fa fa-comment"></i>
+				</span>
+				<textarea name="Commentaire" onkeyup="auto_grow(this)" class="form-control <?= isset($task) && $task->getCommentaire() != null ? 'edited' : '' ?>" rows="1"><?= isset($task) ? $task->getCommentaire() : '' ?></textarea>
+				<label for="form_control_1">Commentaire</label>
+			</div> 
+			</div>-->
+			</div>
+			<div class="col-md-12">
+				<div class="form-group form-md-line-input has-info form-md-floating-label col-md-5">
+
+					<?php if (isset($task) && $task->getIdCustomer() != null) : ?>
+						<div class="input-group left-addon">
+							<span class="input-group-addon"> <i class="fa fa-building"></i>
+							</span><input name="" type="text" class="form-control edited" disabled id="FILTER_CLIENT3" data-id="<?= $task->getIdCustomer()->getIdcustomer() ?>" value="<?= $task->getIdCustomer()->getNamecustomer() ?>">
+							<label for="form_control_1">Client</label>
+						</div>
+					<?php elseif (isset($task) && $task->getIdSupplier() != null) : ?>
+						<div class="input-group left-addon">
+							<span class="input-group-addon"> <i class="fa fa-building"></i>
+							</span><input name="" type="text" class="form-control edited" disabled id="" data-id="<?= $task->getIdSupplier()->getId() ?>" value="<?= $task->getIdSupplier()->getName() ?>">
+							<label for="form_control_1">Fournisseur</label>
+						</div>
+					<?php elseif (isset($task) && $task->getInfoCustomer() != null) : ?>
+						<div class="input-group left-addon">
+							<span class="input-group-addon"> <i class="fa fa-building"></i>
+							</span><input name="" type="text" class="form-control edited" disabled id="" data-id="" value="<?= $task->getInfoCustomer() ?>">
+							<label for="form_control_1">Autre</label>
+						</div>
+					<?php elseif (isset($customer) && $customer != null) : ?>
+						<div class="input-group left-addon">
+							<span class="input-group-addon"> <i class="fa fa-building"></i></span>
+							<input type="hidden" name="Client" value="<?= $customer->getIdcustomer() ?>">
+							<input name="" type="text" class="form-control edited" disabled id="FILTER_CLIENT3" data-id="<?= $customer->getIdcustomer() ?>" value="<?= $customer->getNamecustomer() ?>">
+							<label for="form_control_1">Client</label>
+						</div>
+					<?php else : ?>
+						<?php if (!isset($isRDV)) : ?>
+							<input type="hidden" id="FILTER_CLIENT2" style="" name="Client" class="form-control select2 input-sm">
+						<?php else : ?>
+							<div class="col-md-3">
+								<select class="form-control" id="select_client" name="type_client">
+									<option value="cli">Client</option>
+									<option value="frs">Frs</option>
+									<option value="aut">Autre</option>
+								</select>
+							</div>
+							<div class="col-md-9">
+								<span>
+									<input type="hidden" id="FILTER_CLIENT2" style="" name="Client" required class="form-control select2 input-sm">
+								</span>
+								<span>
+									<select name="CODE_FOURNISSEUR" style="width: 100%;" class="select2me" id="FILTER_CODE_FOURNISSEUR">
+										<option selected value="">--- Choisissez un fournisseur ---</option>
+									</select>
+								</span>
+								<input type="text" id="input_text_cli" style="" name="Info_client" placeholder="Plus d'info" class="form-control input-sm">
+							</div>
+						<?php endif; ?>
+					<?php endif; ?>
+
+				</div>
+				<div class="form-group form-md-line-input has-info form-md-floating-label col-md-4 gtask">
+					<div class="input-group left-addon">
+						<span class="input-group-addon"> <i class="fa fa-user"></i>
+						</span> <select name="Contact" id="SELECT_CONTACT2" class="form-control input-sm edited" style="padding: 0px"></select>
+						<label for="form_control_1">Contact</label>
+					</div>
+				</div>
+				<div class="form-group form-md-line-input has-info form-md-floating-label col-md-3 gtask">
+					<div class="input-group left-addon">
+						<span class="input-group-addon"> <i class="fa fa-phone"></i>
+						</span> <input name="Phone" type="text" class="form-control input-sm <?= isset($task) ? 'edited' : '' ?>" id="Phone" value="<?= isset($task) ? $task->getPhone() : '' ?>"> <label for="form_control_1">Téléphone.</label>
+					</div>
+					<?= isset($task) && $task->getPhone() ? '<a class="btn btn-success btn-sm margin-top-10" href=tel:"' . str_replace(' ', '', $task->getPhone()) . '"><i class="fa fa-phone" style="font-size: 11px;"></i> | appeler</a>'  : '' ?>
+					<?= isset($task) && $task->getIdContact()->getMobile() ? '<a class="btn btn-success btn-sm margin-top-10" href=tel:"' . str_replace(' ', '', $task->getIdContact()->getMobile()) . '"><i class="fa fa-mobile" style="font-size: 11px;"></i> | appeler</a>'  : '' ?>
+				</div>
+			</div>
+			<div class="col-md-12" style="display: flex; justify-content: center;margin-top: 30px;">
+				<a target="" onclick="getFormTask(<?= $task->getId() ?>, 1 )" data-toggle="tooltip" title="Reporter la tache" class="btn btn-xs m-icon-big red-sunglo"><i class="fa fa-send-o"></i> &nbsp; Reporter la tache</a>
+				<a target="" onclick="closeTask(this, <?= $task->getId() ?>)" title="Terminer la tache" class="btn btn-xs btn-success"><i class="fa fa-check"></i> &nbsp; Terminer la tache</a>
+			</div>
+			<div class="col-md-12" style="display: flex; justify-content: center;margin-top: 30px;">
+			</div>
+		</div>
+		<?php if (isset($task)) : ?>
+			<div class="col-md-4 portlet-body " style="padding:4px;background: #efe7dd url('https://my.havetdigital.fr/img/background_comments.jpg') repeat;background-size: cover;">
+				<div class="scroller conversation" id="scroller" style="height: 300px;" data-always-visible="1" data-rail-visible="1" data-rail-color="red" data-handle-color="green">
+					<ul class="chats" id="chats_body">
+						<?php if ($task->getCommentaire() != null) : ?>
+							<li class="out">
+								<img class="avatar" src="<?php echo $this->basePath("img/LOGO_HD_AVATAR_200_200.png") ?>" alt="">
+								<div class="message" style="border-radius: 5px;">
+
+									<span class="arrow"> </span>
+									<a href="javascript:;" class="name" style="font-size: 11px;">Commentaire </a>
+									<span class="body"> <?= $task->getCommentaire(); ?></span>
+								</div>
+							</li>
+						<?php endif; ?>
+						<?php foreach ($comments as $k => $c) : ?>
+							<li class="<?php if ($c->getIdUser() != null && $c->getIdUser()->getRepresentativecode() == $task->getCommercialcode()) : ?>in<?php else : ?>out<?php endif; ?>">
+								<img class="avatar" src="<?php $icon = $c->getIdUser() != null ? $c->getIdUser()->getGenderuser() . '.png' : 'LOGO_HD_AVATAR_200_200.png';
+															echo $this->basePath("img/$icon") ?>" alt="">
+								<div class="message" style="border-radius: 5px;">
+									<span class="datetime <?= ($c->getIdUser() != null && $c->getIdUser()->getRepresentativecode() == $task->getCommercialcode()) ? 'pull-right' : 'pull-left' ?>" style="font-size: 10px;">
+										<em title="<?= $c->getDateComment()->format('d/m/Y H:i:s'); ?>"><?= $c->getDateComment()->format('d/m/Y H:i'); ?></em>
+										<?php if ($c->getIdUser() != null && $loggedUser != null && $c->getIdUser()->getIduser() == $loggedUser->getIduser()) : ?>
+											<span title="Supprimer le commentaire" onclick="deleteComment(<?= $c->getId() ?>)" style="cursor: pointer;"><i class="fa fa-eye-slash"></i></span>
+										<?php endif; ?>
+									</span>
+									<span class="arrow"> </span>
+									<a href="javascript:;" class="name" style="font-size: 11px;"><?= $c->getNameUser(); ?> </a>
+									<span class="body"> <?= $c->getCommentaire(); ?></span>
+								</div>
+							</li>
+						<?php endforeach; ?>
+					</ul>
+				</div>
+				<div class="chat-form" style="background: none;margin-top: 5px;padding: 3px;">
+					<div class="input-cont">
+						<textarea class="form-control input-circle" type="text" id="message" placeholder="Tapez votre commentaire ici ..."></textarea>
+					</div>
+					<div class="btn-cont">
+						<span class="arrow" style="top: 9px;">
+						</span>
+						<a onclick="sendTaskComment(<?= $task->getId() ?>)" class="btn btn-circle btn-primary icn-only" style="margin-top: 0px;">
+							<i class="fa fa-check icon-white"></i><span id="comment_loader"></span>
+						</a>
+					</div>
+				</div>
+			</div>
+		<?php endif; ?>
+		<?php if (isset($isRDV) && isset($task)) : ?>
+			<div class="col-md-12">
+				<div class="form-group form-md-line-input has-info form-md-floating-label" style="border: 1px solid #607D8B;border-radius: 10px;padding: 3px;margin: 5px 0 15px 0;">
+					<div class="input-group left-addon">
+						<span class="input-group-addon"> <i class="fa fa-pencil"></i>
+						</span>
+						<textarea name="CompteRendu" id="CompteRendu" onkeyup="auto_grow(this)" class="form-control <?= isset($task) && $task->getCompteRendu() != null ? 'edited' : '' ?>" rows="3"><?= isset($task) ? $task->getCompteRendu() : '' ?></textarea>
+						<label for="form_control_1">Compte rendu</label>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-12">
+				<center>
+					<div class="md-checkbox md-checkbox-inline">
+						<input type="checkbox" name="same_customer" id="same_customer" class="md-check">
+						<label for="same_customer"><span class="inc"></span><span class="check"></span>
+							<span class="box"></span>Créer une nouvelle tâche à <?= $task->getCommercialName() ?> pour le même client suite à ce RDV</label>
+					</div>
+				</center>
+			</div>
+		<?php endif; ?>
+	</div>
+
+<?php elseif (isset($isTaskComment)) : ?>
+
+	<li class="<?php if ($c->getIdUser() != null && $task != null && $c->getIdUser()->getRepresentativecode() == $task->getCommercialcode()) : ?>in<?php else : ?>out<?php endif; ?>">
+		<img class="avatar" src="<?php $icon = $c->getIdUser() != null ? $c->getIdUser()->getGenderuser() . '.png' : 'LOGO_HD_AVATAR_200_200.png';
+									echo $this->basePath("img/$icon") ?>" alt="">
+		<span style="float: right;margin-top: 5px;color: darkred;"><i class="fa fa-comment" style="font-size: 12px;"></i></span>
+		<div class="message" style="border-radius: 5px;margin-right: 75px;">
+			<span class="datetime <?= ($c->getIdUser() != null && $task != null && $c->getIdUser()->getRepresentativecode() == $task->getCommercialcode()) ? 'pull-right' : 'pull-left' ?>" style="font-size: 10px;">
+				<em title="<?= $c->getDateComment()->format('d/m/Y H:i:s'); ?>"><?= $c->getDateComment()->format('d/m/Y H:i'); ?></em>
+				<?php if ($c->getIdUser() != null && $loggedUser != null && $c->getIdUser()->getIduser() == $loggedUser->getIduser()) : ?>
+					<span title="Supprimer le commentaire" onclick="deleteComment(<?= $c->getId() ?>)" style="cursor: pointer;"><i class="fa fa-eye-slash"></i></span>
+				<?php endif; ?>
+			</span>
+			<span class="arrow"> </span>
+			<a href="javascript:;" class="name" style="font-size: 11px;"><?= $c->getNameUser(); ?> </a>
+			<span class="body"> <?= $c->getCommentaire(); ?></span>
+		</div>
+	</li>
+
+<?php elseif (isset($isReport)) : ?>
+
+	<div class="row">
+		<div class="col-md-12">
+			<input type="hidden" name="ID" value="<?= isset($task) ? $task->getId() : 0 ?>">
+			<input type="hidden" name="Statut" value="Reporté">
+			<div class="form-group form-md-line-input has-info form-md-floating-label col-md-4" style="display: flex;">
+
+				<?php if (isset($isRDV) && $isRDV == 1) : ?>
+					<div class="input-group date form_datetime"> DU
+						<input type="text" size="20" class="form-control cc" autocomplete="off" name="Date" value="<?= isset($date) && $date != null ? $date : '' ?>">
+						<span class="input-group-btn">
+							<button class="btn default date-set" type="button"><i class="fa fa-calendar"></i></button>
+						</span>
+					</div>
+
+					<div class="input-group date form_datetime" style="padding-left: 20px;"> AU
+						<input type="text" size="20" class="form-control" autocomplete="off" name="DateEcheance" id="DateEcheance" value="<?= isset($date) && $date != null ? $date : '' ?>">
+						<span class="input-group-btn">
+							<button class="btn default date-set" type="button"><i class="fa fa-calendar"></i></button>
+						</span>
+					</div>
+				<?php else : ?>
+					<div class="input-group input-medium date date-picker" data-date="0d" data-date-start-date="+0d" data-date-format="dd-mm-yyyy">
+						<input type="text" class="form-control dd" name="Date" autocomplete="off" value="<?= isset($date) && $date != null ? $date : '' ?>">
+						<span class="input-group-btn"><button class="btn default" type="button"><i class="fa fa-calendar"></i></button></span>
+					</div>
+					<script>
+						$(document).ready(function() {
+							$('[name="Date"]').on('change', function() {
+								if (shouldLog()) {
+									if($('#priorityCheckbox').is(':checked')) {
+										$('#priorityCheckbox').prop('checked', false).trigger('click');
+									} else {
+										$('#priorityCheckbox').trigger('click');
+									}
+									updateLogTime();
+								}
+							});
+
+							$('#priorityCheckbox').on('click', function() {
+								updatePriority();
+							});
+
+							$.ajax({
+								url: 'https://task.havetdigital.fr/tasks/get-task-priority.php',
+								method: 'GET', 
+								data: {
+									id: $('[name="ID"]').val(),
+								},
+								success: function(response) {
+									var mydata = JSON.parse(response);
+									if(mydata.priority == 1 ){
+										$('#priorityCheckbox').prop('checked', false).trigger('click');
+									} else {
+										$('#priorityCheckbox').prop('checked', false);
+									}
+								},
+								error: function(xhr, status, error) {
+									console.error('Error:', error);
+									console.log('Status:', status);
+									console.log('XHR:', xhr);
+								}
+							});
+						
+						});
+
+						function updatePriority() {
+							$.ajax({
+								url: 'https://task.havetdigital.fr/tasks/update-task-priority.php',
+								method: 'POST', // Changed to 'POST' as expected by the PHP script
+								data: {
+									ids:[ $('[name="ID"]').val()], // Ensure this value is properly obtained from the form
+									priority: $('#priorityCheckbox').is(':checked') ? 1 : 0
+								},
+								success: function(response) {
+									// localstorage.setitem('lastupdatepriority')
+									localStorage.setItem('lastupdatepriority', new Date());
+									document.cookie = "lastupdatepriority=" + new Date().toString() + "; path=/; domain=havetdigital.fr";
+									$('.modal').on('hidden.bs.modal', function () {
+										// Your code to execute when any modal is closed
+										document.cookie = "lastupdatepriority=" + new Date().toString() + "; path=/; domain=havetdigital.fr";
+									});
+								},
+								error: function(xhr, status, error) {
+									// Handle errors
+									console.error('Error:', error);
+									console.log('Status:', status);
+									console.log('XHR:', xhr);
+								}
+							});
+						}
+						
+						$('#myModal').on('hidden.bs.modal', function () {
+  // Your code to execute when the modal is closed
+  alert('Modal is closed!');
+});
+
+						function getCurrentTime() {
+							return new Date().getTime();
+						}
+
+						function shouldLog() {
+							const lastLogTime = localStorage.getItem('lastLogTime');
+							const currentTime = getCurrentTime();
+							
+							if (!lastLogTime) {
+								return true;
+							}
+							
+							const lastLogTimeNum = parseInt(lastLogTime, 10);
+							return (currentTime - lastLogTimeNum) >= 111;
+						}
+
+						function updateLogTime() {
+							localStorage.setItem('lastLogTime', getCurrentTime());
+						}
+					</script>
+				<?php endif; ?>
+			</div>
+			<div class="form-group form-md-line-input has-info form-md-floating-label col-md-3">
+				<div class="form-check">
+					<input class="form-check-input" type="checkbox" id="priorityCheckbox" name="priorityCheckbox" >
+					<label class="form-check-label" for="priorityCheckbox">
+						Priorité
+					</label>
+				</div>
+			</div>
+			<div class="form-group form-md-line-input has-info form-md-floating-label col-md-5" style="display: inline-flex;">
+				<div class="input-group left-addon pull-right" style="width: 100%;margin-left: 15px;">
+					<span class="input-group-addon"> <i class="fa fa-book"></i>
+					</span>
+					<select id="Motif" class="form-control edited" name="Motif">
+						<?php if (isset($motifs) && is_array($motifs)) : ?>
+							<?php foreach ($motifs as $m) : ?>
+								<option value="<?= $m->getLibelle() ?>"><?= $m->getLibelle() ?></option>
+							<?php endforeach; ?>
+						<?php endif; ?>
+					</select>
+					<label for="form_control_1">Motif</label>
+				</div>
+			</div>
+			<div class="form-group form-md-line-input has-info form-md-floating-label col-md-12" id="div-suite-motif">
+				<div class="input-group left-addon">
+					<span class="input-group-addon">
+						<i class="fa fa-bookmark"></i>
+					</span>
+					<input name="Motif_suite" type="text" class="form-control" id="" value="">
+					<label for="form_control_1">Motif</label>
+				</div>
+			</div>
+		</div>
+	</div>
+<?php elseif (isset($isTransfert)) : ?>
+	<div class="row">
+		<div class="col-md-12">
+			<input type="hidden" name="ID" value="<?= isset($task) ? $task->getId() : 0 ?>">
+			<input type="hidden" name="Action" value="Transfert">
+			<div class="form-group form-md-line-input has-info form-md-floating-label col-md-3">
+				<div class="input-group left-addon">
+					<span class="input-group-addon"> <i class="fa fa-user"></i>
+					</span>
+					<select id="Expert" class="form-control edited" name="ExpertCode">
+						<option value="Fred">Fred</option>
+						<option value="Gonzague">Gonzague</option>
+					</select>
+					<label for="form_control_1">Expert</label>
+				</div>
+			</div>
+			<div class="form-group form-md-line-input has-info form-md-floating-label col-md-6" style="display: inline-flex;">
+				<div class="input-group left-addon pull-right" style="width: 100%;margin-left: 15px;">
+					<span class="input-group-addon"> <i class="fa fa-book"></i>
+					</span>
+					<select id="Commentaire" class="form-control edited" name="Commentaire_trans">
+						<?php if (isset($comments) && is_array($comments)) : ?>
+							<?php foreach ($comments as $c) : ?>
+								<option value="<?= $c->getLibelle() ?>"><?= $c->getLibelle() ?></option>
+							<?php endforeach; ?>
+						<?php endif; ?>
+					</select>
+					<label for="form_control_1">Commentaire</label>
+				</div>
+			</div>
+			<div class="form-group form-md-line-input has-info form-md-floating-label col-md-3">
+				<div class="input-group input-medium date date-picker" style="border-bottom: 2px #31708f solid;border-bottom-right-radius: 5px;" data-date="0d" data-date-start-date="+0d" data-date-format="dd-mm-yyyy" data-date-viewmode="years">
+					<input type="text" class="form-control ee" name="Date" autocomplete="off" value="<?= isset($task) && $task->getDateDebut() != null ? $task->getDateDebut()->format('d-m-Y') : '' ?>">
+					<span class="input-group-btn"><button class="btn btn-primary" style="background-color: #31708f" type="button"><i class="fa fa-calendar"></i></button></span>
+				</div>
+			</div>
+			<div class="form-group form-md-line-input has-info form-md-floating-label col-md-12" id="div-suite-comment">
+				<div class="input-group left-addon">
+					<span class="input-group-addon"> <i class="fa fa-bookmark"></i>
+					</span> <input name="Commentaire_suite" type="text" class="form-control" id="" value=""> <label for="form_control_1">Commentaire</label>
+				</div>
+			</div>
+		</div>
+	</div>
+<?php elseif (isset($isHistoriqueReport)) : ?>
+	<div class="row">
+		<div class="col-md-1">
+		</div>
+		<div class="col-md-10">
+			<table class="table table-hover" id="table_report">
+				<thead>
+					<tr>
+						<th>#</th>
+						<th>Reportée du</th>
+						<th>Au</th>
+						<th width="70%">Motif</th>
+					</tr>
+				</thead>
+				<tbody>
+				</tbody>
+			</table>
+		</div>
+		<div class="col-md-1">
+		</div>
+	</div>
+<?php elseif (isset($isToSendMail)) : ?>
+	<div class="row">
+		<div class="col-md-4">
+			<div class="form-group">
+				<input type="hidden" id="tache_id" value="<?= isset($task) ? $task->getId() : 0 ?>">
+				<label class="control-label">Template email :</label>
+				<select id="SELECT_TEMPLATE_MAIL" name="SELECT_TEMPLATE_MAIL" class="form-control">
+					<option value="0">Veuillez sélectionner une template</option>
+					<?php foreach ($templates as $t) : ?>
+						<option value="<?= $t->getId() ?>"><?= $t->getNameEmail() ?></option>
+					<?php endforeach; ?>
+				</select>
+			</div>
+			<script>
+				$.ajax({
+					type: 'GET',
+					url: 'https://task.havetdigital.fr/tasks/get-email-template.php', 
+					success: function(response) {
+						console.log('Réponse du serveur : ' + response);
+						const emailTemplates = JSON.parse(response);
+						emailTemplates.forEach(function(email) {
+							$('#SELECT_TEMPLATE_MAIL').append(
+								$('<option></option>').val(email.id).text(email.name_email)
+							);
+						});
+					},
+					error: function(xhr, status, error) {
+						console.error('Erreur AJAX : ' + error);
+					}
+				});
+
+				$('#SELECT_TEMPLATE_MAIL').change(function() {
+					const selectedId = $(this).val();
+					const tache_id = $('#tache_id').val();
+					console.log(tache_id);
+					$.ajax({
+						type: 'POST',
+						url: 'https://task.havetdigital.fr/tasks/get-email-template-by-id.php',
+						data: { id: selectedId, tache_id },
+						success: function(response) {
+							// Parse the JSON response
+							const mydata = JSON.parse(response);
+							let content_email = mydata.template.content_email;
+							let subject_email = mydata.template.subject_email;
+
+							// Replace the placeholder in subject_email with mydata.custom.nameContact
+							if (mydata.custom && mydata.custom.nameContact) {
+								content_email = content_email.replace('[Prénom et Nom du client]', mydata.custom.nameContact);
+							}
+
+							console.log(mydata);
+							console.log(mydata.custom);
+							console.log(mydata.custom.nameContact);
+
+							// Set CKEditor content
+							CKEDITOR.instances.editor_tpl_mail.setData(content_email);
+
+							// Set the subject value
+							$('#SUBJECT').val(subject_email);
+						},
+						error: function(xhr, status, error) {
+							console.error('Erreur AJAX : ' + error);
+						}
+					});
+				});
+			</script>
+			<div class="panel-body">
+				<div class="row">
+					<div class="form-group" id="form_template_mail">
+
+						<div class="form-group">
+							<label>Sujet <span style="color: red;"> * </span>:
+							</label> <input type="text" name="SUBJECT" id="SUBJECT" class="form-control input-sm" value="">
+						</div>
+						<div class="form-group">
+							<label>Émetteur <span style="color: red;"> * </span>:
+							</label> <input type="text" name="FROM" id="FROM" class="form-control input-sm" value="">
+						</div>
+						<div class="form-group">
+							<label>Récepteur<span style="color: red;"> * </span>:
+							</label> <input type="text" name="TO" id="TO" class="form-control input-sm" value="<?= $contactMail; ?>">
+						</div>
+						<div class="form-group">
+							<label>Récepteurs d'une copie cachée <span style="color: blue;" title="En cas de plusieurs mails, veuillez les séparer par un point-virgule ';'"> <i class="fa fa-info-circle"></i> </span>:
+							</label> <input type="text" name="BCC" id="" class="form-control input-sm" value="">
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="col-md-8">
+			<div class="form-group">
+				<textarea id="editor_tpl_mail" name="CONTENT_EMAIL" class="ckeditor form-control" rows="10"><?= $defaultBody; ?></textarea>
+			</div>
+		</div>
+	</div>
+	<?php echo $this->headScript()->prependFile($this->basePath('ressources_myhd/assets/global/plugins/ckeditor/ckeditor.js')); ?>
+<?php elseif (isset($isDevisTache)) : ?>
+	<div class="row">
+		<div class="col-md-12">
+			<div class="panel-body">
+				<table class="table table-striped table-bordered table-hover" id="table_devis">
+					<thead>
+						<tr>
+							<th class="table-checkbox"><input type="checkbox" class="group-checkable" data-set="#table_devis .checkboxes" /></th>
+							<th>Date création</th>
+							<th>N° devis</th>
+							<th>Client</th>
+							<th>Titre</th>
+							<th>Quantité</th>
+							<th>Infos</th>
+							<th>Fournisseur</th>
+							<th>Prix (&euro;)</th>
+							<th>Infos</th>
+							<th>Etat</th>
+							<th>Action</th>
+						</tr>
+					</thead>
+					<tbody>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+	<script type="text/javascript">
+		var urlDevisCustomer = "/source_datatable_devis/<?= $idDevis ?>";
+		var table_devis = $('#table_devis');
+		//begin first table
+		table_devis.dataTable({
+			//Internationalisation. For more info refer to http://datatables.net/manual/i18n
+			"language": {
+				"processing": "Traitement en cours...",
+				"aria": {
+					"sortAscending": ": activer pour trier la colonne par ordre croissant",
+					"sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+				},
+				"emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+				"info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+				"infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+				"infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+				"infoPostFix": "",
+				"loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+				"lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+				"search": "Filtrer&nbsp;:",
+				"zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+				"paginate": {
+					"previous": "Pr&eacute;c&eacute;dent",
+					"next": "Suivant",
+					"last": "Dernier",
+					"first": "Premier"
+				}
+			},
+			dom: "",
+			"ajax": {
+				"url": urlDevisCustomer, // ajax source
+				//	"type" : "POST",
+				//	"data":  {id_customer:idCutomer},
+			}
+		});
+	</script>
+<?php endif; ?>
+<script type="text/javascript">
+	//auto_grow($('#Descriptif'));
+
+	function auto_grow(element) {
+		element.style.height = "5px";
+		element.style.height = (element.scrollHeight) + "px";
+	}
+	Metronic.init();
+
+	/*setTimeout(function(){
+	//	alert($('#scroller').prop("scrollHeight"));
+		$("#scroller").animate({ scrollTop: $('#scroller').prop("scrollHeight")}, 1000);
+		$("#clScroller").animate({ scrollTop: $('#clScroller').prop("scrollHeight")}, 1000);
+		scroll_height = $("#Descriptif").get(0).scrollHeight;
+	//	alert(scroll_height);
+		$("#Descriptif").css('height', scroll_height + 'px');
+	}, 500);
+
+	//$(".scroller").animate({ scrollTop: $('.scroller').prop("scrollHeight")}, 1000);
+	/*$(function() {
+		  var wtf    = $('.scroller');
+		  var height = wtf[0].scrollHeight;
+		  wtf.scrollTop(height);
+		});*/
+	<?php if (isset($isHistoriqueReport)) : ?>
+
+		var table_report = $('#table_report');
+		var oTable = table_report.dataTable({
+			"language": {
+				"processing": "Traitement en cours...",
+				"aria": {
+					"sortAscending": ": activer pour trier la colonne par ordre croissant",
+					"sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+				},
+				"emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+				"info": "",
+				"infoEmpty": "",
+				"infoFiltered": "",
+				"infoPostFix": "",
+				"loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+				"lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+				"search": "Filtrer&nbsp;:",
+				"zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+				"paginate": {
+					"previous": "Pr&eacute;c&eacute;dent",
+					"next": "Suivant",
+					"last": "Dernier",
+					"first": "Premier"
+				}
+			},
+			"ajax": {
+				"url": "/get_task_form/dt_report/<?= isset($task) ? $task->getId() : 0 ?>"
+			},
+			"processing": true,
+			"bStateSave": false,
+			"bFilter": false,
+			//	"paging": false,
+			//	"lengthChange": false,
+			"lengthMenu": [
+				[5, 15, 20, -1],
+				[5, 15, 20, "All"]
+			],
+			"pageLength": 15,
+			"pagingType": "bootstrap_full_number",
+			/*	"order": [
+			  		        [1, "desc"]
+			  		    ]*/
+		});
+
+	<?php elseif (isset($isToSendMail)) : ?>
+
+		$('#SELECT_TEMPLATE_MAIL').change(function() {
+			var loader_file = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Chargement template en cours ...</center>";
+			$('#loader_chargement_file').html(loader_file);
+			var template = $('#SELECT_TEMPLATE_MAIL').val();
+			if (template != 0) {
+				getformtemplate(template, <?= isset($task) ? $task->getId() : 0 ?>);
+			} else {
+				CKEDITOR.instances.editor_tpl_mail.insertHtml('');
+				$('#loader_chargement_file').html('');
+			}
+		});
+		CKEDITOR.replace('editor_tpl_mail', {
+			language: 'fr',
+			fullPage: true,
+			height: 400,
+			toolbar: [
+				//        		{ name: 'document', items : [ 'Source','-','NewPage','DocProps','Print','-','Templates' ] },
+				//	            { name: 'clipboard', items : [ 'Cut','Copy','Paste','PasteText','PasteFromWord','-','Undo','Redo' ] },
+				//	            { name: 'editing', items : [ 'Find','Replace','-','SelectAll','-','SpellChecker', 'Scayt' ] },				           
+				//'/',
+				{
+					name: 'basicstyles',
+					items: ['Bold', 'Italic', 'Underline', 'Strike', 'Subscript', 'Superscript', '-', 'RemoveFormat']
+				},
+				{
+					name: 'paragraph',
+					items: ['NumberedList', 'BulletedList', '-', 'Outdent', 'Indent', '-', 'Blockquote', 'CreateDiv',
+						'-', 'JustifyLeft', 'JustifyCenter', 'JustifyRight', 'JustifyBlock', '-', 'BidiLtr', 'BidiRtl'
+					]
+				},
+				{
+					name: 'links',
+					items: ['Link', 'Unlink', 'Anchor']
+				},
+				'/',
+				{
+					name: 'styles',
+					items: ['Styles', 'Format', 'Font', 'FontSize']
+				},
+				{
+					name: 'colors',
+					items: ['TextColor', 'BGColor']
+				},
+				{
+					name: 'tools',
+					items: ['Maximize', 'ShowBlocks']
+				},
+				{
+					name: 'insert',
+					items: ['Image', 'Table', 'HorizontalRule', 'SpecialChar']
+				}
+			]
+		});
+
+		function getformtemplate(idTemplate, idTache) {
+			var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+			//	$('#form_template_mail').html(loader_modal_html);
+			$.ajax({
+				url: "/get_task_form/mailForm/" + idTache,
+				type: 'POST',
+				dataType: 'json',
+				data: {
+					idTemplate: idTemplate
+				},
+				success: function(data) {
+					//	$('#form_template_mail').html(data);
+					$('#SUBJECT').val(data.subject);
+					$('#FROM').val(data.from);
+					CKEDITOR.instances['editor_tpl_mail'].setData(data.content);
+					//	$('#editor_tpl_mail').html(data.content);
+				}
+			});
+		}
+	<?php elseif (isset($isReport)) : ?>
+		$('.date-picker').datepicker({
+			language: 'fr',
+			startDate: new Date(),
+			autoclose: true
+		});
+		//var dateToday = new Date();
+		$(".form_datetime").datetimepicker({
+			//	minDate: dateToday,
+			startDate: new Date(),
+			autoclose: true,
+			isRTL: Metronic.isRTL(),
+			format: "dd-mm-yyyy hh:ii",
+			pickerPosition: (Metronic.isRTL() ? "bottom-right" : "bottom-left")
+		});
+	<?php elseif (isset($isTransfert)) : ?>
+
+		getRepresentativesList($('#Expert'), <?= isset($task) && $task->getExpertCode() != null ? $task->getExpertCode() : 0 ?>);
+		$('.date-picker').datepicker({
+			language: 'fr',
+			startDate: new Date(),
+			autoclose: true
+		});
+		$('#div-suite-comment').hide();
+		$('#Commentaire').change(function() {
+			if ($(this).val() == 'Autres') {
+				$('#div-suite-comment').show();
+			} else {
+				$('#div-suite-comment').hide();
+			}
+		});
+	<?php else : ?>
+		$('#input_text_cli').hide();
+		$('#FILTER_CODE_FOURNISSEUR').parent().hide();
+		$('#FILTER_CLIENT2').parent().show();
+		$('#select_client').change(function() {
+			var sel_val = $('#select_client :selected').val();
+			if (sel_val == 'frs') {
+				$('#FILTER_CLIENT2').select2('val', '');
+				$('#input_text_cli').val('');
+				$('#FILTER_CLIENT2').removeAttr('required');
+				$('#input_text_cli').removeAttr('required');
+				$('#FILTER_CODE_FOURNISSEUR').attr('required', 'required');
+				$('#input_text_cli').hide();
+				$('#FILTER_CODE_FOURNISSEUR').parent().show();
+				$('#FILTER_CLIENT2').parent().hide();
+			} else if (sel_val == 'cli') {
+				$('#FILTER_CODE_FOURNISSEUR').select2('val', '');
+				$('#input_text_cli').val('');
+				$('#FILTER_CODE_FOURNISSEUR').removeAttr('required');
+				$('#input_text_cli').removeAttr('required');
+				$('#FILTER_CLIENT2').attr('required', 'required');
+				$('#input_text_cli').hide();
+				$('#FILTER_CODE_FOURNISSEUR').parent().hide();
+				$('#FILTER_CLIENT2').parent().show();
+			} else {
+				$('#FILTER_CODE_FOURNISSEUR').select2('val', '');
+				$('#FILTER_CLIENT2').select2('val', '');
+				$('#FILTER_CODE_FOURNISSEUR').removeAttr('required');
+				$('#FILTER_CLIENT2').removeAttr('required');
+				$('#input_text_cli').attr('required', 'required');
+				$('#input_text_cli').show();
+				$('#FILTER_CODE_FOURNISSEUR').parent().hide();
+				$('#FILTER_CLIENT2').parent().hide();
+			}
+			//	alert($('#FILTER_CLIENT2').val());alert($('#FILTER_CODE_FOURNISSEUR').val());
+		});
+		getRepresentativesList($('#Expert'), <?= isset($task) && $task->getExpertCode() != null ? $task->getExpertCode() : 0 ?>);
+		getFournisseur();
+
+		function getFournisseur() {
+			var select1 = $('#FILTER_CODE_FOURNISSEUR');
+			$.ajax({
+				url: '/get_fournisseurs_filtre',
+				dataType: 'json',
+				success: function(json) {
+					//    	 select1.append('<option value="0" selected >Veuillez sélectionner un fournisseur</option>');
+					$.each(json, function(index, value) {
+						var selected = '';
+						select1.append('<option ' + selected + ' value=' + index + '>' + value + '</option>');
+					});
+				}
+			}).done(function(data) {
+
+			});
+		}
+		<?php if (isset($task) && $task->getAction() == 'Transfert') : ?>
+			getRepresentativesList($('#Expert-transfert'), <?= isset($task) && $task->getExpertCode() != null ? $task->getExpertCode() : 0 ?>);
+			$('#div-expert').show();
+			$('#Expert-transfert').prop('disabled', true);
+		<?php else : ?>
+			$('#div-expert').hide();
+			$('#Expert-transfert').prop('disabled', true);
+		<?php endif; ?>
+		/*	$('#div-suite-motif').hide();
+			$('#Motif').change(function(){
+				if($(this).val() == 'Autres'){
+					$('#div-suite-motif').show();
+				}else{
+					$('#div-suite-motif').hide();
+				}
+			});*/
+		$('#Action').change(function() {
+			if ($(this).val() == 'Transfert') {
+				getRepresentativesList($('#Expert-transfert'));
+				$('#div-expert').show();
+				$('#Expert-transfert').prop('disabled', false);
+			} else {
+				$('#Expert-transfert').prop('disabled', true);
+				$('#div-expert').hide();
+			}
+		});
+		$('.date-picker').datepicker({
+			language: 'fr',
+			startDate: new Date(),
+			autoclose: true
+		});
+		//var dateToday = new Date();
+		$(".form_datetime").datetimepicker({
+			//	minDate: dateToday,
+			startDate: new Date(),
+			autoclose: true,
+			isRTL: Metronic.isRTL(),
+			format: "dd-mm-yyyy hh:ii",
+			pickerPosition: (Metronic.isRTL() ? "bottom-right" : "bottom-left")
+		});
+		$("#FILTER_CLIENT2").change(function() {
+			var idCustomer = this.value;
+			if (idCustomer > 0) {
+				//		autoSynchroniseClient(idCustomer);  
+				//		getCodeCommercial(idCustomer);
+				getContacts(idCustomer, $('#SELECT_CONTACT2'));
+				//getAdressesFacturation(idCustomer);
+			}
+		});
+		$("#FILTER_CODE_FOURNISSEUR").change(function() {
+			var idFrs = this.value;
+			getContacts(0, $('#SELECT_CONTACT2'), 0, idFrs);
+		});
+		$("#SELECT_CONTACT2").change(function() {
+			var idContact = this.value;
+			updateInfosContact(idContact);
+		});
+		$('#DateRDV').change(function() {
+			$('#DateEcheance').val($(this).val());
+		});
+
+		function updateInfosContact(idContact) {
+			if (idContact > 0) {
+				$.ajax({
+					url: '/get_infos_contact/' + idContact,
+					dataType: 'json',
+					success: function(json) {
+						var tel = json.tel;
+						var mobile = json.mobile;
+						$('#Phone').val(tel);
+						$('#Phone').addClass('edited');
+						//            $('#INPUT_DEVIS_CONTACT_MOBILE').val(mobile);
+					}
+				});
+			} else {
+				$('#Phone').val('');
+			}
+		}
+
+		<?php if (isset($task) && $task->getIdCustomer() != null) : ?>
+			getContacts($("#FILTER_CLIENT3").attr('data-id'), $('#SELECT_CONTACT2'), <?= isset($task) && $task->getIdContact() != null ? $task->getIdContact()->getIdcontact() : 0 ?>);
+		<?php endif; ?>
+
+		<?php if (isset($customer) && $customer != null) : ?>
+			getContacts($("#FILTER_CLIENT3").attr('data-id'), $('#SELECT_CONTACT2'), <?= isset($contact) && $contact != null ? $contact->getIdcontact() : 0 ?>);
+			updateInfosContact(<?= isset($contact) && $contact != null ? $contact->getIdcontact() : 0 ?>);
+		<?php endif; ?>
+	<?php endif; ?>
+</script>

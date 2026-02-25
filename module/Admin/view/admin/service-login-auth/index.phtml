@@ -1,0 +1,237 @@
+<?php echo $this->doctype(); ?>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.13.0/css/all.min.css">
+<meta http-equiv="Content-type" content="text/html; charset=utf-8">
+<?php echo $this->headTitle('Connexion | HD DIGITAL')->setSeparator(' - ')->setAutoEscape(false) ?>
+
+<?php echo $this->headMeta()
+            ->appendName('viewport', 'width=device-width, initial-scale=1.0')
+            ->appendHttpEquiv('X-UA-Compatible', 'IE=edge')
+?>
+<!-- BEGIN GLOBAL MANDATORY STYLES -->
+<link href="http://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700&subset=all" rel="stylesheet" type="text/css"/>
+<?php echo $this->headLink(array('rel' => 'shortcut icon', 'type' => 'image/vnd.microsoft.icon', 'href' => $this->basePath() . '/img/favicon-96x96.png'))
+						->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/admin/layout/css/custom.css' ) )
+						->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/admin/layout/css/themes/darkblue.css' ) )
+						->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/admin/layout/css/layout.css' ) )
+						->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/css/plugins.css' ) )
+						->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/css/components.css' ) )
+						->prependStylesheet ( $this->basePath ( 'ressources_myhd/css/login.css' ) )
+						->prependStylesheet($this->basePath('ressources_myhd/assets/global/plugins/uniform/css/uniform.default.css'))
+                        ->prependStylesheet($this->basePath('ressources_myhd/assets/global/plugins/bootstrap/css/bootstrap.min.css'))
+                        ->prependStylesheet($this->basePath('ressources_myhd/assets/global/plugins/simple-line-icons/simple-line-icons.min.css'))
+                        ->prependStylesheet($this->basePath('ressources_myhd/assets/global/plugins/font-awesome/css/font-awesome.min.css')) ?>
+<!-- END GLOBAL MANDATORY STYLES -->
+<style>
+body {
+    /*background-color: #FFFFFF !important;*/
+    background-image: url(./img/bg-login-3.jpg) !important;
+}
+</style>
+<?php echo $this->headScript()
+				->prependFile ( $this->basePath ( 'ressources_myhd/scripts/login/validation_login.js' ) )
+				->prependFile ( $this->basePath ( 'ressources_myhd/scripts/login/login.js' ) )
+				->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/scripts/metronic.js' ) )
+	        	->prependFile($this->basePath('ressources_myhd/assets/global/plugins/uniform/jquery.uniform.min.js'))
+	            ->prependFile($this->basePath('ressources_myhd/assets/global/plugins/jquery.cokie.min.js'))
+	            ->prependFile($this->basePath('ressources_myhd/assets/global/plugins/jquery.blockui.min.js'))
+	            ->prependFile($this->basePath('ressources_myhd/assets/global/plugins/bootstrap/js/bootstrap.min.js'))
+	            ->prependFile($this->basePath('ressources_myhd/assets/global/plugins/jquery-migrate.min.js'))
+	            ->prependFile($this->basePath('ressources_myhd/assets/global/plugins/jquery.min.js'))
+	        ; ?>       
+</head>
+<!-- END HEAD -->
+<!-- BEGIN BODY -->
+<body class="login">
+<style>
+.btn-success {
+	background-color: #1d1600;
+	border-color: #1d1600;
+}
+
+.btn-success:hover {
+	background-color: #fdc300;
+	border-color: #fdc300;
+}
+a {
+    color: #1d1600;
+}
+a:hover {
+    color: #fdc300;
+}
+</style>
+<!-- END PAGE LEVEL SCRIPTS -->
+<!-- BEGIN SIDEBAR TOGGLER BUTTON -->
+<div class="menu-toggler sidebar-toggler"></div>
+<!-- END SIDEBAR TOGGLER BUTTON -->
+<!-- BEGIN LOGO -->
+<div class="logo">
+	<a href="#"> <img width="290" height= "260"; src="<?php echo $this->basePath('img/logo_hd_digital.png') ?>" alt="MY HD LOGO" />
+	</a>
+</div>
+<!-- END LOGO -->
+<div class="content frm-body">
+	<!-- BEGIN LOGIN FORM -->
+	<div class="login-form">
+		<div class="container1">
+			<h3 class="form-title cnx-text">Connexion <?php if ($isPreProd==1):?><span style="background-color:#FDC300;">PREPROD</span><?php endif;?></h3>
+			<h2 class="text-center linecnx"></h2>
+			<div id="block_alert_login"></div>
+			<!--  
+			<div id="block_alert_login" class="alert alert-danger display-hide">
+				<button class="close" data-close="alert"></button>
+				<span id="block_login"> Enter any username and password. </span>
+			</div>
+			-->
+			<div class="form-item">
+				<!--ie8, ie9 does not support html5 placeholder, so we just show field title for that-->
+				<label class="control-label visible-ie8 visible-ie9">Identifiant</label>
+				<input class="form-control form-control-solid placeholder-no-fix"
+					id="input_login" type="text" autocomplete="off"
+					placeholder="Identifiant" name="username" />
+			</div>
+			<div class="form-item">
+				<label class="control-label visible-ie8 visible-ie9">Mot de passe</label>
+				<input class="form-control form-control-solid placeholder-no-fix"
+					id="input_password" type="password" autocomplete="off"
+					placeholder="Mot de passe" name="password" />
+					<i class="far fa-eye" id="togglePassword" style="margin-left: -30px; cursor: pointer;"></i>
+			</div>
+			
+			<div class="form-actions">
+				<button type="button" class="btn btn-success uppercase" onclick="login()"
+					id="btn_login">Se connecter</button>
+				<div class="row">
+					<label class="rememberme check"> <input type="checkbox"
+						name="remember" value="1" />Se souvenir de moi
+					</label>
+				</div>
+				<div class="row">
+				<a href="javascript:;" id="forget-password"
+					class="forget-password">Mot de passe oublié ?</a>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- END LOGIN FORM -->
+	<!-- BEGIN FORGOT PASSWORD FORM -->
+	<div class="forget-form" id="block_forget_form">
+		<h3 class="reset">Réinitialisation du mot de passe <?php if ($isPreProd==1):?><span style="background-color:#FDC300;">PREPROD</span><?php endif;?></h3>
+		<p id="title_reset_password">Veuillez saisir votre adresse mail. Vous recevez un mail avec un
+			lien vous permettant de réinitialiser votre mot de passe.</p>
+		<div id="block_alert_forgot"></div>
+		<div class="form-group" id="form-group-email">
+			<input class="form-control placeholder-no-fix" id="user_email" type="text" autocomplete="off" placeholder="Email" name="email" /> 
+			<span id="help-block-empty-mail" style="display: none;" class="help-block">
+				Aucune adresse e-mail indiquée ci-dessus, veuillez réessayer 
+			</span> 
+			<span id="help-block-invalid-mail" style="display: none;" class="help-block">
+				Veuillez saisir une adresse électronique valide 
+			</span>
+		</div>
+		<div class="form-actions">
+			<button type="button" id="back-btn" class="btn btn-default"><i class="fa fa-angle-double-left"></i> Retour</button>
+			<button type="button" id="btn_validate_forgot_password" class="btn btn-success uppercase pull-right">Valider</button>
+		</div>
+	</div>
+	<!-- END FORGOT PASSWORD FORM -->
+</div>
+
+
+<div class="copyright">
+	 <?php echo date('Y') ?> © MY HAVET DIGITAL. <span id="BLOCK_VERSION"></span>
+</div>
+<script type="text/javascript">
+
+//show password
+	const togglePassword = document.querySelector('#togglePassword');
+  	const password = document.querySelector('#input_password');
+ 
+	togglePassword.addEventListener('click', function (e) {
+		// toggle the type attribute
+		const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+		password.setAttribute('type', type);
+		// toggle the eye slash icon
+		this.classList.toggle('fa-eye-slash');
+});
+
+
+jQuery(document).ready(function() {  
+Metronic.init(); // init metronic core components
+Login.init();
+
+$('#input_password').keypress(function(event) {
+			if (event.which == '13') {
+				login();
+     		}
+});
+//Mot de passe oubliée btn_validate_forgot_password
+$('#btn_validate_forgot_password').click(function() {
+	var email=$('#user_email').val();
+	if(!email){
+		$('#block_alert_forgot').html('');
+		$('#form-group-email').addClass( "has-error" );
+		$('#help-block-empty-mail').show();
+		setTimeout(function(){
+			$('#form-group-email').removeClass( "has-error" );
+			$('#help-block-empty-mail').hide();
+    	}, 4000);
+	}else if(!validateEmail(email)){
+		$('#block_alert_forgot').html('');
+		$('#form-group-email').addClass( "has-error" );
+		$('#help-block-invalid-mail').show();
+		setTimeout(function(){
+			$('#form-group-email').removeClass( "has-error" );
+			$('#help-block-invalid-mail').hide();
+    	}, 4000);
+	}else{
+		$('#block_alert_forgot').html( '<p><i class="fa fa-spinner fa-spin" style="color: #529644;font-size: 20px;"></i> Traitement en cours, veuillez patienter...</p>');
+		$.ajax({
+	        url : "/forgot_password",
+	        type: 'POST',
+	        data:{email:email},
+	        success : function(data){
+	        	if(data.success==true){
+	        			$( "#title_reset_password").hide();
+	        			$( "#back-btn").hide();
+	        			$( "#btn_validate_forgot_password").hide();
+	        			$( "#form-group-email").hide();		        		
+		        		var styleMessage='<div class="alert alert-success fade in"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>'+
+			    		'<i class="fa fa-check-circle fa-fw fa-lg"></i> Nous venons de vous envoyer un email afin de réinitialiser votre mot de passe.  Si vous ne recevez pas notre email,  vérifier que celui-ci ne se trouve pas dans votre dossier "Courrier Indésirable".</div>';
+		        		$('#block_alert_forgot').html(styleMessage);
+		        	}else if(data.success==false){
+		        		var styleMessage='<div class="alert alert-danger fade in"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>'+
+			    		'<i class="fa fa-times-circle fa-fw fa-lg"></i> L\'adresse e-mail n\'existe pas.</div>';
+		        		$('#block_alert_forgot').html(styleMessage);
+		        	}
+	        },
+	        error: function(data){
+	        	var styleMessage='<div class="alert alert-danger fade in"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>'+
+			    		'<i class="fa fa-times-circle fa-fw fa-lg"></i> Echec d\'envoi de mail</div>';
+		        $('#block_alert_forgot').html(styleMessage);
+	        }
+    	});
+	}
+});
+
+});
+function validateEmail(email) {
+    var re = /^([\w-]+(?:\.[\w-]+)*)@((?:[\w-]+\.)*\w[\w-]{0,66})\.([a-z]{2,6}(?:\.[a-z]{2})?)$/i;
+    return re.test(email);
+}
+getConfigsApp();
+function getConfigsApp(){
+	$('#BLOCK_VERSION').html("<i class='fa fa-spinner fa-spin'></i>");
+	$.ajax({
+		url : '/get_app_configs',
+		dataType:'json',
+		 success : function(data){
+		 	$('#BLOCK_VERSION').html(data.APP_VERSION);
+		 }
+	});
+}
+</script>
+<!-- END LOGIN -->
+</body>
+</html>

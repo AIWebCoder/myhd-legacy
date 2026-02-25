@@ -1,0 +1,685 @@
+<link
+	href="<?php echo $this->basePath('ressources_myhd/assets/global/plugins/bootstrap/css/bootstrap.min.css') ?>"
+	rel="stylesheet" type="text/css" media="print" />
+<style>
+.panel-title {
+	font-weight: bold !important;
+}
+
+@media print {
+	body * {
+		visibility: hidden;
+	}
+	#printSection, #printSection * {
+		visibility: visible;
+	}
+	#printSection {
+		position: absolute;
+		left: 0;
+		top: 0;
+	}
+}
+</style>
+<div class="modal-header">
+	<button type="button" class="close" data-dismiss="modal"
+		aria-hidden="true"></button>
+	<h4 class="modal-title">
+		<i class="fa fa-search"></i> Détails devis n° : <span
+			class="label label-danger"><?=$d->getQuotenumber();?></span>
+		<!--  
+		<div style="margin-right: 8px;" class="btn-group pull-right">
+							<a class="btn default yellow-stripe dropdown-toggle btn-xs"
+								href="javascript:;" data-toggle="dropdown" aria-expanded="false">
+								<i class="fa fa-cog"></i> <span class="hidden-480"> Outils </span>
+								<i class="fa fa-angle-down"></i>
+							</a>
+							<ul class="dropdown-menu pull-right">
+
+								<li><a target="_blank" href="/pdf_devis/<?=$d->getId();?>/1"><i
+										class="fa fa-file-pdf-o"></i> Télécharger </a></li>
+								<li><a target="_blank" href="/pdf_devis/<?=$d->getId();?>"><i
+										class="fa fa-print"></i> Imprimer </a></li>
+
+							</ul>
+						</div>-->
+		<a style="margin-right: 8px;" id="" data-toggle="tooltip"
+			title="Imprimer le devis"
+			class="btn default blue-stripe btn-xs pull-right" target="_blank"
+			href="/print_details_devis/<?=$d->getId();?>"><i class="fa fa-print"></i>
+			Imprimer</a> <span style="margin-right: 5px;" class="pull-right">Date d'expiration : <?=($d->getDateexpiration ())?$d->getDateexpiration ()->format ( 'd-m-Y' ):'';?></span>
+	</h4>
+</div>
+<div id="printThis" class="modal-body">
+	<div id="printSection" class="invoice">
+
+		<div class="row">
+			<div class="col-md-12">
+				<div class="panel panel-default">
+					<div class="panel-heading">
+						<h3 class="panel-title">Informations générales</h3>
+					</div>
+					<div class="panel-body">
+						<div class="row">
+							<div class="col-md-12">
+								<p align="center"
+									style="margin-top: 0px; font-size: 16px; font-weight: bold;">Désignation : <?=$d->getQuotetitle();?></p>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-md-6">
+								<ul class="list-unstyled">
+									<li>Devis n° : <strong><?=$d->getQuotenumber();?></strong></li>
+									<li>Date création : <?=$d->getDatecreationquote ()->format ( 'd-m-Y' );?></li>
+									
+									<li>Famille de produit : <?php if($htmlFileArian!=''):?><?=$htmlFileArian;?><?php else :?><strong><?=(isset($p)&&$p!=null)?$p->getNamefamily():'';?></strong><?php endif;?></li>
+									
+									<?php if (!count ( $rqtesVars ) > 0):?>
+									<li>Quantité : <strong><?=($d->getQuantityselect()>0)?$d->getQuantityselect():$d->getQuantity();?> ex</strong></li>
+									
+									<?php elseif (count ( $rqtesVars ) > 0):?>
+										<li>Quantités : <strong>
+										<?php foreach ($rqtesVars as $qv):?>
+											<?=$qv->getQte();?> ex;
+										<?php endforeach;?>
+											</strong>
+										</li>
+									<?php endif;?>
+									
+								</ul>
+							</div>
+							<div class="col-md-6">
+								<ul class="list-unstyled">
+									<li>Délai de réalisation souhaité (Après BAT): <?=$d->getDelai();?> jours</li>
+									
+									<?php if ($this->loggedUser->getRankuser ()!=11):?> 
+									<li>Client: <?=$nameCustomer;?></li>
+									<li>Contact : <?=($contact)?$contact['firstname'].' '.$contact['lastname']:'';?></li>
+									<li>Adresse : <?=($contact)?$contact['adress'].' '.$contact['zipcode'].' '.$contact['city'].' '.$contact['country']:'';?></li>
+									<li>Email : <?=$d->getEmailcontact();?></li>
+									<?php endif;?>
+									
+								</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		
+		<?php if ($d!=null && $d->getTxtdescription()!=''):?>
+		<div class="row">
+			<div class="col-md-12">
+				<div class="panel panel-default">
+					<div class="panel-heading">
+						<h3 class="panel-title">Description générale</h3>
+					</div>
+					<div class="panel-body">
+						<p align="justify"><?=($d==null)?'':$d->getTxtdescription();?></p>
+					</div>
+				</div>
+			</div>
+		</div>
+		<?php endif;?>
+		
+		<div class="row">
+			<div class="col-md-12">
+				<div class="panel panel-default">
+					<div class="panel-heading">
+						<h3 class="panel-title">Description technique</h3>
+					</div>
+					<div class="panel-body">
+						<?php if ($d->getTxtoptionpao()!=''):?>
+						<div class="row">
+							<div class="col-md-4">
+								<p>Fichier : <?=(isset($optionPaoPrepress[$d->getTxtoptionpao()]))?$optionPaoPrepress[$d->getTxtoptionpao()]:'--';?></p>
+							</div>
+							<div class="col-md-8">
+								<?php if ($d->getTxtprepresspao()!=''):?><p>Détails : <?=$d->getTxtprepresspao();?></p><?php endif;?>
+							</div>
+						</div>
+						<?php endif;?>
+						<div class="row">
+							<div class="col-md-12">
+								<?php 
+								$txtNbModel = $d->getTxtautrenbmodel ();
+								if ($d->getTxtnbmodel ()!='AUTRE' && $d->getTxtnbmodel ()!=null){
+									$txtNbModel=$d->getTxtnbmodel ();
+								}
+								?>
+								<?php if ($txtNbModel!='' && $txtNbModel!='SANS'):?><p>Modèles : <?=$txtNbModel;?></p><?php endif;?>
+							</div>
+						</div>
+						<?php if (count($elements)>0):?>
+						<div class="row">
+							<div class="col-md-12">
+
+								<h3 style="font-size: 14px; font-weight: bold;">Eléments du
+									produit :</h3>
+								<table style="font-size: 12px; margin: 0px;"
+									class="table table-striped table-hover">
+									<thead>
+										<tr>
+											<th>Titre</th>
+											<th>Format / Support / Impression / options</th>
+										</tr>
+									</thead>
+									<tbody>
+										
+											<?php foreach ($elements as $e):?>
+											<tr>
+											<td><?=$e->getElementtitle();?></td>
+											<td>
+												<?php 
+													$format=$e->getTxtformat ();
+													if ($e->getTxtFormatSelect ()!='AUTRE' && $e->getTxtFormatSelect ()!=null){
+														$format=$e->getTxtFormatSelect ();
+													}
+													$fmtOuvert='';
+													$labelFmtFerme='';
+													if ($e->getTxtelementformatouvertselect()!='AUTRE' && $e->getTxtelementformatouvertselect()!=null){
+														$labelFmtFerme='fermé ';
+														$fmtOuvert='<p>Format ouvert : '.$e->getTxtelementformatouvertselect().'</p>';
+													}else
+													if ($e->getTxtelementformatouvert()!=null){
+														$labelFmtFerme='fermé ';
+														$fmtOuvert='<p>Format ouvert : '.$e->getTxtelementformatouvert().'</p>';
+													}
+													$elementdescription=$e->getTxtelementdescription ();
+													if ($e->getTxtelementdescriptionselect ()!='AUTRE' && $e->getTxtelementdescriptionselect ()!=null){
+														$elementdescription=$e->getTxtelementdescriptionselect ();
+													}
+												?>
+											
+												<p>Format <?=$labelFmtFerme;?>: <?=$format;?></p>
+												<?php if ($fmtOuvert!=null):?>
+													<?=$fmtOuvert;?>
+												<?php endif;?>
+												<p><?=$elementdescription;?></p>
+												<p>Support : <?=$TAB_PAPERS[$e->getId()];?></p>
+												
+												<?php 
+												// Impression txtprintselect
+												$print = $e->getTxtprint ();
+												if ($e->getTxtprintselect () != 'AUTRE' && $e->getTxtprintselect () != null) {
+												
+													$stprint=$e->getTxtprintselect ();
+												
+													if (substr($stprint, -1)==';'){
+														$print=substr_replace($stprint ,"", -1);
+													}else {
+														$print=$stprint;
+													}
+												}
+												?>
+												
+												<p>Impression : <?=$print;?></p>
+												<?php 
+												
+														$txtFaconnage = $e->getTxtfaconnage ();
+														if ($e->getTxtfaconnageselect () != 'AUTRE' && $e->getTxtfaconnageselect () != null) {
+														
+															$stf=$e->getTxtfaconnageselect ();
+														
+															if (substr($stf, -1)==';'){
+																$txtFaconnage=substr_replace($stf ,"", -1);
+															}else {
+																$txtFaconnage=$stf;
+															}
+														
+														}
+												
+														
+														$txtFinEl = $e->getTxtfinition ();
+														if ($e->getTxtfinitionselect () != 'AUTRE' && $e->getTxtfinitionselect () != null) {
+														
+															$stfin=$e->getTxtfinitionselect ();
+														
+															if (substr($stfin, -1)==';'){
+																$txtFinEl=substr_replace($stfin ,"", -1);
+															}else {
+																$txtFinEl=$stfin;
+															}
+														
+														}
+														
+													?>
+													<?php if ($txtFaconnage!=''):?><p>Assemblage et façonnage : <?=$txtFaconnage;?><?php endif;?></p>
+													<?php if ($txtFinEl!=''):?><p>Finition : <?=$txtFinEl;?><?php endif;?></p>
+											</td>
+										</tr>
+											<?php endforeach;?>
+										
+									</tbody>
+								</table>
+
+							</div>
+						</div>
+						<?php endif;?>	
+						<div class="row">
+							<div class="col-md-12">
+								<?php
+									$txtAssemblage = $d->getTxtassemblage ();
+									if ($d->getTxtassemblageselect()!='AUTRE' && $d->getTxtassemblageselect()!=null){
+										$txtAssemblage = $d->getTxtassemblageselect();
+									}
+									$trAssemblage = '';
+									if ($txtAssemblage != '' && $txtAssemblage != 'SANS') {
+									
+										$str = '<ul>';
+										$tabAssemblage = explode ( ';', $txtAssemblage );
+										if (count ( $tabAssemblage ) > 0) {
+											foreach ( $tabAssemblage as $t ) {
+												if ($t != '') {
+													$str .= '<li>' . $t . '</li>';
+												}
+											}
+										}
+										$str .= '</ul>';
+									
+										$trAssemblage = '<p>Assemblage et façonnage général : ' . $str . '</p>';
+									}
+									
+									$txtTransport='';
+									if ($d->getTxttransportselect()!=null){
+										$txtTransport=$d->getTxttransportselect();
+									}
+								?>
+								<?=$trAssemblage;?>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-md-12">
+								<?php 
+								$txtFinitionGeneral = $d->getTxtfaconnagefingenral ();
+								if ($d->getTxtfinitiongenralselect()!='AUTRE' && $d->getTxtfinitiongenralselect()!=null){
+									$txtFinitionGeneral = $d->getTxtfinitiongenralselect();
+								}
+								
+								$trFinitionGeneral = '';
+								if ($txtFinitionGeneral != '') {
+									$strFin = '<ul>';
+									$tabFin = explode ( ';', $txtFinitionGeneral );
+									if (count ( $tabFin ) > 0) {
+										foreach ( $tabFin as $t ) {
+											if ($t != '') {
+												$strFin .= '<li>' . $t . '</li>';
+											}
+										}
+									}
+									$strFin .= '</ul>';
+								
+									$trFinitionGeneral = '<p>Finition général : ' . $strFin . '</p>';
+								}
+								
+								?>
+								<?=$trFinitionGeneral;?>
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="col-md-12">
+									<?php if ($txtEmballage!=''):?><p align="justify">Emballage <?=$txtEmballage;?></p><?php endif;?>
+									<?php if ($d->getTxtremgeneral()!=''):?><p align="justify">Remarque générale : <?=$d->getTxtremgeneral();?></p><?php endif;?>
+									
+									<?php if ($txtTransport!=''):?><p align="justify">Transport : <?=$txtTransport;?></p><?php endif;?>
+									
+									<?php 
+										$adrExp=$d->getTxtexpedition();
+										$adrFact=$adrFacturation;
+										/*
+										if ($this->loggedUser->getRankuser ()==11){
+											$adrExp=($customer!=null)?$customer->getZipcode().' '.$customer->getCity():'';
+											$adrFact=$adrExp;
+										}*/
+									?>
+									
+									<?php if ($adrExp!=''):?><p align="justify">Expédition : <?=$adrExp;?></p><?php endif;?>
+									
+									<?php if (trim($adrFact)!=''):?><p align="justify">Adresse de facturation : <?=$adrFact;?></p><?php endif;?>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- CAS ADMIN POUR CHOISIR LE FOURNISSEUR -->
+		<?php  if ($this->loggedUser->getRankuser ()!=11):?> 
+		<div class="row">
+			<div class="col-md-12">
+				<div class="panel panel-default">
+					<div class="panel-heading">
+						<h3 class="panel-title">Choix des fournisseurs pour la demande de
+							prix (Administration)</h3>
+					</div>
+					<div class="panel-body">
+						<table class="table table-striped table-bordered table-hover"
+							id="table_choix_frs">
+							<thead>
+								<tr>
+									<th>Choix</th>
+									<th>Fournisseur</th>
+								</tr>
+							</thead>
+							<tbody>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+		<?php  endif;?>
+
+		<?php  if ($this->loggedUser->getRankuser ()==11):?> 
+		<div class="row">
+			<div class="col-md-12">
+				<div class="panel panel-default">
+					<div class="panel-heading">
+						<h3 class="panel-title">Vos offres</h3>
+					</div>
+					<div class="panel-body">
+						<table class="table table-striped table-bordered table-hover"
+							id="table_offres_prix_frs">
+							<thead>
+								<tr>
+									<th>N°</th>
+									<th>Date réponse</th>
+									<th>Votre offre (&euro;)</th>
+									<th>Délai de réalisation (Après BAT)</th>
+									<th>Référence</th>
+								</tr>
+							</thead>
+							<tbody>
+							</tbody>
+						</table>
+						<p style="font-weight: bold;">Flux de discussion</p>
+						<table class="table table-striped table-bordered table-hover"
+							id="table_flux_discussion_frs">
+							<thead>
+								<tr>
+									<th>Devis/Offre N°</th>
+									<th>Date</th>
+									<th>De</th>
+									<th>Commentaire</th>
+								</tr>
+							</thead>
+							<tbody>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-md-12">
+				<div class="panel panel-default">
+					<div class="panel-heading">
+						<h3 class="panel-title">Documents attachés</h3>
+					</div>
+					<div class="panel-body">
+						<table class="table table-striped table-bordered table-hover"
+							id="table_files_devis">
+							<thead>
+								<tr>
+									<th>N°</th>
+									<th>Documents</th>
+									<th>Description</th>
+									<th>Type</th>
+									<th>Emetteur</th>
+									<th>Date</th>
+									<th>Action</th>
+								</tr>
+							</thead>
+							<tbody>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+		<?php endif;?>
+
+	</div>
+</div>
+<div class="modal-footer">
+	<button type="button" class="btn default btn-sm" data-dismiss="modal">
+		<i class="fa fa-times"></i> Fermer
+	</button>
+</div>
+<script type="text/javascript">
+var table_offres_prix_frs = $('#table_offres_prix_frs');
+//begin first table
+table_offres_prix_frs.dataTable({
+//Internationalisation. For more info refer to http://datatables.net/manual/i18n
+"language": {
+	             "processing":"Traitement en cours...",
+	             "aria": {
+	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+	             },
+	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+	             "infoPostFix":    "",
+	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+	             "search": "Filtrer&nbsp;:",
+	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+	             "paginate": {
+	                 "previous":"Pr&eacute;c&eacute;dent",
+	                 "next": "Suivant",
+	                 "last": "Dernier",
+	                 "first": "Premier"
+	             }
+			},	
+	  	"processing": true,
+	  	"ajax": {
+			"url": "/source_datatable_offres_prix_frs/<?=($this->loggedUser->getIdfksupplier ())?$this->loggedUser->getIdfksupplier ():0;?>/<?=$d->getId();?>", // ajax source
+	     },
+	     "ordering":false,
+		 "info":false,
+		 "searching":false,
+		 "paging":false,
+		"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+		"lengthMenu": [
+		 [5, 15, 20, -1],
+		 [5, 15, 20, "All"] // change per page values here
+		],
+		//set the initial value
+		"pageLength": 15,            
+		"pagingType": "bootstrap_full_number",
+		"columnDefs": [{  // set default column settings
+		 'orderable': false,
+		 'targets': [0]
+		}, {
+		 "searchable": false,
+		 "targets": [0]
+		}],
+		"drawCallback": function( settings ) {
+  			$('[data-toggle="tooltip"]').tooltip();
+  			$('.popovers').popover();       	
+		},
+		"fnInitComplete" : function(settings, json){ 
+  			$('[data-toggle="tooltip"]').tooltip();
+  			$('.popovers').popover();        
+		}
+});
+var table_flux_discussion_frs = $('#table_flux_discussion_frs');
+//begin first table
+table_flux_discussion_frs.dataTable({
+//Internationalisation. For more info refer to http://datatables.net/manual/i18n
+"language": {
+	             "processing":"Traitement en cours...",
+	             "aria": {
+	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+	             },
+	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+	             "infoPostFix":    "",
+	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+	             "search": "Filtrer&nbsp;:",
+	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+	             "paginate": {
+	                 "previous":"Pr&eacute;c&eacute;dent",
+	                 "next": "Suivant",
+	                 "last": "Dernier",
+	                 "first": "Premier"
+	             }
+			},	
+	  	"processing": true,
+	  	"ajax": {
+			"url": "/source_datatable_flux_discussion_frs/<?=$d->getId();?>", // ajax source
+	     },
+	  	"ordering":false,
+	  	"info":false,
+	  	"searching":false,
+	  	"paging":false,
+		"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+		"lengthMenu": [
+		 [5, 15, 20, -1],
+		 [5, 15, 20, "All"] // change per page values here
+		],
+		//set the initial value
+		"pageLength": 15,            
+		"pagingType": "bootstrap_full_number",
+		"columnDefs": [{  // set default column settings
+		 'orderable': false,
+		 'targets': [0]
+		}, {
+		 "searchable": false,
+		 "targets": [0]
+		}],
+		"drawCallback": function( settings ) {
+			$('[data-toggle="tooltip"]').tooltip();
+			$('.popovers').popover();       	
+	},
+	"fnInitComplete" : function(settings, json){ 
+		$('[data-toggle="tooltip"]').tooltip();
+		$('.popovers').popover();        
+	}
+});
+<?php  if ($this->loggedUser->getRankuser ()==11):?>
+var table_files_devis = $('#table_files_devis');
+//begin first table
+table_files_devis.dataTable({
+//Internationalisation. For more info refer to http://datatables.net/manual/i18n
+"language": {
+	             "processing":"Traitement en cours...",
+	             "aria": {
+	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+	             },
+	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+	             "infoPostFix":    "",
+	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+	             "search": "Filtrer&nbsp;:",
+	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+	             "paginate": {
+	                 "previous":"Pr&eacute;c&eacute;dent",
+	                 "next": "Suivant",
+	                 "last": "Dernier",
+	                 "first": "Premier"
+	             }
+			},
+	    "ajax": {
+			"url": "/source_datatable_files_devis/<?=$d->getId();?>", // ajax source
+	     },		
+	  	"processing": true,
+	  	"ordering":false,
+	  	"info":false,
+	  	"searching":false,
+	  	"paging":false,
+		"bStateSave": true, // save datatable state(pagination, sort, etc) in cookie.
+		"lengthMenu": [
+		 [5, 15, 20, -1],
+		 [5, 15, 20, "All"] // change per page values here
+		],
+		//set the initial value
+		"pageLength": 15,            
+		"pagingType": "bootstrap_full_number",
+		"columnDefs": [{  // set default column settings
+		 'orderable': false,
+		 'targets': [0]
+		}, {
+		 "searchable": false,
+		 "targets": [0]
+		}],
+		"drawCallback": function( settings ) {
+     	$('[data-toggle="tooltip"]').tooltip();       	
+ 	},
+ 	"fnInitComplete" : function(settings, json){ 
+     	$('[data-toggle="tooltip"]').tooltip();        
+ 	}
+});
+<?php endif;?>
+
+<!-- CAS ADMIN POUR CHOISIR LE FOURNISSEUR -->
+<?php  if ($this->loggedUser->getRankuser ()!=11):?>
+var table_choix_frs = $('#table_choix_frs');
+//begin first table
+table_choix_frs.dataTable({
+//Internationalisation. For more info refer to http://datatables.net/manual/i18n
+"language": {
+	             "processing":"Traitement en cours...",
+	             "aria": {
+	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+	             },
+	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+	             "infoPostFix":    "",
+	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+	             "search": "Filtrer&nbsp;:",
+	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+	             "paginate": {
+	                 "previous":"Pr&eacute;c&eacute;dent",
+	                 "next": "Suivant",
+	                 "last": "Dernier",
+	                 "first": "Premier"
+	             }
+			},	
+	  	"processing": true,
+	  	"ajax": {
+			"url": "/sdt_choix_frs", // ajax source
+	     },
+	     "ordering":false,
+		 "info":false,
+		 "searching":false,
+		 "paging":false,
+		"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+		"lengthMenu": [
+		 [5, 15, 20, -1],
+		 [5, 15, 20, "All"] // change per page values here
+		],
+		//set the initial value
+		"pageLength": 15,            
+		"pagingType": "bootstrap_full_number",
+		"columnDefs": [{  // set default column settings
+		 'orderable': false,
+		 'targets': [0]
+		}, {
+		 "searchable": false,
+		 "targets": [0]
+		}],
+		"drawCallback": function( settings ) {
+			$('[data-toggle="tooltip"]').tooltip();
+			$('.popovers').popover();       	
+		},
+		"fnInitComplete" : function(settings, json){ 
+			$('[data-toggle="tooltip"]').tooltip();
+			$('.popovers').popover();        
+		}
+});
+<?php  endif;?>
+</script>

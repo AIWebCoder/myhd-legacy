@@ -1,0 +1,1202 @@
+<?php
+$title = 'Gestions des fichiers et newsletter havet digital | Admin HD DIGITAL';
+$this->headTitle ( $title );
+?>
+<?php
+
+echo $this->headLink ()
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/fancybox/source/jquery.fancybox.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/plupload/js/jquery.ui.plupload/css/jquery.ui.plupload.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/plupload/theme/default.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.css' ) )
+    ->prependStylesheet($this->basePath('ressources_myhd/css/style.css'));
+?>
+<!-- BEGIN PAGE CONTENT-->
+
+<div class="row">
+	<div class="col-md-12">
+		<div class="panel panel-ehcg">
+			<div class="panel-heading">
+				<h3 class="panel-title">
+					<i style="color: #3C3C3B;" class="fa fa-chevron-right"></i> Gestion
+					des fichiers de newsletter havet digital
+				</h3>
+			</div>
+			<div class="panel-body">
+
+				<div class="row">
+					<div class="col-md-12">
+						<div class="tabbable-custom ">
+							<ul class="nav nav-tabs ">
+								<li class="active"><a href="#tab_5_1" data-toggle="tab"
+									aria-expanded="true"><i class="fa fa-files-o"></i> Fichiers et
+										compagne </a></li>
+								<li class=""><a href="#tab_5_2" data-toggle="tab"
+									aria-expanded="false"><i class="fa fa-history"></i> Historique
+										des emails newsletters </a></li>
+								<li class=""><a href="#tab_5_3" data-toggle="tab"
+									aria-expanded="false"><i class="fa fa-history"></i> Suivie des
+										données issues du formulaire de contact</a></li>
+								<li class=""><a href="#tab_5_4" data-toggle="tab"
+									aria-expanded="false"><i class="fa fa-history"></i> Liste des
+										clients newsletter</a></li>
+								<li class=""><a href="#tab_5_5" data-toggle="tab"
+									aria-expanded="false"><i class="fa fa-file"></i> Ajout des
+										codes barres aux PDFs</a></li>
+							</ul>
+							<div class="tab-content">
+								<div class="tab-pane active" id="tab_5_1">
+									<div class="row">
+										<div class="col-md-12">
+											<div class="panel panel-default">
+												<div class="panel-body">
+													<div class="row">
+														<div class="col-md-12">
+															<div class="table-toolbar">
+																<div class="row">
+																	<div class="col-md-12">
+																		<div class="col-md-6">
+																			<div class="btn-group">
+																				<button type="button" onclick="GETPLUPLOAD()" class="btn btn-sm btn-success">
+																					<span id="id_block_icone_search"><i class="fa fa-plus"></i></span>
+																					Télécharger des fichiers
+																				</button>
+																				<button type="button" onclick="DLF(0)"
+																					class="btn btn-sm red ref-btn">
+																					<i class="fa fa-trash"></i> Supprimer la sélection
+																				</button>
+																				<button type="button" title="Renvoyer le mail de la newsletter"
+																				onclick="FORM_RESEND_NEWS(0);" class="btn btn-sm edit-btn" style="border: 1px solid #49B8A3;">
+																				<i class="fa fa-mail-reply"></i>Renvoyer le mail de
+																					la newsletter </button>
+																			</div>
+																		</div>
+																	</div>
+																</div>
+															</div>
+															<table
+																class="table table-striped table-bordered table-hover"
+																id="table_files">
+																<thead>
+																	<tr>
+																		<th class="table-checkbox"><input type="checkbox"
+																			class="group-checkable"
+																			data-set="#table_files .checkboxes" /></th>
+																		<th>Compagne</th>
+																		<th>Fichier</th>
+																		<th>Date</th>
+																		<th>Url</th>
+																		<th>Action</th>
+																		
+																	</tr>
+																</thead>
+																<tbody>
+																</tbody>
+															</table>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="tab-pane" id="tab_5_2">
+
+									<div class="row">
+										<div class="col-md-12">
+											<div class="panel panel-default">
+												<div class="panel-body">
+													<div class="row">
+														<div class="col-md-12">
+															<div class="table-toolbar" style="margin-bottom: 5px;">
+																<div class="row">
+																	<div class="col-md-12">
+																		<div class="btn-group pull-right">
+																			<button type="button"
+																				onclick="reload_table_histo_renvoie();"
+																				class="btn btn-primary btn-sm">
+																				<i class="fa fa-refresh"></i> Actualiser
+																			</button>
+																		</div>
+																	</div>
+																</div>
+															</div>
+															<table
+																class="table table-striped table-bordered table-hover"
+																id="table_histo_renvoie">
+																<thead>
+																	<tr>
+																		<th class="table-checkbox"><input type="checkbox"
+																			class="group-checkable"
+																			data-set="#table_histo_renvoie .checkboxes" /></th>
+																		<th>Référence</th>
+																		<th>Date d'envoi</th>
+																		<th>Adresse(s) mail</th>
+																		<th>Compagne newletter</th>
+																		<th>Nom</th>
+																		<th>Contenu</th>
+																		<th>Etat</th>
+																	</tr>
+																</thead>
+																<tbody>
+																</tbody>
+															</table>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+
+								</div>
+								<div class="tab-pane" id="tab_5_3">
+									<div class="row">
+										<div class="col-md-12">
+											<div class="panel panel-default">
+												<div class="panel-body">
+													<div class="row">
+														<div class="col-md-12">
+															<div class="table-toolbar" style="margin-bottom: 5px;">
+																<div class="row">
+																	<div class="col-md-12">
+																		<div class="btn-group pull-right">
+																			<button type="button"
+																				onclick="reload_table_histo_form_contact();"
+																				class="btn btn-primary btn-sm">
+																				<i class="fa fa-refresh"></i> Actualiser
+																			</button>
+																		</div>
+																	</div>
+																</div>
+															</div>
+															<table
+																class="table table-striped table-bordered table-hover"
+																id="table_histo_form_contact">
+																<thead>
+																	<tr>
+																		<th class="table-checkbox"><input type="checkbox"
+																			class="group-checkable"
+																			data-set="#table_histo_form_contact .checkboxes" /></th>
+																		<th>Référence</th>
+																		<th>Date</th>
+																		<th>Sujet</th>
+																		<th>Client</th>
+																		<th>Contact</th>
+																		<th>Email</th>
+																		<th>Tél</th>
+																		<th>Message</th>
+																	</tr>
+																</thead>
+																<tbody>
+																</tbody>
+															</table>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="tab-pane" id="tab_5_4">
+									<div class="row">
+										<div class="col-md-12">
+											<div class="panel panel-default">
+												<div class="panel-body">
+													<div class="row">
+														<div class="col-md-12">
+															<div class="table-toolbar" style="margin-bottom: 5px;">
+																<div class="row">
+																	<div class="col-md-6">
+																		<form id="FORM_IMPORT_EMAILS_CUSTOMERS">
+																			<div class="form-group">
+																				<div class="col-md-9">
+																					<div class="fileinput fileinput-new"
+																						data-provides="fileinput">
+																						<div class="input-group input-sm">
+																							<div
+																								class="form-control uneditable-input input-fixed input-sm"
+																								data-trigger="fileinput">
+																								<i class="fa fa-file fileinput-exists"></i>&nbsp;
+																								<span class="fileinput-filename"> </span>
+																							</div>
+																							<span
+																								class="input-group-addon btn default btn-file btn-sm">
+																								<span class="fileinput-new"> Sélectionner un
+																									fichier excel</span> <span
+																								class="fileinput-exists"> Changer </span> <input
+																								accept=".xlsx,.xls" type="file" name="FILE_XLS">
+																							</span> <a href="javascript:;"
+																								id="BTN_SUPPR_FILE_XLS"
+																								class="input-group-addon btn red fileinput-exists btn-sm"
+																								data-dismiss="fileinput"> Supprimer </a>
+																						</div>
+																					</div>
+																				</div>
+																				<label class="control-label col-md-3"><button
+																						type="submit" class="btn btn-sm ref-btn">
+																						<i class="fa fa-upload"></i> Importer
+																					</button></label>
+																			</div>
+																		</form>
+																	</div>
+																	<div class="col-md-2">
+																		<form class="form-inline" role="form">
+																			<div class="form-group">
+																				<label class="" for="exampleInputEmail2">Filtrer
+																					par: </label>
+																			</div>
+																			<div class="form-group">
+																				<select id="SELECT_ETAT_APPEL"
+																					class="form-control input-sm">
+																					<option value="TOUT">Tout les clients</option>
+																					<option value="NO_APPEL">Clients non appelés</option>
+																					<option value="APPEL">Clients appelés</option>
+																				</select>
+																			</div>
+																		</form>
+																	</div>
+																	<div class="col-md-4">
+																		<div class="btn-group pull-right">
+																			<button type="button" onclick="CALLED(0);"
+																				class="btn btn-success btn-sm">
+																				<i class="fa fa-check-square-o"></i> Passer tout
+																				déjà appelé
+																			</button>
+																			<button type="button"
+																				onclick="reload_table_clients_contacts();"
+																				class="btn btn-primary btn-sm">
+																				<i class="fa fa-refresh"></i> Actualiser
+																			</button>
+																		</div>
+																	</div>
+																</div>
+															</div>
+															<table
+																class="table table-striped table-bordered table-hover"
+																id="table_clients_contacts">
+																<thead>
+																	<tr>
+																		<th class="table-checkbox"><input type="checkbox"
+																			class="group-checkable"
+																			data-set="#table_clients_contacts .checkboxes" /></th>
+																		<th>Référence</th>
+																		<th>Client</th>
+																		<th>Tél client</th>
+																		<th>Nom contact</th>
+																		<th>Email contact</th>
+																		<th>Tél contact</th>
+																		<th>Appel</th>
+																		<th>Commentaire</th>
+																		<th>Etat de recherche</th>
+																		<th>Action</th>
+																	</tr>
+																</thead>
+																<tbody>
+																</tbody>
+															</table>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="tab-pane" id="tab_5_5">
+									<div class="row">
+										<div class="col-md-12">
+											<div class="panel panel-default">
+												<div class="panel-body">
+													<div class="row">
+														<div class="col-md-12">
+															<div class="col-md-4">
+																<form id="form_pdf">
+																	<div class="col-md-12">
+																		<div class="fileinput fileinput-new"
+																			data-provides="fileinput">
+																			<div class="input-group input-large">
+																				<div
+																					class="form-control uneditable-input input-fixed input-large"
+																					data-trigger="fileinput">
+																					<i class="fa fa-file fileinput-exists"></i>&nbsp; <span
+																						class="fileinput-filename" id="filename"> </span>
+																				</div>
+																				<span class="input-group-addon btn default btn-file"> <span
+																					class="fileinput-new"> Sélectionner le fichier</span>
+																					<span class="fileinput-exists"> Changer </span> <input required
+																					type="file" name="filexls" id="filexls">
+																				</span> <a href="javascript:;"
+																					class="input-group-addon btn red fileinput-exists"
+																					data-dismiss="fileinput"> Supprimer </a>
+																			</div>
+																		</div>
+																	</div>
+																	<div class="col-md-12">
+																	<hr>
+																		<div class="col-md-6">
+																			<div class="form-group">
+																				<label>Premier chiffre <span style="color: red;">* </span>
+																				</label> 
+																				<input type="text" name="br_start" required
+																					placeholder="Premier chiffre à coder"
+																					class="form-control input-sm">
+																			</div>
+																		</div>
+																		<div class="col-md-6">
+																			<div class="form-group">
+																				<label>Dernier chiffre
+																				</label> 
+																				<input type="text" name="br_restart"
+																					placeholder="Dernier chiffre à coder"
+																					class="form-control input-sm">
+																			</div>
+																		</div>
+																	</div>
+																	<div class="col-md-12">
+																		<div class="col-md-6">
+																			<div class="form-group">
+																				<label>Quantité <span style="color: red;">* </span>
+																				</label> 
+																				<input type="text" name="br_qte" required
+																					placeholder="Quantité totale (nbr de page)"
+																					class="form-control input-sm">
+																			</div>
+																		</div>
+																		<div class="col-md-6">
+																			
+																		</div>
+																	</div>
+																	<div class="col-md-12">
+																	<hr>
+																		<div class="col-md-6">
+																			<div class="form-group">
+																				<label>Position X du code barre
+																				</label> 
+																				<input type="text" name="br_x"
+																					placeholder="Position x du code barre ex 15"
+																					class="form-control input-sm">
+																			</div>
+																		</div>
+																		<div class="col-md-6">
+																			<div class="form-group">
+																				<label>Position Y du code barre
+																				</label> 
+																				<input type="text" name="br_y"
+																					placeholder="Position y du code barre ex 30"
+																					class="form-control input-sm">
+																			</div>
+																		</div>
+																	</div>
+																	<div class="col-md-12">
+																		<div class="col-md-6">
+																			<div class="form-group">
+																				<label>Longueur du code barre
+																				</label> 
+																				<input type="text" name="br_w"
+																					placeholder="Longueur du code barre ex 27"
+																					class="form-control input-sm">
+																			</div>
+																		</div>
+																		<div class="col-md-6">
+																			<div class="form-group">
+																				<label>Nombre de chiffre
+																				</label> 
+																				<input type="text" name="br_n"
+																					placeholder="Par défaut codé sur 6 chiffres"
+																					class="form-control input-sm">
+																			</div>
+																		</div>
+																		<div class="col-md-12">
+																			<button type="submit" onclick="generatePDF()" class="btn btn-sm btn-success pull-right" title="Générer le PDF">
+																				<i class="fa fa-check"></i><span id="id_block_icone"></span>
+																				Générer
+																			</button>
+																			<a href="#" id="btn_download" style="display: none;" target="_blank" type="button" class="btn btn-sm btn-primary" title="Télécharger le PDF">
+																				<i class="fa fa-download"></i>Télécharger
+																			</a>
+																		</div>
+																	</div>
+																	
+																		<!-- 	<span class="input-group-btn">
+																				<button type="button" onclick="generatePDF()" class="btn btn-sm btn-success" title="Générer le PDF">
+																					<span id="id_block_icone_search"><i class="fa fa-list"></i></span>
+																					Générer
+																				</button>
+																			<button type="button" onclick="manageInv()" title="Supprimer la sélection"
+																					style="margin-left: 5px;" class="btn btn-sm red">
+																					<i class="fa fa-trash"></i> 
+																				</button> 	
+																			</span>-->
+																		
+																		
+																</form>
+															</div>
+															<div class="col-md-8">
+																<center>
+																	  <iframe id="iframe-zoom" frameborder="0" allowfullscreen
+																		marginwidth="0" marginheight="0"
+																		style="min-height: 600px;" width="90%"
+																		src=""> </iframe>
+																</center>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal fade bs-modal-lg" id="modal_files_supplier"
+	tabindex="-1" role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-lg">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal"
+					aria-hidden="true"></button>
+				<h4 class="modal-title">
+					<i class="fa fa-file-pdf-o"></i> Ajouter un fichier
+				</h4>
+			</div>
+			<div class="modal-body" id="modal_body_plupload"></div>
+			<div class="modal-footer">
+				<button type="button" class="btn default btn-sm"
+					data-dismiss="modal">
+					<i class="fa fa-times"></i> Fermer
+				</button>
+			</div>
+		</div>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+</div>
+<!-- /.modal -->
+
+<div class="modal fade bs-modal-lg" id="modal_new_letter" tabindex="-1"
+	role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-lg">
+		<div class="modal-content" id="content_modal_new_letter"></div>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+</div>
+<!-- /.modal -->
+
+<!-- Modal loading -->
+<div class="modal fade bs-modal-sm" id="modal_loading" tabindex="-1"
+	data-backdrop="static" role="basic" aria-hidden="true">
+	<div class="modal-dialog modal-sm">
+		<div id="modal_loading_body"
+			class="modal-content loading-message loading-message-boxed"></div>
+	</div>
+</div>
+<!--  End loading -->
+<!-- END PAGE CONTENT-->
+
+<?php
+echo $this->headScript ()->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/clipboard.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootbox/bootbox.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/fancybox/source/jquery.fancybox.pack.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/media/js/jquery.dataTables.min.js' ) )->
+// ->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2_locale_fr.js' ) )
+prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/plupload/js/i18n/fr.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/plupload/js/jquery.ui.plupload/jquery.ui.plupload.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/plupload/js/plupload.full.min.js' ) )->prependFile ( $this->basePath ( 'js/localization_js_validation/messages_fr.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jquery-validation/js/jquery.validate.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jquery-ui/jquery-ui.min.js' ) );
+
+?>
+
+<script type="text/javascript">
+	$('li').removeClass('open');
+	$('#menu_admin_news_letter').addClass('active-wtp');
+	
+
+	$("a.fancybox-button").fancybox();
+	var clipboard = new Clipboard('.clipboard');
+	
+	var loader_html = "<div class='loading-message loading-message-boxed'><center><i style='font-size:20px;color:#444868' class='fa fa-spinner fa-spin'></i> Traitement en cours ...veuillez patientez</center></div>";
+	var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+		
+	//DATATABLE DOCUMENTS LIEES
+	  var table_files = $('#table_files');
+	  var url="/source_datatable_files";	
+	  // begin first table
+	  table_files.dataTable({
+
+	      // Internationalisation. For more info refer to http://datatables.net/manual/i18n
+	      "language": {
+		             "processing":"Traitement en cours...",
+		             "aria": {
+		                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+		                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+		             },
+		             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+		             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+		             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+		             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+		             "infoPostFix":    "",
+		             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+		             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+		             "search": "Filtrer&nbsp;:",
+		             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+		             "paginate": {
+		                 "previous":"Pr&eacute;c&eacute;dent",
+		                 "next": "Suivant",
+		                 "last": "Dernier",
+		                 "first": "Premier"
+		             }
+				},
+		"ajax": {
+				"url": url, // ajax source
+		   },		
+		  "processing": true,
+		  "ordering":false,
+	      "bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+	      "lengthMenu": [
+	          [5, 15, 20, -1],
+	          [5, 15, 20, "All"] // change per page values here
+	      ],
+	      // set the initial value
+	      "pageLength": 15,            
+	      "pagingType": "bootstrap_full_number",
+	      "columnDefs": [{  // set default column settings
+	          'orderable': false,
+	          'targets': [0]
+	      }, {
+	          "searchable": false,
+	          "targets": [0]
+	      }],
+	      /*"drawCallback": function( settings ) {
+	      		$('[data-toggle="tooltip"]').tooltip();
+	      		$('.popovers').popover();        	
+	  		},
+	  		"fnInitComplete" : function(settings, json){ 
+	      		$('[data-toggle="tooltip"]').tooltip();
+	      		$('.popovers').popover();         
+	  		}*/
+	  });
+
+	  var tableWrapper = jQuery('#table_files_wrapper');
+
+	  table_files.find('.group-checkable').change(function () {
+	      var set = jQuery(this).attr("data-set");
+	      var checked = jQuery(this).is(":checked");
+	      jQuery(set).each(function () {
+	          if (checked) {
+	              $(this).attr("checked", true);
+	              $(this).parents('tr').addClass("active");
+	          } else {
+	              $(this).attr("checked", false);
+	              $(this).parents('tr').removeClass("active");
+	          }
+	      });
+	      jQuery.uniform.update(set);
+	  });
+
+	  table_files.on('change', 'tbody tr .checkboxes', function () {
+	      $(this).parents('tr').toggleClass("active");
+	  });
+
+	  tableWrapper.find('.dataTables_length select').addClass("form-control input-xsmall input-inline");
+
+	  function reload_table_files(){
+		  table_files.api().ajax.url( url ).load();
+		}
+
+	  function GETPLUPLOAD(){
+	   		$('#modal_body_plupload').html(loader_modal_html);
+	   		$('#modal_files_supplier').modal('show');
+	   		//return false;
+	   		$.ajax({
+	   			url : "/get_plupload_files",
+	   			success : function(data){
+	   				$('#modal_body_plupload').html(data);
+	   			}
+	   		});
+	   	}
+
+	  function EDIT_FILE(id){
+	   		$('#content_modal_new_letter').html(loader_modal_html);
+	   		$('#modal_new_letter').modal('show');
+	   		//return false;
+	   		$.ajax({
+	   			url : "/get_form_edit_file/"+id,
+	   			success : function(data){
+	   				$('#content_modal_new_letter').html(data);
+	   			}
+	   		});
+	   	}
+
+	  function EDIT_COMMENT_CALL(id){
+		  	$('#content_modal_new_letter').html(loader_modal_html);
+	   	 	$('#modal_new_letter').modal('show');
+		   	$.ajax({
+	   			url : "/get_form_edit_comment_call/"+id,
+	   			success : function(data){
+	   				$('#content_modal_new_letter').html(data);
+	   			}
+	   		});
+	  }
+
+	  function FORM_RESEND_NEWS(id){
+		  var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+			var TableauIdProcess = new Array();
+			var j = 0;
+			if(id>0){
+				TableauIdProcess[0]=id;
+			}else{	
+				table_files.$('input[class="checkboxes"]').each(function(){
+				var checked = jQuery(this).is(":checked");
+				if(checked){
+					TableauIdProcess[j] = jQuery(this).val();
+					j++;
+				}
+				});
+			}
+				
+				if(TableauIdProcess.length<1){
+					bootbox.dialog({
+				                title: "<i class='fa fa-warning'></i> Avertissement",
+				                message: 'Attention aucune ligne n\'est sélectionnée',
+				                buttons: {
+				                    CANCEL: {
+				                        label: "<i class='fa fa-times'></i> Ok"
+				                    }
+				                }
+				            });
+				}else{
+					bootbox.confirm("Voulez vous vraiment renvoyer la sélection ?", function(result) {
+						if(result==true){
+							$('#content_modal_new_letter').html(loader_modal_html);
+					   	  	$('#modal_new_letter').modal('show');
+						   	$.ajax({
+					   			url : "/get_form_send_newsletter",
+					   			data: {selection:TableauIdProcess},
+					   			type: 'POST',
+					   			success : function(data){
+					   				$('#content_modal_new_letter').html(data);
+					   			}
+					   		});
+						}
+					});
+				}
+	  }
+
+	  function DLF(id){
+			var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+			var TableauIdProcess = new Array();
+			var j = 0;
+			if(id>0){
+				TableauIdProcess[0]=id;
+			}else{	
+				table_files.$('input[class="checkboxes"]').each(function(){
+				var checked = jQuery(this).is(":checked");
+				if(checked){
+					TableauIdProcess[j] = jQuery(this).val();
+					j++;
+				}
+				});
+			}
+				
+				if(TableauIdProcess.length<1){
+					bootbox.dialog({
+				                title: "<i class='fa fa-warning'></i> Avertissement",
+				                message: 'Attention aucune ligne n\'est sélectionnée',
+				                buttons: {
+				                    CANCEL: {
+				                        label: "<i class='fa fa-times'></i> Ok"
+				                    }
+				                }
+				            });
+				}else{
+					bootbox.confirm("Voulez vous vraiment supprimer la sélection ?", function(result) {
+						if(result==true){
+								$('#modal_loading_body').html(loader_modal_html);
+								$('#modal_loading').modal('show');
+								$.ajax({
+						        url : "/delete_files_global",
+						        type: 'POST',
+						        dataType: 'json',
+						        data: {selection:TableauIdProcess},
+						        success : function(response){
+						        	 $('#modal_loading').modal('hide'); 
+						        	 if(response.success==true){
+						        		 reload_table_files();
+						        		toastr.success('Suppression avec succès', 'Succès');
+						        	 }else if(response.success==false){
+						        		 reload_table_files();
+						        		toastr.error('Erreur de suppression', 'Erreur');
+						        	 }
+						           }
+					    		});
+						}
+					});
+				}
+		}
+
+	//DATATABLE HISTORIQUE FORMULAIRE CONTACT
+	  var table_histo_form_contact = $('#table_histo_form_contact');
+	  var urlHistoContact="/source_datatable_histo_form_contact";	
+	  // begin first table
+	  table_histo_form_contact.dataTable({
+
+	      // Internationalisation. For more info refer to http://datatables.net/manual/i18n
+	      "language": {
+		             "processing":"Traitement en cours...",
+		             "aria": {
+		                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+		                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+		             },
+		             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+		             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+		             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+		             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+		             "infoPostFix":    "",
+		             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+		             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+		             "search": "Filtrer&nbsp;:",
+		             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+		             "paginate": {
+		                 "previous":"Pr&eacute;c&eacute;dent",
+		                 "next": "Suivant",
+		                 "last": "Dernier",
+		                 "first": "Premier"
+		             }
+				},
+		"ajax": {
+				"url": urlHistoContact, // ajax source
+		   },		
+		  "processing": true,
+		  "ordering":false,
+	      "bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+	      "lengthMenu": [
+	          [5, 15, 20, -1],
+	          [5, 15, 20, "All"] // change per page values here
+	      ],
+	      // set the initial value
+	      "pageLength": 15,            
+	      "pagingType": "bootstrap_full_number",
+	      "columnDefs": [{  // set default column settings
+	          'orderable': false,
+	          'targets': [0]
+	      }, {
+	          "searchable": false,
+	          "targets": [0]
+	      }],
+	  });
+
+	  var tableWrapper = jQuery('#table_histo_form_contact_wrapper');
+
+	  table_histo_form_contact.find('.group-checkable').change(function () {
+	      var set = jQuery(this).attr("data-set");
+	      var checked = jQuery(this).is(":checked");
+	      jQuery(set).each(function () {
+	          if (checked) {
+	              $(this).attr("checked", true);
+	              $(this).parents('tr').addClass("active");
+	          } else {
+	              $(this).attr("checked", false);
+	              $(this).parents('tr').removeClass("active");
+	          }
+	      });
+	      jQuery.uniform.update(set);
+	  });
+
+	  table_histo_form_contact.on('change', 'tbody tr .checkboxes', function () {
+	      $(this).parents('tr').toggleClass("active");
+	  });
+
+	  tableWrapper.find('.dataTables_length select').addClass("form-control input-xsmall input-inline");
+
+	  function reload_table_histo_form_contact(){
+		  table_histo_form_contact.api().ajax.url( urlHistoContact).load();
+		}
+
+//table_histo_renvoie
+	  var table_histo_renvoie = $('#table_histo_renvoie');
+	  var urlHistoR="/source_datatable_histo_renvoie_newsletter";	
+	  // begin first table
+	  table_histo_renvoie.dataTable({
+
+	      // Internationalisation. For more info refer to http://datatables.net/manual/i18n
+	      "language": {
+		             "processing":"Traitement en cours...",
+		             "aria": {
+		                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+		                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+		             },
+		             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+		             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+		             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+		             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+		             "infoPostFix":    "",
+		             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+		             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+		             "search": "Filtrer&nbsp;:",
+		             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+		             "paginate": {
+		                 "previous":"Pr&eacute;c&eacute;dent",
+		                 "next": "Suivant",
+		                 "last": "Dernier",
+		                 "first": "Premier"
+		             }
+				},
+		   "ajax": {
+				"url": urlHistoR, // ajax source
+		   },	
+		  "processing": true,
+		  "ordering":false,
+	      "bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+	      "lengthMenu": [
+	          [5, 15, 20, -1],
+	          [5, 15, 20, "All"] // change per page values here
+	      ],
+	      // set the initial value
+	      "pageLength": 15,            
+	      "pagingType": "bootstrap_full_number",
+	      "columnDefs": [{  // set default column settings
+	          'orderable': false,
+	          'targets': [0]
+	      }, {
+	          "searchable": false,
+	          "targets": [0]
+	      }],
+	  });
+	  var tableWrapper = jQuery('#table_histo_renvoie_wrapper');
+
+	  table_histo_renvoie.find('.group-checkable').change(function () {
+	      var set = jQuery(this).attr("data-set");
+	      var checked = jQuery(this).is(":checked");
+	      jQuery(set).each(function () {
+	          if (checked) {
+	              $(this).attr("checked", true);
+	              $(this).parents('tr').addClass("active");
+	          } else {
+	              $(this).attr("checked", false);
+	              $(this).parents('tr').removeClass("active");
+	          }
+	      });
+	      jQuery.uniform.update(set);
+	  });
+
+	  table_histo_renvoie.on('change', 'tbody tr .checkboxes', function () {
+	      $(this).parents('tr').toggleClass("active");
+	  });
+
+	  tableWrapper.find('.dataTables_length select').addClass("form-control input-xsmall input-inline");
+	  function reload_table_histo_renvoie(){
+		  table_histo_renvoie.api().ajax.url( urlHistoR).load();
+		}
+
+	//table_clients_contacts
+	  var table_clients_contacts = $('#table_clients_contacts');
+	  var urlClientContact="/source_datatable_searched_clients_contacts";	
+	  // begin first table
+	  table_clients_contacts.dataTable({
+
+	      // Internationalisation. For more info refer to http://datatables.net/manual/i18n
+	      "language": {
+		             "processing":"Traitement en cours...",
+		             "aria": {
+		                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+		                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+		             },
+		             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+		             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+		             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+		             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+		             "infoPostFix":    "",
+		             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+		             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+		             "search": "Filtrer&nbsp;:",
+		             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+		             "paginate": {
+		                 "previous":"Pr&eacute;c&eacute;dent",
+		                 "next": "Suivant",
+		                 "last": "Dernier",
+		                 "first": "Premier"
+		             }
+				},
+		  "ajax": {
+				"url": urlClientContact, // ajax source
+		   },	
+		  "processing": true,
+		  "ordering":false,
+	      "stateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+	      "lengthMenu": [
+	          [5, 15, 20, -1],
+	          [5, 15, 20, "All"] // change per page values here
+	      ],
+	      // set the initial value
+	      "pageLength": 20,            
+	      "pagingType": "bootstrap_full_number",
+	      "columnDefs": [{  // set default column settings
+	          'orderable': false,
+	          'targets': [0]
+	      }, {
+	          "searchable": false,
+	          "targets": [0]
+	      }],
+	      "drawCallback": function( settings ) {
+	      		$('[data-toggle="tooltip"]').tooltip();
+	      		$('.popovers').popover();        	
+	  		},
+	  		"fnInitComplete" : function(settings, json){ 
+	      		$('[data-toggle="tooltip"]').tooltip();
+	      		$('.popovers').popover();         
+	  		}
+	  });
+	  var tableWrapper = jQuery('#table_clients_contacts_wrapper');
+
+	  table_clients_contacts.find('.group-checkable').change(function () {
+	      var set = jQuery(this).attr("data-set");
+	      var checked = jQuery(this).is(":checked");
+	      jQuery(set).each(function () {
+	          if (checked) {
+	              $(this).attr("checked", true);
+	              $(this).parents('tr').addClass("active");
+	          } else {
+	              $(this).attr("checked", false);
+	              $(this).parents('tr').removeClass("active");
+	          }
+	      });
+	      jQuery.uniform.update(set);
+	  });
+
+	  table_clients_contacts.on('change', 'tbody tr .checkboxes', function () {
+	      $(this).parents('tr').toggleClass("active");
+	  });
+
+	  tableWrapper.find('.dataTables_length select').addClass("form-control input-xsmall input-inline");
+
+	  function reload_table_clients_contacts(){
+		  var info = table_clients_contacts.api().page.info();
+		  var curentPage=info.page;
+		  //console.log(curentPage);
+		  table_clients_contacts.api().ajax.url( urlClientContact).load('', false);//
+		  //table_clients_contacts.api().ajax.reload();
+		  //setPageTable(curentPage);
+	  }
+	  function setPageTable(numPage){
+		  table_clients_contacts.api().page( numPage ).draw( false );
+	  }
+
+	  $('#SELECT_ETAT_APPEL').on('change', function() {
+		  var val=this.value;
+
+		  if(val=="TOUT"){
+			  reload_table_clients_contacts();
+			  return 0;
+		  }
+
+		  $.ajax({			        
+		        type : "POST",
+		        dataType: 'json',
+		        data:  {ETAT_APPEL:val},
+		        url: urlClientContact,
+		        success : function(response) {
+			        	if (response.aaData.length==0) {
+			        		$('#table_clients_contacts').dataTable().fnClearTable();
+			        		
+			        		return 0;
+			        	}  	    
+		        		$('#table_clients_contacts').dataTable().fnClearTable();
+						$("#table_clients_contacts").dataTable().fnAddData(response.aaData, true);
+						
+		   	        	},
+		   	     error : function(){
+		   	        		$('#table_clients_contacts').dataTable().fnClearTable();
+		   	        	}
+		            
+				});
+		  
+	});	
+
+	//IMPORTER UN FICHIER XLS
+	   var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+      var formxls = $('#FORM_IMPORT_EMAILS_CUSTOMERS');
+	   var error2 = $('.alert-danger', formxls);
+	   var success2 = $('.alert-success', formxls);
+		
+	   formxls.validate({
+	       errorElement: 'span', //default input error message container
+	       errorClass: 'help-block help-block-error', // default input error message class
+	       focusInvalid: false, // do not focus the last invalid input
+	       ignore: "",  // validate all fields including form hidden input
+	       messages: {
+	    	   FILE_XLS: { required: "Merci de sélectionner un fichier" }
+	       },
+	       rules: {
+	    	   FILE_XLS: {
+	               required: true,
+	           }
+	       },
+
+	       invalidHandler: function (event, validator) { //display error alert on form submit              
+	           success2.hide();
+	           error2.show();
+	           Metronic.scrollTo(error2, -200);
+	       },
+
+	       highlight: function (element) { // hightlight error inputs
+	           $(element)
+	               .closest('.form-group').addClass('has-error'); // set error class to the control group
+	       },
+
+	       unhighlight: function (element) { // revert the change done by hightlight
+	           $(element)
+	               .closest('.form-group').removeClass('has-error'); // set error class to the control group
+	       },
+
+	       success: function (label) {
+	           label
+	               .closest('.form-group').removeClass('has-error'); // set success class to the control group
+	       },
+
+	       submitHandler: function (form) {
+	           //success1.show();
+	           error2.hide();
+	           
+	            $(form).attr('action', "/import_xls_mails_customer");
+				$('#modal_loading_body').html(loader_modal_html);
+				$('#modal_loading').modal('show');
+			
+				var $form    = $(form),
+		        formData = new FormData(),
+		        params   = $form.serializeArray(),
+		        files    = $form.find('[name="FILE_XLS"]')[0].files;
+				
+			    $.each(files, function(i, file) {
+			        formData.append('UPLOADED_FILES', file);
+			    });
+			
+			    $.each(params, function(i, val) {
+			        formData.append(val.name, val.value);
+			    });
+
+				$.ajax({			
+			        url: $(form).attr("action"),          
+			        type : "POST",
+			        data:  formData,
+			        mimeType: "multipart/form-data",
+			        async: true,
+			        cache: false,
+			        contentType: false,
+			        processData: false,
+			        dataType: 'json',
+			        success : function(json) {
+			        	if(json.success==true){
+		   	        		$('#modal_loading').modal('hide');   	   	    
+		   	        		reload_table_clients_contacts();
+		   	        		$('#BTN_SUPPR_FILE_XLS').click();
+			        		toastr.success('Import terminé avec succès', 'Succès');
+		   	   	        	}
+			         }
+					});			     			
+	 			return false;
+	           
+	       }
+	   });
+
+	   function CALLED(id){
+			var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+			var TableauIdProcess = new Array();
+			var j = 0;
+			if(id>0){
+				TableauIdProcess[0]=id;
+			}else{	
+				table_clients_contacts.$('input[class="checkboxes"]').each(function(){
+				var checked = jQuery(this).is(":checked");
+				if(checked){
+					TableauIdProcess[j] = jQuery(this).val();
+					j++;
+				}
+				});
+			}
+				
+				if(TableauIdProcess.length<1){
+					bootbox.dialog({
+				                title: "<i class='fa fa-warning'></i> Avertissement",
+				                message: 'Attention aucune ligne n\'est sélectionnée',
+				                buttons: {
+				                    CANCEL: {
+				                        label: "<i class='fa fa-times'></i> Ok"
+				                    }
+				                }
+				            });
+				}else{
+					bootbox.confirm("Voulez vous vraiment passer la sélection à déjà appelé?", function(result) {
+						if(result==true){
+								$('#modal_loading_body').html(loader_modal_html);
+								$('#modal_loading').modal('show');
+								$.ajax({
+						        url : "/call_processing",
+						        type: 'POST',
+						        dataType: 'json',
+						        data: {selection:TableauIdProcess},
+						        success : function(response){
+						        	 $('#modal_loading').modal('hide'); 
+						        	 if(response.success==true){
+						        		 reload_table_clients_contacts();
+						        		 toastr.success('Action avec succès', 'Succès');
+						        	 }else if(response.success==false){
+						        		 reload_table_clients_contacts();
+						        		 toastr.error('Erreur', 'Erreur');
+						        	 }
+						           }
+					    		});
+						}
+					});
+				}
+		}
+	   $("#form_pdf").submit(function(event){
+		   var formData = new FormData(),
+		    $form    = $('#form_pdf'),
+	        params   = $form.serializeArray(),
+	        files    = $form.find('[name="filexls"]')[0].files;
+		    $.each(files, function(i, file) {
+		        formData.append('UPLOADED_FILES', file);
+		    });
+		
+		    $.each(params, function(i, val) {
+		        formData.append(val.name, val.value);
+		    });
+		/*	var data = new FormData();
+			var extensionsValides=new Array('xls','xlsx');
+			$.each($('#filexls')[0].files, function(i, file) {
+			    data.append('file', file);
+			});*/
+			if($('#filexls').val() ){
+				$('#btn_download').attr('href', 'export/Importation/'+files[0].name);
+			//	$('#btn_download').show();
+				$('#id_block_icone').html("<i style='font-size:20px;' class='fa fa-spinner fa-spin'></i>");
+				$('#iframe-zoom').attr('src', '');
+				$.ajax({
+				    url: '/import_xls_mails_customer',
+				    data: formData,
+					mimeType:"multipart/form-data",
+				    cache: false,
+				    contentType: false,
+				    processData: false,
+				    dataType: 'json',
+				    type: 'POST',
+				    success: function(data){
+				     	//alert(data.url);
+				    	$('#iframe-zoom').attr('src', data.url);
+				    	$('#id_block_icone').html("");
+				    },
+			    	error: function(){
+			    		$('#btn_download').show();
+			    	}
+				});
+			}else{
+  				$('#modal_xls').modal('show');
+			}
+			return false;
+  		});	
+	</script>

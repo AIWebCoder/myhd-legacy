@@ -1,0 +1,103 @@
+<form id="FORM_EDIT_COMMENT_CALL" role="form">
+	<div class="modal-header">
+		<button type="button" class="close" data-dismiss="modal"
+			aria-hidden="true"></button>
+		<h4 class="modal-title">
+			<i class="fa fa fa-mail-reply"></i> Editer
+		</h4>
+	</div>
+	<div class="modal-body">
+
+		<div class="form-group" id="SPAN_LOADER_FORM"></div>
+
+		<input type="hidden" name="FORM_ID" value="<?=$s->getId();?>">
+
+		<div class="form-group">
+			<label>Commentaire : </label>
+			<textarea class="form-control input-sm" name="FORM_COMMENT" rows="6"><?=$s->getCommentcall();?></textarea>
+		</div>
+
+	</div>
+	<div class="modal-footer">
+		<button type="button" class="btn default btn-sm" data-dismiss="modal">
+			<i class="fa fa-times"></i> Fermer
+		</button>
+		<button type="submit" class="btn blue btn-sm">
+			<i class="fa fa-send-o"></i> Enregistrer <span id="ID_LOADER_BTN"></span>
+		</button>
+	</div>
+</form>
+<script type="text/javascript">
+var form2 = $('#FORM_EDIT_COMMENT_CALL');
+var error2 = $('.alert-danger', form2);
+var success2 = $('.alert-success', form2);
+	
+form2.validate({
+    errorElement: 'span', //default input error message container
+    errorClass: 'help-block help-block-error', // default input error message class
+    focusInvalid: false, // do not focus the last invalid input
+    ignore: "",  // validate all fields including form hidden input
+    messages: {
+    },
+    rules: {
+    	/*FORM_COMMENT: {
+            required: true
+        },*/
+    },
+
+    invalidHandler: function (event, validator) { //display error alert on form submit              
+        success2.hide();
+        error2.show();
+        Metronic.scrollTo(error2, -200);
+    },
+
+    highlight: function (element) { // hightlight error inputs
+        $(element)
+            .closest('.form-group').addClass('has-error'); // set error class to the control group
+    },
+
+    unhighlight: function (element) { // revert the change done by hightlight
+        $(element)
+            .closest('.form-group').removeClass('has-error'); // set error class to the control group
+    },
+
+    success: function (label) {
+        label
+            .closest('.form-group').removeClass('has-error'); // set success class to the control group
+    },
+
+    submitHandler: function (form) {
+        //success1.show();
+        error2.hide();
+        //return false;
+       $(form).attr('action', "/form_edit_comment_call_processing");
+      	 	$('#SPAN_LOADER_FORM').html(loader_modal_html);
+			//$('#modal_loading').modal('show');		
+			var formData = $(form).serializeArray();
+			$.ajax({			
+		        url: $(form).attr("action"),          
+		        type : "POST",
+		        dataType:'json',
+		        data:  formData,
+		        success : function(data) {
+			        //return false;
+		        	if(data.success==true){
+		        		$('#modal_new_letter').modal('hide');
+		        		$('#SPAN_LOADER_FORM').html('<div class="alert alert-block alert-success fade in"><button type="button" class="close" data-dismiss="alert"></button> <strong><i class="fa fa-check-circle"></i></strong> Edition avec succès </div>');
+		        		toastr.success('Edition avec succès', 'Succès');
+		        		reload_table_clients_contacts();
+		        	}
+		         },
+		        error:function(err){
+		        	//return false;
+		        	$('#modal_new_letter').modal('hide');
+		        	$('#SPAN_LOADER_FORM').html('<div class="alert alert-block alert-danger fade in"><button type="button" class="close" data-dismiss="alert"></button> <strong><i class="fa fa-times-circle"></i></strong> Erreur d\'edition</div>');
+		        	toastr.error('Erreur d\'edition', 'Erreur');
+		        	reload_table_clients_contacts();
+			    }
+				});     			
+			return false;
+        
+    }
+});
+</script>

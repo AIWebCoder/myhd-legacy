@@ -1,0 +1,1952 @@
+<?php
+$title = ' Commande HD DIGITAL';
+$this->headTitle($title);
+?>
+<?php
+
+echo $this->headLink()->prependStylesheet($this->basePath('ressources_myhd/assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.css'))->prependStylesheet($this->basePath('ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.css'))->prependStylesheet($this->basePath('ressources_myhd/assets/global/plugins/fancybox/source/jquery.fancybox.css'))->prependStylesheet($this->basePath('ressources_myhd/assets/global/plugins/select2/select2.css'))->prependStylesheet($this->basePath('ressources_myhd/plupload/js/jquery.ui.plupload/css/jquery.ui.plupload.css'))->prependStylesheet($this->basePath('ressources_myhd/plupload/theme/default.css'))->prependStylesheet($this->basePath('ressources_myhd/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.css'))->prependStylesheet($this->basePath('ressources_myhd/assets/global/plugins/bootstrap-datepicker/css/bootstrap-datepicker3.min.css'))->prependStylesheet($this->basePath('css/sign_css/jquery.signaturepad.css'))->prependStylesheet($this->basePath('ressources_myhd/css/style.css'));
+
+?>
+<style>
+	.class_btn_back_list_commandes {
+		color: #fdc300 !important;
+	}
+
+	#btnSaveSign {
+		color: #fff;
+		background: #f99a0b;
+		padding: 5px;
+		border: none;
+		border-radius: 5px;
+		font-size: 20px;
+		margin-top: 10px;
+	}
+
+	.sign-container {
+		width: 60%;
+		margin: auto;
+	}
+
+	.sign-preview {
+		width: 150px;
+		height: 50px;
+		border: solid 1px #CFCFCF;
+		margin: 10px 5px;
+	}
+
+	.tag-ingo {
+		font-family: cursive;
+		font-size: 12px;
+		text-align: left;
+		font-style: oblique;
+	}
+
+	.scrl a {
+		display: inline-block;
+		width: 50px;
+		text-decoration: none;
+		color: blue;
+	}
+
+	nav.scrl,
+	scroll-container {
+		display: block;
+		margin: 0 auto;
+		text-align: center;
+	}
+
+	nav.scrl {
+		width: 339px;
+		padding: 5px;
+		border: 1px solid black;
+	}
+
+	scroll-container {
+		display: block;
+		/* width: 450px;*/
+		height: 350px;
+		overflow-y: scroll;
+		scroll-behavior: smooth;
+	}
+
+	scroll-page {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		height: 100%;
+		font-size: 5em;
+	}
+
+	cgv {
+		text-align: center;
+	}
+
+	.nav-tabs>li>a,
+	.nav-pills>li>a {
+		font-size: 11px !important;
+	}
+</style>
+<div class="row">
+	<div class="col-md-12">
+		<div class="panel panel-ehcg">
+			<div class="panel-heading">
+				<h3 class="panel-title">
+					<i style="color: #fdc300;" class="fa fa-chevron-right"></i>
+					Commande <a href="/commandes" class="class_btn_back_list_commandes pull-right"><i
+							class="fa fa-list-alt"></i> Liste des commandes</a>
+				</h3>
+			</div>
+			<div class="panel-body">
+
+				<div class="row">
+					<div class="col-md-12">
+						<?php if ($job->getJobstatusid() != null): ?>
+							<?php if ($job->getJobstatusid()->getCode() == 'CANCELLED'): ?>
+								<div class="alert alert-danger">
+									<strong><i class="fa fa-warning"></i> Attention ! </strong> La
+									commande est annulée.
+								</div>
+							<?php endif; ?>
+						<?php endif; ?>
+					</div>
+				</div>
+
+				<div class="row">
+					<!-- information bon a tire -->
+					<div class="col-md-3" id="id_detail_bat"></div>
+					<!-- information job -->
+					<div class="col-md-9">
+						<div class="tabbable-custom">
+							<ul class="nav nav-tabs" id="id_bat_ul">
+								<li class="active"><a href="#tab_1_1_1" data-toggle="tab" aria-expanded="true"><i
+											class="fa fa-info-circle"></i>
+										INFORMATIONS </a></li>
+								<li><a href="#tab_1_1_7" data-toggle="tab" aria-expanded="true" id="doc_attache">
+										<?php if ($isready_document != null): ?><span
+												class="badge badge-roundless badge-danger" id="id_docready"> <i
+													class='fa fa-warning'></i>
+											</span> <?php endif; ?>
+										<i class="fa fa-history"></i> DOCUMENTS ATTACHÉS
+									</a></li>
+								<?php if ($job->getJobstatesid() != null && (isset($loggedUser) && ($loggedUser->getRankuser() != 0))): ?>
+									<?php if (($job->getJobstatesid()->getCode() != 'BAT_VAL') || (isset($loggedUser) && ($loggedUser->getRankuser() != 0))): ?>
+
+
+										<li><a href="#tab_1_1_2" data-toggle="tab" id="id_bat_tr" aria-expanded="true"><i
+													class="fa fa fa-send-o"></i> BAT
+												TRANSFEREES </a></li>
+									<?php endif; ?>
+								<?php else: ?>
+									<li><a href="#tab_1_1_2" data-toggle="tab" id="id_bat_tr" aria-expanded="true"><i
+												class="fa fa fa-send-o"></i> BAT
+											TRANSFEREES </a></li>
+								<?php endif; ?>
+								<?php if (isset($loggedUser) && ($loggedUser->getRankuser() != 0)): ?>
+									<li><a href="#tab_1_1_5" data-toggle="tab" id="id_bat_prod" aria-expanded="true"><i
+												class="fa fa-print"></i> FICHIER
+											PRODUCTION </a></li>
+								<?php endif; ?>
+
+								<li><a href="#tab_1_1_6" data-toggle="tab" id="id_adresse_l" aria-expanded="true"><i
+											class="fa fa-truck"></i> ADRESSES
+										D'EXPÉDITION <?php if ($quantitenoassocier != 0): ?><span
+												class="badge badge-roundless badge-warning" id="id_quantite_rest1">(<i
+													class='fa fa-warning'></i><span
+													id="quantite_rest1"><?= $quantitenoassocier; ?></span>)
+											</span> <?php endif; ?></a></li>
+								<li><a href="#tab_1_1_4" data-toggle="tab" id="id_bat_cmnt" aria-expanded="true"><i
+											class="fa fa-comments"></i>
+										COMMENTAIRES
+										<?php if ($isreadycomment != null): ?><span
+												class="badge badge-roundless badge-danger" id="id_commentready"> (<i
+													class='fa fa-warning'></i> &nbsp;<?= $nbrcomment; ?> &nbsp;)
+											</span> <?php endif; ?>
+									</a></li>
+
+								<li><a href="#tab_1_1_3" data-toggle="tab" aria-expanded="true"><i
+											class="fa fa-history"></i> HISTORIQUES </a></li>
+
+
+							</ul>
+							<div class="tab-content">
+								<div class="tab-pane active" id="tab_1_1_1">
+
+									<div class="row">
+										<div id="detail_id" class="col-md-6"></div>
+										<div class="col-md-6">
+											<?php if (($job->getIfkquote() != null)): ?>
+												<h4>
+													<i style="color: #fdc300;" class="fa fa-chevron-right"></i>
+													Devis :
+												</h4>
+												<ul class="list-group">
+
+
+													<li class="list-group-item">
+														<div class="row">
+															<div class="col-md-4">N° de Devis :</div>
+															<div class="col-md-8">
+																<?php if ($hrefEditDevis != null): ?>
+																	<a href="<?= $hrefEditDevis; ?>"><span
+																			class="label label-success"><?= ($job->getIfkquote() == null) ? '--' : ($job->getIfkquote()->getQuotenumber()); ?></span></a>
+																<?php endif; ?>
+
+																<?php if ($job->getIfkquote() != null && !in_array($loggedUser->getRankuser(), array(0, 11))): ?>
+																	<a data-toggle="tooltip" target="_blank"
+																		class="btn btn-primary btn-xs pull-right"
+																		title="Télécharger la pochette devis..."
+																		href="/generate_pochette_devis/<?= $job->getIfkquote()->getId(); ?>"><i
+																			class="fa fa-folder-open-o"></i> Pochette devis </a>
+																<?php endif; ?>
+															</div>
+														</div>
+													</li>
+
+													<li class="list-group-item">
+														<div class="row">
+															<div class="col-md-4">Titre :</div>
+															<div class="col-md-8">
+																<?= ($job->getIfkquote() == null) ? '--' : $job->getIfkquote()->getQuotetitle(); ?>
+															</div>
+														</div>
+													</li>
+
+
+													<li class="list-group-item">
+														<div class="row">
+															<div class="col-md-4">Date d'expiration :</div>
+															<div class="col-md-8">
+																<?= ($job->getIfkquote() == null) ? '--' : (($job->getIfkquote()->getDateexpiration()) ? $job->getIfkquote()->getDateexpiration()->format('d-m-Y') : '--'); ?>
+															</div>
+														</div>
+													</li>
+
+													<li class="list-group-item">
+														<div class="row">
+															<div class="col-md-4">Type de produit :</div>
+															<div class="col-md-8">
+																<?= ($job->getIfkquote() == null || $typeproduit == null) ? '--' : $typeproduit->getNamefamily(); ?>
+															</div>
+														</div>
+													</li>
+
+													<li class="list-group-item">
+														<div class="row">
+															<div class="col-md-4">Délai souhaité (Après BAT) :</div>
+															<div class="col-md-8">
+																<?= ($job->getIfkquote() == null) ? '--' : ($job->getIfkquote()->getDelai()); ?>
+															</div>
+														</div>
+													</li>
+
+													<li class="list-group-item">
+														<div class="row">
+															<div class="col-md-4">Description :</div>
+															<div class="col-md-8">
+																<?= ($job->getIfkquote()->getTxtdescription() == null) ? '--' : $job->getIfkquote()->getTxtdescription(); ?>
+															</div>
+														</div>
+													</li>
+
+													<?php if (isset($loggedUser) && ($loggedUser->getRankuser() != 0)): ?>
+														<li class="list-group-item">
+															<div class="row">
+																<div class="col-md-4">Prix achat :</div>
+																<div class="col-md-8">
+																	<?= ($job->getIfkquote() == null) ? '--' : $job->getIfkquote()->getPrixfournisseur(); ?>
+																	<?= $currency; ?>
+																</div>
+															</div>
+														</li>
+														<li class="list-group-item">
+															<div class="row">
+																<div class="col-md-4">Prix proposé :</div>
+																<div class="col-md-8">
+																	<?= ($job->getIfkquote() == null) ? '--' : $job->getIfkquote()->getPrixpropose(); ?>
+																	<?= $currency; ?>
+																</div>
+															</div>
+														</li>
+													<?php endif; ?>
+
+
+													<li class="list-group-item">
+														<div class="row">
+															<div class="col-md-4">Prix validé :</div>
+															<div class="col-md-8">
+																<?= ($job->getIfkquote() == null) ? '--' : $job->getIfkquote()->getPrixvalide(); ?>
+																<?= $currency; ?>
+															</div>
+														</div>
+													</li>
+
+
+													<?php
+													$txtAssemblage = $txtEmballage = '';
+													if (($job->getIfkquote() == null || $job->getIfkquote()->getTxtassemblage() == null)) {
+
+														$txtAssemblage = $job->getIfkquote()->getTxtassemblage();
+														if ($job->getIfkquote()->getTxtassemblageselect() != 'AUTRE' && $job->getIfkquote()->getTxtassemblageselect() != null) {
+															$txtAssemblage = $job->getIfkquote()->getTxtassemblageselect();
+														}
+
+														if ($job->getIfkquote()->getTxtemballage() != '') {
+															$txtEmballage = $job->getIfkquote()->getTxtemballage();
+														}
+
+													}
+
+
+
+													/*$txtTransport='';
+																						   if ($d->getTxttransportselect()!=null){
+																							   $txtTransport=$d->getTxttransportselect();
+																						   }*/
+													?>
+
+													<li class="list-group-item">
+														<div class="row">
+															<div class="col-md-4">Assemblage et façonnage général :</div>
+															<div class="col-md-8">
+																<?= $txtAssemblage;//(($job->getIfkquote()==null || $job->getIfkquote()->getTxtassemblage()==null)?'--':$job->getIfkquote()->getTxtassemblage()); ?>
+															</div>
+														</div>
+													</li>
+
+													<li class="list-group-item">
+														<div class="row">
+															<div class="col-md-4">Emballage :</div>
+															<div class="col-md-8">
+																<?= $txtEmballage;//(($job->getIfkquote()==null || $job->getIfkquote()->getTxtemballage()==null)?'--':$job->getIfkquote()->getTxtemballage()); ?>
+															</div>
+														</div>
+													</li>
+
+													<li class="list-group-item">
+														<div class="row">
+															<div class="col-md-4">Expédition:</div>
+															<div class="col-md-8">
+																<?= ($job->getIfkquote() == null || $job->getIfkquote()->getTxtexpedition() == null) ? '--' : $job->getIfkquote()->getTxtexpedition(); ?>
+															</div>
+														</div>
+													</li>
+
+													<li class="list-group-item">
+														<div class="row">
+															<div class="col-md-4">Remarque générale :</div>
+															<div class="col-md-8">
+																<?= ($job->getIfkquote() == null || $job->getIfkquote()->getTxtremgeneral() == null) ? '--' : $job->getIfkquote()->getTxtremgeneral(); ?>
+															</div>
+														</div>
+													</li>
+												</ul>
+											<?php endif; ?>
+
+
+											<?php if (isset($loggedUser) && in_array($loggedUser->getIduser()/*getRankuser ()*/ , [1, 22742/*3,6*/]) && $job->getNumwtp() > 0): ?>
+												<div class="input-group col-md-5 pull-right">
+													<div class="input-cont">
+														<input placeholder="" name="num_wtp" id="num_wtp"
+															class="form-control input-sm" value="<?= $job->getNumwtp() ?>"
+															type="text" required="required">
+													</div>
+													<span class="input-group-btn">
+														<button type="button" onclick="syncWTP()"
+															class="btn btn-sm btn-success"
+															title="Saisissez Num WTP ou 0 pour synchroniser tous les dossiers">
+															<span id="id_block_icone_search"><i
+																	class="fa fa-history"></i></span>
+															Synchroniser depuis WTP
+														</button>
+													</span>
+												</div>
+											<?php endif; ?>
+
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-md-12">
+											<h4>
+												<i style="color: #fdc300;" class="fa fa-chevron-right"></i>
+												Les éléments de la commande :
+											</h4>
+											<?php if (count($elements) > 0): ?>
+												<div style="margin-bottom: 0px;" class="alert alert-info">
+													<table class="table table-striped table-bordered table-hover">
+														<thead>
+															<th>Titre</th>
+															<th>Format</th>
+															<th>Impression</th>
+															<th>Support - Grammage</th>
+															<th>Façonnage & Finition</th>
+														</thead>
+														<tbody>
+															<?php foreach ($elements as $k => $e): ?>
+																<tr>
+																	<td><?= $e->getElementtitle(); ?></td>
+																	<td><?= $e->getTxtformat(); ?></td>
+																	<td><?= $e->getTxtprint(); ?></td>
+
+
+																	<td><?= $TAB_PAPERS[$e->getId()] ?></td>
+																	<td><?= $e->getTxtfaconnage() . ' ' . $e->getTxtfinition(); ?>
+																	</td>
+																</tr>
+															<?php endforeach; ?>
+														</tbody>
+													</table>
+												</div>
+											<?php else: ?>
+												<div class="alert alert-warning">
+													<strong>Attention!</strong> attention pas d'élements sur
+													votre commande!!!
+												</div>
+											<?php endif; ?>
+										</div>
+									</div>
+								</div>
+
+								<div class="tab-pane" id="tab_1_1_2">
+
+
+
+									<div class="row">
+										<div class="col-md-12">
+
+											<?php if (isset($loggedUser) && in_array($loggedUser->getRankuser(), array(3, 5, 6))): ?>
+												<div id="BLOCK_ROW_RENVOI_BAT" style="display: none;" class="row">
+													<div class="col-md-12">
+														<div class="panel panel-default">
+															<div class="panel-body">
+																<div class="row">
+																	<div class="col-md-6">
+																		<select name="SELECT_CONTACT_RENVOI"
+																			id="SELECT_CONTACT_RENVOI"
+																			class="form-control input-sm">
+																			<option value="">-- Veuillez sélectionner un
+																				contact
+																				--</option>
+																		</select>
+																	</div>
+																	<div class="col-md-6">
+																		<button type="button" data-toggle="tooltip"
+																			title="Renvoyer le BAT au contact"
+																			onclick="RENVOI_BAT(<?= ($job == null) ? 0 : $job->getIdjob(); ?>)"
+																			class="btn default green-stripe btn-sm">
+																			<i class="fa fa-refresh"></i> <span
+																				class="hidden-480">
+																				Renvoyer le BAT </span>
+																		</button>
+																	</div>
+																</div>
+															</div>
+														</div>
+													</div>
+												</div>
+											<?php endif; ?>
+
+											<div class="row">
+												<div class="col-md-12">
+													<div class="panel panel-default">
+														<div class="panel-body">
+															<div class="table-toolbar">
+																<div class="row">
+																	<div class="col-md-12">
+																		<div class="btn-group pull-right">
+																			<?php if (isset($loggedUser) && ($loggedUser->getRankuser() != 0) && ($loggedUser->getRankuser() != 11)): ?>
+																				<?php if ($job->getJobstatesid() != null): ?>
+
+
+																					<?php if ($job->getJobstatesid()->getCode() != 'BAT_VAL'): ?>
+																						<button
+																							onclick="GETPLUPLOAD(<?= ($job == null) ? 0 : $job->getIdjob(); ?>,0)"
+																							class="btn btn-success btn-xs">
+																							<i class="fa fa-plus"></i> Télécharger
+																							fichier BAT
+																						</button>
+																					<?php endif; ?>
+																				<?php endif; ?>
+
+																				<button onclick="DLF(0)" type="button"
+																					class="btn btn-danger btn-xs">
+																					<i class="fa fa-trash-o"></i> Supprimer
+																					la sélection
+																				</button>
+																			<?php endif; ?>
+																			<button type="button"
+																				onclick="reload_datatable_files_commande();"
+																				class="btn btn-primary btn-xs">
+																				<i class="fa fa-refresh"></i> Actualiser
+																			</button>
+
+																		</div>
+																	</div>
+
+																</div>
+															</div>
+															<table
+																class="table table-striped table-bordered table-hover"
+																id="table_files_commande">
+																<thead>
+																	<tr>
+																		<th class="table-checkbox"><input
+																				type="checkbox" class="group-checkable"
+																				data-set="#table_files_commande .checkboxes" />
+																		</th>
+																		<th>Date</th>
+																		<th>Nom de fichier</th>
+																		<th>Version</th>
+																		<th>Action</th>
+																	</tr>
+																</thead>
+																<tbody>
+																</tbody>
+															</table>
+														</div>
+													</div>
+												</div>
+											</div>
+
+										</div>
+									</div>
+								</div>
+
+								<div class="tab-pane" id="tab_1_1_3">
+									<div class="row">
+										<div class="col-md-12">
+											<div class="table-toolbar">
+												<div class="row">
+													<div class="col-md-12">
+														<div class="btn-group pull-right">
+
+															<button type="button"
+																onclick="reload_table_historique_commande();"
+																class="btn btn-primary btn-xs">
+																<i class="fa fa-refresh"></i> Actualiser
+															</button>
+														</div>
+													</div>
+												</div>
+											</div>
+											<table class="table table-striped table-bordered table-hover"
+												id="table_historique_commande">
+												<thead>
+													<tr>
+
+														<th>Type d'événement</th>
+														<th>Date d'événement</th>
+														<th>Contenu</th>
+														<th>Utilisateur</th>
+													</tr>
+												</thead>
+												<tbody>
+												</tbody>
+											</table>
+
+										</div>
+									</div>
+								</div>
+								<div class="tab-pane" id="tab_1_1_4">
+
+									<div class="row">
+										<div class="col-md-12">
+											<div class="panel panel-default">
+												<form id="FORM_COMMENTAIRES">
+													<div class="panel-heading">
+														<h4 class="panel-title">NOUVEAU COMMENTAIRES</h4>
+													</div>
+
+													<div class="panel-body">
+
+														<textarea name="COMMENT_CONTENT" id="ID_COMMENT_CONTENT"
+															class="form-control"
+															placeholder="Ajouter un nouveau commentaire"></textarea>
+														<input name="COMMENT_IDJOB" type="hidden"
+															value="<?= ($job == null) ? 0 : $job->getIdjob(); ?>"> <br>
+														<?php if (isset($loggedUser) && ($loggedUser->getRankuser() != 0) && ($loggedUser->getRankuser() != 11)): ?>
+															<div class="form-group">
+																<label class="control-label col-md-3">Partage commentaire
+																	avec Frs </label>
+																<!--  (envoyer email notification)-->
+																<div class="col-md-9">
+																	<input type="checkbox" name="COMMENT_Frs"
+																		class="make-switch" class="make-switch "
+																		data-size="small" data-on-text="Activer"
+																		data-off-text="désactiver" data-off-color="danger">
+																</div>
+															</div>
+															<div class="form-group">
+																<label class="control-label col-md-3">Partage commentaire
+																	avec client </label>
+																<!--  (envoyer email notification)-->
+																<div class="col-md-9">
+																	<input type="checkbox" name="COMMENT_CLient"
+																		class="make-switch" class="make-switch "
+																		data-size="small" data-on-text="Activer"
+																		data-off-text="désactiver" data-off-color="danger">
+																</div>
+															</div>
+
+														<?php endif; ?>
+
+														<div class="pull-right">
+
+															<!-- BOUTON SUBMIT FORM -->
+															<input type="submit" id="BTN_SUBMIT_FORM_SUPPLIER"
+																class="btn btn-xs btn-success"
+																value="AJOUTER COMMENTAIRE">
+															<!-- BOUTON SUBMIT FORM -->
+
+														</div>
+
+													</div>
+												</form>
+											</div>
+
+											<div class="panel panel-default">
+												<div class="panel-heading">
+													<h4 class="panel-title">HISTORIQUE DES COMMENTAIRES</h4>
+												</div>
+												<div class="panel-body">
+													<div class="table-toolbar">
+														<div class="row">
+															<div class="col-md-12">
+																<div class="btn-group pull-right">
+
+																	<button type="button"
+																		onclick="reload_datatable_comantaire_commande();"
+																		class="btn btn-primary btn-xs">
+																		<i class="fa fa-refresh"></i> Actualiser
+																	</button>
+																</div>
+															</div>
+														</div>
+													</div>
+													<table class="table table-striped table-bordered table-hover"
+														id="table_commentaire_commande">
+														<thead>
+															<tr>
+																<th class="table-checkbox"><input type="checkbox"
+																		class="group-checkable"
+																		data-set="#table_commentaire_commande .checkboxes" />
+																</th>
+																<th>Date</th>
+																<th>Label</th>
+																<th>Utilisateur</th>
+																<th>Destination</th>
+																<th></th>
+															</tr>
+														</thead>
+														<tbody>
+														</tbody>
+													</table>
+
+												</div>
+											</div>
+										</div>
+									</div>
+
+								</div>
+								<div class="tab-pane" id="tab_1_1_5">
+									<div class="row">
+										<div class="col-md-12">
+											<div class="table-toolbar">
+												<div class="row">
+													<div class="col-md-12">
+														<div class="btn-group pull-right">
+															<button
+																onclick="GETPLUPLOAD(<?= ($job == null) ? 0 : $job->getIdjob(); ?>,1)"
+																class="btn btn-success btn-xs">
+																<i class="fa fa-plus"></i> Télécharger des fichiers de
+																production
+															</button>
+															<!--          																	<button onclick="DLF(0)" type="button"
+<!--         																		class="btn btn-default btn-sm"> -->
+															<!--         																		<i class="fa fa-trash-o"></i> Supprimer la sélection -->
+															<!--         																	</button> -->
+														</div>
+													</div>
+
+												</div>
+											</div>
+
+											<table class="table table-striped table-bordered table-hover"
+												id="table_files_commande_prod">
+												<thead>
+													<tr>
+														<th class="table-checkbox"><input type="checkbox"
+																class="group-checkable"
+																data-set="#table_files_commande_prod .checkboxes" />
+														</th>
+														<th>Date</th>
+														<th>Nom de fichier</th>
+														<th>Action</th>
+													</tr>
+												</thead>
+												<tbody>
+												</tbody>
+											</table>
+											<div>
+												<button type="button" style="margin-bottom: 10px;"
+													onclick="reload_table_historique_commantaire_pro();"
+													class="btn btn-primary btn-xs  pull-right">
+													<i class="fa fa-refresh"></i> Actualiser
+												</button>
+												<div class="col-md-12 alert alert-info">
+													<i class="fa fa-info-circle"></i> Liste des comentaires
+													pour gérer la production.
+												</div>
+												<table class="table table-striped table-bordered table-hover"
+													id="table_historique_commantaire_pro">
+													<thead>
+														<tr>
+
+															<th class="table-checkbox"><input type="checkbox"
+																	class="group-checkable"
+																	data-set="#table_historique_commantaire_pro .checkboxes" />
+															</th>
+															<th>Date</th>
+															<th>Commentaire</th>
+															<th>Utilisateur</th>
+														</tr>
+													</thead>
+													<tbody>
+													</tbody>
+												</table>
+											</div>
+										</div>
+									</div>
+								</div>
+
+								<div class="tab-pane" id="tab_1_1_6"></div>
+								<div class="tab-pane" id="tab_1_1_7"></div>
+							</div>
+						</div>
+
+					</div>
+					<!-- end info -->
+				</div>
+			</div>
+
+		</div>
+	</div>
+</div>
+</div>
+<!-- Modal loading -->
+<div class="modal fade bs-modal-sm" id="modal_loading" tabindex="-1" data-backdrop="static" role="basic"
+	aria-hidden="true">
+	<div class="modal-dialog modal-sm">
+		<div id="modal_loading_body" class="modal-content loading-message loading-message-boxed"></div>
+	</div>
+</div>
+<!--  End loading -->
+<!-- La modal rensignement -->
+<div class="modal fade" id="modal_response_actions" tabindex="-1" data-backdrop="static" role="basic"
+	aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h4 class="modal-title" id="modal_title"></h4>
+			</div>
+			<div class="modal-body" id="modal_response_actions_body">
+				<div id="modal_note_bordered" class="note note-success note-bordered">
+					<h4 id="title_response_actions_message" class="block"></h4>
+					<span id="details_response_actions_message"> </span>
+				</div>
+			</div>
+			<div class="modal-footer">
+				<button type="button" id="btn_close_modal_response_actions" class="btn default btn-sm"
+					data-dismiss="modal">
+					<i class="fa fa-times"></i> Fermer
+				</button>
+			</div>
+		</div>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+</div>
+<!-- END La modal rensignement -->
+
+<!-- /.modal add contact-->
+<div class="modal fade bs-modal-lg" id="modal_add_contact" tabindex="-1" role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-lg" style="width: 60%;">
+		<div class="modal-content" id="modal_content_add_contact"></div>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+</div>
+
+<!-- /.modal PDF PROD -->
+<div class="modal fade bs-modal-lg" id="modal_files_commande" tabindex="-1" role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-lg">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+				<h4 class="modal-title">
+					<i class="fa fa-file-pdf-o"></i> Ajouter un fichier
+				</h4>
+			</div>
+			<div class="modal-body" id="modal_body_plupload"></div>
+			<div class="modal-footer">
+				<button type="button" class="btn default btn-sm" data-dismiss="modal">
+					<i class="fa fa-times"></i> Fermer
+				</button>
+			</div>
+		</div>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+</div>
+<!-- /.modal -->
+
+
+<!-- /.modal PDF PROD -->
+<div class="modal fade bs-modal-lg" id="modal_Commentaire_mail" tabindex="-1" role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-lg">
+		<div class="modal-content">
+			<form id="FORM_ADD_cmtmail">
+
+				<input type="text" id="ID_job" name="COMMENT_IDJOB" class="form-control input-sm hidden"
+					value="<?= ($job == null) ? 0 : $job->getIdjob(); ?>"> <input type="text" id="Id_etat" name="Id_etat"
+					class="form-control input-sm hidden " value="0">
+
+				<div class="modal-header">
+					<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+					<h4 class="modal-title" id="TITLE_MODAL_ETAT_JOB">
+						<i class="fa  fa-comments"></i> Voulez vous engager par la
+						validation de ce BAT. vous pouvez modifier le commentaire ci
+						dessous
+					</h4>
+				</div>
+				<div class="modal-body col-md-12" id="modal_Commentaire_mail_body">
+
+					<div id="txt_id_bat">
+						<div class="col-md-12 alert alert-info">
+							La validation de cette épreuve qui devient BAT engage votre
+							responsabilité.<br>Toutes nos épreuves sont à l'échelle 1:1 et
+							peuvent comporter plusieur pages.
+						</div>
+					</div>
+					<div class="col-md-12 alert alert-warning">
+						<textarea id="cont_COMMENT_CONTENT" name="COMMENT_CONTENT" class="form-control"
+							placeholder="Ajouter un nouveau commentaire">Ok, je valide le bon à tirer</textarea>
+					</div>
+					<div class="hidden">
+
+
+						<div class="col-md-12 alert alert-info" style="height: auto;" id="signArea">
+							<div class="col-md-4">
+								<i class="fa  fa-comments"></i> Signature
+							</div>
+							<div class="col-md-8 ">
+								<canvas class="sign-pad" id="sign-pad" width="400" height="150"></canvas>
+							</div>
+						</div>
+					</div>
+
+				</div>
+				<div class="modal-footer">
+					<button type="button" data-dismiss="modal" class="btn btn-default">Annuler</button>
+					<button id="btn-save" type="submit" class="btn blue">Envoyer</button>
+				</div>
+			</form>
+		</div>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+	<div class="modal fade bs-modal-lg" id="modal_edit_qtes" tabindex="-1" role="dialog" aria-hidden="true">
+		<div class="modal-dialog" id="modal_content_edit_qtes"></div>
+		<!-- /.modal-dialog -->
+	</div>
+	<!-- /.modal -->
+</div>
+
+<!-- /.modal  -->
+<div class="modal fade bs-modal-lg" id="modal_Feuilleteur" tabindex="-1" role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-lg">
+		<div class="modal-content">
+			<form id="FORM_ADD_ADRESSE">
+				<div class="modal-header">
+					<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+					<h4 class="modal-title">
+						<i class="fa fa-truck"></i> Adresse de livraison
+					</h4>
+				</div>
+				<div class="modal-body" id="modal_body_modal_Feuilleteur"></div>
+				<div class="modal-footer">
+					<br />
+					<button type="button" data-dismiss="modal" class="btn btn-default">Annuler</button>
+					<button id="btn-save" type="submit" class="btn blue">Enregistrer</button>
+				</div>
+			</form>
+		</div>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+</div>
+<!-- /.modal -->
+<!-- /.modal  -->
+<div class="modal fade bs-modal-lg" id="modal_bon_livraison" tabindex="-1" role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-lg">
+		<div class="modal-content">
+			<form id="FORM_ADD_LIVRAISON">
+				<div class="modal-header">
+					<button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
+					<h4 class="modal-title">
+						<i class="fa fa-truck"></i>
+					</h4>
+				</div>
+				<div class="modal-body" id="modal_bon_livraison_body">
+
+					<div class="col-md-12">
+						<div class="form-group">
+							<label class="control-label col-md-4">N° de BL <span style="color: red;"> * </span>:
+							</label> <input class="form-control" id="Id_num_bl" value="" type="text">
+						</div>
+						<div class="form-group">
+							<label class="control-label col-md-4 ">Titre : </label> <label
+								class=" control-label col-md-8"><?= ($job->getIfkquote() == null) ? '--' : $job->getIfkquote()->getQuotetitle(); ?></label>
+						</div>
+
+					</div>
+				</div>
+				<div class="modal-footer">
+					<br />
+					<button type="button" data-dismiss="modal" class="btn btn-default">Annuler</button>
+					<button id="btn-save" type="submit" class="btn blue">Enregistrer</button>
+				</div>
+			</form>
+		</div>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+</div>
+<!-- /.modal -->
+
+
+<?php
+echo $this->HeadScript()->appendFile('https://github.com/niklasvh/html2canvas/releases/download/0.4.1/html2canvas.js', 'text/javascript');
+echo $this->headScript()->prependFile($this->basePath('ressources_myhd/assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.js'))
+	->prependFile($this->basePath('js/sign_js/numeric-1.2.6.min.js'))->prependFile($this->basePath('js/sign_js/bezier.js'))
+	->prependFile($this->basePath('js/sign_js/jquery.signaturepad.js'))->prependFile($this->basePath('js/sign_js/json2.min.js'))
+	->prependFile($this->basePath('ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.js'))
+	->prependFile($this->basePath('ressources_myhd/assets/global/plugins/bootbox/bootbox.min.js'))
+	->prependFile($this->basePath('ressources_myhd/assets/global/plugins/fancybox/source/jquery.fancybox.pack.js'))
+	->prependFile($this->basePath('ressources_myhd/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.js'))
+	->prependFile($this->basePath('ressources_myhd/assets/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js'))
+	->prependFile($this->basePath('ressources_myhd/assets/global/plugins/datatables/media/js/jquery.dataTables.min.js'))
+	->prependFile($this->basePath('ressources_myhd/assets/global/plugins/select2/select2_locale_fr.js'))
+	->prependFile($this->basePath('ressources_myhd/assets/global/plugins/select2/select2.min.js'))
+	->prependFile($this->basePath('ressources_myhd/plupload/js/i18n/fr.js'))
+	->prependFile($this->basePath('ressources_myhd/plupload/js/jquery.ui.plupload/jquery.ui.plupload.js'))
+	->prependFile($this->basePath('ressources_myhd/plupload/js/plupload.full.min.js'))
+	->prependFile($this->basePath('js/localization_js_validation/messages_fr.js'))
+	->prependFile($this->basePath('ressources_myhd/assets/global/plugins/jquery-validation/js/jquery.validate.min.js'))
+	->prependFile($this->basePath('ressources_myhd/assets/global/plugins/jquery-ui/jquery-ui.min.js'));
+?>
+<script type="text/javascript">
+	$('li').removeClass('open');
+	$('#menu_admin_commandes').addClass('active-wtp');
+
+	$("a.fancybox-button").fancybox();
+
+	var loader_html = "<div class='loading-message loading-message-boxed'><center><i style='font-size:20px;color:#444868' class='fa fa-spinner fa-spin'></i> Traitement en cours ...veuillez patientez</center></div>";
+	var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+
+	//listner 
+
+
+	$('#id_adresse_l').on("click", function () {
+		getformassocieradresse(<?= ($job == null) ? 0 : $job->getIdjob(); ?>);
+	});
+	$('#doc_attache').on("click", function () {
+		getformdocumentattacher(<?= ($job == null) ? 0 : $job->getIdjob(); ?>);
+	});
+	$('#DIV_ADRESSE_COMMANDE').hide();
+	//if client exiist sur commande
+
+	$("#btn-show-modal-zoom").click(function () {
+
+		getpreviewcontentbat(<?= ($job == null) ? 0 : $job->getIdjob(); ?>);
+
+	});
+
+	$("#btn-modal-zoom").click(function () {
+		$("#content-modal-zoom").load("");
+		///<=Zend_Registry::get('Zend_Locale')->getLanguage();?>/fo/job/getpreviewcontentbat/idJob/<=$this->job->idJob; ?>
+	});
+
+	$(document).ready(function () {
+		$('#signArea').signaturePad({ drawOnly: true, drawBezierCurves: true, lineTop: 90 });
+	});
+
+	function createsigne() {
+		var job_id = <?= ($job == null) ? 0 : $job->getIdjob(); ?>;
+		html2canvas([document.getElementById('sign-pad')], {
+			onrendered: function (canvas) {
+				var canvas_img_data = canvas.toDataURL('image/png');
+				var img_data = canvas_img_data.replace(/^data:image\/(png|jpg);base64,/, "");
+				//ajax call to save image inside folder
+				$.ajax({
+					url: '/save_sign',
+					data: { img_data: img_data, id_job: job_id },
+					type: 'post',
+					dataType: 'json',
+					success: function (response) {
+						//window.location.reload();
+						if (response.success == true) {
+							toastr.success(response.message, 'Succès');
+
+						} else {
+							toastr.error(response.message, 'Erreur');
+						}
+					}
+				});
+			}
+		});
+		alert("ici");
+	}
+	$("#btnClearSign").click(function (e) {
+		$("#signArea").signaturePad().clearCanvas();
+	});
+	function getpreviewcontentbat(idjob) {
+		var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+
+		$('#modal_body_modal_Feuilleteur').html(loader_modal_html);
+		$('#modal_Feuilleteur').modal('show');
+		$.ajax({
+			url: "/getpreviewcontentbat/" + idjob,
+			success: function (data) {
+				$('#modal_body_modal_Feuilleteur').html(data);
+			}
+		});
+	}
+	function getformassocieradresse(idjob) {
+		$('#tab_1_1_6').html(loader_modal_html);
+		$.ajax({
+			url: "/get_assos_livraison_adresse/" + idjob,
+			success: function (data) {
+				$('#tab_1_1_6').html(data);
+			}
+		});
+
+
+
+	}
+	// function initialiseSelects(idcustomer){
+	// 	if(idcustomer>0){
+	// 		$.ajax({
+	// 		    type: 'GET',
+	// 		    dataType: 'json',
+	// 		    url: '/get_adresse_client?idad=' + idcustomer,
+	// 		    success: function(dt) {
+	// 		    	var data=dt.results[0];
+	// 		        $("#id_adresse_select").select2('data', {id: data.id, text: data.text}); 
+	// 		    }
+	// 		}).done(function( data ) {
+
+
+	// 		});
+	// 	}
+	// }
+
+	getdetailinfobat(<?= ($job == null) ? 0 : $job->getIdjob(); ?>);
+	getdetailbat(<?= ($job == null) ? 0 : $job->getIdjob(); ?>);
+	//DATATABLE DOCUMENTS LIEES BAT
+	var table_files_commande_bat = $('#table_files_commande');
+
+	// begin  table commande
+	table_files_commande_bat.dataTable({
+
+		// Internationalisation. For more info refer to http://datatables.net/manual/i18n
+		"language": {
+			"processing": "Traitement en cours...",
+			"aria": {
+				"sortAscending": ": activer pour trier la colonne par ordre croissant",
+				"sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+			},
+			"emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+			"info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+			"infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+			"infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+			"infoPostFix": "",
+			"loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+			"lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+			"search": "Filtrer&nbsp;:",
+			"zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+			"paginate": {
+				"previous": "Pr&eacute;c&eacute;dent",
+				"next": "Suivant",
+				"last": "Dernier",
+				"first": "Premier"
+			}
+		},
+		"ajax": {
+			"url": "/source_datatable_files_commande/<?= ($job == null) ? 0 : $job->getIdjob(); ?>/0", // ajax source
+		},
+		"processing": true,
+		"ordering": false,
+		"bStateSave": true, // save datatable state(pagination, sort, etc) in cookie.
+		"lengthMenu": [
+			[5, 15, 20, -1],
+			[5, 15, 20, "All"] // change per page values here
+		],
+		// set the initial value
+		"pageLength": 5,
+		"pagingType": "bootstrap_full_number",
+		"columnDefs": [{  // set default column settings
+			'orderable': false,
+			'targets': [0]
+		}, {
+			"searchable": false,
+			"targets": [0]
+		}],
+		"fnInitComplete": function (settings, json) {
+			<?php if (isset($loggedUser) && in_array($loggedUser->getRankuser(), array(3, 5, 6))): ?>
+				dataLength = json.aaData.length;
+				showHideBlockRenvoiBat(dataLength);
+			<?php endif; ?>
+		}
+	});
+
+	function showHideBlockRenvoiBat(dataLength) {
+		if (dataLength > 0) {
+			$('#BLOCK_ROW_RENVOI_BAT').show();
+		} else {
+			$('#BLOCK_ROW_RENVOI_BAT').hide();
+		}
+	}
+
+	var tableWrapper = jQuery('#table_files_commande_wrapper');
+
+	table_files_commande_bat.find('.group-checkable').change(function () {
+		var set = jQuery(this).attr("data-set");
+		var checked = jQuery(this).is(":checked");
+		jQuery(set).each(function () {
+			if (checked) {
+				$(this).attr("checked", true);
+				$(this).parents('tr').addClass("active");
+			} else {
+				$(this).attr("checked", false);
+				$(this).parents('tr').removeClass("active");
+			}
+		});
+		jQuery.uniform.update(set);
+	});
+
+	table_files_commande_bat.on('change', 'tbody tr .checkboxes', function () {
+		$(this).parents('tr').toggleClass("active");
+	});
+
+	tableWrapper.find('.dataTables_length select').addClass("form-control input-xsmall input-inline");
+
+	function reload_datatable_files_commande() {
+		table_files_commande_bat.api().ajax.url("/source_datatable_files_commande/<?= ($job == null) ? 0 : $job->getIdjob(); ?>/0").load(function (json) {
+			<?php if (isset($loggedUser) && in_array($loggedUser->getRankuser(), array(3, 5, 6))): ?>
+				dataLength = json.aaData.length;
+				showHideBlockRenvoiBat(dataLength);
+			<?php endif; ?>
+		});
+	}
+
+	//DATATABLE DOCUMENTS LIEES PROD
+	var table_files_commande_prod = $('#table_files_commande_prod');
+
+	// begin  table commande
+	table_files_commande_prod.dataTable({
+
+		// Internationalisation. For more info refer to http://datatables.net/manual/i18n
+		"language": {
+			"processing": "Traitement en cours...",
+			"aria": {
+				"sortAscending": ": activer pour trier la colonne par ordre croissant",
+				"sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+			},
+			"emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+			"info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+			"infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+			"infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+			"infoPostFix": "",
+			"loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+			"lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+			"search": "Filtrer&nbsp;:",
+			"zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+			"paginate": {
+				"previous": "Pr&eacute;c&eacute;dent",
+				"next": "Suivant",
+				"last": "Dernier",
+				"first": "Premier"
+			}
+		},
+		"ajax": {
+			"url": "/source_datatable_files_commande/<?= ($job == null) ? 0 : $job->getIdjob(); ?>/1", // ajax source
+		},
+		"processing": true,
+		"ordering": false,
+		"bStateSave": true, // save datatable state(pagination, sort, etc) in cookie.
+		"lengthMenu": [
+			[5, 15, 20, -1],
+			[5, 15, 20, "All"] // change per page values here
+		],
+		// set the initial value
+		"pageLength": 5,
+		"pagingType": "bootstrap_full_number",
+		"columnDefs": [{  // set default column settings
+			'orderable': false,
+			'targets': [0]
+		}, {
+			"searchable": false,
+			"targets": [0]
+		}],
+	});
+
+	var tableWrapper = jQuery('#table_files_commande_prod_wrapper');
+
+	table_files_commande_prod.find('.group-checkable').change(function () {
+		var set = jQuery(this).attr("data-set");
+		var checked = jQuery(this).is(":checked");
+		jQuery(set).each(function () {
+			if (checked) {
+				$(this).attr("checked", true);
+				$(this).parents('tr').addClass("active");
+			} else {
+				$(this).attr("checked", false);
+				$(this).parents('tr').removeClass("active");
+			}
+		});
+		jQuery.uniform.update(set);
+	});
+
+	table_files_commande_prod.on('change', 'tbody tr .checkboxes', function () {
+		$(this).parents('tr').toggleClass("active");
+	});
+
+	tableWrapper.find('.dataTables_length select').addClass("form-control input-xsmall input-inline");
+
+	function reload_datatable_files_commande_prod() {
+		table_files_commande_prod.api().ajax.url("/source_datatable_files_commande/<?= ($job == null) ? 0 : $job->getIdjob(); ?>/1").load();
+	}
+	//table_comantaire_commande
+	var table_comantaire_commande = $('#table_commentaire_commande');
+	table_comantaire_commande.dataTable({
+
+		// Internationalisation. For more info refer to http://datatables.net/manual/i18n
+		"language": {
+			"processing": "Traitement en cours...",
+			"aria": {
+				"sortAscending": ": activer pour trier la colonne par ordre croissant",
+				"sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+			},
+			"emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+			"info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+			"infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+			"infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+			"infoPostFix": "",
+			"loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+			"lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+			"search": "Filtrer&nbsp;:",
+			"zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+			"paginate": {
+				"previous": "Pr&eacute;c&eacute;dent",
+				"next": "Suivant",
+				"last": "Dernier",
+				"first": "Premier"
+			}
+		},
+		"ajax": {
+			"url": "/source_datatable_comment_commande/<?= ($job == null) ? 0 : $job->getIdjob(); ?>", // ajax source
+		},
+		"processing": true,
+		"ordering": false,
+		"bStateSave": true, // save datatable state(pagination, sort, etc) in cookie.
+		"lengthMenu": [
+			[5, 15, 20, -1],
+			[5, 15, 20, "All"] // change per page values here
+		],
+		// set the initial value
+		"pageLength": 5,
+		"pagingType": "bootstrap_full_number",
+		"columnDefs": [{  // set default column settings
+			'orderable': false,
+			'targets': [0]
+		}, {
+			"searchable": false,
+			"targets": [0]
+		}],
+	});
+
+	var tableWrapper = jQuery('#table_commentaire_commande');
+
+	table_comantaire_commande.find('.group-checkable').change(function () {
+		var set = jQuery(this).attr("data-set");
+		var checked = jQuery(this).is(":checked");
+		jQuery(set).each(function () {
+			if (checked) {
+				$(this).attr("checked", true);
+				$(this).parents('tr').addClass("active");
+			} else {
+				$(this).attr("checked", false);
+				$(this).parents('tr').removeClass("active");
+			}
+		});
+		jQuery.uniform.update(set);
+	});
+
+	table_comantaire_commande.on('change', 'tbody tr .checkboxes', function () {
+		$(this).parents('tr').toggleClass("active");
+	});
+
+	tableWrapper.find('.dataTables_length select').addClass("form-control input-xsmall input-inline");
+
+	function reload_datatable_comantaire_commande() {
+		table_comantaire_commande.api().ajax.url("/source_datatable_comment_commande/<?= ($job == null) ? 0 : $job->getIdjob(); ?>").load();
+	}
+
+	//end commantaire
+	//start commantaire production
+
+	var table_historique_commantaire_pro = $('#table_historique_commantaire_pro');
+	table_historique_commantaire_pro.dataTable({
+
+		// Internationalisation. For more info refer to http://datatables.net/manual/i18n
+		"language": {
+			"processing": "Traitement en cours...",
+			"aria": {
+				"sortAscending": ": activer pour trier la colonne par ordre croissant",
+				"sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+			},
+			"emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+			"info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+			"infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+			"infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+			"infoPostFix": "",
+			"loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+			"lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+			"search": "Filtrer&nbsp;:",
+			"zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+			"paginate": {
+				"previous": "Pr&eacute;c&eacute;dent",
+				"next": "Suivant",
+				"last": "Dernier",
+				"first": "Premier"
+			}
+		},
+		"ajax": {
+			"url": "/source_datatable_comment_commande_prod/<?= ($job == null) ? 0 : $job->getIdjob(); ?>", // ajax source
+		},
+		"processing": true,
+		"ordering": false,
+		"bStateSave": true, // save datatable state(pagination, sort, etc) in cookie.
+		"lengthMenu": [
+			[5, 15, 20, -1],
+			[5, 15, 20, "All"] // change per page values here
+		],
+		// set the initial value
+		"pageLength": 5,
+		"pagingType": "bootstrap_full_number",
+		"columnDefs": [{  // set default column settings
+			'orderable': false,
+			'targets': [0]
+		}, {
+			"searchable": false,
+			"targets": [0]
+		}],
+	});
+
+	var tableWrapperprod = jQuery('#table_historique_commantaire_pro');
+
+	table_historique_commantaire_pro.find('.group-checkable').change(function () {
+		var set = jQuery(this).attr("data-set");
+		var checked = jQuery(this).is(":checked");
+		jQuery(set).each(function () {
+			if (checked) {
+				$(this).attr("checked", true);
+				$(this).parents('tr').addClass("active");
+			} else {
+				$(this).attr("checked", false);
+				$(this).parents('tr').removeClass("active");
+			}
+		});
+		jQuery.uniform.update(set);
+	});
+
+	table_historique_commantaire_pro.on('change', 'tbody tr .checkboxes', function () {
+		$(this).parents('tr').toggleClass("active");
+	});
+
+	tableWrapperprod.find('.dataTables_length select').addClass("form-control input-xsmall input-inline");
+
+	function reload_table_historique_commantaire_pro() {
+		table_historique_commantaire_pro.api().ajax.url("/source_datatable_comment_commande_prod/<?= ($job == null) ? 0 : $job->getIdjob(); ?>").load();
+	}
+	//end commantaire
+	//*************************************************************table_historique
+	var table_historique_commande = $('#table_historique_commande');
+	table_historique_commande.dataTable({
+
+		// Internationalisation. For more info refer to http://datatables.net/manual/i18n
+		"language": {
+			"processing": "Traitement en cours...",
+			"aria": {
+				"sortAscending": ": activer pour trier la colonne par ordre croissant",
+				"sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+			},
+			"emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+			"info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+			"infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+			"infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+			"infoPostFix": "",
+			"loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+			"lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+			"search": "Filtrer&nbsp;:",
+			"zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+			"paginate": {
+				"previous": "Pr&eacute;c&eacute;dent",
+				"next": "Suivant",
+				"last": "Dernier",
+				"first": "Premier"
+			}
+		},
+		"ajax": {
+			"url": "/source_datatable_historique_commande/<?= ($job == null) ? 0 : $job->getIdjob(); ?>", // ajax source
+		},
+		"processing": true,
+		"ordering": false,
+		"bStateSave": true, // save datatable state(pagination, sort, etc) in cookie.
+		"lengthMenu": [
+			[5, 15, 20, -1],
+			[5, 15, 20, "All"] // change per page values here
+		],
+		// set the initial value
+		"pageLength": 5,
+		"pagingType": "bootstrap_full_number",
+		"columnDefs": [{  // set default column settings
+			'orderable': false,
+			'targets': [0]
+		}, {
+			"searchable": false,
+			"targets": [0]
+		}],
+	});
+
+	var tableWrapper = jQuery('#table_historique_commande');
+
+	table_historique_commande.find('.group-checkable').change(function () {
+		var set = jQuery(this).attr("data-set");
+		var checked = jQuery(this).is(":checked");
+		jQuery(set).each(function () {
+			if (checked) {
+				$(this).attr("checked", true);
+				$(this).parents('tr').addClass("active");
+			} else {
+				$(this).attr("checked", false);
+				$(this).parents('tr').removeClass("active");
+			}
+		});
+		jQuery.uniform.update(set);
+	});
+
+	table_historique_commande.on('change', 'tbody tr .checkboxes', function () {
+		$(this).parents('tr').toggleClass("active");
+	});
+
+	tableWrapper.find('.dataTables_length select').addClass("form-control input-xsmall input-inline");
+
+	function reload_table_historique_commande() {
+		table_historique_commande.api().ajax.url("/source_datatable_historique_commande/<?= ($job == null) ? 0 : $job->getIdjob(); ?>").load();
+	}
+
+	//end historique
+	function GETPLUPLOAD(id, type) {
+		$('#modal_body_plupload').html(loader_modal_html);
+		$('#modal_files_commande').modal('show');
+		$.ajax({
+			url: "/get_plupload_bat/" + id + "/" + type,
+			success: function (data) {
+				$('#modal_body_plupload').html(data);
+			}
+		});
+	}
+
+	//SUPPRIMER FICHIER 
+	function DLF(id) {
+		// 		var table_files_commande=$('#table_files_commande');
+		//var tableWrapper = jQuery('#table_commentaire_commande');
+		var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+		var TableauIdProcess = new Array();
+		var j = 0;
+		if (id > 0) {
+			TableauIdProcess[0] = id;
+		} else {
+			table_files_commande_bat.$('input[class="checkboxes"]').each(function () {
+				var checked = jQuery(this).is(":checked");
+				if (checked) {
+					TableauIdProcess[j] = jQuery(this).val();
+					j++;
+				}
+			});
+		}
+
+		if (TableauIdProcess.length < 1) {
+			bootbox.dialog({
+				title: "<i class='fa fa-warning'></i> Avertissement",
+				message: 'Attention aucune ligne n\'est sélectionnée',
+				buttons: {
+					CANCEL: {
+						label: "<i class='fa fa-times'></i> Ok"
+					}
+				}
+			});
+		} else {
+			bootbox.confirm("Voulez vous vraiment supprimer la sélection ?", function (result) {
+				if (result == true) {
+					//console.log(TableauIdProcess);
+					$('#modal_loading_body').html(loader_modal_html);
+					$('#modal_loading').modal('show');
+					$.ajax({
+						url: "/delete_files_bat",
+						type: 'POST',
+						dataType: 'json',
+						data: { selection: TableauIdProcess },
+						success: function (response) {
+							$('#modal_loading').modal('hide');
+							if (response.success == true) {
+								reload_datatable_files_commande();
+								getdetailbat(<?= ($job == null) ? 0 : $job->getIdjob(); ?>);
+								toastr.success('Suppression avec succès', 'Succès');
+							} else if (response.success == false) {
+								reload_datatable_files_commande();
+								toastr.error('Erreur de suppression', 'Erreur');
+							}
+						}
+					});
+				}
+			});
+		}
+	}
+
+
+
+
+	//JQUERY VALIDATION FORM comment
+	var form2 = $('#FORM_COMMENTAIRES');
+	var error2 = $('.alert-danger', form2);
+	var success2 = $('.alert-success', form2);
+
+	form2.validate({
+		errorElement: 'span', //default input error message container
+		errorClass: 'help-block help-block-error', // default input error message class
+		focusInvalid: false, // do not focus the last invalid input
+		ignore: "",  // validate all fields including form hidden input
+		messages: {
+		},
+		rules: {
+			COMMENT_CONTENT: {
+				required: true,
+			},
+
+
+		},
+
+		invalidHandler: function (event, validator) { //display error alert on form submit              
+			success2.hide();
+			error2.show();
+			Metronic.scrollTo(error2, -200);
+		},
+
+		highlight: function (element) { // hightlight error inputs
+			$(element)
+				.closest('.form-group').addClass('has-error'); // set error class to the control group
+		},
+
+		unhighlight: function (element) { // revert the change done by hightlight
+			$(element)
+				.closest('.form-group').removeClass('has-error'); // set error class to the control group
+		},
+
+		success: function (label) {
+			label
+				.closest('.form-group').removeClass('has-error'); // set success class to the control group
+		},
+
+		submitHandler: function (form) {
+			//success1.show();
+			error2.hide();
+			$(form).attr('action', "/form_add_comment");
+			$('#modal_loading_body').html(loader_modal_html);
+			$('#modal_loading').modal('show');
+			var formData = $(form).serializeArray();
+			$.ajax({
+				url: $(form).attr("action"),
+				type: "POST",
+				dataType: 'json',
+				data: formData,
+				success: function (data) {
+					if (data.success == true) {
+						$('#modal_loading').modal('hide');
+						$('#ID_COMMENT_CONTENT').val('');
+						reload_datatable_comantaire_commande();
+						reload_table_historique_commantaire_pro();
+					}
+				},
+				error: function (err) {
+					$('#modal_loading').modal('hide');
+
+				}
+			});
+			return false;
+
+		}
+	});
+	//JQUERY VALIDATION FORM comment
+	var form2 = $('#FORM_ADD_cmtmail');
+	var error2 = $('.alert-danger', form2);
+	var success2 = $('.alert-success', form2);
+
+	form2.validate({
+		errorElement: 'span', //default input error message container
+		errorClass: 'help-block help-block-error', // default input error message class
+		focusInvalid: false, // do not focus the last invalid input
+		ignore: "",  // validate all fields including form hidden input
+		messages: {
+		},
+		rules: {
+			COMMENT_CONTENT: {
+				required: true,
+			},
+
+
+		},
+
+		invalidHandler: function (event, validator) { //display error alert on form submit              
+			success2.hide();
+			error2.show();
+			Metronic.scrollTo(error2, -200);
+		},
+
+		highlight: function (element) { // hightlight error inputs
+			$(element)
+				.closest('.form-group').addClass('has-error'); // set error class to the control group
+		},
+
+		unhighlight: function (element) { // revert the change done by hightlight
+			$(element)
+				.closest('.form-group').removeClass('has-error'); // set error class to the control group
+		},
+
+		success: function (label) {
+			label
+				.closest('.form-group').removeClass('has-error'); // set success class to the control group
+		},
+
+		submitHandler: function (form) {
+			// createsigne();
+			//success1.show();
+			error2.hide();
+			$(form).attr('action', "/form_add_comment");
+			$('#modal_loading_body').html(loader_modal_html);
+			$('#modal_loading').modal('show');
+			var formData = $(form).serializeArray();
+			$.ajax({
+				url: $(form).attr("action"),
+				type: "POST",
+				dataType: 'json',
+				data: formData,
+				success: function (data) {
+					if (data.success == true) {
+						var etat = $("#Id_etat").val();
+						var idjob = $("#ID_job").val();
+						changeetatbat(idjob, etat)
+						reload_datatable_comantaire_commande();
+
+						$('#modal_Commentaire_mail').modal('hide');
+						$("#Id_etat").val(0);
+						$("#cont_COMMENT_CONTENT").val("");
+
+					}
+				},
+				error: function (err) {
+					$('#modal_loading').modal('hide');
+
+				}
+			});
+			return false;
+
+		}
+	});
+	function changeetatbat(idjob, etat) {
+		var cont_COMMENT_CONTENT = $('#cont_COMMENT_CONTENT').val();
+		//alert(cont_COMMENT_CONTENT);
+		$('#modal_loading_body').html(loader_modal_html);
+		$('#modal_loading').modal('show');
+		$.ajax({
+			url: "/traiter_bat_commande",
+			type: 'POST',
+			dataType: 'json',
+			data: { idjob: idjob, etat: etat, cont_COMMENT_CONTENT: cont_COMMENT_CONTENT },
+			success: function (response) {
+				$('#modal_loading').modal('hide');
+				getdetailbat(idjob);
+				if (response.success == true) {
+					getdetailinfobat(<?= ($job == null) ? 0 : $job->getIdjob(); ?>);
+					toastr.success('Demande(s) effectué avec succès', 'Succès');
+					reload_datatable_files_commande_prod();
+				}
+				if (response.success == false) {
+					toastr.error('Erreur de traitement', 'Erreur');
+				}
+
+			}
+		}).done(function (data) {
+		});
+
+
+	}
+	function getdetailinfobat(idjob) {
+		var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+
+		$('#detail_id').html(loader_modal_html);
+		if (idjob > 0) {
+			$.ajax({
+				url: "/getdetail_info_bat/" + idjob,
+				success: function (data) {
+					$('#detail_id').html(data);
+				}
+			});
+		}
+
+
+	}
+	function getdetailbat(idjob) {
+		var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+
+		$('#id_detail_bat').html(loader_modal_html);
+		if (idjob > 0) {
+			$.ajax({
+				url: "/getdetail_bat/" + idjob,
+				success: function (data) {
+					$('#id_detail_bat').html(data);
+				}
+			});
+		}
+
+
+	}
+
+	//$.ajax({
+	// 				type: 'POST'
+	// 				dataType: 'json',
+	// 				url : "/get_add_livraison_adresse",
+	// 				data: {idcmd:idcmd,quantity:quantity,price:price},
+	// 				success : function(data){
+	// 					$('#modal_assos_livraison_adresse').html(data);
+	// 				}
+	// 			});
+	function addcommantemail(idj, etat) {
+		//alert(etat);
+		$("#Id_etat").val(etat);
+		var msgTitle = '<i class="fa  fa-comments"></i> Voulez vous engager par la validation de ce BAT. vous pouvez modifier le commentaire ci dessous.';
+		var contentTextarea = 'Ok, je valide le bon à tirer';
+		if (etat == 4) {
+
+			$("#txt_id_bat").html('');
+			msgTitle = '<i class="fa  fa-comments"></i> Voulez vous vraiment refuser ce BAT. vous pouvez modifier le commentaire ci dessous.';
+			contentTextarea = 'Je refuse le bon à tirer. Motifs de refus :';
+		}
+		$("#TITLE_MODAL_ETAT_JOB").html(msgTitle);
+		$("#cont_COMMENT_CONTENT").html(contentTextarea);
+		$('#modal_Commentaire_mail').modal('show');
+
+	}
+
+
+
+
+	// 	   getCustomerssession();
+	// 	     function getCustomerssession(){
+	// 	     	var selects = $('#FILTER_CLIENT_SESION');
+	// 	     	$.ajax({
+	// 	             url: '/get_customers_filtre',
+	// 	             dataType: 'json',
+	// 	             success: function(json) {
+	// 	            	 selects.append('<option value="0" selected >Veuillez sélectionner un client</option>');
+	// 	                 $.each(json, function(index, value) {
+	// 	                 	var selected='';
+	// 	                 	selects.append('<option '+selected+' value='+ index +'>'+ value +'</option>');
+	// 	                 });
+	// 	             }
+	// 	         }).done(function( data ) {
+
+	// 	         });
+	// 	     }
+
+
+
+	//document attacher
+	function getformdocumentattacher(idjob) {
+		$('#tab_1_1_7').html(loader_modal_html);
+		$.ajax({
+			url: "/get_document_attache/" + idjob,
+			success: function (data) {
+				$('#tab_1_1_7').html(data);
+			}
+		});
+
+
+
+	}
+
+	function generatpriview(idmedia) {
+		$('#modal_loading_body').html(loader_modal_html);
+		$('#modal_loading').modal('show');
+		$.ajax({
+			url: "/generatepriview",
+			type: 'POST',
+			dataType: 'json',
+			data: { id: idmedia },
+			success: function (response) {
+				$('#modal_loading').modal('hide');
+				if (response.success == true) {
+					toastr.success('Génerer review avec succès', 'Succès');
+					getdetailbat(<?= ($job == null) ? 0 : $job->getIdjob(); ?>);
+				} else if (response.success == false) {
+					toastr.error('Erreur de Génerer review', 'Erreur');
+				}
+			}
+		});
+	}
+
+	function DLcomantaire(id) {
+		var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+		var TableauIdProcess = new Array();
+		var j = 0;
+		if (id > 0) {
+			TableauIdProcess[0] = id;
+		} else {
+			table_comantaire_commande.$('input[class="checkboxes"]').each(function () {
+				var checked = jQuery(this).is(":checked");
+				if (checked) {
+					TableauIdProcess[j] = jQuery(this).val();
+					j++;
+				}
+			});
+		}
+
+		if (TableauIdProcess.length < 1) {
+			bootbox.dialog({
+				title: "<i class='fa fa-warning'></i> Avertissement",
+				message: 'Attention aucune ligne n\'est sélectionnée',
+				buttons: {
+					CANCEL: {
+						label: "<i class='fa fa-times'></i> Ok"
+					}
+				}
+			});
+		} else {
+			bootbox.confirm("Voulez vous vraiment supprimer la sélection ?", function (result) {
+				if (result == true) {
+					//console.log(TableauIdProcess);
+					$('#modal_loading_body').html(loader_modal_html);
+					$('#modal_loading').modal('show');
+					$.ajax({
+						url: "/delete_commentaire",
+						type: 'POST',
+						dataType: 'json',
+						data: { selection: TableauIdProcess },
+						success: function (response) {
+							$('#modal_loading').modal('hide');
+							if (response.success == true) {
+								reload_datatable_comantaire_commande();
+								// getdetailbat(<=($job==null)?0:$job->getIdjob ();?>);
+								toastr.success('Suppression avec succès', 'Succès');
+							} else if (response.success == false) {
+								toastr.error('Erreur de suppression', 'Erreur');
+							}
+						}
+					});
+				}
+			});
+		}
+	}
+
+	function syncWTP() {
+		var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+		$('#modal_loading_body').html(loader_modal_html);
+		$('#modal_loading').modal('show');
+		var numwtp = $('#num_wtp').val();
+		$.ajax({
+			url: "/newjobwebtoprint/" + numwtp,
+			type: 'POST',
+			dataType: 'json',
+			success: function (response) {
+				$('#modal_loading').modal('hide');
+				if (response.success == true) {
+					toastr.success(response.msg, 'Succès');
+					window.location.reload(false);
+				} else if (response.success == false) {
+					toastr.error(response.msg, 'Erreur');
+				}
+			}
+		});
+	}
+
+	var idCustomer = <?= ($job == null) ? 0 : $job->getCustomerid(); ?>;
+	var idcontact = <?= ($job == null) ? 0 : $job->getContactsid(); ?>;
+
+	<?php if (isset($loggedUser) && in_array($loggedUser->getRankuser(), array(3, 5, 6))): ?>
+		getContacts(idCustomer, idcontact);
+	<?php endif; ?>
+
+	function getContacts(idCustomer, idcontact) {
+		var select_renvoi = $('#SELECT_CONTACT_RENVOI');
+		$.ajax({
+			url: '/get_contacts/' + idCustomer,
+			dataType: 'json',
+			type: 'POST',
+			data: { param: 1 },
+			success: function (json) {
+				select_renvoi.empty();
+				select_renvoi.html('<option  value="">-- Veuillez sélectionner un contact --</option>');
+				$.each(json, function (index, value) {
+					var selected = '';
+					if ('"' + idcontact + '"' == index) {
+						selected = 'selected="selected"';
+					}
+					select_renvoi.append('<option ' + selected + ' value=' + index + '>' + value + '</option>');
+				});
+			}
+		}).done(function (data) { });
+	}
+
+	function RENVOI_BAT(idjob) {
+
+
+		var idcontact = $('#SELECT_CONTACT_RENVOI').val();
+		if (idcontact > 0 && idjob > 0) {
+			Metronic.setAssetsPath("/ressources_myhd/assets/");
+			Metronic.blockUI({
+				message: 'Veuillez patienter pendent l\'envoi du mail ...',
+				boxed: true
+			});
+			$.ajax({
+				url: "/renvoyermailcommande",
+				type: 'POST',
+				dataType: 'json',
+				data: { idjob: idjob, idcontact: idcontact },
+				success: function (data) {
+					if (data.success == true) {
+
+						toastr.success('renvoyer mail avec succès', 'Succès');
+					} else if (response.success == false) {
+
+						toastr.error('Erreur de renvoyer mail', 'Erreur');
+					}
+					Metronic.unblockUI();
+				}
+			}).done(function (data) {
+				Metronic.unblockUI();
+			});
+		}
+	}
+
+</script>

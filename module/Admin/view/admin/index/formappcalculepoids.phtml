@@ -1,0 +1,248 @@
+<style>
+.hide-block {
+	display: none;
+}
+</style>
+<div style="" class="modal-header">
+	<button type="button" class="close" data-dismiss="modal"
+		aria-hidden="true"></button>
+	<h4 class="modal-title">
+		<img width="40px;"
+			src="<?php echo $this->basePath('img/iweigh.png') ?>"
+			alt=""> <strong> I weigh by HD</strong>
+	</h4>
+</div>
+<form id="FORM_CALCULATE">
+	<div class="modal-body">
+		<div class="form-group">
+			<label></label> <select id="SELECT_CATEGORIES"
+				name="SELECT_CATEGORIES" class="form-control">
+				<option value="1">Carterie</option>
+				<option value="2">Feuille (A4 / A3 ..)</option>
+				<option value="3">Plaquette</option>
+				<option value="4">Brochure / Catalogue / Magasine ..</option>
+			</select>
+		</div>
+
+		<div class="form-group form-md-radios">
+			<div class="md-radio-inline">
+				<div class="md-radio has-warning">
+					<input type="radio" id="radio-c-14" name="RADIO_MESURE" value="cm"
+						class="md-radiobtn" checked=""> <label for="radio-c-14"> <span
+						class="inc"></span> <span class="check"></span> <span class="box"></span>
+						Centimétre
+					</label>
+				</div>
+				<div class="md-radio has-warning">
+					<input type="radio" id="radio-c-15" name="RADIO_MESURE" value="mc"
+						class="md-radiobtn"> <label for="radio-c-15"> <span></span> <span
+						class="check"></span> <span class="box"></span> Mettre carré
+					</label>
+				</div>
+
+			</div>
+		</div>
+		<!--  
+	<div class="form-group">
+		<div class="btn-group" data-toggle="buttons">
+			<label
+				style="margin-right: 10px; border-top-right-radius: 2; border-bottom-right-radius: 2;"
+				class="btn yellow-lemon active"> <input value="cm"
+				name="RADIO_MESURE" type="radio" class="toggle"><img width="23px;"
+				src="<?php echo $this->basePath('img/cm.png') ?>" alt=""> Centimétre
+			</label> <label
+				style="border-top-left-radius: 2; border-bottom-left-radius: 2;"
+				class="btn yellow-lemon"> <input type="radio" value="mc"
+				name="RADIO_MESURE" class="toggle"><img width="23px;"
+				src="<?php echo $this->basePath('img/mettre.png') ?>" alt=""> Mettre
+				carré
+			</label>
+		</div>
+	</div>
+
+	<div id="BLOCK_INFOS_COUVERTURE" class="form-group hide-block">
+		<div class="btn-group" data-toggle="buttons">
+			<label
+				style="margin-right: 10px; border-top-right-radius: 2; border-bottom-right-radius: 2;"
+				class="btn yellow-lemon active"> <input type="radio" class="toggle"><img
+				width="23px;" src="<?php echo $this->basePath('img/book.png') ?>"
+				alt=""> Sans couverture
+			</label> <label
+				style="border-top-left-radius: 2; border-bottom-left-radius: 2;"
+				class="btn yellow-lemon"> <input type="radio" class="toggle"><img
+				width="23px;"
+				src="<?php echo $this->basePath('img/bookcover.png') ?>" alt="">
+				Avec couverture
+			</label>
+		</div>
+	</div>-->
+
+
+		<div id="BLOCK_INFOS_COUVERTURE"
+			class="form-group form-md-radios hide-block">
+			<div class="md-radio-inline">
+				<div class="md-radio has-warning">
+					<input type="radio" id="radio-c-16" name="RADIO_COUVERTURE"
+						value="sc" class="md-radiobtn"> <label for="radio-c-16"> <span
+						class="inc"></span> <span class="check"></span> <span class="box"></span>
+						Sans couverture
+					</label>
+				</div>
+				<div class="md-radio has-warning">
+					<input type="radio" id="radio-c-17" name="RADIO_COUVERTURE"
+						value="ac" class="md-radiobtn" checked=""> <label for="radio-c-17">
+						<span></span> <span class="check"></span> <span class="box"></span>
+						Avec couverture
+					</label>
+				</div>
+
+			</div>
+		</div>
+
+
+		<div class="row">
+
+			<div class="col-md-6">
+				<div class="form-group">
+					 <label>Largeur</label>
+					<input id="INPUT_LARGEUR" name="FORM_INPUT_LARGEUR" type="text"
+						class="form-control" placeholder="Largeur">
+				</div>
+			</div>
+			<div class="col-md-6">
+				<div class="form-group">
+					 <label>Longeur</label>
+					<input id="INPUT_LONGUEUR" name="FORM_INPUT_LONGUEUR" type="text"
+						class="form-control" placeholder="Longueur">
+				</div>
+			</div>
+
+			<div id="COL_G_INTERIEUR" class="col-md-6">
+				<div class="form-group">
+					<label>G. Intérieur</label> <input id="INPUT_G_INTERIEUR"
+						name="FORM_INPUT_G_INTERIEUR" type="text" class="form-control"
+						placeholder="G. Intérieur">
+				</div>
+			</div>
+			<div id="COL_G_EXTERIEUR" class="col-md-6 hide-block">
+				<div class="form-group">
+					<label>G. Extérieur</label> <input id="INPUT_G_EXTERIEUR"
+						type="text" class="form-control" placeholder="G. Extérieur">
+				</div>
+			</div>
+
+			
+
+			<div id="COL_NB_PAGES" class="col-md-6 hide-block">
+				<div class="form-group">
+					<label>Nbr pages intérieur</label> <input id="INPUT_NB_PAGES" type="text"
+						class="form-control" placeholder="Nbr pages">
+				</div>
+			</div>
+			
+			<div class="col-md-6">
+				<div class="form-group">
+					<label>Nbr exemplaires</label> <input id="INPUT_NB_EX"
+						name="FORM_INPUT_NB_EX" type="text" class="form-control"
+						placeholder="Nbr exemplaires">
+				</div>
+			</div>
+
+		</div>
+
+		<div id="BLOCK_RESULTAT_CALCULE" class="row hide-block">
+			<div class="col-md-12">
+				<div style="margin-bottom: 0px;" class="alert alert-info">
+					<div class="row">
+						<div class="col-md-12">
+							Le poids de l'unité est : <span id="poidsTotalUnite"
+								class="label label-success">0 g</span>
+						</div>
+						<div class="col-md-12">
+							Le poids de toute la quantité est : <span id="poidsTotalQte"
+								class="label label-success">0 kg</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+	</div>
+	<div style="" class="modal-footer">
+		<button type="button" class="btn btn-danger btn-sm"
+			data-dismiss="modal">
+			<i class="fa fa-times"></i> Fermer
+		</button>
+		<button type="submit" class="btn green btn-sm">
+			<i class="fa fa-check"></i> Calculer
+		</button>
+	</div>
+</form>
+
+<?php
+
+echo $this->headScript ()->prependFile ( $this->basePath ( 'js/localization_js_validation/messages_fr.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jquery-validation/js/jquery.validate.min.js' ) )->prependFile ( $this->basePath ( 'js/script_app_mobile.js' ) );
+?>
+<script type="text/javascript">
+//JQUERY VALIDATION FORM FOURNISSUER
+var form_app = $('#FORM_CALCULATE');
+var error2 = $('.alert-danger', form_app);
+var success2 = $('.alert-success', form_app);
+	
+form_app.validate({
+    errorElement: 'span', //default input error message container
+    errorClass: 'help-block help-block-error', // default input error message class
+    focusInvalid: false, // do not focus the last invalid input
+    ignore: ":hidden",  // validate all fields including form hidden input
+    messages: {
+    },
+    rules: {
+    	FORM_INPUT_LARGEUR: {
+            required: true,
+            number :true,
+        },
+        FORM_INPUT_LONGUEUR: {
+            required: true,
+            number :true,
+        },
+        FORM_INPUT_NB_EX: {
+            required: true,
+            number :true,
+        },
+        /*
+        FORM_INPUT_G_INTERIEUR: {
+            required: true,
+            number :true,
+        },*/
+        
+    },
+
+    invalidHandler: function (event, validator) { //display error alert on form submit              
+        success2.hide();
+        error2.show();
+        Metronic.scrollTo(error2, -200);
+    },
+
+    highlight: function (element) { // hightlight error inputs
+        $(element)
+            .closest('.form-group').addClass('has-error'); // set error class to the control group
+    },
+
+    unhighlight: function (element) { // revert the change done by hightlight
+        $(element)
+            .closest('.form-group').removeClass('has-error'); // set error class to the control group
+    },
+
+    success: function (label) {
+        label
+            .closest('.form-group').removeClass('has-error'); // set success class to the control group
+    },
+
+    submitHandler: function (form) {
+        error2.hide();
+        calculate();  			
+	 return false;
+        
+    }
+});
+</script>

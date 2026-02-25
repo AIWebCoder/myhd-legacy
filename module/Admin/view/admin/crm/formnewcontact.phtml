@@ -1,0 +1,436 @@
+<div class="modal-header " style="background-color: #fcf8e3;">
+	<h4 class="modal-title">
+		<i class="fa fa-plus-circle"></i> <?=($contact==null)?'Nouveau':'Edition';?> contact
+	</h4>
+</div>
+
+<div class="modal-body form">
+	<div class="form-body">
+
+		<input type="hidden" name="CONTACT_ID"
+			value="<?=($contact==null)?0:$contact->getIdcontact();?>"> <input
+			type="hidden" name="CLIENT_ID" value="<?=$idCustomer;?>">
+
+		<div class="panel panel-body">
+
+			<div class="row">
+				<div class="form-group col-md-6">
+					<div class="md-checkbox">
+						<input type="checkbox"
+							<?=($contact==null)?'checked="checked"':(($contact->getIsActive()==1)?'checked="checked"':'');?>
+							name="CONTACT_IS_ACTIVE" value="1" id="checkbox_activer_contact"
+							class="md-check"> <label for="checkbox_activer_contact"> <span></span>
+							<span class="check"></span> <span class="box"></span> Activer le
+							contact
+						</label>
+					</div>
+				</div>
+				<div class="form-group col-md-6">
+					<div class="md-checkbox">
+						<input type="checkbox"
+							<?=($contact==null)?'':($contact->getIsfirst()==1)?'checked="checked"':'';?>
+							name="CONTACT_IS_FIRST" value="1" id="checkbox_isFirst_contact"
+							class="md-check"> <label for="checkbox_isFirst_contact"> <span></span>
+							<span class="check"></span> <span class="box"></span> Contact
+							principale
+						</label>
+					</div>
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="col-md-6">
+					<div class="row">
+						<div class="form-group col-md-3">
+							<label>Civilité</label> <select name="CONTACT_CIVILITE"
+								class="form-control input-sm">
+								<option
+									<?=($contact==null)?'': ($contact->getGendercontact()=='MR' || $contact->getGendercontact()=='M' )?'selected="selected"':'';?>>M</option>
+								<option
+									<?=($contact==null)?'': ($contact->getGendercontact()=='MRS' || $contact->getGendercontact()=='Mme' )?'selected="selected"':'';?>>Mme</option>
+								<option
+									<?=($contact==null)?'': ($contact->getGendercontact()=='MISS' || $contact->getGendercontact()=='Mlle' )?'selected="selected"':'';?>>Mlle</option>
+							</select>
+						</div>
+
+						<div class="form-group col-md-4">
+							<label>Prénom <span style="color: red;"> * </span>:
+							</label> <input type="text" name="CONTACT_FIRSTNAME"
+								class="form-control input-sm"
+								value="<?=($contact==null)?'':$contact->getFirstname();?>">
+						</div>
+
+						<div class="form-group col-md-5">
+							<label>Nom <span style="color: red;"> * </span>:
+							</label> <input type="text" name="CONTACT_LASTNAME"
+								class="form-control input-sm"
+								value="<?=($contact==null)?'':$contact->getLastname();?>">
+						</div>
+					</div>
+				</div>
+
+
+
+				<div class="form-group col-md-6">
+					<label>Contact de livraison : </label> <select
+						name="CONTACT_Islivraison" class="form-control input-sm">
+						<option
+							<?=($contact==null)?'': ($contact->getIslivraison()=='1' || $contact->getIslivraison()=='Oui' )?'selected="selected"':'';?>
+							val="1">Oui</option>
+						<option
+							<?=($contact==null)?'': ($contact->getIslivraison()=='0' || $contact->getIslivraison()=='Non' )?'selected="selected"':'';?>
+							val="0">Non</option>
+
+					</select>
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="form-group col-md-6">
+					<label>Fonction : </label> <select id="SELECT_FONCTION"
+						name="CONTACT_FONCTION" class="form-control input-sm">
+					</select>
+				</div>
+
+				<div class="form-group col-md-6">
+					<label>Service :</label> <select id="SELECT_CONTACT_TYPE"
+						name="CONTACT_TYPE" class="form-control input-sm">
+					</select>
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="form-group col-md-6">
+					<label>Téléphone : </label> <input type="text" name="CONTACT_TEL"
+						class="form-control input-sm"
+						value="<?=($contact==null)?'':$contact->getPhone();?>">
+				</div>
+				<div class="form-group col-md-6">
+					<label>Fax : </label> <input type="text" name="CONTACT_FAX"
+						class="form-control input-sm"
+						value="<?=($contact==null)?'':$contact->getFax();?>">
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="form-group col-md-12">
+					<label>Linkedin : </label> <input type="text" name="CONTACT_LINKEDIN"
+						class="form-control input-sm"
+						value="<?=($contact==null)?'':$contact->getLinkedin();?>">
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="form-group col-md-6">
+					<label>Portable : </label> <input type="text" name="CONTACT_MOBILE"
+						class="form-control input-sm"
+						value="<?=($contact==null)?'':$contact->getMobile();?>">
+				</div>
+				<div class="form-group col-md-6">
+					<label>Email : </label> <input type="email" name="CONTACT_EMAIL"
+						class="form-control input-sm"
+						value="<?=($contact==null)?'':$contact->getEmailcontact();?>">
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="form-group col-md-6">
+					<label>Adresse : </label>
+					<textarea name="CONTACT_ADRESSE" class="form-control" rows="3" id="add"><?=($contact==null)?'':$contact->getAdress();?></textarea>
+				</div>
+				<div class=" col-md-6">
+					<div class="col-md-4">
+						<div class="form-group">
+							<label>CP : </label> <input type="text" id="CodePostal"
+								name="CONTACT_ZIPCODE" class="form-control input-sm"
+								value="<?=($contact==null)?'':$contact->getZipcode();?>">
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="form-group">
+							<label>Ville : </label> <input type="text" id="Ville"
+								name="CONTACT_CITY" class="form-control input-sm"
+								value="<?=($contact==null)?'':$contact->getCity();?>">
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="form-group">
+							<label>Pays : </label> <input type="text" id="Pays"
+								name="CONTACT_COUNTRY" class="form-control input-sm"
+								value="<?=($contact==null)?'':$contact->getCountry();?>">
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="row metier">
+				<div class="col-md-12">
+    				<div class="col-md-3">
+    					<div class="md-checkbox has-warning">
+    						<input type="checkbox" name="MT_CT_MYHD[]" <?=(count($mt_ct)>0)?((in_array('Print',$mt_ct))?'checked="checked"':''):''?> id="mt_ct_1" value="Print" class="md-check"> <label
+    							for="mt_ct_1"> <span class="inc"></span> <span
+    							class="check"></span> <span class="box"></span> Print
+    						</label>
+    					</div>
+    				</div>
+    				<div class="col-md-3">
+    					<div class="md-checkbox has-success">
+    						<input type="checkbox" name="MT_CT_MYHD[]" <?=(count($mt_ct)>0)?((in_array('Digital',$mt_ct))?'checked="checked"':''):''?> id="mt_ct_2" value="Digital" class="md-check"> <label 
+    							for="mt_ct_2"> <span></span> <span
+    							class="check"></span> <span class="box"></span> Digital
+    						</label>
+    					</div>
+    				</div>
+    				<div class="col-md-3">
+    					<div class="md-checkbox has-error">
+    						<input type="checkbox" name="MT_CT_MYHD[]" <?=(count($mt_ct)>0)?((in_array('Studio',$mt_ct))?'checked="checked"':''):''?> id="mt_ct_3" value="Studio" class="md-check"> <label
+    							for="mt_ct_3"> <span></span> <span class="check"></span>
+    							<span class="box"></span> Studio
+    						</label>
+    					</div>
+    				</div>
+    				<div class="col-md-3">
+    					<div class="md-checkbox has-success">
+    						<input type="checkbox" name="MT_CT_MYHD[]" <?=(count($mt_ct)>0)?((in_array('Dev',$mt_ct))?'checked="checked"':''):''?> id="mt_ct_4" value="Dev"
+    							class="md-check"> <label for="mt_ct_4"> <span></span> <span
+    							class="check"></span> <span class="box"></span> Dev
+    						</label>
+    					</div>
+    				</div>
+				</div>
+			</div>
+			<?php if ($user!=null):?>
+			<div class="alert alert-info">
+    			<div class="row">
+    				<div class="col-md-12">
+						<div class="col-md-4">
+    						<div class="form-group">
+    							<label>Identifiant MyHD :</label>
+    							<div class="input-icon margin-top-10">
+    								<i class="fa fa-envelope"></i> <input type="text"
+    									disabled="disabled" class="form-control"
+    									value="<?=$user->getLoginuser();?>">
+    							</div>
+    						</div>
+						</div>
+						<div class="col-md-8">
+    						<div class="form-group">
+    							<label>Mot de passe :</label>
+    							<div class="input-icon margin-top-10">
+    								<i class="fa fa-user"></i> <input type="text"
+    									disabled="disabled" class="form-control"
+    									value="<?=$user->getPassworduser();?>">
+    							</div>
+    						</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<?php endif;?>
+		</div>
+	</div>
+</div>
+<div class="modal-footer">
+	<button type="button" id="BTN_CLOSE_MODAL" class="btn default btn-xs"
+		data-dismiss="modal">
+		<i class="fa fa-times"></i> Fermer
+	</button>
+	<button type="submit" id="BTN_SUBMIT_FORM_CONTACT"
+		class="btn blue btn-xs">
+		<i class="fa fa-save"></i> Valider
+	</button>
+
+</div>
+
+<script type="text/javascript">
+	if($("#SELECT_FORMS1").prop('selectedIndex')==6){
+			$('.metier').hide();
+			// $('input[name="CONTACT_FIRSTNAME"]').val($(".p2 .namecustomer").val());
+			// $('input[name="CONTACT_LASTNAME"]').val($(".p2 .lastnamecustomer").val());
+			// $('input[name="CONTACT_TEL"]').val($(".p2 .phone").val());
+			// $('input[name="CONTACT_FAX"]').val($(".p2 .fax").val());
+			// $('input[name="CONTACT_EMAIL"]').val($(".p2 .emailprincipal").val());
+			$('#add').val($(".p2 .adresse").val());
+			$('input[name="CONTACT_ZIPCODE"]').val($(".p2 .zipcode").val());
+			$('input[name="CONTACT_CITY"]').val($(".p2 .city").val());
+			$('input[name="CONTACT_COUNTRY"]').val($(".p2 .country").val());
+		}else{
+			// $('input[name="CONTACT_FIRSTNAME"]').val('');
+			// $('input[name="CONTACT_LASTNAME"]').val('');
+			// $('input[name="CONTACT_TEL"]').val('');
+			// $('input[name="CONTACT_FAX"]').val('');
+			// $('input[name="CONTACT_EMAIL"]').val('');
+			$('#add').val($(".p1 .adresse").val());
+			$('input[name="CONTACT_ZIPCODE"]').val($(".p1 .zipcode").val());
+			$('input[name="CONTACT_CITY"]').val($(".p1 .city").val());
+			$('input[name="CONTACT_COUNTRY"]').val($(".p1 .country").val());
+		}
+//getContactTypes();
+function getContactTypes(){
+	var select = $('#SELECT_CONTACT_TYPE');
+	$.ajax({
+        url: '/get_types_contact',
+        dataType: 'json',
+        success: function(json) {
+            $.each(json, function(index, value) {
+            	var selected='';
+
+            	<?php if ($contact!=null):?>
+        		var code="<?=$contact->getTypecontact();?>";
+					if('"'+code+'"'==index){
+            			selected='selected="selected"';
+					}
+				<?php endif;?>	
+            	
+            	select.append('<option '+selected+' value='+ index +'>'+ value +'</option>');
+            });
+        }
+    });
+}
+
+getFonctionsTypes(12);//Fonction
+getFonctionsTypes(13);//Service
+function getFonctionsTypes(param){
+
+	if(param==12){
+		var select = $('#SELECT_FONCTION');
+	}
+	if(param==13){
+		var select = $('#SELECT_CONTACT_TYPE');
+	}
+	
+	$.ajax({
+        url: '/get_options/'+param,
+        dataType: 'json',
+        success: function(json) {
+            $.each(json, function(index, value) {
+            	var selected='';
+
+            	<?php if ($contact!=null):?>
+            	if(param==12){
+        			var code="<?=$contact->getFonction();?>";
+						if('"'+code+'"'==index){
+	            			selected='selected="selected"';
+						}
+            	}
+            	if(param==13){
+            		var code="<?=$contact->getTypecontact();?>";
+					if('"'+code+'"'==index){
+            			selected='selected="selected"';
+					}
+            	}	
+				<?php endif;?>	
+            	
+            	select.append('<option '+selected+' value='+ index +'>'+ value +'</option>');
+            });
+        }
+    });
+}
+
+var form_contact = $('#FORM_CONTACT');
+var error3 = $('.alert-danger', form_contact);
+var success3 = $('.alert-success', form_contact);
+
+var emailContact='<?=($contact==null)?0:$contact->getEmailcontact();?>';
+
+form_contact.validate({
+    errorElement: 'span', //default input error message container
+    errorClass: 'help-block help-block-error', // default input error message class
+    focusInvalid: false, // do not focus the last invalid input
+    ignore: "",  // validate all fields including form hidden input
+    messages: {
+    },
+    rules: {
+  	  'CONTACT_FIRSTNAME':{
+            required: true,
+        },
+        'CONTACT_LASTNAME':{
+            required: true,
+        }
+        ,
+        /*
+        'CONTACT_FONCTION':{
+            required: true,
+        },
+        'CONTACT_TEL':{
+            required: true,
+        },*/
+        'CONTACT_EMAIL':{
+            required: true,
+            email: true,
+            /*remote: {
+                url: "/check_exist_email/2",
+                type: "post",
+                data:{EMAIL_CONTACT:emailContact}
+             }*/
+        },
+        /*
+        'USER_PASSWORD' : {
+             minlength : 3
+        },
+        'USER_PASSWORD_CONFIRM' : {
+                 minlength : 3,
+                 equalTo : "#USER_PASSWORD"
+         },
+         'USER_LOGIN':{
+             required: true,
+         }*/
+    },
+
+    invalidHandler: function (event, validator) { //display error alert on form submit              
+        success3.hide();
+        error3.show();
+        Metronic.scrollTo(error3, -200);
+    },
+
+    highlight: function (element) { // hightlight error inputs
+        $(element)
+            .closest('.form-group').addClass('has-error'); // set error class to the control group
+    },
+
+    unhighlight: function (element) { // revert the change done by hightlight
+        $(element)
+            .closest('.form-group').removeClass('has-error'); // set error class to the control group
+    },
+
+    success: function (label) {
+        label
+            .closest('.form-group').removeClass('has-error'); // set success class to the control group
+    },
+
+    submitHandler: function (form) {
+        	error3.hide();
+       		$(form).attr('action', "/form_new_contact_processing");
+
+	        Metronic.setAssetsPath("/ressources_myhd/assets/");
+		   	Metronic.blockUI({
+		   		target: '#MODAL_CONTACT_CONTENT',
+		   		message: 'Veuillez patienter...',
+		   		boxed: true
+		   	});
+		   	
+			var formData = $(form).serializeArray();
+			$.ajax({			
+		        url: $(form).attr("action"),          
+		        type : "POST",
+		        dataType:'json',
+		        data:  formData,
+		        success : function(data) {
+
+		        	if(data.success==true){
+			        	$('#MODAL_NEW_CONTACT').modal('hide');
+		        		reload_table_contacts();
+		        		reload_table_history();
+		        		toastr.success('Edition avec succès', 'Succès');
+		        	 }else if(data.success==false){
+		        		toastr.error('Erreur de modification', 'Erreur');
+		        	 }
+		        	 
+		         },
+		        error:function(err){
+		        	toastr.error('Erreur...', 'Erreur');
+			    }
+			}).done(function( data ) {Metronic.unblockUI('#MODAL_CONTACT_CONTENT');});     			
+			return false;
+    }
+});
+</script>

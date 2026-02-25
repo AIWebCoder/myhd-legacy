@@ -1,0 +1,189 @@
+<div class="modal-header">
+	<h4 class="modal-title">
+		<i class="fa fa-warning"></i> La liste des BATs non validés
+	</h4>
+</div>
+<div class="modal-body form">
+	<div class="form-body">
+		<div class="row">
+			<div class="col-md-12">
+				<div class="alert alert-warning">
+					<i class="fa fa-info-circle"></i> Nous informons que les BATs des
+					dossiers ci-dessous n'ont toujours pas été validés malgré plusieurs
+					relances. Merci de contacter rapidement les clients pour validation
+					des BATs.
+				</div>
+			</div>
+		</div>
+
+		<div class="table-toolbar" style="margin-bottom: 5px;">
+			<div class="row">
+				<div class="col-md-12">
+					<div class="btn-group pull-right">
+						<button type="button" onclick="reload_table_bats();" title=""
+							class="btn btn-info btn-sm tooltips"
+							data-original-title="Actualiser la liste">
+							<i class="fa fa-refresh"></i> Actualiser
+						</button>
+						<button type="button" onclick="EXPORT_LIST_BAT(0);" title=""
+							class="btn btn-warning btn-sm tooltips"
+							data-original-title="Exporter la liste">
+							<i class="fa fa-cloud-download"></i> Exporter
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+		<table class="table table-striped table-bordered table-hover"
+			id="table_bats">
+			<thead>
+				<tr>
+					<th class="table-checkbox"><input type="checkbox"
+						class="group-checkable" data-set="#table_bats .checkboxes" /></th>
+					<th>N°</th>
+					<th>Client</th>
+					<th>Infos</th>
+					<th>Date</th>
+					<th>Nb de jours</th>
+				</tr>
+			</thead>
+			<tbody>
+			</tbody>
+		</table>
+	</div>
+</div>
+<div class="modal-footer">
+	<button type="button" id="BTN_CLOSE_MODAL" class="btn default btn-sm"
+		data-dismiss="modal">
+		<i class="fa fa-times"></i> Fermer
+	</button>
+</div>
+<script type="text/javascript">
+var url='/sdt_bats_job';
+var table_bats = $('#table_bats');
+//begin first table
+table_bats.dataTable({
+//Internationalisation. For more info refer to http://datatables.net/manual/i18n
+"language": {
+	             "processing":"Traitement en cours...",
+	             "aria": {
+	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+	             },
+	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+	             "infoPostFix":    "",
+	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+	             "search": "Filtrer&nbsp;:",
+	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+	             "paginate": {
+	                 "previous":"Pr&eacute;c&eacute;dent",
+	                 "next": "Suivant",
+	                 "last": "Dernier",
+	                 "first": "Premier"
+	             }
+			},
+	    "ajax": {
+			"url": url, // ajax source
+	     },		
+	  	"processing": true,
+	  	"ordering":false,
+		"bStateSave": true, // save datatable state(pagination, sort, etc) in cookie.
+		"lengthMenu": [
+		 [5, 15, 20, -1],
+		 [5, 15, 20, "All"] // change per page values here
+		],
+		//set the initial value
+		"pageLength": 20,            
+		"pagingType": "bootstrap_full_number",
+});
+
+var tableWrapper = jQuery('#table_bats_wrapper');
+
+table_bats.find('.group-checkable').change(function () {
+var set = jQuery(this).attr("data-set");
+var checked = jQuery(this).is(":checked");
+jQuery(set).each(function () {
+if (checked) {
+   $(this).attr("checked", true);
+   $(this).parents('tr').addClass("active");
+} else {
+   $(this).attr("checked", false);
+   $(this).parents('tr').removeClass("active");
+}
+});
+jQuery.uniform.update(set);
+});
+
+table_bats.on('change', 'tbody tr .checkboxes', function () {
+$(this).parents('tr').toggleClass("active");
+});
+
+tableWrapper.find('.dataTables_length select').addClass("form-control input-xsmall input-inline");
+
+function reload_table_bats(){
+	table_bats.api().ajax.url( url).load();
+}
+
+//EXPORTER LA SELECTION
+function EXPORT_LIST_BAT(id){     	   
+		var TableauIdProcess = new Array();
+		var j = 0;
+		if(id>0){
+			TableauIdProcess[0]=id;
+		}else{	
+			table_bats.$('input[class="checkboxes"]').each(function(){
+			var checked = jQuery(this).is(":checked");
+			if(checked){
+				TableauIdProcess[j] = jQuery(this).val();
+				j++;
+			}
+			});
+		}
+		
+		if(TableauIdProcess.length<1){
+			bootbox.dialog({
+		                title: "<i class='fa fa-warning'></i> Avertissement",
+		                message: 'Attention aucune ligne n\'est sélectionnée',
+		                buttons: {
+		                    CANCEL: {
+		                        label: "<i class='fa fa-times'></i> Ok"
+		                    }
+		                }
+		            });
+		}else{
+			
+			bootbox.confirm("Voulez vous vraiment exporter la liste des dossiers sélectionnées ?", function(result) {
+				if(result==true){	
+						Metronic.setAssetsPath("/ressources_myhd/assets/");
+				    	Metronic.blockUI({
+							target: '#content_modal',
+							message: 'Veuillez patienter...',
+							boxed: true
+						});
+						$.ajax({
+					        url : url,
+					        type: 'POST',
+					        dataType: 'json',
+					        data: {selection:TableauIdProcess},
+					        success : function(data){
+					        	Metronic.unblockUI(); 
+					        }
+			    		}).done(function(data){
+			    		Metronic.unblockUI('#content_modal');
+			    	     var $a = $("<a>");
+			    	     $a.attr("href",data.file);
+			    	     $("body").append($a);
+			    	     $a.attr("download","export_list_bats.xls");
+			    	     $a[0].click();
+			    	     $a.remove();
+			    	 }); 
+				}
+			});			
+		}
+}
+
+</script>

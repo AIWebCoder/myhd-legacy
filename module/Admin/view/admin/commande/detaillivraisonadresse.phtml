@@ -1,0 +1,526 @@
+<?php if($action=="expidition"):?>
+<form id="FORM_DATAIL_ADRESSE_expidition">
+<div class="caption">
+
+	<input type="text" id="ID_LIV_ADRESS" name="ID_LIV_ADRESS"
+		class="form-control input-sm hidden"
+		value="<?=($adresse==null)?'0':$adresse->getId();?>">
+	<input type="text" id="ID_LIV_COMMANDE_ADRESS" name="ID_LIV_COMMANDE_ADRESS"
+		class="form-control input-sm hidden"
+		value="<?=($adresssehascmd==null)?'0':$adresssehascmd->getId();?>">
+	<div class="row">
+		<div class="col-md-12">
+			<div class="panel panel-ehcg">
+				<div class="panel-heading">
+					<h3 class="panel-title">
+						<i style="color: #fdc300;" class="fa fa-chevron-right"></i> Saisie
+						de l'expédition
+					</h3>
+					
+					
+					
+				</div>
+				<div class="panel-body ">
+				<div class="pull-right">
+				<button id="btn-close-modal" type="button" data-dismiss="modal" class="btn btn-default">Annuler</button>
+					<button id="btn-save" type="submit" class="btn blue">Valider</button>
+				</div>
+					<div class="well col-md-12">
+						<div class="col-md-6">
+							<h4>Address</h4>
+							<address>
+								<strong><?=($adresse==null)?'':$adresse->getLibelle();?></strong><br> <?=($adresse==null)?'':$adresse->getAdresse1();?>, <?=($adresse==null)?'':$adresse->getAdresse2();?><br> 
+    							<?=($adresse==null)?'':$adresse->getAdresse3();?>,<?=($adresse==null)?'':$adresse->getAdresse4();?> <?=($adresse==null)?'':$adresse->getCodePostal();?><br>
+
+							</address>
+
+						</div>
+						<div class="col-md-6">
+							<h4>Contact</h4>
+							<address>
+								<strong><?=($adresse==null)?'':$adresse->getNomcontact();?> <?=($adresse==null)?'':$adresse->getPrenomcontact();?></strong><br>
+								<strong>Email :</strong> <a href="mailto:#" style="color: blue;"><?=($adresse==null)?'':$adresse->getEmail();?></a>
+								<br>
+								<strong>Tél :</strong> <span style="color: blue;"> <?=($adresse==null)?'':$adresse->getTelephone();?></span><br>
+
+								<strong>Fax</strong> <a href="mailto:#" style="color: blue;"><?=($adresse==null)?'':$adresse->getEmail();?></a>
+							</address>
+						</div>
+						
+					</div>
+
+					<div class="well col-md-12">
+						<div class="col-md-6">
+					
+    							<div class="col-md-4"> Quantité Prévue : </div>
+    							<div class="col-md-8"> 
+    							<input
+    								id="quantite_Prevu" class="form-control " disabled="disabled"
+    								name="quantite_Prevu"
+    								value="<?=($adresssehascmd==null)?"":$adresssehascmd->getQuantite();?>" type="text">
+    							</div>
+    						
+					
+						</div>
+						<div class="col-md-6">
+							<div class=" date-picker input-daterange"
+								data-date="" data-date-format="dd-mm-yyyy">
+								<div class="row">
+									<div class="col-md-12">
+										
+										<div class="col-md-4">Date Prévue :</div>
+										<div class="col-md-8">
+											<input disabled="disabled" value="<?= ($adresssehascmd->getDateprevue()!=null)?($adresssehascmd->getDateprevue()->format('d-m-Y')):$datenow->format('d-m-Y');?>" class="form-control"
+												name="DATE_Prevu" id="DATE_Prevu"
+												type="text">
+										</div>
+
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-6">
+							
+										<div class="col-md-4">Quantité Éxpedier :</div>
+										<div class="col-md-8">
+											<input disabled="disabled" value="<?=($adresssehascmd==null)?0:(($adresssehascmd->getQuantiteExpedie()!=null)?$adresssehascmd->getQuantiteExpedie():0);?>" class="form-control"
+												name="quantite_Expedier" id="quantite_Expedier"
+												type="text">
+										</div>
+
+						</div>
+					</div>
+					<div class="well col-md-12">
+						
+						
+							<div class="row">
+							<div class="col-md-12 ">
+								<h3 >Expédition</h3>
+								
+								<div class="col-md-12 alert alert-info <?php if($adresssehascmd->getQuantiteExpedie()==$adresssehascmd->getQuantite()):?>hidden<?php endif;?>" id="expedition_div" >
+									<div class="hidden">
+										<input value="0" id="input_id_exp">
+										<input value="<?=($adresssehascmd->getId()==null)?0:$adresssehascmd->getId();?>" id="input_id_cmd_adresse">
+									
+									</div>
+									<div class="col-md-4">
+        							<div class=" date-picker input-daterange"
+        								data-date="" data-date-format="dd-mm-yyyy">
+        								<div class="row">
+        										<div class="col-md-12 ">
+        										<div class="col-md-4">Date d'expédition</div>
+        										<div class="col-md-8">
+        											<input value="<?= ($adresssehascmd->getDateexpedie()!=null)?($adresssehascmd->getDateexpedie()->format('d-m-Y')):$datenow->format('d-m-Y');?>" class="form-control"
+        												name="DATE_expedition" id="DATE_expedition"
+        												type="text">
+        										</div>
+        
+        									</div>
+        								</div>
+        							</div>
+									</div>
+										<div class="col-md-2 ">
+        								<label class="col-md-4">Qte</label>
+        								<div class="col-md-8">
+        								<input id="quantite_liv" class="form-control  "
+        								name="quantite_liv"
+        								value="<?=($adresssehascmd==null)?'':$adresssehascmd->getIdbl();?>"></div>
+        							</div>
+        							<div class="col-md-3 ">
+        								<label class="col-md-4">N° BL</label>
+        								<div class="col-md-8">
+        								<input id="num_bon_liv" class="form-control  "
+        								name="num_bon_liv"
+        								value="<?=($adresssehascmd==null)?'':$adresssehascmd->getIdbl();?>"></div>
+        							</div>
+							
+        							<div class="col-md-3 ">
+        								<div class="col-md-4">Transporteur</div>
+        								<div class="col-md-8">
+        								<input id="id_Transporteur" class="form-control"
+        								name="id_Transporteur"
+        								value="<?=($adresssehascmd==null)?'':$adresssehascmd->getTransporteur();?>">
+        								</div>
+        							</div>
+        							<div class="col-md-12   " style="padding-top: 10px">
+        							<span class="col-md-9" id="LOADER_ADD_MSG_exp"></span>
+									<a type="button"  class="btn btn-success btn-sm col-md-3 pull-right" onclick="addexpeditionquantite()">Ajouter <span id="LOADER_ADD_exp"></span></a>
+									</div>
+							</div>
+							<div class="col-md-12">
+								<table class="table table-striped table-bordered table-hover" id="table_livraison_expedition"style="align: center;">
+    								<thead>
+    									<tr>
+    									<th class="table-checkbox"><input type="checkbox"
+																	class="group-checkable"
+																	data-set="#table_livraison_expedition .checkboxes" /></th>
+    									<th>Date éxpedition</th><th>Quantité</th><th>BL</th><th>Transporteur</th><th>Action</th></tr>
+    								</thead>
+    								<tbody></tbody>
+								</table>
+							</div>
+							</div>
+						</div>
+					</div>
+
+
+				</div>
+			</div>
+
+
+
+
+		</div>
+
+	</div>
+</div>
+</form>
+<?php elseif($action=="receptions"):?>
+<form id="FORM_DATAIL_ADRESSE_receptions">
+<div class="caption">
+
+	<input type="text" id="ID_LIV" name="ID_LIV"
+		class="form-control input-sm hidden"
+		value="<?=($adresse==null)?'0':$adresse->getId();?>">
+	<div class="row">
+		<div class="col-md-12">
+			<div class="panel panel-ehcg">
+				<div class="panel-heading">
+					<h3 class="panel-title">
+						<i style="color: #fdc300;" class="fa fa-chevron-right"></i> Saisie des réceptions
+					</h3>
+				</div>
+				<div class="panel-body ">
+				<div class="pull-right">
+				<button type="button" data-dismiss="modal" class="btn btn-default">Annuler</button>
+				</div>
+					<div class="well col-md-12">
+						<div class="col-md-4">
+							<h4>Address</h4>
+							<address>
+								<strong><?=($adresse==null)?'':$adresse->getLibelle();?></strong><br> <?=($adresse==null)?'':$adresse->getAdresse1();?>, <?=($adresse==null)?'':$adresse->getAdresse2();?><br> 
+    							<?=($adresse==null)?'':$adresse->getAdresse3();?>,<?=($adresse==null)?'':$adresse->getAdresse4();?> <?=($adresse==null)?'':$adresse->getCodePostal();?><br>
+
+							</address>
+
+						</div>
+						<div class="col-md-4">
+							<h4>Contact</h4>
+							<address>
+								<strong><?=($adresse==null)?'':$adresse->getNomcontact();?> <?=($adresse==null)?'':$adresse->getPrenomcontact();?></strong><br>
+								<strong>Email :</strong> <a href="mailto:#" style="color: blue;"><?=($adresse==null)?'':$adresse->getEmail();?></a>
+								<br>
+								<strong>Tél :</strong> <span style="color: blue;"> <?=($adresse==null)?'':$adresse->getTelephone();?></span><br>
+
+								<strong>Fax</strong> <a href="mailto:#" style="color: blue;"><?=($adresse==null)?'':$adresse->getEmail();?></a>
+							</address>
+						</div>
+						<div class="col-md-4">
+							<h4>Détail</h4>
+							<address>
+								<strong>Loop, Inc.</strong><br> 795 Park Ave, Suite 120<br> San
+								Francisco, CA 94107<br> <abbr title="Phone">P:</abbr> (234)
+								145-1810
+							</address>
+						</div>
+					</div>
+
+					<div class="well col-md-12" >
+						<div class="col-md-6">
+					
+    							<div class="col-md-4"> Quantité Prévue : </div>
+    							<div class="col-md-8"> 
+    							<input
+    								id="quantite_Prevu" class="form-control input-sm"
+    								name="quantite_Prevu" disabled="disabled"
+    								value="<?=($adresssehascmd==null)?"":$adresssehascmd->getQuantite();?>">
+    							</div>
+    						
+					
+						</div>
+						<div class="col-md-6">
+							<div class=" date-picker input-daterange"
+								data-date="" data-date-format="dd-mm-yyyy">
+								<div class="row">
+									<div class="col-md-12">
+										
+										<div class="col-md-4">Date Prévue :</div>
+										<div class="col-md-8">
+											<input  disabled="disabled" value="<?= ($adresssehascmd->getDateprevue()!=null)?($adresssehascmd->getDateprevue()->format('d-m-Y')):$datenow->format('d-m-Y');?>" class="form-control"
+												name="DATE_Prevu" id="DATE_Prevu"
+												type="text">
+										</div>
+
+									</div>
+								</div>
+							</div>
+						</div>
+	
+					</div>
+					<div class="well col-md-12">
+					<div class="table-toolbar pull-right">
+														
+    					<div class="btn-group">
+    						<a
+    						onclick="GETPLUPLOAD()"
+    						class="btn btn-default btn-sm">
+    						<i class="fa fa-plus"></i>  Saisie de réceptions
+    					</a>
+    					</div>
+					</div>
+					<?php if(count($expedition)>0):?>
+							<table class="table table-striped table-bordered table-hover" style="align: center;">
+								<tr><th>Date</th><th>Quantité</th><th>Nom</th><th>Référence</th><th>Action</th></tr>
+								<?php foreach ($expedition as $exp):?>
+								<tr><td>1</td><td></td><td></td><td></td><td>1</td></tr>
+								<?php endforeach;?>
+							</table>		
+					<?php endif;?>	
+					</div>
+
+
+				</div>
+			</div>
+
+
+
+
+		</div>
+
+	</div>
+</div>
+</form>
+<?php endif;?>
+<script type="text/javascript">		
+$('.date-picker').datepicker({
+    autoclose: true
+  });
+
+
+
+//addAdresseLivrason if id client not null
+
+//JQUERY VALIDATION FORM add adresse
+	  var form3 = $('#FORM_DATAIL_ADRESSE_expidition');
+	  var error3 = $('.alert-danger', form3);
+	  var success3 = $('.alert-success', form3);
+		
+	  form3.validate({
+	      errorElement: 'span', //default input error message container
+	      errorClass: 'help-block help-block-error', // default input error message class
+	      focusInvalid: false, // do not focus the last invalid input
+	      ignore: "",  // validate all fields including form hidden input
+	      messages: {
+	      },
+	      rules: {
+	    
+	 
+	          
+	      },
+
+	      invalidHandler: function (event, validator) { //display error alert on form submit              
+	          success3.hide();
+	          error3.show();
+	          Metronic.scrollTo(error3, -200);
+	      },
+
+	      highlight: function (element) { // hightlight error inputs
+	          $(element)
+	              .closest('.form-group').addClass('has-error'); // set error class to the control group
+	      },
+
+	      unhighlight: function (element) { // revert the change done by hightlight
+	          $(element)
+	              .closest('.form-group').removeClass('has-error'); // set error class to the control group
+	      },
+
+	      success: function (label) {
+	          label
+	              .closest('.form-group').removeClass('has-error'); // set success class to the control group
+	      },
+
+	      submitHandler: function (form) {
+	          //success1.show();
+	          error3.hide();
+	         $(form).attr('action', "/form_add_adresse_deatail");
+				$('#modal_loading_body').html(loader_modal_html);
+				$('#modal_loading').modal('show');	
+				var formData = $(form).serializeArray();
+				$.ajax({			
+			        url: $(form).attr("action"),          
+			        type : "POST",
+			        dataType:'json',
+			        data:  formData,
+			        success : function(data) {
+			        	if(data.success==true){
+	    	        		$('#modal_loading').modal('hide');
+	    	        		$('#btn-close-modal').click();
+
+			        	}
+			         },
+			        error:function(err){
+			        	$('#modal_loading').modal('hide');
+			        
+				    }
+					});     			
+				return false;
+	          
+	      }
+	  });
+
+	  function addexpeditionquantite(){
+		  $('#LOADER_ADD_exp').html("");
+		  $('#LOADER_ADD_MSG_exp').html("");
+			var input_id_cmd_adresse=<?=($adresssehascmd->getId()==null)?0:$adresssehascmd->getId();?>;
+			console.log(input_id_cmd_adresse);
+			var id=$('#input_id_exp').val();
+			var quantite_liv=$('#quantite_liv').val();
+			var quantite_Prevu=$('#quantite_Prevu').val();
+			var quantite_Expedier=$('#quantite_Expedier').val();
+			var num_bon_liv=$('#num_bon_liv').val();
+			var id_Transporteur=$('#id_Transporteur').val();
+			var DATE_expedition=$('#DATE_expedition').val();
+			
+					console.log("previ"+quantite_Prevu);
+					console.log("livrai"+quantite_liv);
+					console.log("quantite_Expedier"+quantite_Expedier);
+					
+					if(   ((parseInt(quantite_liv))<=parseInt(quantite_Prevu))  &&  parseInt(quantite_liv)>0 && ((parseInt(quantite_liv)+parseInt(quantite_Expedier)))<=parseInt(quantite_Prevu)){
+						$('#LOADER_ADD_exp').html("<i class='fa fa-spinner fa-spin'></i>");
+						
+						var datas = {id:id,input_id_cmd_adresse:input_id_cmd_adresse,quantite_liv:quantite_liv,num_bon_liv:num_bon_liv,id_Transporteur:id_Transporteur,DATE_expedition:DATE_expedition};
+						$.ajax({
+					        url: '/save_expeditionquantite',
+					        dataType: 'json',
+					        type: 'POST',
+					        data: datas,
+					        success: function(json) {
+					        	if(json.success==true){
+					        		$('#LOADER_ADD_exp').html("");
+					        		reload_datatable_livraison_expedition();
+					        		
+					        		$('#quantite_Expedier').val(json.quantiteExpedier);
+					        		$('#quantite_liv').val(0);
+					        		
+					        		console.log("quantiteExpedier"+json.quantiteExpedier);
+				        			console.log("quantite_Prevu"+quantite_Prevu);
+				        			
+					        		if(json.quantiteExpedier == quantite_Prevu){
+					        			
+					        			$('#expedition_div').addClass("hidden");
+					        		}
+					        		reload_datatable_livraison_commande();
+					        	}
+					        }
+					    });
+					}else{
+						
+						$('#LOADER_ADD_MSG_exp').html("<div class='alert alert-warning'><i class='fa fa-warning'></i> Verifier votre quantité !!!!</div>");
+					}	
+				
+			return false;
+	  }
+	  function DLexpeditionquantite(id){
+		
+	    	
+	  	    var msg="Voulez vous vraiment supprimer saise d\'éxpedition ?";
+	  	       bootbox.confirm(msg, function(result) {
+	  	   		if(result==true){ 
+	  		   		$.ajax({
+	  			        url : "/deletehdexpeditionquantite/"+id,
+	  			        dataType: 'json',
+	  			        success : function(response){
+	  				         toastr.success(response.message,response.title);
+	  				       reload_datatable_livraison_expedition();
+
+	  				       if(response.quantite_livrais!=null){
+	  				    	 
+	  				    	$('#quantite_Expedier').val(response.quantite_livrais);
+	  						var quantite_Prevu=$('#quantite_Prevu').val();
+	  				    	if(response.quantite_livrais < quantite_Prevu){
+	  				    		$('#expedition_div').removeClass("hidden");
+	  				    	}
+	  				       }
+	  				     
+	  				      
+	  			        }
+	  		   		});
+	  	   		}  	  
+	  	       });			
+	  	  }
+		   var table_livraison_expedition = $('#table_livraison_expedition');
+		   table_livraison_expedition.dataTable({
+
+	      // Internationalisation. For more info refer to http://datatables.net/manual/i18n
+	      "language": {
+		             "processing":"Traitement en cours...",
+		             "aria": {
+		                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+		                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+		             },
+		             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+		             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+		             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+		             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+		             "infoPostFix":    "",
+		             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+		             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+		             "search": "Filtrer&nbsp;:",
+		             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+		             "paginate": {
+		                 "previous":"Pr&eacute;c&eacute;dent",
+		                 "next": "Suivant",
+		                 "last": "Dernier",
+		                 "first": "Premier"
+		             }
+				},
+		"ajax": {
+				"url": "/sourcedatatable_table_livraison_expedition/<?=($adresssehascmd->getId()==null)?0:$adresssehascmd->getId();?>", // ajax source
+		   },		
+		  "processing": true,
+		  "ordering":false,
+	      "bStateSave": true, // save datatable state(pagination, sort, etc) in cookie.
+	      "lengthMenu": [
+	          [5, 15, 20, -1],
+	          [5, 15, 20, "All"] // change per page values here
+	      ],
+	      // set the initial value
+	      "pageLength": 5,            
+	      "pagingType": "bootstrap_full_number",
+	      "columnDefs": [{  // set default column settings
+	          'orderable': false,
+	          'targets': [0]
+	      }, {
+	          "searchable": false,
+	          "targets": [0]
+	      }],
+	  });
+
+	  var tableWrapper = jQuery('#table_livraison_expedition');
+
+	  table_livraison_expedition.find('.group-checkable').change(function () {
+	      var set = jQuery(this).attr("data-set");
+	      var checked = jQuery(this).is(":checked");
+	      jQuery(set).each(function () {
+	          if (checked) {
+	              $(this).attr("checked", true);
+	              $(this).parents('tr').addClass("active");
+	          } else {
+	              $(this).attr("checked", false);
+	              $(this).parents('tr').removeClass("active");
+	          }
+	      });
+	      jQuery.uniform.update(set);
+	  });
+
+	  table_livraison_expedition.on('change', 'tbody tr .checkboxes', function () {
+	      $(this).parents('tr').toggleClass("active");
+	  });
+
+	  tableWrapper.find('.dataTables_length select').addClass("form-control input-xsmall input-inline");
+
+	  function reload_datatable_livraison_expedition(){
+		  table_livraison_expedition.api().ajax.url( "/sourcedatatable_table_livraison_expedition/<?=($adresssehascmd->getId()==null)?0:$adresssehascmd->getId();?>").load();
+		}
+		
+  </script>

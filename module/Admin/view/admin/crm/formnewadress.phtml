@@ -1,0 +1,104 @@
+<div class="modal-header" style="background-color: #fcf8e3;">
+	<button type="button" class="close" data-dismiss="modal"
+		aria-hidden="true"></button>
+	<h4 class="modal-title">
+		<i class="fa fa-truck"></i> <?=($adresse==null)?'Ajouter une adresse':'Modification adresse';?>
+		</h4>
+</div>
+<div class="modal-body">
+	<input type="hidden" id="ID_LIV" name="ID_LIV"
+		class="form-control input-sm"
+		value="<?=($adresse==null)?'0':$adresse->getId();?>">
+	<div class="form-body">
+		<div class="row">
+			<div class=" form-group col-md-12 ">
+				<input type="hidden" name="IdCostomer" value="<?=$idCustomer;?>">
+				
+				<div class="form-group col-md-12">
+				<?=($adresse==null)?'':($adresse->getIsDefault()==1)?'<span class="badge badge-primary"><i class="fa fa-check"></i> Adresse principale</span>':'';?>
+				</div>
+				
+				<!-- 
+				<div class="form-group col-md-6">
+					<div class="md-checkbox">
+						<input type="checkbox"
+							<?=($adresse==null)?'':($adresse->getIsDefault()==1)?'checked="checked"':'';?>
+							name="IsDefault" value="1" id="checkbox_adr_default" class="md-check">
+						<label for="checkbox_adr_default"> <span></span> <span class="check"></span>
+							<span class="box"></span> Adresse principal
+						</label>
+					</div>
+				</div> -->
+				
+				<div class="form-group col-md-12">
+					<div class="md-checkbox">
+						<input type="checkbox"
+							<?=($adresse==null)?'':($adresse->getIsAdresseFacture()==1)?'checked="checked"':'';?>
+							name="IsAdresseFacture" value="1" id="checkbox_adr_facture" class="md-check">
+						<label for="checkbox_adr_facture"> <span></span> <span class="check"></span>
+							<span class="box"></span> Adresse de facturation
+						</label>
+					</div>
+				</div>
+				
+				<div class="form-group col-md-6">
+					<label>Libelle <span style="color: red;"> * </span>:
+					</label>
+					<textarea id="Libelle" class="form-control input-sm" name="Libelle"
+						rows="1"><?=($adresse==null)?'':$adresse->getLibelle();?></textarea>
+				</div>
+				<div class="form-group col-md-6">
+					<label>Adresse 1 <span style="color: red;"> * </span>:
+					</label>
+					<textarea id="Adresse1" class="form-control input-sm"
+						name="Adresse1" rows="2"><?=($adresse==null)?'':$adresse->getAdresse1();?></textarea>
+				</div>
+				<div class="form-group col-md-6">
+					<label>Adresse 2 : </label>
+					<textarea class="form-control input-sm" name="Adresse2" rows="2"><?=($adresse==null)?'':$adresse->getAdresse2();?></textarea>
+				</div>
+				<div class="form-group col-md-6">
+					<label>Adresse 3 : </label>
+					<textarea class="form-control input-sm" name="Adresse3" rows="2"><?=($adresse==null)?'':$adresse->getAdresse3();?></textarea>
+				</div>
+				<div class="form-group col-md-6">
+					<label>Adresse 4 : </label>
+					<textarea class="form-control input-sm" name="Adresse4" rows="2"><?=($adresse==null)?'':$adresse->getAdresse4();?></textarea>
+				</div>
+				<div class=" col-md-6">
+					<div class="col-md-4">
+						<div class="form-group">
+							<label>CP : </label> <input type="text" id="CodePostal"
+								name="CodePostal" class="form-control input-sm"
+								value="<?=($adresse==null)?'':$adresse->getCodePostal();?>">
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="form-group">
+							<label>Ville : </label> <input type="text" id="Ville"
+								name="Ville" class="form-control input-sm"
+								value="<?=($adresse==null)?'':$adresse->getVille();?>">
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="form-group">
+							<label>Pays : </label> <input type="text" id="Pays" name="Pays"
+								class="form-control input-sm"
+								value="<?=($adresse==null)?'':$adresse->getPays();?>">
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</div>
+<div class="modal-footer">
+	<button type="button" data-dismiss="modal"
+		class="btn btn-danger btn-xs">
+		<i class="fa fa-times"></i> Annuler
+	</button>
+	<button id="btn-save" type="submit" class="btn blue btn-xs">
+		<i class="fa fa-save"></i> Enregistrer
+	</button>
+</div>

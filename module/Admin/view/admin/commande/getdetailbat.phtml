@@ -1,0 +1,471 @@
+<div class="row">
+	<div class="col-md-12">
+		<div class="panel panel-default">
+			<div class="panel-body">
+				<p align="center">
+					<?php if ($privieuw_large == null): ?>
+						<?php if ($job->getJobstatesid() != null && $job->getJobstatesid()->getCode() != 'BAT_VAL'): ?>
+
+							<a href="javascript:;" <?php if (isset($loggedUser) && ($loggedUser->getRankuser() != 0) && ($loggedUser->getRankuser() != 11)): ?>
+									onclick="GETPLUPLOAD(<?= ($job == null) ? 0 : $job->getIdjob(); ?>,0)" <?php endif; ?>> <img
+									align="middle" src="<?= $this->basePath('img/pdf-bat-icon-128.png'); ?>" alt=""
+									style="max-width: 200px; height: auto; display: block;" data-src="">
+							</a>
+
+						<?php else: ?>
+							<a href="javascript:;"> <img align="middle" src="<?= $this->basePath('img/pdf-bat-icon-128.png'); ?>"
+									alt="" style="max-width: 200px; height: auto; display: block;" data-src="">
+							</a>
+						<?php endif; ?>
+					<?php else: ?>
+						<a href="<?= ($privieuw_large == null) ? '' : $privieuw_large; ?>" class="fancybox-button " rel="gallery"
+							data-rel="fancybox-button">
+							<img src="<?= ($privieuw_large == null) ? '' : $privieuw_large; ?>" alt="" align="middle"
+								style="max-width: 200px; height: auto; display: block;" data-src="">
+						</a>
+					<?php endif; ?>
+				</p>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="row">
+	<div class="col-md-12">
+		<div class="panel panel-default">
+			<div class="panel-body">
+				<input id="idbat_prod" class="hidden" value="<?= ($mediaid == null) ? 0 : $mediaid; ?>">
+				<?php if ($job->getJobstatesid() != null && $mediapdf != null): ?>
+					<div class="row">
+						<div class="col-md-12">
+							<?php if ($job->getJobstatesid()->getCode() == 'BAT_VAL'): ?>
+								<p style="margin-bottom: 0px;">
+									<img src="<?= $this->basePath('ressources_myhd/img/icones/ok.png'); ?>">
+									Bon à tirer validé
+								</p>
+							<?php else: ?>
+								<?php if (isset($loggedUser) && $loggedUser->getRankuser() != 11): ?>
+									<a type="button" style="color: #1d1600;"
+										onclick="addcommantemail(<?= ($job == null) ? 0 : $job->getIdjob(); ?>,2)" class=""> <img
+											src="<?= $this->basePath('ressources_myhd/img/icones/i1.png'); ?>">
+										Valider le bon à tirer
+									</a>
+								<?php endif; ?>
+							<?php endif; ?>
+						</div>
+					</div>
+
+					<div class="row">
+						<div class="col-md-12">
+							<?php if ($job->getJobstatesid()->getCode() == 'BAT_RET'): ?>
+								<p style="margin-bottom: 0px;">
+									<img src="<?= $this->basePath('ressources_myhd/img/icones/cancel.png'); ?>">
+									Bon à tirer refusé
+								</p>
+							<?php else: ?>
+								<?php if (isset($loggedUser) && $loggedUser->getRankuser() != 11): ?>
+									<?php if ($job->getJobstatesid()->getCode() != 'BAT_VAL'): ?>
+										<a type="button" style="color: #1d1600;"
+											onclick="addcommantemail(<?= ($job == null) ? 0 : $job->getIdjob(); ?>,4)" class=""> <img
+												src="<?= $this->basePath('ressources_myhd/img/icones/i2.png'); ?>">
+											Refuser le bon à tirer
+										</a>
+									<?php endif; ?>
+								<?php endif; ?>
+							<?php endif; ?>
+						</div>
+					</div>
+
+				<?php endif; ?>
+				<?php if ($mediapdfclient != null): ?>
+					<!-- div class="row">
+					<div class="col-md-12">
+
+						<a style="color: #1d1600;"
+							href="<=($mediapdfclient==null)?'':$mediapdfclient;?>" class="" target="_blank"><img
+							src="<=$this->basePath('ressources_myhd/img/icones/i3.png');?>">
+							Télécharger le bon à tirer client</a>
+
+					</div>
+				</div-->
+				<?php endif; ?>
+				<!-- 				<php if (isset($loggedUser) && $loggedUser->getRankuser () == 3 || $mediapdfclient ==null ):?> -->
+				<?php if ($mediapdf != null || $mediavid != null): ?>
+					<div class="row">
+						<div class="col-md-12">
+
+							<a style="color: #1d1600;" href="/download_bat/<?= ($job == null) ? 0 : $job->getIdjob(); ?>" class=""
+								target="_blank"><img src="<?= $this->basePath('ressources_myhd/img/icones/i3.png'); ?>">
+								Télécharger le bon à tirer</a>
+
+						</div>
+					</div>
+				<?php endif; ?>
+				<!--  
+					<?php if ($mediavid != null): ?>
+								<div class="row">
+									<div class="col-md-12">
+				
+										<a style="color: #1d1600;"
+											href="<?= ($mediavid == null) ? '' : $mediavid; ?>" class="" target="_blank"><img
+											src="<?= $this->basePath('ressources_myhd/img/icones/i3.png'); ?>">
+											Télécharger le bon à tirer</a>
+									</div>
+								</div>
+					<?php endif; ?>
+					-->
+				<!-- 				<php endif;?> -->
+				<!-- div class="row">
+					<div class="col-md-12">
+						<a style="color: #1d1600;"
+							onclick="getpreviewcontentbat(<=($job==null)?0:$job->getIdjob();?>)"
+							type="button" class=""> <img
+							src="<php echo $this->basePath('ressources_myhd/img/icones/i4.png');?>">
+							Zoom - Feuilleteur
+						</a>
+					</div>
+				</div-->
+				<div class="row">
+					<div class="col-md-12">
+						<a style="color: #1d1600; cursor: pointer;" id="id_env" class=""><img
+								src="<?= $this->basePath('ressources_myhd/img/icones/i5.png'); ?>">
+							Envoyer un fichier pour faire le BAT</a>
+					</div>
+				</div>
+
+				<div class="row">
+					<div class="col-md-12">
+						<a style="color: #1d1600; cursor: pointer;" id="id_cmt" class=""><img
+								src="<?= $this->basePath('ressources_myhd/img/icones/i6.png'); ?>">
+							Ajouter un commentaire</a>
+					</div>
+				</div>
+				<?php if (isset($loggedUser) && in_array($loggedUser->getRankuser(), array(3, 6))): ?>
+					<div class="row">
+						<div class="col-md-12">
+							<a style="color: #1d1600; cursor: pointer;"
+								onclick="renvoyermailcommande(<?= ($job == null) ? 0 : $job->getIdjob(); ?>)" class=""><img
+									src="<?= $this->basePath('ressources_myhd/img/icones/i7.png'); ?>">
+								Renvoyer le mail BAT</a>
+						</div>
+					</div>
+				<?php endif; ?>
+
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="row">
+	<div class="col-md-12">
+		<div class="panel panel-warning">
+			<div class="panel-heading">
+				<i class="fa fa-files-o"></i> Documents attachés
+			</div>
+			<div class="panel-body">
+
+				<div class="row">
+					<div class="col-md-12">
+						<table id="datatabledocs" class="table table-bordered table-striped">
+							<tr>
+								<td>Document</td>
+								<td>Validé par</td>
+								<td>Action</td>
+							</tr>
+							<?php if ($job->getIfkquote() != null): ?>
+								<tr>
+									<td>PDF Devis</td>
+									<td><?= ($uservalidequota != null) ? ($uservalidequota->getLastnameuser() . ' ' . $uservalidequota->getFirstnameuser()) : ""; ?>
+									</td>
+									<td><a target="_blank" href="/pdf_devis/<?= $job->getIfkquote()->getId() ?>/1"
+											class="btn btn-xs blue" title="Télecharger PDF du devis"><i
+												class="fa fa-file-pdf-o"></i></a>
+									</td>
+								</tr>
+							<?php endif; ?>
+
+							<?php if ($job->getNumwtp() != null): ?>
+								<tr>
+									<td>PDF Devis WTP</td>
+									<td><?= ($uservalidequota != null) ? ($uservalidequota->getLastnameuser() . ' ' . $uservalidequota->getFirstnameuser()) : ""; ?>
+									</td>
+									<td>
+										<a target="_blank" href="/pdf_devis_wtp/<?= $job->getIdjob() ?>/1" class="btn btn-xs blue" title="Télecharger PDF du devis">
+											<i class="fa fa-file-pdf-o"></i>
+										</a>
+									</td>
+								</tr>
+							<?php endif; ?>
+
+							<?php if ($mediapdf != null): ?>
+								<tr>
+									<td>PDF Bat</td>
+									<td><?= ($utilisateur_validebat != null) ? ($utilisateur_validebat->getLastnameuser() . ' ' . $utilisateur_validebat->getFirstnameuser()) : ""; ?>
+									</td>
+									<td><a target="__blank" href="<?= ($mediapdf == null) ? '' : $mediapdf; ?>"
+											class="btn btn-xs green" title="Télecharger PDF Bat signés" class=""><i
+												class="fa fa-file-pdf-o"></i></a>
+									</td>
+								</tr>
+							<?php endif; ?>
+
+							<?php if (isset($loggedUser) && ($loggedUser->getRankuser() != 0)): ?>
+								<tr>
+									<td>Ordre fabrication</td>
+									<td><?= ($job->getFrsname() != null) ? ($job->getFrsname()) : ""; ?></td>
+									<td>
+										<a target="__blank" href="/pdf_orderfab/<?= $job->getIdjob() ?>/1" class="btn btn-xs purple" title="Télecharger PDF Order fabrication">
+											<i class="fa fa-file-pdf-o"></i>
+										</a>
+										<select id="file-select" data-id='<?= $job->getIfkquote()->getId() ?>'>
+											<option value="">--</option>
+											<option title="Fichier PDF fourni" value="FPF">FPF</option>
+											<option title="Fichier PDF à composer" value="FC">FC</option>
+											<option title="Fichier réimpression sans changement" value="FR">FR</option>
+											<option title="Fichier réimpression avec modification" value="RM">RM</option>
+										</select>
+										<script>
+											$.ajax({
+												url: 'https://task.havetdigital.fr/tasks/get-quote-txt-option-pao.php',
+												method: 'GET',
+												data: {
+													id: $('#file-select').data('id'), // Fetch the ID stored in the data attribute of the select element
+												},
+												success: function (response) {
+													var mydata = JSON.parse(response);
+													$('#file-select').val(mydata.txtOptionPao);
+												},
+												error: function (xhr, status, error) {
+													console.error('Error:', error);
+													console.log('Status:', status);
+													console.log('XHR:', xhr);
+												}
+											});
+
+											$('#file-select').change(function () {
+												$.ajax({
+													url: 'https://task.havetdigital.fr/tasks/update-quote-txt-option-pao.php',
+													method: 'POST',
+													data: {
+														id: $(this).data('id'), // Fetch the ID stored in the data attribute of the select element
+														txtOptionPao: $(this).val(), // Fetch the ID stored in the data attribute of the select element
+													},
+													success: function (response) {
+
+													},
+													error: function (xhr, status, error) {
+														console.error('Error:', error);
+														console.log('Status:', status);
+														console.log('XHR:', xhr);
+														alert('Error')
+													}
+												});
+											});
+
+										</script>
+									</td>
+
+								</tr>
+							<?php endif; ?>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="row">
+	<div class="col-md-12">
+		<div class="panel panel-info">
+			<div class="panel-heading">
+				<i class="fa fa-calendar"></i> Expédition
+				<?php if (isset($loggedUser) && ($loggedUser->getRankuser() != 11)): ?>
+					<a onclick="MAJ_EXPEDITION()" class="btn btn-primary btn-xs pull-right" title="Enregistrer la modification des dates expédition">
+						<i class="fa fa-check"></i>
+					</a>
+				<?php endif; ?>
+			</div>
+			<div class="panel-body">
+				<form id="FORM_EXPEDITION">
+					<input type="hidden" name="TYPE" value="EXP">
+					<input name="JOB_ID" type="hidden" value="<?= $job->getIdjob(); ?>">
+
+					<div class="form-group">
+						<div class="md-checkbox">
+							<input name="delaiImperative" value="1" type="checkbox" <?= ($job->getDelaiImperative() == 1) ? 'checked="checked"' : ''; ?> id="checkbox_di" class="md-check"> <label
+								for="checkbox_di"> <span></span> <span class="check"></span> <span class="box"></span>
+								Délai impératif
+							</label>
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label>Délai souhaité (Après BAT):</label> <input name="Delailivraisonfr"
+							value="<?= $job->getDelailivraisonfr(); ?>" type="text" class="form-control">
+						<span class="badge badge-info">Prévisionnelle (après validation BAT) :
+							<?= ($dateExpeditionPrevu != null) ? $dateExpeditionPrevu->format('d-m-Y') : '--'; ?></span>
+					</div>
+
+					<div class="form-group">
+						<label>Date expédition prévisionnelle :</label>
+						<div class="input-group input-medium date date-picker" data-date-format="dd-mm-yyyy">
+							<input name="ExpeditionPrevueDate" id="INPUT_DATE_EXPEDITION_PREVU" type="text"
+								value="<?= ($job->getExpeditionprevuedate() != null) ? $job->getExpeditionprevuedate()->format('d-m-Y') : ''; ?>"
+								class="form-control"> <span class="input-group-btn">
+								<button class="btn default" type="button">
+									<i class="fa fa-calendar"></i>
+								</button>
+							</span>
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label>Date expédition réelle:</label>
+						<div class="input-group input-medium date date-picker" data-date-format="dd-mm-yyyy">
+							<input name="" id="INPUT_DATE_EXPEDITION" disabled="disabled" type="text"
+								value="<?= ($job->getDeliverydate() != null) ? $job->getDeliverydate()->format('d-m-Y') : ''; ?>"
+								class="form-control"> <span class="input-group-btn">
+								<button class="btn default" type="button">
+									<i class="fa fa-calendar"></i>
+								</button>
+							</span>
+						</div>
+					</div>
+					<input style="display: none;" id="BTN_SUBMIT_HIDDEN_FORM" type="submit" value="Valider">
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+<script type="text/javascript">
+	//$('[data-toggle="tooltip"]').tooltip();
+
+	$('.date-picker').datepicker({
+		language: 'fr',
+		autoclose: true,
+	});
+
+	$('#id_env').click(function () {
+		$('#doc_attache').click();
+	});
+	$('#id_cmt').on("click", function () {
+		$('#id_bat_cmnt').click();
+	});
+
+
+	//renvoyermailcommande
+	function renvoyermailcommande(idjob) {
+		Metronic.setAssetsPath("/ressources_myhd/assets/");
+		Metronic.blockUI({
+			message: 'Veuillez patienter pendent l\'envoi du mail ...',
+			boxed: true
+		});
+		//return false;
+		//$('#div_rlance_mail').html(loader_modal_html);
+		$.ajax({
+			url: "/renvoyermailcommande",
+			type: 'POST',
+			dataType: 'json',
+			data: { idjob: idjob },
+			success: function (data) {
+				if (data.success == true) {
+
+					toastr.success('renvoyer mail avec succès', 'Succès');
+				} else if (response.success == false) {
+
+					toastr.error('Erreur de renvoyer mail', 'Erreur');
+				}
+				//$('#div_rlance_mail').html("");
+				Metronic.unblockUI();
+			}
+		}).done(function (data) {
+			Metronic.unblockUI();
+		});
+	}
+
+	function MAJ_EXPEDITION() {
+		$('#BTN_SUBMIT_HIDDEN_FORM').click();
+	}
+
+	//FORM ADD FILE
+	var urlUpdateJob = "/change_etat_commande";
+	var formExp = $('#FORM_EXPEDITION');
+	var error2 = $('.alert-danger', formExp);
+	var success2 = $('.alert-success', formExp);
+
+	formExp.validate({
+		errorElement: 'span', //default input error message container
+		errorClass: 'help-block help-block-error', // default input error message class
+		focusInvalid: false, // do not focus the last invalid input
+		ignore: "",  // validate all fields including form hidden input
+		messages: {
+		},
+		rules: {
+			Delailivraisonfr: {
+				required: true,
+				number: true,
+				min: 1,
+				max: 60
+			},
+			ExpeditionPrevueDate: {
+				required: true,
+			},
+		},
+
+		invalidHandler: function (event, validator) { //display error alert on form submit              
+			success2.hide();
+			error2.show();
+			Metronic.scrollTo(error2, -200);
+		},
+
+		highlight: function (element) { // hightlight error inputs
+			$(element)
+				.closest('.form-group').addClass('has-error'); // set error class to the control group
+		},
+
+		unhighlight: function (element) { // revert the change done by hightlight
+			$(element)
+				.closest('.form-group').removeClass('has-error'); // set error class to the control group
+		},
+
+		success: function (label) {
+			label
+				.closest('.form-group').removeClass('has-error'); // set success class to the control group
+		},
+
+		submitHandler: function (form) {
+			//success1.show();
+			error2.hide();
+
+			$(form).attr('action', urlUpdateJob);
+
+			Metronic.setAssetsPath("/ressources_myhd/assets/");
+			Metronic.blockUI({
+				message: 'Veuillez patienter...',
+				boxed: true
+			});
+
+			var formData = $(form).serializeArray();
+			$.ajax({
+				url: $(form).attr("action"),
+				type: "POST",
+				data: formData,
+				dataType: 'json',
+				success: function (json) {
+					if (json.success == true) {
+						Metronic.unblockUI();
+						toastr.success('Mise a jour avec succès', 'Succès');
+						location.reload();
+					} else {
+						toastr.success('Erreur de mise a jour', 'Erreur');
+					}
+				}
+			}).done(function (data) { Metronic.unblockUI(); });
+			return false;
+		}
+	});
+
+</script>

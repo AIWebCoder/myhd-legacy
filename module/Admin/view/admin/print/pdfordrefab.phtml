@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>IMPRESSION PDF DOSSIER DE FABRICATION</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta content="width=device-width, initial-scale=1.0" name="viewport" />
+<meta http-equiv="Content-type" content="text/html; charset=utf-8">
+<!-- BEGIN GLOBAL MANDATORY STYLES -->
+<link
+	href="http://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700&subset=all"
+	rel="stylesheet" type="text/css" />
+<link
+	href="<?php echo $this->basePath('ressources_myhd/assets/global/plugins/font-awesome/css/font-awesome.min.css') ?>"
+	rel="stylesheet" type="text/css" />
+<link
+	href="<?php echo $this->basePath('ressources_myhd/assets/global/plugins/simple-line-icons/simple-line-icons.min.css') ?>"
+	rel="stylesheet" type="text/css" />
+<link
+	href="<?php echo $this->basePath('ressources_myhd/assets/global/plugins/bootstrap/css/bootstrap.min.css') ?>"
+	rel="stylesheet" type="text/css" />
+<link
+	href="<?php echo $this->basePath('ressources_myhd/assets/global/plugins/uniform/css/uniform.default.css') ?>"
+	rel="stylesheet" type="text/css" />
+<link
+	href="<?php echo $this->basePath('ressources_myhd/assets/global/plugins/bootstrap-switch/css/bootstrap-switch.min.css') ?>"
+	rel="stylesheet" type="text/css" />
+<!-- END GLOBAL MANDATORY STYLES -->
+<!-- BEGIN PAGE LEVEL STYLES -->
+<link
+	href="<?php echo $this->basePath('ressources_myhd/assets/admin/pages/css/invoice.css') ?>"
+	rel="stylesheet" type="text/css" />
+<!-- END PAGE LEVEL STYLES -->
+<!-- BEGIN THEME STYLES -->
+<link
+	href="<?php echo $this->basePath('ressources_myhd/assets/global/css/components-rounded.css') ?>"
+	id="style_components" rel="stylesheet" type="text/css" />
+<link
+	href="<?php echo $this->basePath('ressources_myhd/assets/global/css/plugins.css') ?>"
+	rel="stylesheet" type="text/css" />
+<link
+	href="<?php echo $this->basePath('ressources_myhd/assets/admin/layout3/css/layout.css') ?>"
+	rel="stylesheet" type="text/css" />
+<link id="style_color"
+	href="<?php echo $this->basePath('ressources_myhd/assets/admin/layout3/css/themes/default.css') ?>"
+	rel="stylesheet" type="text/css" />
+<link
+	href="<?php echo $this->basePath('ressources_myhd/assets/admin/layout3/css/custom.css') ?>"
+	rel="stylesheet" type="text/css" />
+<!-- END THEME STYLES -->
+<link rel="shortcut icon"
+	href="<?php echo $this->basePath('ressources_myhd/favicon.ico') ?>" />
+<style type="text/css">
+@page {
+	size: A4;
+	margin: 0;
+}
+
+.page-content {
+	background: #ffffff !important;
+}
+
+.panel-default>.panel-heading {
+	background-color: #000;
+	color: #fff;
+}
+
+.table thead {
+	background-color: #000 !important;
+}
+
+.table thead tr th {
+/* 	color: #fff !important; */
+}
+
+@media print {
+	body {
+		-webkit-print-color-adjust: exact;
+	}
+	.panel-default>.panel-heading {
+		background-color: #000 !important;
+		color: #fff !important;
+	}
+	.panel-title {
+		color: #fff !important;
+	}
+	/*
+
+	.panel-title {
+		color: inherit !important;
+		font-size: 14px !important;
+		margin-bottom: 0 !important;
+		margin-top: 0 !important;
+	}
+	.badge {
+		font-size: 11px !important;
+		font-weight: 300 !important;
+		text-align: center !important;
+		height: 18px !important;
+		padding: 3px 6px 3px 6px !important;
+		-webkit-border-radius: 12px !important;
+		-moz-border-radius: 12px !important;
+		border-radius: 12px !important;
+		text-shadow: none !important;
+		text-align: center !important;
+		vertical-align: middle !important;
+		color: #fff !important;
+	}
+	.badge-success {
+		background-color: #45B6AF !important;
+		background-image: none !important;
+	}
+	.badge-danger {
+		background-color: #F3565D !important;
+		background-image: none !important;
+	}
+	.fa:before {
+		color: #000 !important;
+	}
+	.title-commande {
+		color: #444868 !important;
+	}
+	.title-commande>.muted {
+		color: #444868 !important;
+	}
+	.table thead{
+		background-color: #000 !important;
+	}
+	.table thead tr th {
+		color: #fff !important;
+	} */
+	.table thead tr th {
+		background-color: #ffcc33 !important;
+	}
+
+}
+</style>
+</head>
+<body>
+	<!-- BEGIN PAGE CONTAINER -->
+	<div class="page-container">
+		<!-- BEGIN PAGE CONTENT -->
+		<div class="page-content">
+			<div class="container">
+				<!-- BEGIN PAGE CONTENT-->
+				<div class="invoice">
+					<div style="margin-bottom: 0px;" class="row invoice-logo">
+						<div class="col-xs-6 invoice-logo-space">
+							<?php if($logo!=null):?>
+								<img
+								src="<?=$logo;?>"
+								class="img-responsive" alt="" style="max-height: 100px;"/>
+							<?php else:?>
+								<img
+								src="<?php echo $this->basePath('img/LOGO_HAVET_DIGITAL.png') ?>"
+								class="img-responsive" alt="" style="max-height: 190px;" />
+							<?php endif;?>
+							<!-- ul style="font-size: 12px;" class="list-unstyled">
+    						    <= ($fournisseur!=null)?('<li>Tél :'.$fournisseur->getTel().' </li>'):''?>
+    							<= ($fournisseur!=null)?('<li>Fabrication :'.$fournisseur->getName().' </li>'):''?>
+							</ul> -->
+						</div>
+						<div class="col-xs-6">
+						<p>
+							<h3><b>Order de fabrication <?= $job->getJobnumber()?></b></h3>
+								<center><?=$dNow->format('d/m/Y');?></center></p>
+						</div>
+					</div>
+					
+					
+			
+					
+					
+							<table style="margin: 0px 0 10px 0; font-size: 12px;"
+								class="table table-bordered ">
+								<thead style="background-color:#ffcc33 !important;">
+									<tr>
+										<th colspan="4" >Produit 87979 - 3. Carte de visite petit format - R° - Métiers - IMP</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td >Client :</td><td ></td><td >Contact :</td><td ></td>
+									</tr>
+									<tr>
+										<td colspan="4">Prépresse : <?=($d!=null)?$optionPaoPrepress[$d->getTxtoptionpao()]:'';?></td>
+									</tr>
+							<?php if (count($elements)>0):?>
+								<?php foreach ($elements as $e):?>
+								<tr>
+										<td><?=$e->getElementtitle();?></td>
+										<td>
+											<p>Format : <?=$e->getTxtformat();?></p>
+											<p>Support : <?=$e->getTxtsupport();?></p>
+											<p>Impression : <?=$e->getTxtprint();?></p>
+										</td>
+										<td class="hidden-480">
+											<p>Façonnage : <?=$e->getTxtfaconnage();?></p>
+											<p>Finition : <?=$e->getTxtfinition();?></p>
+										</td>
+										<td class="hidden-480"><?=$e->getTxtelementdescription();?></td>
+									</tr>
+								<?php endforeach;?>
+							<?php endif;?>
+								<tr>
+										<td colspan="4">Assemblage : <?=($d!=null)?$d->getTxtassemblage():'';?></td>
+									</tr>
+									<tr>
+										<td colspan="4">Emballage : <?=($d!=null)?$d->getTxtemballage():'';?></td>
+									</tr>
+									<tr>
+										<td colspan="4">Livraison : <?=($d!=null)?$d->getTxtexpedition():'';?></td>
+									</tr>
+									<tr>
+										<td colspan="4" align="center" style="font-size: 16px;"><strong>Quantite: <?=$job->getQuantity();?> ex</strong></td>
+									</tr>
+								</tbody>
+							</table>
+								
+							<table style="margin: 15px 0 10px 0; font-size: 12px;"
+								class="table table-bordered ">
+								<thead style="background-color:#ffcc33 !important;">
+									<tr>
+										<th >Date de création</th><th >Date de bat</th><th>Date d'impression</th>
+									</tr>
+								</thead>
+								<tbody>
+									<td align="center">
+										<?= ($job->getDate()!=null)?$job->getDate()->format('d/m/Y'):"N/D"?>
+									</td>
+									
+									<td align="center">
+										<?= ($job->getBatdate()!=null)?$job->getBatdate()->format('d/m/Y'):"N/D"?>
+									</td>
+									<td align="center">
+									<?= ($delai_apr_bat!=null)?$delai_apr_bat->format('d/m/Y'):"N/D"?>
+										
+									</td>
+									
+								</tbody>
+						</table>
+						
+				<?php if($privieuw_large!=null):?>
+					
+							<table style="margin: 0px 0 10px 0; font-size: 12px;"
+								class="table table-bordered ">
+								<thead style="background-color:#ffcc33 !important;">
+									<tr>
+										<th >Épreuve de la commande <?= $job->getJobnumber()?> validé <?= ($job->getBatdate()!=null)?$job->getBatdate()->format('d/m/Y'):"N/D"?></th>
+									</tr>
+								</thead>
+								<tbody>
+									<td align="center">
+										<img src="<?=$privieuw_large;?>" width="150px;">
+									</td>
+								</tbody>
+						</table>
+					
+					
+				<?php endif;?>
+
+			
+				
+					<div class="footer" style="padding-top: 10px; border-top: 1px solid #ddd; font-size:13px; color: #333; margin-top: 20px; text-align: center;">Dossier de fabrication <?= $job->getJobnumber()?> | </div>
+				</div>
+				<!-- END PAGE CONTENT-->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

@@ -1,0 +1,1 @@
+C:/xampp/apache/bin/curl http://my.havetdigital.fr/get_task_form/tachePlanifiee

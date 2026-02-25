@@ -1,0 +1,182 @@
+<form id="FORM_ADD_TG">
+	<div class="modal-header">
+		<button type="button" class="close" data-dismiss="modal"
+			aria-hidden="true"></button>
+		<h4 class="modal-title">
+			<i class="fa fa-search"></i> <?=($tg==null)?'Ajouter':'Modifier';?> le groupe technique
+		</h4>
+	</div>
+	<div class="modal-body">
+
+		<div class="row">
+			<div class="col-md-12">
+				<input type="hidden" name="TG_ID"
+					value="<?=($tg==null)?0:$tg->getId();?>">
+
+				<div class="form-group">
+					<label>Code <span style="color: red;"> * </span>:
+					</label> <select name="TG_CODE" id="SELECT_CODE_TG"
+						class="form-control input-sm">
+					</select>
+				</div>
+
+				<div class="form-group">
+					<label>Code valeur (CODE RAPIDE) <span style="color: red;"> * </span>: </label> <input type="text" name="TG_CODE_RAPID" class="form-control input-sm" value="<?=($tg==null)?'':$tg->getCodevaleur();?>">
+				</div>
+				
+				<div class="form-group">
+					<label>Valeur <span style="color: red;"> * </span>: </label> <input type="text" name="TG_VALUE" class="form-control input-sm" value="<?=($tg==null)?'':$tg->getValeur();?>">
+				</div>
+
+				<div class="form-group">
+					<label>Type <span style="color: red;"> * </span>:
+					</label> <select name="TG_TYPE_GROUP" class="form-control input-sm">
+					<option <?php if($tg!=null):?><?=($tg->getTypegroup()=='ELEMENT')?'selected="selected"':'';?><?php else:?><?=($type=='ELEMENT')?'selected="selected"':'';?><?php endif;?> value="ELEMENT">ELEMENT</option>
+					<option <?php if($tg!=null):?><?=($tg->getTypegroup()=='GLOBAL')?'selected="selected"':'';?><?php else:?><?=($type=='GLOBAL')?'selected="selected"':'';?><?php endif;?> value="GLOBAL">GLOBAL</option>
+					</select>
+				</div>
+				
+				<div class="form-group">
+						<div class="md-checkbox">
+							<input type="checkbox" <?=($tg==null)?'':($tg->getRequiretxtfield()==1)?'checked="checked"':'';?> name="TG_REQUIREDTXTFIELD" value="1" id="checkbox_requiredfields" class="md-check"> 
+							<label for="checkbox_requiredfields"> <span></span>
+							<span class="check"></span> <span class="box"></span> Afficher un champ supplimentaire</label>
+						</div>
+				</div>
+				
+				<div class="form-group">
+					<label>Libellé du champ supplimentaire : </label> <input type="text" name="TG_LABELTXTFIELD" class="form-control input-sm" value="<?=($tg==null)?'':$tg->getLabeltxtfield();?>">
+				</div>
+				
+			</div>
+		</div>
+	</div>
+	<div class="modal-footer">
+		<button type="button" id="BTN_CLOSE_MODAL" class="btn default btn-sm"
+			data-dismiss="modal">
+			<i class="fa fa-times"></i> Fermer
+		</button>
+		<button type="submit" id="BTN_SUBMIT_FORM"  class="btn default btn-sm">
+			<i class="fa fa-save"></i> Enregistrer <span id="ID_LOADER_BTN"></span>
+		</button>
+	</div>
+</form>
+
+<script type="text/javascript">
+
+	var code='<?=($tg==null)?(($code!='')?$code:''):$tg->getCode();?>';
+	getCodesTG(code);
+
+	function getCodesTG(code){
+		var select = $('#SELECT_CODE_TG');
+		$.ajax({
+			url: '/get_codes_tg',
+			dataType: 'json',
+			success: function(json) {
+				select.empty();
+				$.each(json, function(index, value) {
+					if(index!='"TOUT"'){
+						var selected='';
+							if('"'+code+'"'==index){
+								selected='selected="selected"';
+							}
+						select.append('<option '+selected+' value='+ index +'>'+ value +'</option>');
+					}
+				});
+			}
+		}).done(function( data ) {
+			
+		});
+	}
+
+	var form2 = $('#FORM_ADD_TG');
+	var error2 = $('.alert-danger', form2);
+	var success2 = $('.alert-success', form2);
+		
+	form2.validate({
+		errorElement: 'span', //default input error message container
+		errorClass: 'help-block help-block-error', // default input error message class
+		focusInvalid: false, // do not focus the last invalid input
+		ignore: "",  // validate all fields including form hidden input
+		messages: {
+			TG_CODE_RAPID: {
+				remote: "Le code rapide doit être unique !",
+			},
+		},
+		rules: {
+			TG_CODE: {
+				required: true,
+			},
+			TG_CODE_RAPID: {
+				required: true,
+				remote: {
+					url: "/check_Unique_CodeRapid_Tg/<?=($tg==null)?0:$tg->getId();?>",
+					type: "post"
+				}
+			},
+			TG_VALUE: {
+				required: true,
+			},
+			TG_TYPE_GROUP: {
+				required: true,
+			},
+		},
+
+		invalidHandler: function (event, validator) { //display error alert on form submit              
+			success2.hide();
+			error2.show();
+			Metronic.scrollTo(error2, -200);
+		},
+
+		highlight: function (element) { // hightlight error inputs
+			$(element)
+				.closest('.form-group').addClass('has-error'); // set error class to the control group
+		},
+
+		unhighlight: function (element) { // revert the change done by hightlight
+			$(element)
+				.closest('.form-group').removeClass('has-error'); // set error class to the control group
+		},
+
+		success: function (label) {
+			label
+				.closest('.form-group').removeClass('has-error'); // set success class to the control group
+		},
+
+		submitHandler: function (form) {
+			//success1.show();
+			error2.hide();
+			$(form).attr('action', "/form_tg_processing");
+			$('#ID_LOADER_BTN').html("<i class='fa fa-spinner fa-spin'></i>");
+			$('#BTN_SUBMIT_FORM,#BTN_CLOSE_MODAL').attr("disabled", true);	
+			var formData = $(form).serializeArray();
+			$.ajax({			
+				url: $(form).attr("action"),          
+				type : "POST",
+				dataType:'json',
+				data:  formData,
+				success : function(data) {
+					if(data.success){
+						$('#ID_LOADER_BTN').html("");
+						$('#BTN_SUBMIT_FORM,#BTN_CLOSE_MODAL').attr("disabled", false);
+						toastr.success('Groupe technique créer avec succès', 'Succès');
+						$('#modal').modal('hide');
+						<?php if (empty($code)):?>
+							reload_table_groupes_techniques();
+						<?php endif;?>
+					}else{
+						$('#ID_LOADER_BTN').html("");
+						$('#BTN_SUBMIT_FORM,#BTN_CLOSE_MODAL').attr("disabled", false);
+						toastr.error('Erreur d\'ajout du groupe technique', 'Erreur');
+						$('#modal').modal('hide');
+					}
+				},
+				error:function(err){
+				}
+			});     			
+			return false;
+			
+		}
+	});
+
+</script>

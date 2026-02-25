@@ -1,0 +1,1937 @@
+<?php
+echo $this->headLink ()
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/admin/pages/css/profile.css' ) )->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/css/myhdstyle.css' ) );
+?>
+
+<?php
+/*
+ * echo $this->headLink ()
+ * ->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-datetimepicker/css/bootstrap-datetimepicker.min.css' ) )
+ * ->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-wysihtml5/bootstrap-wysihtml5.css' ) )
+ * ->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.css' ) )
+ * ->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.css' ) )
+ * ->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/fancybox/source/jquery.fancybox.css' ) )
+ * ->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2.css' ) )
+ * ->prependStylesheet ( $this->basePath ( 'ressources_myhd/plupload/js/jquery.ui.plupload/css/jquery.ui.plupload.css' ) )
+ * ->prependStylesheet ( $this->basePath ( 'ressources_myhd/plupload/theme/default.css' ) )
+ * ->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.css' ) )
+ * ->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-datepicker/css/bootstrap-datepicker3.min.css' ) );
+ */
+?>
+
+<style>
+.form-group.form-md-line-input .form-control ~ label {
+	color: #31708f !important;
+	/*font-weight: bold !important;*/
+}
+
+.form-group.form-md-line-input {
+	margin-bottom: 20px !important;
+}
+
+.portlet.light>.portlet-title>.caption>.caption-subject {
+	font-size: 15px !important;
+}
+
+.page-content {
+	background: #F1F3FA !important;
+}
+
+.required {
+	color: #e02222 !important;
+}
+</style>
+<div class="row">
+	<div class="col-md-12">
+		<form id="FORM_CUSTOMER">
+			<div class="portlet">
+				<div class="portlet-title">
+					<div class="caption">
+						 <?=($c == null) ?'<i class="fa fa-pencil"></i> Création du nouveau client':'';?> <?php if ($c != null && $c->getIdcustomer()>0):?> <span
+							class="badge badge-info datefiche"><i class="fa fa-calendar"></i> Création le : <?=($c->getCreationdate() == null) ?'':$c->getCreationdate()->format('d-m-Y').' à '.$c->getCreationdate()->format('H:i:s');?></span>
+						<span class="badge badge-primary datefiche"><i class="fa fa-calendar"></i> Modification le : <?=($c->getUpdatedate() == null) ?'':$c->getUpdatedate()->format('d-m-Y').' à '.$c->getUpdatedate()->format('H:i:s');?></span>
+						<?php endif;?>
+						<?php if ($c != null){
+						$parse = parse_url($c->getSiteweb());
+						$site = $parse != null && isset($parse['host'])?$parse['host']:$c->getSiteweb();
+						?>
+						<button type="button" class="btn btn-xs red"><a href="https://seo.havetdigital.fr/domain/<?=$site;?>" target="_blank"><i class="fa fa-link"></i> <?=$c->getSiteweb() ?></a></button>
+						<?php }?>
+					</div>
+					<div class="actions btn-set">
+						<!--  
+						<?php if ($c != null && $c->getIdcustomer()>0):?>
+						<a class="btn default btn-sm"
+							href="/fiche_client/<?=($c == null) ?0:$c->getIdcustomer();?>"> <i
+							class="fa fa-reply"></i> Fiche client
+						</a>
+						<?php endif;?>
+						-->
+						<button class="btn btn-xs blue-madison mybtn" id="mybtn" type="submit">
+							<i class="fa fa-save"></i> Enregistrer
+						</button>
+						
+					</div>
+				</div>
+				<div class="portlet-body p1">
+					<div class="row">
+						<div class="col-md-12">
+							<!-- BEGIN PROFILE SIDEBAR -->
+							<div class="profile-sidebar">
+								<!-- PORTLET MAIN -->
+								<div class="portlet light bordered">
+									<div class="portlet-body form">
+
+										<input type="hidden" name="idcustomer"
+											value="<?=($c == null) ?0:$c->getIdcustomer();?>">
+
+										<div class="form-group">
+											<div class="md-checkbox">
+												<input type="checkbox"
+													<?=($c==null)?'checked':($c->getIsactive()==1)?'checked="checked"':'';?>
+													name="isactive" value="1" id="checkbox_activer"
+													class="md-check"> <label for="checkbox_activer"> <span></span>
+													<span class="check"></span> <span class="box"></span>
+													Activer le client
+												</label>
+											</div>
+										</div>
+
+										<div class="form-group form-md-line-input has-info">
+											<input type="text" class="form-control input-sm"
+												name="typeclient" id="" readonly=""
+												value="<?=($c != null && $c->getTypeclient()!=null) ?$c->getTypeclient():'Suspect';?>"> 
+											<label for="form_control_1">Type : </label>
+										</div>
+
+										<div class="form-group form-md-line-input has-info">
+											<input type="text" class="form-control input-sm namecustomer"
+												name="namecustomer" id="form_control_1"
+												value="<?=($c == null) ?'': $c->getNamecustomer();?>"> <label
+												for="form_control_1">Nom client : <span class="required"
+												aria-required="true"> * </span></label>
+										</div>
+
+										<div class="form-group form-md-line-input has-info">
+											<input type="text" class="form-control input-sm"
+												id="form_control_1"
+												value="<?=($c == null) ?'':$c->getIntraprintcode();?>"
+												disabled=""> <label for="form_control_1">Code client :</label>
+										</div>
+
+										<div class="form-group form-md-line-input has-info">
+											<input type="tel" class="form-control input-sm" name="phone"
+												id="form_control_1"
+												value="<?=($c == null) ?'':$c->getPhone();?>"> <label
+												for="form_control_1">Téléphone Principale :</label>
+										</div>
+
+										<div class="form-group form-md-line-input has-info">
+											<input type="email" class="form-control input-sm"
+												name="emailprincipal" id="form_control_1"
+												value="<?=($c == null) ?'':$c->getEmailprincipal();?>"> <label
+												for="form_control_1">E-mail Principale :</label>
+										</div>
+
+										<div class="form-group form-md-line-input has-info">
+											<input type="tel" class="form-control input-sm" name="fax"
+												id="form_control_1"
+												value="<?=($c == null) ?'':$c->getFax();?>"> <label
+												for="form_control_1">Fax :</label>
+										</div>
+
+										<div class="form-group form-md-line-input has-info">
+											<div class="row">
+												<div class="col-xs-4">
+													<label for="form_control_1">Site Web :</label>
+												</div>
+												<div class="col-xs-8">
+													<?php if($c != null):?>
+														<a class="client-siteweb-link" href="<?= $c->getSiteweb() ?>" target="_blank">
+															<i class="fa fa-external-link"></i> Visitez le site
+														</a>
+													<?php endif;?>
+												</div>
+											</div>
+											<div class="row">
+												<div class="col-xs-12">
+													<input type="text" class="form-control input-sm"
+														name="siteweb" id="form_control_1"
+														value="<?=($c == null) ?'':$c->getSiteweb();?>">
+												</div>
+											</div>
+										</div>
+										
+										<div class="form-group form-md-line-input has-info">
+												<select class="form-control" id="SELECT_CURRENCIES1" name="currency"></select> 
+												<label for="SELECT_CURRENCIES">Devise : <span class="required" aria-required="true">* </span></label>
+										</div>
+
+									</div>
+								</div>
+								<!-- END PORTLET MAIN -->
+								<!-- PORTLET MAIN -->
+								<div class="portlet light bordered">
+									<div class="portlet-title">
+										<div class="caption font-yellow-lemon">
+											<i class="icon-credit-card font-yellow-lemon"></i> <span
+												class="caption-subject bold uppercase"> Métiers MYHD</span>
+										</div>
+										<div class="actions"></div>
+									</div>
+									<div class="portlet-body form">
+
+										<div class="form-group form-md-checkboxes">
+											<div class="md-checkbox-list">
+												<div class="md-checkbox has-warning">
+													<input type="checkbox" name="MT_MYHD[]" <?=(count($mt)>0)?((in_array('Print',$mt))?'checked="checked"':''):''?> id="mt_1" value="Print" class="md-check"> <label
+														for="mt_1"> <span class="inc"></span> <span
+														class="check"></span> <span class="box"></span> Print
+													</label>
+												</div>
+												<div class="md-checkbox has-info">
+													<input type="checkbox" name="MT_MYHD[]" <?=(count($mt)>0)?((in_array('Digital',$mt))?'checked="checked"':''):''?> id="mt_2" value="Digital" class="md-check"> <label for="mt_2"> <span></span> <span
+														class="check"></span> <span class="box"></span> Digital
+													</label>
+												</div>
+												<div class="md-checkbox has-error">
+													<input type="checkbox" name="MT_MYHD[]" <?=(count($mt)>0)?((in_array('Studio',$mt))?'checked="checked"':''):''?> id="mt_3" value="Studio" class="md-check"> <label
+														for="mt_3"> <span></span> <span class="check"></span>
+														<span class="box"></span> Studio
+													</label>
+												</div>
+												<div class="md-checkbox has-info">
+													<input type="checkbox" name="MT_MYHD[]" <?=(count($mt)>0)?((in_array('Dev',$mt))?'checked="checked"':''):''?> id="mt_4" value="Dev"
+														class="md-check"> <label for="mt_4"> <span></span> <span
+														class="check"></span> <span class="box"></span> Dev
+													</label>
+												</div>
+											</div>
+										</div>
+
+									</div>
+								</div>
+								<!-- END PORTLET MAIN -->
+								<!-- PORTLET MAIN 
+								<div class="portlet light bordered">
+									<div class="portlet-title">
+										<div class="caption font-yellow-lemon">
+											<i class="icon-credit-card font-yellow-lemon"></i> <span
+												class="caption-subject bold uppercase"> Références bancaires</span>
+										</div>
+										<div class="actions"></div>
+									</div>
+									<div class="portlet-body form">
+										<div class="form-group form-md-line-input has-info">
+											<input type="text" class="form-control input-sm"
+												name="codebp" id="form_control_1"
+												value="<?=($c == null) ?'':$c->getCodebp();?>"> <label
+												for="form_control_1">Code Banque :</label>
+										</div>
+										<div class="form-group form-md-line-input has-info">
+											<input type="text" class="form-control input-sm"
+												name="numerocpt" id="form_control_1"
+												value="<?=($c == null) ?'':$c->getNumerocpt();?>"> <label
+												for="form_control_1">Numéro de compte :</label>
+										</div>
+										<div class="form-group form-md-line-input has-info">
+											<input type="text" class="form-control input-sm"
+												name="domiciliation" id="form_control_1"
+												value="<?=($c == null) ?'':$c->getDomiciliation();?>"> <label
+												for="form_control_1">Domiciliation :</label>
+										</div>
+										<div class="form-group form-md-line-input has-info">
+											<input type="text" class="form-control input-sm"
+												name="codeguichet" id="form_control_1"
+												value="<?=($c == null) ?'':$c->getCodeguichet();?>"> <label
+												for="form_control_1">Code guichet :</label>
+										</div>
+										<div class="form-group form-md-line-input has-info">
+											<input type="text" class="form-control input-sm"
+												name="clerib" id="form_control_1"
+												value="<?=($c == null) ?'':$c->getClerib();?>"> <label
+												for="form_control_1">Clé RIB :</label>
+										</div>
+										<div class="form-group form-md-line-input has-info">
+											<input type="text" class="form-control input-sm"
+												name="domiciliationiban" id="form_control_1"
+												value="<?=($c == null) ?'':$c->getDomiciliationiban();?>"> <label
+												for="form_control_1">Domiciliation-IBAN :</label>
+										</div>
+									</div>
+								</div>-->
+								<!-- END PORTLET MAIN -->
+							</div>
+							<!-- END BEGIN PROFILE SIDEBAR -->
+							<!-- BEGIN PROFILE CONTENT -->
+							<div class="profile-content">
+								<div class="row">
+									<div class="col-md-6">
+										<!-- BEGIN PORTLET -->
+										<div class="portlet light bordered">
+											<div class="portlet-title">
+												<div class="caption font-purple-plum">
+													<i class="icon-book-open font-purple-plum"></i> <span
+														class="caption-subject bold uppercase"> Détail du client</span>
+												</div>
+												<div class="actions"></div>
+											</div>
+											<div class="portlet-body form">
+												<div class="row">
+													<div class="col-md-6">
+														<div class="form-group form-md-line-input has-info">
+															<select class="form-control" id="SELECT_FORMS"
+																name="formsociete">
+															</select> <label for="ft">Forme Société : <span
+																class="required" aria-required="true"> * </span></label>
+														</div>
+													</div>
+													<div class="col-md-6">
+														<div class="form-group form-md-line-input has-info">
+															<select class="form-control" id="SELECT_REPRESENTATIVES1" <?=($loggedUser->getRankuser()==3 || $loggedUser->getRankuser()==6 /*&& $loggedUser->getProfileid()->getIdprofile()==1*/)?'':'disabled="disabled"'?>
+																name="representative">
+															</select> <label for="SELECT_REPRESENTATIVES">Chargé
+																d'affaire : 
+															</label>
+														</div>
+													</div>
+												</div>
+												<div class="row">
+													<div class="col-md-6">
+														<div class="form-group form-md-line-input has-info">
+															<select class="form-control" id="SELECT_EXPERT"
+																name="expert">
+															</select> <label for="form_control_1">Expert :</label>
+														</div>
+													</div>
+													<div class="col-md-6">
+														<div class="form-group form-md-line-input has-info">
+															<select class="form-control" id="SELECT_SECTEUR"
+																name="secteur">
+															</select> <label for="form_control_1">Secteur :</label>
+														</div>
+													</div>
+												</div>
+												<div class="row">
+													<div class="col-md-6">
+														<div class="form-group form-md-line-input has-info">
+															<select class="form-control" id="SELECT_DAS"
+																name="domaineactivites">
+															</select> <label for="form_control_1">Domaine d'activité
+																stratégique :</label>
+														</div>
+													</div>
+													<div class="col-md-6">
+														<div class="form-group form-md-line-input has-info">
+															<select class="form-control" id="SELECT_EFFECTIFS"
+																name="effectif">
+															</select> <label for="form_control_1">Effectif :</label>
+														</div>
+													</div>
+												</div>
+												<div class="row">
+													<div class="col-md-6">
+														<div class="form-group form-md-line-input has-info">
+															<input type="text" class="form-control input-sm"
+																name="filiale" id="form_control_1"
+																value="<?=($c == null) ?'':$c->getFiliale();?>"> <label
+																for="form_control_1">Filiale :</label>
+														</div>
+													</div>
+													<div class="col-md-6">
+														<div class="form-group form-md-line-input has-info">
+															<input type="text" class="form-control input-sm siret"
+																name="siret" id="form_control_1"
+																value="<?=($c == null) ?'':$c->getSiret();?>"> <label
+																for="form_control_1">SIRET/ICE : <span class="required"
+																aria-required="true"> * </span></label>
+														</div>
+													</div>
+												</div>
+												<div class="row">
+													<div class="col-md-6">
+														<div class="form-group form-md-line-input has-info">
+															<input type="text" class="form-control input-sm"
+																name="siren" id="form_control_1"
+																value="<?=($c == null) ?'':$c->getSiren();?>"> <label
+																for="form_control_1">SIREN / R :</label>
+														</div>
+													</div>
+													<div class="col-md-6">
+														<div class="form-group form-md-line-input has-info">
+															<select class="form-control" id="SELECT_SGEO"
+																name="secteurgeo">
+															</select> <label for="form_control_1">Secteur
+																géographique :</label>
+														</div>
+													</div>
+												</div>
+												<div class="row">
+													<div class="col-md-6">
+														<div class="form-group form-md-line-input has-info">
+															<input type="text" class="form-control input-sm"
+																name="tvaintra" id="form_control_1"
+																value="<?=($c == null) ?'':$c->getTvainra();?>"> <label
+																for="form_control_1">TVA intracommunautaire/ IF : </label>
+														</div>
+													</div>
+													<div class="col-md-6">
+														<div class="form-group form-md-line-input has-info">
+															<input type="text" class="form-control input-sm"
+																name="codeape" id="form_control_1"
+																value="<?=($c == null) ?'':$c->getCodeape();?>"> <label
+																for="form_control_1">Code APE :</label>
+														</div>
+													</div>
+												</div>
+												<div class="row">
+													<div class="col-md-6">
+														<div class="form-group form-md-line-input has-info">
+															<select class="form-control" id="SELECT_CA"
+																name="caannuel">
+															</select> <label for="form_control_1">CA Annuel :</label>
+														</div>
+													</div>
+													<div class="col-md-6">
+														<div class="form-group form-md-line-input has-info">
+															<input type="text" class="form-control input-sm"
+																name="tauxmarge" id="form_control_1"
+																value="<?=($c == null) ?'10':$c->getTauxmarge();?>"> <label
+																for="form_control_1">Taux de marge (%):</label>
+														</div>
+													</div>
+												</div>
+												<div class="row">
+													<div class="col-md-6">
+														<div class="form-group form-md-line-input has-info">
+															<input type="text" class="form-control input-sm"
+																name="nbvisitesarealise" id="form_control_1"
+																value="<?=($c == null) ?'':$c->getNbvisitesarealise();?>">
+															<label for="form_control_1">Nb visites à réaliser :</label>
+														</div>
+													</div>
+													<div class="col-md-6">
+														<div class="form-group form-md-line-input has-info">
+															<input type="text" class="form-control input-sm"
+																name="nbvisites" id="form_control_1"
+																value="<?=($c == null) ?'':$c->getNbvisites();?>"> <label
+																for="form_control_1">Nb visites réalisées :</label>
+														</div>
+													</div>
+												</div>
+												<div class="row">
+													<div class="col-md-6">
+														<div style="padding-top: 0px;"
+															class="form-group form-md-line-input">
+															<label
+																style="color: #31708f !important; font-size: 13px;"
+																for="">Dernière Visite :</label>
+
+															<div class="input-group input-medium date date-picker"
+																data-date-format="dd-mm-yyyy" data-date-start-date="">
+																<input type="text" class="form-control"
+																	name="lastvisite"
+																	value="<?=($c == null)?'':(($c->getLastvisite()!=null)?$c->getLastvisite()->format('d-m-Y'):'');?>">
+																<span class="input-group-btn">
+																	<button class="btn default" type="button">
+																		<i class="fa fa-calendar"></i>
+																	</button>
+																</span>
+															</div>
+														</div>
+													</div>
+													<div class="col-md-6">
+														<div class="form-group form-md-line-input has-info">
+															<input type="text" class="form-control input-sm"
+																name="caprevisionnel" id="form_control_1"
+																value="<?=($c == null) ?'':$c->getCaprevisionnel();?>">
+															<label for="form_control_1">Ca prévisionnel:</label>
+														</div>
+													</div>
+												</div>
+												<div class="row">
+													<div class="col-md-6">
+														<div class="form-group">
+															<div class="md-checkbox">
+																<input type="checkbox"
+																	<?=($c==null)?'':($c->getIsdealer()==1)?'checked="checked"':'';?>
+																	name="isdealer" value="1" id="checkbox6"
+																	class="md-check"> <label for="checkbox6"> <span></span>
+																	<span class="check"></span> <span class="box"></span>
+																	C'est un revendeur ?
+																</label>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+										<!-- END PORTLET -->
+										<div class="portlet light bordered">
+											<div class="portlet-body form">
+												<div class="form-group form-md-line-input">
+													<textarea class="form-control" name="descgeneral" rows="4"><?=($c == null) ?'':$c->getDescgeneral();?></textarea>
+													<label for="form_control_1">Description :</label>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="col-md-6">
+										<!-- BEGIN PORTLET -->
+										<div class="portlet light bordered">
+											<div class="portlet-title">
+												<div class="caption font-green-haze">
+													<i class="icon-pin font-green-haze"></i> <span
+														class="caption-subject bold uppercase"> Détail financier</span>
+												</div>
+												<div class="actions"></div>
+											</div>
+											<div class="portlet-body">
+												<div class="row">
+													<div class="col-md-6">
+														<div class="form-group form-md-line-input has-info">
+															<input type="text" class="form-control input-sm"
+																name="limitCsafe" id="form_control_1"
+																value="<?=($c == null) ?'':$c->getLimitCsafe();?>"> <label
+																for="form_control_1">Limite en-cours Credit Safe :</label>
+														</div>
+														<div class="form-group form-md-line-input has-info">
+															<input type="text" class="form-control input-sm"
+																name="notecreditsafe" id="form_control_1"
+																value="<?=($c == null) ?'':$c->getNotecreditsafe();?>">
+															<label for="form_control_1">Note Credit Safe :</label>
+														</div>
+
+														<div style="padding-top: 0px !important;"
+															class="form-group form-md-line-input has-info">
+															<label
+																style="color: #31708f !important; font-size: 13px;"
+																for="">Date CreditSafe :</label>
+
+															<div class="input-group input-medium date date-picker"
+																data-date-format="dd-mm-yyyy">
+																<input type="text" class="form-control"
+																	name="datecreditsafe"
+																	value="<?=($c == null) ?'':(($c->getDatecreditsafe()!=null)?$c->getDatecreditsafe()->format('d-m-Y'):'');?>">
+																<span class="input-group-btn">
+																	<button class="btn default" type="button">
+																		<i class="fa fa-calendar"></i>
+																	</button>
+																</span>
+															</div>
+														</div>
+
+														<div class="form-group form-md-line-input has-info">
+															<select class="form-control" id="SELECT_DELAI_PAIEMENT"
+																name="delaiReglement">
+															</select> <label for="form_control_1">Délai de paiement :
+																<span class="required" aria-required="true"> * </span>
+															</label>
+														</div>
+														<div class="form-group form-md-line-input has-info">
+															<select class="form-control" id="SELECT_TVA" name="tva">
+															</select> <label for="SELECT_TVA">Tva :</label>
+														</div>
+
+
+													</div>
+													<div class="col-md-6">
+
+														<div class="form-group form-md-line-input has-info">
+															<select class="form-control"
+																id="SELECT_METHODE_REGLEMENT" name="methodeReglement">
+															</select> <label for="form_control_1">Méthode de
+																règlement : <span class="required" aria-required="true">
+																	* </span>
+															</label>
+														</div>
+														<div class="form-group form-md-line-input has-info">
+															<select class="form-control" id="SELECT_MODE_REGLEMENT"
+																name="modeReglement">
+															</select> <label for="form_control_1">Mode de règlement :
+																<span class="required" aria-required="true"> * </span>
+															</label>
+														</div>
+														<div class="form-group form-md-line-input has-info">
+															<input type="text" class="form-control input-sm"
+																name="name_contact_facturation" id="form_control_1"
+																value="<?=($c == null) ?'':$c->getNameContactFacturation();?>">
+															<label for="form_control_1">Contact facturation :</label>
+														</div>
+														<div class="form-group form-md-line-input has-info">
+															<input type="tel" class="form-control input-sm"
+																name="tel_contact_facturation" id="form_control_1"
+																value="<?=($c == null) ?'':$c->getTelContactFacturation();?>">
+															<label for="form_control_1">Tél contact facturation :</label>
+														</div>
+														<div class="form-group form-md-line-input has-info">
+															<input type="email" class="form-control input-sm"
+																name="mail_contact_facturation" id="form_control_1"
+																value="<?=($c == null) ?'':$c->getMailContactFacturation();?>">
+															<label for="form_control_1">Email facturation :</label>
+														</div>
+													</div>
+												</div>
+												<div class="row">
+													<div class="col-md-12">
+														<div class="form-group">
+															<div class="md-checkbox">
+																<input type="checkbox"
+																	<?=($c==null)?'':($c->getIsglobalblocked()==1)?'checked="checked"':'';?>
+																	name="isglobalblocked" value="1" id="checkbox_bl"
+																	class="md-check"> <label for="checkbox_bl"> <span></span>
+																	<span class="check"></span> <span class="box"></span>
+																	Blocage client
+																</label>
+															</div>
+														</div>
+													</div>
+												</div>
+												<div class="row">
+													<div class="col-md-12">
+														<div class="form-group form-md-line-input">
+															<textarea class="form-control" name="remfinancier"
+																rows="4"><?=($c == null) ?'':$c->getRemfinancier();?></textarea>
+															<label for="">Remarque financier :</label>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+										<!-- END PORTLET -->
+										<div class="portlet light bordered">
+											<div class="portlet-title">
+												<div class="caption font-purple-studio">
+													<i class="icon-pointer font-purple-studio"></i> <span
+														class="caption-subject bold uppercase"> Détail de
+														l'adresse</span>
+												</div>
+												<div class="actions"></div>
+											</div>
+											<div class="portlet-body form">
+												<div class="form-group form-md-line-input">
+													<textarea class="form-control adresse" name="adresse" rows="3"><?=($c == null) ?'':$c->getAdresse();?></textarea>
+													<label for="form_control_1">Adresse : <span
+														class="required" aria-required="true"> * </span></label>
+												</div>
+
+												<div class="form-group form-md-line-input has-info">
+													<input type="text" class="form-control input-sm zipcode"
+														name="zipcode" id="form_control_1"
+														value="<?=($c == null) ?'':$c->getZipcode();?>"> <label
+														for="form_control_1">Code Postal : <span class="required"
+														aria-required="true"> * </span></label>
+												</div>
+												<div class="form-group form-md-line-input has-info">
+													<input type="text" class="form-control input-sm city"
+														name="city" id="form_control_1"
+														value="<?=($c == null) ?'':$c->getCity();?>"> <label
+														for="form_control_1">Ville : <span class="required"
+														aria-required="true"> * </span></label>
+												</div>
+
+												<div class="form-group form-md-line-input has-info">
+													<input type="text" class="form-control input-sm country"
+														name="country" id="form_control_1"
+														value="<?=($c == null) ?'':$c->getCountry();?>"> <label
+														for="form_control_1">Pays : <span class="required"
+														aria-required="true"> * </span></label>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+
+							</div>
+							<!-- END PROFILE CONTENT -->
+						</div>
+					</div>
+				</div>
+			</div>
+		</form>
+		<form id="FORM_CUSTOMER1">
+			<div class="portlet">
+				<div class="portlet-title">
+					<div class="caption">
+						 <?=($c == null) ?'<i class="fa fa-pencil"></i> Création du nouveau client':'';?> <?php if ($c != null && $c->getIdcustomer()>0):?> <span
+							class="badge badge-info datefiche"><i class="fa fa-calendar"></i> Création le : <?=($c->getCreationdate() == null) ?'':$c->getCreationdate()->format('d-m-Y').' à '.$c->getCreationdate()->format('H:i:s');?></span>
+						<span class="badge badge-primary datefiche"><i class="fa fa-calendar"></i> Modification le : <?=($c->getUpdatedate() == null) ?'':$c->getUpdatedate()->format('d-m-Y').' à '.$c->getUpdatedate()->format('H:i:s');?></span>
+						<?php endif;?>
+						<?php if ($c != null){
+						$parse = parse_url($c->getSiteweb());
+						$site = $parse != null && isset($parse['host'])?$parse['host']:$c->getSiteweb();
+						?>
+						<button type="button" class="btn btn-xs red"><a href="https://seo.havetdigital.fr/domain/<?=$site;?>" target="_blank"><i class="fa fa-link"></i> <?=$c->getSiteweb() ?></a></button>
+						<?php }?>
+					</div>
+					<div class="actions btn-set">
+						<!--  
+						<?php if ($c != null && $c->getIdcustomer()>0):?>
+						<a class="btn default btn-sm"
+							href="/fiche_client/<?=($c == null) ?0:$c->getIdcustomer();?>"> <i
+							class="fa fa-reply"></i> Fiche client
+						</a>
+						<?php endif;?>
+						-->
+						<button class="btn btn-xs blue-madison mybtn1" id="mybtn1" type="submit">
+							<i class="fa fa-save"></i> Enregistrer
+						</button>
+						
+					</div>
+				</div>
+				<div class="portlet-body p2">
+					<div class="row">
+						<div class="col-md-12">
+							<!-- BEGIN PROFILE SIDEBAR -->
+							<div class="profile-sidebar">
+								<!-- PORTLET MAIN -->
+								<div class="portlet light bordered">
+									<div class="portlet-body form">
+
+										<input type="hidden" name="idcustomer"
+											value="<?=($c == null) ?0:$c->getIdcustomer();?>">
+
+										<input type="hidden" name="CONTACT_ID"
+											value="<?=($contact==null)?0:$contact->getIdcontact();?>"> <input
+											type="hidden" name="CLIENT_ID" value="<?=$idCustomer;?>">
+
+										<div class="form-group">
+											<div class="md-checkbox">
+												<input type="checkbox"
+													<?=($c==null)?'checked':($c->getIsactive()==1)?'checked="checked"':'';?>
+													name="isactive" value="1" id="checkbox_activer"
+													class="md-check"> <label for="checkbox_activer"> <span></span>
+													<span class="check"></span> <span class="box"></span>
+													Activer le client
+												</label>
+											</div>
+										</div>
+
+										<div class="form-group form-md-line-input has-info">
+											<input type="text" class="form-control input-sm"
+												name="typeclient" id="" readonly=""
+												value="<?=($c != null && $c->getTypeclient()!=null) ?$c->getTypeclient():'Suspect';?>"> 
+											<label for="form_control_1">Type : </label>
+										</div>
+
+										<div class="form-group form-md-line-input has-info">
+											<input type="text" class="form-control input-sm namecustomer"
+												name="namecustomer" id="form_control_1"
+												value="<?=($c == null) ?'':$c->getFirstname();?>"> <label
+												for="form_control_1">Nom client: <span class="required"
+												aria-required="true"> * </span></label>
+										</div>
+
+										<div class="form-group form-md-line-input has-info">
+											<input type="text" class="form-control input-sm lastnamecustomer"
+												name="lastnamecustomer" id="form_control_1"
+												value="<?=($c == null) ?'':$c->getLastname();?>"> <label
+												for="form_control_1">Prénom client: <span class="required"
+												aria-required="true"> * </span></label>
+										</div>
+
+										<div class="form-group form-md-line-input has-info">
+											<input type="text" class="form-control input-sm"
+												id="form_control_1"
+												value="<?=($c == null) ?'':$c->getIntraprintcode();?>"
+												disabled=""> <label for="form_control_1">Code client :</label>
+										</div>
+
+										<div class="form-group form-md-line-input has-info">
+											<input type="tel" class="form-control input-sm phone" name="phone"
+												id="form_control_1"
+												value="<?=($c == null) ?'':$c->getPhone();?>"> <label
+												for="form_control_1">Téléphone Principale : <span class="required"
+												aria-required="true"> * </span></label>
+										</div>
+
+										<div class="form-group form-md-line-input has-info">
+											<input type="email" class="form-control input-sm emailprincipal"
+												name="emailprincipal" id="form_control_1"
+												value="<?=($c == null) ?'':$c->getEmailprincipal();?>"> <label
+												for="form_control_1">E-mail Principale : <span class="required"
+												aria-required="true"> * </span></label>
+										</div>
+
+										<div class="form-group form-md-line-input has-info">
+											<input type="tel" class="form-control input-sm fax" name="fax"
+												id="form_control_1"
+												value="<?=($c == null) ?'':$c->getFax();?>"> <label
+												for="form_control_1">Fax :</label>
+										</div>
+
+										<div class="form-group form-md-line-input has-info">
+											<div class="row">
+												<div class="col-xs-4">
+													<label for="form_control_1">Site Web :</label>
+												</div>
+												<div class="col-xs-8">
+													<?php if($c != null):?>
+														<a class="client-siteweb-link" href="<?= $c->getSiteweb() ?>" target="_blank">
+															<i class="fa fa-external-link"></i> Visitez le site
+														</a>
+													<?php endif;?>
+												</div>
+											</div>
+											<div class="row">
+												<div class="col-xs-12">
+													<input type="text" class="form-control input-sm  site"
+														name="siteweb" id="form_control_1"
+														value="<?=($c == null) ?'':$c->getSiteweb();?>">
+												</div>
+											</div>
+										</div>
+										
+										<div class="form-group form-md-line-input has-info">
+												<select class="form-control" id="SELECT_CURRENCIES" name="currency"></select> 
+												<label for="SELECT_CURRENCIES">Devise : <span class="required" aria-required="true">* </span></label>
+										</div>
+
+									</div>
+								</div>
+								<!-- END PORTLET MAIN -->
+								<!-- PORTLET MAIN -->
+								<!-- <div class="portlet light bordered">
+									<div class="portlet-title">
+										<div class="caption font-yellow-lemon">
+											<i class="icon-credit-card font-yellow-lemon"></i> <span
+												class="caption-subject bold uppercase"> Métiers MYHD</span>
+										</div>
+										<div class="actions"></div>
+									</div>
+									<div class="portlet-body form">
+
+										<div class="form-group form-md-checkboxes">
+											<div class="md-checkbox-list">
+												<div class="md-checkbox has-warning">
+													<input type="checkbox" name="MT_MYHD[]" <?=(count($mt)>0)?((in_array('Print',$mt))?'checked="checked"':''):''?> id="mt_1" value="Print" class="md-check"> <label
+														for="mt_1"> <span class="inc"></span> <span
+														class="check"></span> <span class="box"></span> Print
+													</label>
+												</div>
+												<div class="md-checkbox has-info">
+													<input type="checkbox" name="MT_MYHD[]" <?=(count($mt)>0)?((in_array('Digital',$mt))?'checked="checked"':''):''?> id="mt_2" value="Digital" class="md-check"> <label for="mt_2"> <span></span> <span
+														class="check"></span> <span class="box"></span> Digital
+													</label>
+												</div>
+												<div class="md-checkbox has-error">
+													<input type="checkbox" name="MT_MYHD[]" <?=(count($mt)>0)?((in_array('Studio',$mt))?'checked="checked"':''):''?> id="mt_3" value="Studio" class="md-check"> <label
+														for="mt_3"> <span></span> <span class="check"></span>
+														<span class="box"></span> Studio
+													</label>
+												</div>
+												<div class="md-checkbox has-info">
+													<input type="checkbox" name="MT_MYHD[]" <?=(count($mt)>0)?((in_array('Dev',$mt))?'checked="checked"':''):''?> id="mt_4" value="Dev"
+														class="md-check"> <label for="mt_4"> <span></span> <span
+														class="check"></span> <span class="box"></span> Dev
+													</label>
+												</div>
+											</div>
+										</div>
+
+									</div>
+								</div> -->
+								<!-- END PORTLET MAIN -->
+								<!-- PORTLET MAIN 
+								<div class="portlet light bordered">
+									<div class="portlet-title">
+										<div class="caption font-yellow-lemon">
+											<i class="icon-credit-card font-yellow-lemon"></i> <span
+												class="caption-subject bold uppercase"> Références bancaires</span>
+										</div>
+										<div class="actions"></div>
+									</div>
+									<div class="portlet-body form">
+										<div class="form-group form-md-line-input has-info">
+											<input type="text" class="form-control input-sm"
+												name="codebp" id="form_control_1"
+												value="<?=($c == null) ?'':$c->getCodebp();?>"> <label
+												for="form_control_1">Code Banque :</label>
+										</div>
+										<div class="form-group form-md-line-input has-info">
+											<input type="text" class="form-control input-sm"
+												name="numerocpt" id="form_control_1"
+												value="<?=($c == null) ?'':$c->getNumerocpt();?>"> <label
+												for="form_control_1">Numéro de compte :</label>
+										</div>
+										<div class="form-group form-md-line-input has-info">
+											<input type="text" class="form-control input-sm"
+												name="domiciliation" id="form_control_1"
+												value="<?=($c == null) ?'':$c->getDomiciliation();?>"> <label
+												for="form_control_1">Domiciliation :</label>
+										</div>
+										<div class="form-group form-md-line-input has-info">
+											<input type="text" class="form-control input-sm"
+												name="codeguichet" id="form_control_1"
+												value="<?=($c == null) ?'':$c->getCodeguichet();?>"> <label
+												for="form_control_1">Code guichet :</label>
+										</div>
+										<div class="form-group form-md-line-input has-info">
+											<input type="text" class="form-control input-sm"
+												name="clerib" id="form_control_1"
+												value="<?=($c == null) ?'':$c->getClerib();?>"> <label
+												for="form_control_1">Clé RIB :</label>
+										</div>
+										<div class="form-group form-md-line-input has-info">
+											<input type="text" class="form-control input-sm"
+												name="domiciliationiban" id="form_control_1"
+												value="<?=($c == null) ?'':$c->getDomiciliationiban();?>"> <label
+												for="form_control_1">Domiciliation-IBAN :</label>
+										</div>
+									</div>
+								</div>-->
+								<!-- END PORTLET MAIN -->
+							</div>
+							<!-- END BEGIN PROFILE SIDEBAR -->
+							<!-- BEGIN PROFILE CONTENT -->
+							<div class="profile-content" id="p2">
+								<div class="row">
+									<div class="col-md-6">
+										<!-- BEGIN PORTLET -->
+										<div class="portlet light bordered">
+											<div class="portlet-title">
+												<div class="caption font-purple-plum">
+													<i class="icon-book-open font-purple-plum"></i> <span
+														class="caption-subject bold uppercase"> Détail du client</span>
+												</div>
+												<div class="actions"></div>
+											</div>
+											<div class="portlet-body form">
+												<div class="row">
+												<div class="col-md-6">
+														<div class="form-group form-md-line-input has-info">
+															<select class="form-control" id="SELECT_FORMS1"
+																name="formsociete">
+															</select> <label for="ft">Forme Société : <span
+																class="required" aria-required="true"> * </span></label>
+														</div>
+													</div>
+													<div class="col-md-6">
+														<div class="form-group form-md-line-input has-info">
+															<select class="form-control" id="SELECT_REPRESENTATIVES" <?=($loggedUser->getRankuser()==3 || $loggedUser->getRankuser()==6 /*&& $loggedUser->getProfileid()->getIdprofile()==1*/)?'':'disabled="disabled"'?>
+																name="representative">
+															</select> <label for="SELECT_REPRESENTATIVES">Chargé
+																d'affaire : 
+															</label>
+														</div>
+													</div>
+												
+												</div>
+												<!-- <div class="row">
+													<div class="col-md-6">
+														<div class="form-group form-md-line-input has-info">
+															<select class="form-control" id="SELECT_SECTEUR"
+																name="secteur">
+															</select> <label for="form_control_1">Secteur :</label>
+														</div>
+													</div>
+													<div class="col-md-6">
+														<div class="form-group form-md-line-input has-info">
+															<select class="form-control" id="SELECT_DAS"
+																name="domaineactivites">
+															</select> <label for="form_control_1">Domaine d'activité
+																stratégique :</label>
+														</div>
+													</div>
+												</div> -->
+												<!-- <div class="row">
+													<div class="col-md-6">
+														<div class="form-group form-md-line-input has-info">
+															<select class="form-control" id="SELECT_EFFECTIFS"
+																name="effectif">
+															</select> <label for="form_control_1">Effectif :</label>
+														</div>
+													</div>
+													<div class="col-md-6">
+														<div class="form-group form-md-line-input has-info">
+															<input type="text" class="form-control input-sm"
+																name="filiale" id="form_control_1"
+																value="<?=($c == null) ?'':$c->getFiliale();?>"> <label
+																for="form_control_1">Filiale :</label>
+														</div>
+													</div>
+												</div> -->
+												<!-- <div class="row">
+													<div class="col-md-6">
+														<div class="form-group form-md-line-input has-info">
+															<input type="text" class="form-control input-sm siret"
+																name="siret" id="form_control_1"
+																value="<?=($c == null) ?'':$c->getSiret();?>"> <label
+																for="form_control_1">SIRET/ICE : <span class="required"
+																aria-required="true"> * </span></label>
+														</div>
+
+													</div>
+													<div class="col-md-6">
+														<div class="form-group form-md-line-input has-info">
+															<input type="text" class="form-control input-sm"
+																name="siren" id="form_control_1"
+																value="<?=($c == null) ?'':$c->getSiren();?>"> <label
+																for="form_control_1">SIREN / R :</label>
+														</div>
+													</div>
+												</div> -->
+												<div class="row">
+													<div class="col-md-6">
+														<div class="form-group form-md-line-input has-info">
+															<select class="form-control" id="SELECT_EXPERT1"
+																name="expert">
+															</select> <label for="form_control_1">Expert :</label>
+														</div>
+													</div>
+													<div class="col-md-6">
+														<div class="form-group form-md-line-input has-info">
+															<select class="form-control" id="SELECT_SGEO1"
+																name="secteurgeo">
+															</select> <label for="form_control_1">Secteur
+																géographique :</label>
+														</div>
+													</div>
+												</div>
+												<!-- <div class="row">
+													<div class="col-md-6">
+														<div class="form-group form-md-line-input has-info">
+															<input type="text" class="form-control input-sm"
+																name="tvaintra" id="form_control_1"
+																value="<?=($c == null) ?'':$c->getTvainra();?>"> <label
+																for="form_control_1">TVA intracommunautaire/ IF : </label>
+														</div>
+
+													</div>
+													<div class="col-md-6">
+														<div class="form-group form-md-line-input has-info">
+															<input type="text" class="form-control input-sm"
+																name="codeape" id="form_control_1"
+																value="<?=($c == null) ?'':$c->getCodeape();?>"> <label
+																for="form_control_1">Code APE :</label>
+														</div>
+													</div>
+												</div> -->
+												<div class="row">
+													<!-- <div class="col-md-6">
+														<div class="form-group form-md-line-input has-info">
+															<select class="form-control" id="SELECT_CA"
+																name="caannuel">
+															</select> <label for="form_control_1">CA Annuel :</label>
+														</div>
+													</div> -->
+													<div class="col-md-6">
+														<div class="form-group form-md-line-input has-info">
+															<input type="text" class="form-control input-sm"
+																name="tauxmarge" id="form_control_1"
+																value="<?=($c == null) ?'10':$c->getTauxmarge();?>"> <label
+																for="form_control_1">Taux de marge (%):</label>
+														</div>
+													</div>
+
+													<div class="col-md-6">
+														<div class="form-group form-md-line-input has-info">
+															<input type="text" class="form-control input-sm"
+																name="nbvisitesarealise" id="form_control_1"
+																value="<?=($c == null) ?'':$c->getNbvisitesarealise();?>">
+															<label for="form_control_1">Nb visites à réaliser :</label>
+														</div>
+													</div>
+												</div>
+												<div class="row">
+													<div class="col-md-6">
+														<div class="form-group form-md-line-input has-info">
+															<input type="text" class="form-control input-sm"
+																name="nbvisites" id="form_control_1"
+																value="<?=($c == null) ?'':$c->getNbvisites();?>"> <label
+																for="form_control_1">Nb visites réalisées :</label>
+														</div>
+													</div>
+
+													<div class="col-md-6">
+														<div style="padding-top: 0px;"
+															class="form-group form-md-line-input">
+															<label
+																style="color: #31708f !important; font-size: 13px;"
+																for="">Dernière Visite :</label>
+
+															<div class="input-group input-medium date date-picker"
+																data-date-format="dd-mm-yyyy" data-date-start-date="">
+																<input type="text" class="form-control"
+																	name="lastvisite"
+																	value="<?=($c == null)?'':(($c->getLastvisite()!=null)?$c->getLastvisite()->format('d-m-Y'):'');?>">
+																<span class="input-group-btn">
+																	<button class="btn default" type="button">
+																		<i class="fa fa-calendar"></i>
+																	</button>
+																</span>
+															</div>
+														</div>
+													</div>
+
+												</div>
+												<div class="row">
+
+													<div class="col-md-6">
+														<div class="form-group form-md-line-input has-info">
+															<input type="text" class="form-control input-sm"
+																name="caprevisionnel" id="form_control_1"
+																value="<?=($c == null) ?'':$c->getCaprevisionnel();?>">
+															<label for="form_control_1">Ca prévisionnel:</label>
+														</div>
+													</div>
+													<br/>
+													<div class="col-md-6">
+														<div class="form-group">
+															<div class="md-checkbox">
+																<input type="checkbox"
+																	<?=($c==null)?'':($c->getIsdealer()==1)?'checked="checked"':'';?>
+																	name="isdealer" value="1" id="checkbox6"
+																	class="md-check"> <label for="checkbox6"> <span></span>
+																	<span class="check"></span> <span class="box"></span>
+																	C'est un revendeur ?
+																</label>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+										<!-- END PORTLET -->
+										<div class="portlet light bordered">
+											<div class="portlet-body form">
+												<div class="form-group form-md-line-input">
+													<textarea class="form-control" name="descgeneral" rows="4"><?=($c == null) ?'':$c->getDescgeneral();?></textarea>
+													<label for="form_control_1">Description :</label>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="col-md-6">
+										<!-- BEGIN PORTLET -->
+										<div class="portlet light bordered">
+											<div class="portlet-title">
+												<div class="caption font-green-haze">
+													<i class="icon-pin font-green-haze"></i> <span
+														class="caption-subject bold uppercase"> Détail financier</span>
+												</div>
+												<div class="actions"></div>
+											</div>
+											<div class="portlet-body">
+												<div class="row">
+													<div class="col-md-6">
+														<!-- <div class="form-group form-md-line-input has-info">
+															<input type="text" class="form-control input-sm"
+																name="limitCsafe" id="form_control_1"
+																value="<?=($c == null) ?'':$c->getLimitCsafe();?>"> <label
+																for="form_control_1">Limite en-cours Credit Safe :</label>
+														</div>
+														<div class="form-group form-md-line-input has-info">
+															<input type="text" class="form-control input-sm"
+																name="notecreditsafe" id="form_control_1"
+																value="<?=($c == null) ?'':$c->getNotecreditsafe();?>">
+															<label for="form_control_1">Note Credit Safe :</label>
+														</div> -->
+
+														<!-- <div style="padding-top: 0px !important;"
+															class="form-group form-md-line-input has-info">
+															<label
+																style="color: #31708f !important; font-size: 13px;"
+																for="">Date CreditSafe :</label>
+
+															<div class="input-group input-medium date date-picker"
+																data-date-format="dd-mm-yyyy">
+																<input type="text" class="form-control"
+																	name="datecreditsafe"
+																	value="<?=($c == null) ?'':(($c->getDatecreditsafe()!=null)?$c->getDatecreditsafe()->format('d-m-Y'):'');?>">
+																<span class="input-group-btn">
+																	<button class="btn default" type="button">
+																		<i class="fa fa-calendar"></i>
+																	</button>
+																</span>
+															</div>
+														</div> -->
+
+														<div class="form-group form-md-line-input has-info">
+															<select class="form-control" id="SELECT_DELAI_PAIEMENT1"
+																name="delaiReglement">
+															</select> <label for="form_control_1">Délai de paiement :
+																<span class="required" aria-required="true"> * </span>
+															</label>
+														</div>
+														<div class="form-group form-md-line-input has-info">
+															<select class="form-control" id="SELECT_TVA1" name="tva">
+															</select> <label for="SELECT_TVA">Tva :</label>
+														</div>
+
+
+													</div>
+													<div class="col-md-6">
+
+														<div class="form-group form-md-line-input has-info">
+															<select class="form-control"
+																id="SELECT_METHODE_REGLEMENT1" name="methodeReglement">
+															</select> <label for="form_control_1">Méthode de
+																règlement : <span class="required" aria-required="true">
+																	* </span>
+															</label>
+														</div>
+														<div class="form-group form-md-line-input has-info">
+															<select class="form-control" id="SELECT_MODE_REGLEMENT1"
+																name="modeReglement">
+															</select> <label for="form_control_1">Mode de règlement :
+																<span class="required" aria-required="true"> * </span>
+															</label>
+														</div>
+														<!-- <div class="form-group form-md-line-input has-info">
+															<input type="text" class="form-control input-sm"
+																name="name_contact_facturation" id="form_control_1"
+																value="<?=($c == null) ?'':$c->getNameContactFacturation();?>">
+															<label for="form_control_1">Contact facturation :</label>
+														</div>
+														<div class="form-group form-md-line-input has-info">
+															<input type="tel" class="form-control input-sm"
+																name="tel_contact_facturation" id="form_control_1"
+																value="<?=($c == null) ?'':$c->getTelContactFacturation();?>">
+															<label for="form_control_1">Tél contact facturation :</label>
+														</div>
+														<div class="form-group form-md-line-input has-info">
+															<input type="email" class="form-control input-sm"
+																name="mail_contact_facturation" id="form_control_1"
+																value="<?=($c == null) ?'':$c->getMailContactFacturation();?>">
+															<label for="form_control_1">Email facturation :</label>
+														</div> -->
+													</div>
+												</div>
+												<div class="row">
+													<div class="col-md-12">
+														<div class="form-group">
+															<div class="md-checkbox">
+																<input type="checkbox"
+																	<?=($c==null)?'':($c->getIsglobalblocked()==1)?'checked="checked"':'';?>
+																	name="isglobalblocked" value="1" id="checkbox_bl"
+																	class="md-check"> <label for="checkbox_bl"> <span></span>
+																	<span class="check"></span> <span class="box"></span>
+																	Blocage client
+																</label>
+															</div>
+														</div>
+													</div>
+												</div>
+												<div class="row">
+													<div class="col-md-12">
+														<div class="form-group form-md-line-input">
+															<textarea class="form-control" name="remfinancier"
+																rows="4"><?=($c == null) ?'':$c->getRemfinancier();?></textarea>
+															<label for="">Remarque financier :</label>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+										<!-- END PORTLET -->
+										<div class="portlet light bordered">
+											<div class="portlet-title">
+												<div class="caption font-purple-studio">
+													<i class="icon-pointer font-purple-studio"></i> <span
+														class="caption-subject bold uppercase"> Détail de
+														l'adresse</span>
+												</div>
+												<div class="actions"></div>
+											</div>
+											<div class="portlet-body form">
+												<div class="form-group form-md-line-input">
+													<textarea class="form-control adresse" name="adresse" rows="3"><?=($c == null) ?'':$c->getAdresse();?></textarea>
+													<label for="form_control_1">Adresse : <span
+														class="required" aria-required="true"> * </span></label>
+												</div>
+
+												<div class="form-group form-md-line-input has-info">
+													<input type="text" class="form-control input-sm zipcode"
+														name="zipcode" id="form_control_1"
+														value="<?=($c == null) ?'':$c->getZipcode();?>"> <label
+														for="form_control_1">Code Postal : <span class="required"
+														aria-required="true"> * </span></label>
+												</div>
+												<div class="form-group form-md-line-input has-info">
+													<input type="text" class="form-control input-sm city"
+														name="city" id="form_control_1"
+														value="<?=($c == null) ?'':$c->getCity();?>"> <label
+														for="form_control_1">Ville : <span class="required"
+														aria-required="true"> * </span></label>
+												</div>
+
+												<div class="form-group form-md-line-input has-info">
+													<input type="text" class="form-control input-sm country"
+														name="country" id="form_control_1"
+														value="<?=($c == null) ?'':$c->getCountry();?>"> <label
+														for="form_control_1">Pays : <span class="required"
+														aria-required="true"> * </span></label>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<!-- END PROFILE CONTENT -->
+						</div>
+					</div>
+				</div>
+			</div>
+		</form>
+		
+	</div>
+</div>
+
+<?php
+echo $this->headScript ()->
+// ->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-datetimepicker/js/bootstrap-datetimepicker.min.js' ) )
+// ->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-wysihtml5/bootstrap-wysihtml5.js' ) )
+// ->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-wysihtml5/wysihtml5-0.3.0.js' ) )
+prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.js' ) )->
+prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootbox/bootbox.min.js' ) )->
+// ->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/fancybox/source/jquery.fancybox.pack.js' ) )
+// ->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.js' ) )
+prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js' ) )->
+// ->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/media/js/jquery.dataTables.min.js' ) )
+// ->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2_locale_fr.js' ) )
+// ->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2.min.js' ) )
+prependFile ( $this->basePath ( 'js/localization_js_validation/messages_fr.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jquery-validation/js/jquery.validate.min.js' ) );
+
+?>
+<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script type="text/javascript">
+
+$("#FORM_CUSTOMER1").hide();
+
+//removing cache of inpputs
+$(".form-control").attr("autocomplete","off");
+
+$('.date-picker').datepicker({
+	language: 'fr',
+    orientation: "buttom",
+    format: "dd-mm-yyyy",
+    autoclose: true
+});
+
+getRepresentatives();
+function getRepresentatives(){
+	var select = $('#SELECT_REPRESENTATIVES, #SELECT_REPRESENTATIVES1');
+	<?php if($c == null):?>
+		select.prop('disabled', false);
+	<?php endif;?>
+	$.ajax({
+        url: '/get_representatives',
+        dataType: 'json',
+        success: function(json) {
+        	select.empty();
+        	select.html('<option  value="0">-- Pas de chargé d\'affaire --</option>');
+            $.each(json, function(index, value) {
+            	var selected='';
+            	var code=<?=($c == null || $c->getRepresentative()==null) ?0:$c->getRepresentative();?>;
+            	if('"'+code+'"'==index){
+            		selected='selected="selected"';
+            	}
+            	select.append('<option '+selected+' value='+ index +'>'+ value +'</option>');
+            });
+        }
+    });
+}
+
+getExpert();
+function getExpert(){
+	var select = $('#SELECT_EXPERT, #SELECT_EXPERT1');
+	$.ajax({
+        url: '/get_experts',
+        dataType: 'json',
+        success: function(json) {
+        	select.empty();
+            $.each(json, function(index, value) {
+            	var selected='';
+            	var code="<?=($c == null) ?0:$c->getExpert();?>";
+            	if('"'+code+'"'==index){
+            		selected='selected="selected"';
+            	}
+            	select.append('<option '+selected+' value='+ index +'>'+ value +'</option>');
+            });
+        }
+    });
+}
+
+
+getCurrencies();
+function getCurrencies(){
+	var select = $('#SELECT_CURRENCIES, #SELECT_CURRENCIES1');
+	$.ajax({
+        url: '/get_currencies',
+        dataType: 'json',
+        success: function(json) {
+        	select.empty();
+            $.each(json, function(index, value) {
+            	var selected='';
+            	var code="<?=($c == null) ?0:$c->getCurrencyId();?>";
+            	if('"'+code+'"'==index){
+            		selected='selected="selected"';
+            	}
+            	select.append('<option '+selected+' value='+ index +'>'+ value +'</option>');
+            });
+        }
+    });
+}
+
+getOptions(1);
+getOptions(2);
+getOptions(3);
+getOptions(4);
+//getOptions(5);
+getOptions(6);
+getOptions(7);
+getOptions(8);
+getOptions(9);
+getOptions(10);
+getOptions(11);
+
+function getOptions(param){
+
+	if(param==1){
+		var select = $('#SELECT_SECTEUR');
+	}
+	if(param==2){
+		var select = $('#SELECT_EFFECTIFS');
+	}
+	if(param==3){
+		var select = $('#SELECT_FORMS, #SELECT_FORMS1');
+	}
+	if(param==4){
+		var select = $('#SELECT_CA');
+	}
+	if(param==5){
+		var select = $('#SELECT_TYPE');
+	}
+	if(param==6){
+		var select = $('#SELECT_DELAI_PAIEMENT, #SELECT_DELAI_PAIEMENT1');
+	}
+	if(param==7){
+		var select = $('#SELECT_TVA, #SELECT_TVA1');
+	}
+	if(param==8){
+		var select = $('#SELECT_METHODE_REGLEMENT, #SELECT_METHODE_REGLEMENT1');
+	}
+	if(param==9){
+		var select = $('#SELECT_MODE_REGLEMENT, #SELECT_MODE_REGLEMENT1');
+	}
+	if(param==10){
+		var select = $('#SELECT_DAS');
+	}
+	if(param==11){
+		var select = $('#SELECT_SGEO, #SELECT_SGEO1');
+	}
+	
+	$.ajax({
+        url: '/get_options/'+param,
+        dataType: 'json',
+        success: function(json) {
+        	select.empty();
+            $.each(json, function(index, value) {
+            	var selected='';
+
+            	if(param==1){
+            		var code="<?=($c == null) ?0:$c->getSecteur();?>";
+                	if('"'+code+'"'==index){
+                		selected='selected="selected"';
+                	}
+            	}
+
+            	if(param==2){
+            		var code="<?=($c == null) ?0:$c->getEffectif();?>";
+                	if('"'+code+'"'==index){
+                		selected='selected="selected"';
+                	}
+            	}
+            	if(param==3){
+            		var code="<?=($c == null) ?0:$c->getFormsociete();?>";
+                	if('"'+code+'"'==index){
+                		selected='selected="selected"';
+                	}
+            	}
+				if(param==33){
+            		var code="<?=($c == null) ?0:$c->getFormsociete();?>";
+                	if('"'+code+'"'==index){
+                		selected='selected="selected"';
+                	}
+            	}
+
+            	if(param==4){
+            		var code="<?=($c == null) ?0:$c->getCaannuel();?>";
+                	if('"'+code+'"'==index){
+                		selected='selected="selected"';
+                	}
+            	}
+            	
+            	if(param==5){
+            		var code="<?=($c == null) ?0:$c->getTypeclient();?>";
+                	if('"'+code+'"'==index){
+                		selected='selected="selected"';
+                	}
+            	}
+            	if(param==6){
+            		var code="<?=($c == null) ?0:$c->getDelaireglement();?>";
+                	if('"'+code+'"'==index){
+                		selected='selected="selected"';
+                	}
+            	}
+            	if(param==7){
+            		var code="<?=($c == null) ?0:$c->getTva();?>";
+                	if('"'+code+'"'==index){
+                		selected='selected="selected"';
+                	}
+            	}
+            	if(param==8){
+            		var code="<?=($c == null) ?0:$c->getMethodereglement();?>";
+                	if('"'+code+'"'==index){
+                		selected='selected="selected"';
+                	}
+            	}
+            	if(param==9){
+            		var code="<?=($c == null) ?0:$c->getModereglement();?>";
+                	if('"'+code+'"'==index){
+                		selected='selected="selected"';
+                	}
+            	}
+            	if(param==10){
+            		var code="<?=($c == null) ?0:$c->getDomaineactivites();?>";
+                	if('"'+code+'"'==index){
+                		selected='selected="selected"';
+                	}
+            	}
+            	if(param==11){
+            		var code="<?=($c == null) ?0:$c->getSecteurgeo();?>";
+                	if('"'+code+'"'==index){
+                		selected='selected="selected"';
+                	}
+            	}
+            	
+            	select.append('<option '+selected+' value='+ index +'>'+ value +'</option>');
+            });
+        }
+    });
+    
+}
+$('#FORM_CUSTOMER').hide();
+
+setTimeout(function(){ 
+	if($("#SELECT_FORMS1").prop('selectedIndex')==6){
+		$('#FORM_CUSTOMER').hide();
+		$('#FORM_CUSTOMER1').show();
+	}else{
+		$('#FORM_CUSTOMER1').hide();
+		$('#FORM_CUSTOMER').show();
+	}
+ }, 1000);
+
+//JQUERY VALIDATE FORM CUSTOMER
+var form2 = $('#FORM_CUSTOMER');
+var form1 = $('#FORM_CUSTOMER1');
+var error2 = $('.alert-error', form2);
+var success2 = $('.alert-success', form2);
+
+var siretClient='<?=($c == null) ?0:$c->getSiret();?>';
+
+form2.validate({
+    errorElement: 'span', //default input error message container
+    errorClass: 'help-block help-block-error', // default input error message class
+    focusInvalid: true, // do not focus the last invalid input
+    ignore: "",  // validate all fields including form hidden input
+    messages: {
+    	siret: {
+    		remote: "SIRET exist déjà !!",
+        },
+    },
+    rules: {
+    	typeclient: {
+            required: true,
+        },
+    	namecustomer: {
+           required: true,
+        },
+        /*representative: {
+            required: true,
+        },*/
+        
+        siret: {
+        	<?php if ($loggedUser->getRepresentativecode ()!=6):?>
+            required: true,
+           
+            remote: {
+                url: "/check_exist_siret",
+                type: "post",
+                data:{SIRET_CLIENT:siretClient},
+             }
+     
+        	<?php endif;?>
+        },
+        formsociete: {
+            required: true,
+        },
+        /*tvaintra: {
+            required: true,
+        },*/
+        delaiReglement: {
+            required: true,
+        },
+        methodeReglement: {
+            required: true,
+        },
+        modeReglement: {
+            required: true,
+        },
+        adresse: {
+            required: true,
+        },
+        zipcode: {
+            required: true,
+        },
+        city: {
+            required: true,
+        },
+        country: {
+            required: true,
+        },
+        tauxmarge: {
+        	number: true,
+        },
+        nbvisites : {
+        	number: true,
+        },
+        nbvisitesarealise: {
+        	number: true,
+        },
+        codebp: {
+        	number: true,
+        },
+        codeguichet: {
+        	number: true,
+        },
+    },
+
+
+
+    invalidHandler: function (event, validator) { //display error alert on form submit              
+        success2.hide();
+        error2.show();
+        Metronic.scrollTo(error2, -200);        
+    },
+
+    highlight: function (element) { // hightlight error inputs
+        
+    	$(element).closest('.form-group').removeClass('has-info');
+    	
+        $(element).closest('.form-group').addClass('has-error'); // set error class to the control group
+    },
+
+    unhighlight: function (element) { // revert the change done by hightlight
+    	$(element).closest('.form-group').addClass('has-info');
+        $(element).closest('.form-group').removeClass('has-error'); // set error class to the control group
+    },
+
+    success: function (label) {
+        label.closest('.form-group').removeClass('has-error'); // set success class to the control group
+    },
+
+    submitHandler: function (form) {
+	        error2.hide();
+	        $(form).attr('action', "/form_newclient_processing");
+	        Metronic.setAssetsPath("/ressources_myhd/assets/");
+		   	Metronic.blockUI({
+		   		message: 'Veuillez patienter...',
+		   		boxed: true
+		   	});	
+			var formData = $(form).serializeArray();
+			$.ajax({			
+		        url: $(form).attr("action"),          
+		        type : "POST",
+		        dataType:'json',
+		        data:  formData,
+		        success : function(data) {
+		        	if(data.success==true){
+						$('#FORM_CUSTOMER1').hide();
+						var pathname = window.location.pathname.split('/')[1]; 
+						if(pathname=="fiche_client"){
+							toastr.success('Le client à bien été modifié avec succès', 'Succès');
+							Metronic.unblockUI();
+							setTimeout(function(){ window.location.href = "/fiche_client/"+data.id; }, 2000);		
+						}else if(pathname=="new_client"){
+							toastr.success('Le client à bien été crée avec succès', 'Succès');
+							Metronic.unblockUI();
+							setTimeout(function(){ window.location.href = "/fiche_client/"+data.id; }, 2000);
+						}
+		        	}
+		         },
+		        error:function(err){
+		        	toastr.error('Erreur de création de client', 'Erreur');
+			    }
+				}).done(function( data ) {Metronic.unblockUI();});     			
+			return false; 
+    }	
+});
+
+form1.validate({
+    errorElement: 'span', //default input error message container
+    errorClass: 'help-block help-block-error', // default input error message class
+    focusInvalid: true, // do not focus the last invalid input
+    ignore: "",  // validate all fields including form hidden input
+    rules: {
+    	typeclient: {
+            required: true,
+        },
+		namecustomer: {
+           required: true,
+        },
+		lastnamecustomer: {
+           required: true,
+        },		
+		phone: {
+           required: true,
+        },
+		emailprincipal: {
+           required: true,
+        },
+        delaiReglement: {
+            required: true,
+        },
+        methodeReglement: {
+            required: true,
+        },
+        modeReglement: {
+            required: true,
+        },
+        adresse: {
+            required: true,
+        },
+        zipcode: {
+            required: true,
+        },
+        city: {
+            required: true,
+        },
+        country: {
+            required: true,
+        },
+        tauxmarge: {
+        	number: true,
+        },
+        nbvisites : {
+        	number: true,
+        },
+        nbvisitesarealise: {
+        	number: true,
+        },
+        codebp: {
+        	number: true,
+        },
+        codeguichet: {
+        	number: true,
+        },
+    },
+    invalidHandler: function (event, validator) { //display error alert on form submit              
+        success2.hide();
+        error2.show();
+        Metronic.scrollTo(error2, -200);        
+    },
+
+    highlight: function (element) { // hightlight error inputs
+        
+    	$(element).closest('.form-group').removeClass('has-info');
+    	
+        $(element).closest('.form-group').addClass('has-error'); // set error class to the control group
+    },
+
+    unhighlight: function (element) { // revert the change done by hightlight
+    	$(element).closest('.form-group').addClass('has-info');
+        $(element).closest('.form-group').removeClass('has-error'); // set error class to the control group
+    },
+
+    success: function (label) {
+        label.closest('.form-group').removeClass('has-error'); // set success class to the control group
+    },
+
+    submitHandler: function (form) {
+	        error2.hide();
+	        $(form).attr('action', "/form_newclient_processing");
+	        Metronic.setAssetsPath("/ressources_myhd/assets/");
+		   	Metronic.blockUI({
+		   		message: 'Veuillez patienter...',
+		   		boxed: true
+		   	});	
+			var formData = $(form).serializeArray();
+			var pathname = window.location.pathname.split('/')[1]; 
+			
+			$.ajax({			
+				url: "/check_client_exist",          
+				type : "POST",
+				dataType:'json',
+				data:formData,
+					success : function(data) {
+						if(data.success==true){
+							if(pathname=="fiche_client"){
+								$.ajax({			
+									url: $(form).attr("action"),          
+										type : "POST",
+										dataType:'json',
+										data:  formData,
+										success : function(data) {
+											if(data.success==true){
+												$('#FORM_CUSTOMER').hide();		
+												toastr.success('Le client à bien été modifié avec succès', 'Succès');
+												Metronic.unblockUI();
+												setTimeout(function(){ window.location.href = "/fiche_client/"+data.id; }, 2000);					
+											}
+										},
+										error:function(err){
+											toastr.error('Erreur de création de client', 'Erreur');
+										}
+								}).done(function( data ) {Metronic.unblockUI();});     			
+							}else if(pathname=="new_client"){
+								Swal.fire({
+									title: 'Il exist déjà le client',
+									text: "voulez-vous vraiment créer ?",
+									icon: 'warning',
+									showCancelButton: true,
+									confirmButtonColor: '#3085d6',
+									cancelButtonColor: '#d33',
+									confirmButtonText: 'Oui, Créer!', 
+									cancelButtonText: "Non",
+								}).then((result) => {
+									if (result.isConfirmed) {
+										toastr.success('Le client à bien été crée avec succès', 'Succès');
+											$.ajax({			
+												url: $(form).attr("action"),          
+													type : "POST",
+													dataType:'json',
+													data:  formData,
+													success : function(data) {
+														if(data.success==true){
+															$('#FORM_CUSTOMER').hide();	
+															Metronic.unblockUI();
+															setTimeout(function(){ window.location.href = "/fiche_client/"+data.id; }, 2000);
+														}
+													},
+													error:function(err){
+														toastr.error('Erreur de création de client', 'Erreur');
+													}
+											}).done(function( data ) {Metronic.unblockUI();});     			
+									}else{
+										$.unblockUI();
+									}
+								})
+							}			
+						}else{
+							$.ajax({			
+							url: $(form).attr("action"),          
+								type : "POST",
+								dataType:'json',
+								data:  formData,
+								success : function(data) {
+									if(data.success==true){
+										$('#FORM_CUSTOMER').hide();
+										var pathname = window.location.pathname.split('/')[1]; 
+										if(pathname=="fiche_client"){
+											toastr.success('Le client à bien été modifié avec succès', 'Succès');
+											Metronic.unblockUI();
+											setTimeout(function(){ window.location.href = "/fiche_client/"+data.id; }, 2000);					
+										}else if(pathname=="new_client"){
+											toastr.success('Le client à bien été crée avec succès', 'Succès');
+											Metronic.unblockUI();
+											setTimeout(function(){ window.location.href = "/fiche_client/"+data.id; }, 2000);
+										}
+									}
+								},
+								error:function(err){
+									toastr.error('Erreur de création de client', 'Erreur');
+								}
+								}).done(function( data ) {Metronic.unblockUI();});     			
+								return false; 
+						}
+					}
+			});
+
+    }	
+});
+
+	$('#SELECT_FORMS').on('change', function() {
+		if(this.selectedIndex==6){
+			$('#FORM_CUSTOMER').hide();
+			$('#FORM_CUSTOMER1').show();
+			$("#SELECT_FORMS1").val('Autre / Particulier');
+		}
+	});
+
+
+	$('#SELECT_FORMS1').on('change', function() {
+		if(this.selectedIndex<6){
+			$('#FORM_CUSTOMER1').hide();
+			$('#FORM_CUSTOMER').show();
+			var txt=$('#SELECT_FORMS1').find(":selected").text();
+			$("#SELECT_FORMS").val(txt);
+		}
+	});
+
+	(function( $ ){
+		jQuery.fn.myfunction = function() {
+			if($(".p1 .namecustomer").val().length == 0){
+				toastr.warning("Le nom du client est obligatoire", 'Information!', {timeOut: 1000});
+			}else if($(".p1 .adresse").val().length == 0){
+				toastr.warning("L'adresse est obligatoire", 'Information!', {timeOut: 1000});	
+			}else if($(".p1 .zipcode").val().length == 0){
+				toastr.warning('Le code postal est obligatoire', 'Information!', {timeOut: 1000});	
+			}else if($(".p1 .city").val().length == 0){ 
+				toastr.warning('La ville est obligatoire', 'Information!', {timeOut: 1000});	
+			}else if($(".p1 .country").val().length == 0){
+				toastr.warning('Le pays est obligatoire', 'Information!', {timeOut: 1000})
+			}else{
+				if($(".p1 .siret").val().length == 0){
+					toastr.warning("Le numéro de siret est obligatoire", 'Information!', {timeOut: 1000})
+				}else if($(".p1 .siret").val().length != 0){
+					$.ajax({			
+					url: "/check_exist_siret",          
+					type : "POST",
+					dataType:'json',
+					data:{SIRET_CLIENT:siretClient, siret:$(".siret").val()},
+						success : function(data) {
+							if(data==false){
+								toastr.warning('Numéro de SIRET existe déjà', 'Information!', {timeOut: 1000});		
+							}
+						}
+					})
+				}
+			}
+		}; 
+	})( jQuery );
+
+	$('#mybtn').click(function () { 
+		$('#FORM_CUSTOMER').myfunction();
+	});
+
+	(function( $ ){
+		jQuery.fn.myfunction1 = function() {
+			if($(".p2 .namecustomer").val().length == 0){		
+				toastr.warning("Le nom du client est obligatoire", 'Information!', {timeOut: 1000});
+			}else if($(".p2 .lastnamecustomer").val().length == 0){
+				toastr.warning("Le prénom du client est obligatoire", 'Information!', {timeOut: 1000});
+			}else if($(".p2 .phone").val().length == 0){
+				toastr.warning("Le Téléphone du client est obligatoire", 'Information!', {timeOut: 1000});
+			}else if($(".p2 .emailprincipal").val().length == 0){
+				toastr.warning("L'adresse mail du client est obligatoire", 'Information!', {timeOut: 1000});
+			}else if($(".p2 .adresse").val().length == 0){
+				toastr.warning("L'adresse est obligatoire", 'Information!', {timeOut: 1000});	
+			}else if($(".p2 .zipcode").val().length == 0){
+				toastr.warning("Le code postal est obligatoire", 'Information!', {timeOut: 1000});	
+			}else if($(".p2 .city").val().length == 0){
+				toastr.warning("La ville est obligatoire", 'Information!', {timeOut: 1000});	
+			}else if($(".p2 .country").val().length == 0){
+				toastr.warning("Le pays est obligatoire", 'Information!', {timeOut: 1000});	
+			}
+		}; 
+	})( jQuery );
+
+	$('#mybtn1').click(function () {
+		$('#FORM_CUSTOMER1').myfunction1();
+	});
+</script>

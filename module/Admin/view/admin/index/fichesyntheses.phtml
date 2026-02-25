@@ -1,0 +1,3920 @@
+<?php
+$title = 'Fiche de synthèse | Admin HD DIGITAL';
+$this->headTitle ( $title );
+?>
+<?php
+
+echo $this->headLink ()->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2.css' ) )
+->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/admin/pages/css/profile.css' ) )
+->prependStylesheet( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-datetimepicker/css/bootstrap-datetimepicker.min.css' ) )
+->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-daterangepicker/daterangepicker-bs3.css' ) )
+->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-modal/css/bootstrap-modal-bs3patch.css' ) )
+->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-modal/css/bootstrap-modal.css' ) )
+->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.css' ) )
+->prependStylesheet ( $this->basePath ( 'ressources_myhd/css/myhdstyle.css' ) );
+?>
+
+<style>
+.table .btn {
+	margin-top: 1px;
+	margin-left: 0px;
+	margin-right: 2px;
+}
+/*
+.yellow.btn {
+    color: #191300 !important;
+    background-color: #feedb2 !important;
+}*/
+.tabbable-line>.nav-tabs>li.active {
+	border-bottom: 4px solid #fdc300 !important;
+	border-top: 4px solid #fdc300 !important;
+	border-radius: 10px;
+}
+
+.table-scrollable {
+	border: 0px solid;
+	border-bottom: 1px solid #dddddd;
+}
+
+.tab-content>.tab-pane {
+	min-height: 550px;
+}
+
+.panel-warning>.panel-heading {
+	color: #191300 !important;
+	background-color: #fef3cc !important;
+}
+
+.tabbable-line>.nav-tabs>li.active {
+	border-bottom: 4px solid #fdc300 !important;
+}
+
+a:hover {
+	color: #fdc300 !important;
+}
+
+.page-content {
+	background: #F1F3FA;
+}
+
+.profile-sidebar-portlet {
+	padding: 20px 0 0 0 !important;
+}
+
+.profile-usermenu ul li {
+	font-size: 12px;
+	padding: 10px !important;
+}
+
+.profile-usertitle-name {
+	font-size: 16px;
+	font-weight: 600;
+	color: #654e00 !important;
+}
+
+.portlet>.portlet-title>.nav-tabs {
+	float: left !important;
+}
+
+.table thead tr th {
+	font-size: 12px;
+	font-weight: 400;
+}
+
+.table tbody tr td {
+	font-size: 12px;
+}
+
+.portlet.light>.portlet-title>.caption>.caption-subject {
+	font-size: 14px;
+}
+
+/* Page breadcrumb */
+.page-bar {
+	padding: 0px;
+	/*background-color: #faebcc;*/
+	margin-bottom: 25px;
+	-webkit-border-radius: 4px;
+	-moz-border-radius: 4px;
+	-ms-border-radius: 4px;
+	-o-border-radius: 4px;
+	border-radius: 4px;
+}
+
+.page-bar:before, .page-bar:after {
+	content: " ";
+	display: table;
+}
+
+.page-bar:after {
+	clear: both;
+}
+
+.page-bar .page-breadcrumb {
+	display: inline-block;
+	float: left;
+	padding: 8px;
+	margin: 0;
+	list-style: none;
+}
+
+.page-bar .page-breadcrumb>li {
+	display: inline-block;
+}
+
+.ie8 .page-bar .page-breadcrumb>li {
+	margin-right: 1px;
+}
+
+.page-bar .page-breadcrumb>li>a, .page-bar .page-breadcrumb>li>span {
+	color: #888;
+	font-size: 14px;
+	text-shadow: none;
+}
+
+.page-bar .page-breadcrumb>li>i {
+	color: #191300;
+	font-size: 14px;
+	text-shadow: none;
+}
+
+.page-bar .page-breadcrumb>li>i[class^="icon-"], .page-bar .page-breadcrumb>li>i[class*="icon-"]
+	{
+	color: gray;
+}
+
+.page-bar .page-toolbar {
+	display: inline-block;
+	float: right;
+	padding: 0;
+}
+
+.page-bar .page-toolbar .btn-fit-height {
+	-webkit-border-radius: 0 4px 4px 0;
+	-moz-border-radius: 0 4px 4px 0;
+	-ms-border-radius: 0 4px 4px 0;
+	-o-border-radius: 0 4px 4px 0;
+	border-radius: 0 4px 4px 0;
+	padding-top: 8px;
+	padding-bottom: 8px;
+}
+
+.page-md .page-bar .page-toolbar .btn-fit-height {
+	padding-top: 9px;
+	padding-bottom: 9px;
+	box-shadow: none !important;
+}
+
+.page-container-bg-solid .page-bar {
+	position: relative;
+	padding: 0px 20px;
+	background-color: #ffffff;
+	margin: -25px -20px 0 -20px;
+}
+
+.page-container-bg-solid .page-bar .page-breadcrumb {
+	padding: 11px 0;
+}
+
+.page-container-bg-solid .page-bar .page-breadcrumb>li>a,
+	.page-container-bg-solid .page-bar .page-breadcrumb>li>span {
+	color: #888;
+}
+
+.page-container-bg-solid .page-bar .page-breadcrumb>li>i {
+	color: #aaa;
+}
+
+.page-container-bg-solid .page-bar .page-breadcrumb>li>i[class^="icon-"],
+	.page-container-bg-solid .page-bar .page-breadcrumb>li>i[class*="icon-"]
+	{
+	color: #8c8c8c;
+}
+
+.page-container-bg-solid .page-bar .page-toolbar {
+	padding: 6px 0;
+}
+
+.page-container-bg-solid .page-bar .page-toolbar .btn {
+	margin-top: -2px;
+}
+
+.page-container-bg-solid .page-bar .page-toolbar .btn.btn-sm {
+	margin-top: 0px;
+}
+</style>
+<!-- BEGIN PAGE HEADER 
+<h3 class="page-title">
+	Fiche de synthèse client <small>Devis & Commandes</small>
+</h3>--
+<div class="page-bar">
+	<ul class="page-breadcrumb">
+		<li><i class="fa fa-chevron-right"></i> Fiche client
+			<button type="button" style="margin-left: 30px;"
+				class="btn default yellow-stripe btn-sm">
+				<i class="fa fa-plus"></i> Ajouter contact
+			</button>
+			<button type="button" class="btn default yellow-stripe btn-sm">
+				<i class="fa fa-plus"></i> Ajouter adresse
+			</button>
+			<button type="button" class="btn default yellow-stripe btn-sm">
+				<i class="fa fa-plus"></i> Créer devis
+			</button>
+			<button type="button" class="btn default yellow-stripe btn-sm">
+				<i class="fa fa-plus"></i> Créer tache
+			</button>
+			<button type="button" class="btn default yellow-stripe btn-sm">
+				<i class="fa fa-mail-forward"></i> Envoi des infos de connexion
+			</button>
+			<button type="button" class="btn default yellow-stripe btn-sm">
+				<i class="fa fa-list"></i> Afficher le discours commercial
+			</button></li>
+	</ul>
+	<?php if($contact):?>
+	<ul class="page-breadcrumb">
+		<li><i class="fa fa-phone"></i> 3CX call : <span
+			class="label label-primary" style="color: #fff;"><i
+				class="icon-earphones-alt fa-spin"></i> <?=$contact->getGendercontact();?> <?=$contact->getFirstname();?> <?=$contact->getLastname();?> - <?=$contact->getPhone()?> / <?=$contact->getMobile();?></span></li>
+	</ul>
+	<?php endif;?>
+	<div class="page-toolbar">
+		<div id="dashboard-report-range"
+			class="pull-right tooltips btn btn-fit-height yellow"
+			data-placement="top"
+			data-original-title="Modifier la plage de dates du fiche client">
+			<i class="icon-calendar"></i>&nbsp; <span
+				class="thin uppercase visible-lg-inline-block"></span>&nbsp; <i
+				class="fa fa-angle-down"></i>
+		</div>
+	</div>
+</div>
+<!-- END PAGE HEADER-->
+
+<!-- BEGIN PAGE CONTENT-->
+<div class="row">
+	<div class="col-md-12">
+		<!-- BEGIN PROFILE SIDEBAR 
+		<div class="profile-sidebar">-->
+		<!-- PORTLET MAIN -->
+		<div class="col-md-3">
+			<!-- SIDEBAR USER TITLE -->
+			<div
+				style="margin-top: 10px; text-align: left; padding-left: 1px; padding-right: 1px;"
+				class="profile-usertitle">
+				<div class="profile-usertitle-name" style="display: flex;">
+					<img alt="" src="/img/company-100.png"> <span><?=$customer->getNamecustomer();?>
+						<ul class="list-unstyled" style="font-size: 11px;">
+							<li style="padding-top: 3px;" title="Code client"><i
+								class="fa fa-key"></i> <?=$customer->getIntraprintcode();?> 
+							<?=$customer->getOldCustomerCode() ? '<i class="fa fa-info-circle" data-toggle="tooltip" title="Ancien code : '.$customer->getOldCustomerCode().'"></i>':'' ;?>
+							<span class="badge pull-right" style="background-color:#9c27b0"><?=$customer->getTypeclient();?></span>
+							</li>
+							<li style="padding-top: 3px;" data-toggle="tooltip"
+								title="Téléphone principal"><i class="fa fa-phone"></i> <?=$customer->getPhone();?></li>
+							<?php if($customer->getSiteweb()):?>
+								<li style="padding-top: 3px;" data-toggle="tooltip"
+								title="Site web"><i class="fa fa-globe"></i> <a style="color:#654e00 !important;" href="<?=$customer->getSiteweb();?>" target="_blank"><?=$customer->getSiteweb();?></a></li>
+							<?php endif;?>
+							<li style="padding-top: 3px;" data-toggle="tooltip" title="SIRET"><i
+								class="fa fa-info"></i> <?=$customer->getSiret();?></li>
+							<li style="padding-top: 3px;" data-toggle="tooltip"
+								title="Chargé d'affaire"><i class="fa fa-user"></i> <?=($representative!=null)?$representative->getRepresentativename().' ('.$representative->getRepresentativecode().')':'';?></li>
+						</ul></span>
+				</div>
+				<ul class="profile-usertitle-name list-unstyled"
+					style="font-size: 12px;">
+					<li style="padding-top: 3px;"><i class="fa fa-map-marker"></i> <?=$customer->getAdresse().' '.$customer->getZipcode().' '.$customer->getCity().' '.$customer->getCountry();?></li>
+				</ul>
+			</div>
+			<div class=" margin-top-20">
+				<!--  
+				<button type="button" style="" class="btn btn-xs blue-madison">
+					<i class="fa  fa-plus"></i> Contact
+				</button>
+				<button type="button" class="btn green btn-xs">
+					<i class="fa fa-plus"></i> Adresse
+				</button>-->
+				<button data-toggle="tooltip" title="Editer le client"
+					onclick="ACTIVATE_DETAILS()" type="button"
+					class="btn btn-primary btn-xs">
+					<i class="fa fa-edit"></i>
+				</button>
+
+				<a type="button" data-toggle="tooltip" title="Créer un devis"
+					class="btn red btn-xs" href="/index_catalogue" target="_blank"> <i
+					class="fa fa-plus"></i> Devis
+				</a>
+				<button data-toggle="tooltip" title="Créer une tâche"
+					onclick="getFormTask(0,0,<?=$customer->getIdcustomer();?>)"
+					type="button" class="btn btn-primary btn-xs">
+					<i class="fa fa-tasks"></i> Tâche
+				</button>
+				<a data-toggle="tooltip" title="Créer un rendez-vous"
+					class="btn btn-xs btn-success"
+					onclick="getFormTask(0,3,<?=$customer->getIdcustomer();?>)"><i
+					class="fa fa-calendar-o"></i> RDV</a> 
+					<!--
+					<a href="javascript:;"
+					data-toggle="tooltip" title="Créer un nouveau contact"
+					class="btn btn-xs btn-primary"
+					onclick="getFormEditContact(0,<?=$customer->getIdcustomer();?>)"><i
+					class="fa fa-user"></i> Contact </a>
+				 		<button type="button" class="btn default yellow-stripe btn-xs">
+						<i class="fa fa-mail-forward"></i> Envoi des infos de connexion
+					</button> 
+				<button type="button" class="btn btn-xs blue-hoki">
+					<i class="fa fa-list"></i> Discours
+				</button>-->
+
+				<div class="btn-group">
+					<button type="button" class="btn yellow btn-xs">
+						<i class="fa fa-folder-open-o"></i> Plus
+					</button>
+					<button type="button" class="btn yellow btn-xs dropdown-toggle"
+						data-toggle="dropdown" aria-expanded="false">
+						<i class="fa fa-angle-down"></i>
+					</button>
+					<ul class="dropdown-menu" role="menu">
+						<!--  <li><a href="javascript:;" onclick="getFormEditContact(0,<?=$customer->getIdcustomer();?>)"><i class="fa fa-user"></i> Nouveau contact </a></li>-->
+						<li><a href="javascript:;"
+							onclick="getformaddadresse(0,<?=$customer->getIdcustomer();?>)">
+								<i class="fa fa-map-marker"></i> Nouvelle adresse
+						</a></li>
+						<li class="divider"></li>
+						<li><a href="javascript:;"> <i class="fa fa-list"></i> Discours
+						</a></li>
+					</ul>
+				</div>
+
+
+			</div>
+				<?php if($contact):?>
+				<div class="portlet light red"
+				style="margin: 5px 0 0 0; background-color: #ffc107; color: #3f51b5">
+				<b><i class="fa fa-phone"></i> 3CX call : <span
+					class="alert alert-primary" style=""><i
+						class="icon-earphones-alt fa-spin"></i> 
+						<?=$contact->getGendercontact();?> <?=$contact->getFirstname();?> <?=$contact->getLastname();?> - <?=$contact->getPhone()?> / <?=$contact->getMobile();?>
+					</span></b>
+			</div>
+				<?php endif;?>
+				<!-- END SIDEBAR USER TITLE -->
+			<!-- SIDEBAR MENU --
+				<div
+					style="margin-top: 0px; padding-bottom: 5px; padding-left: 5px; padding-right: 5px;"
+					class="profile-usermenu">
+					<ul class="list-unstyled">
+						<li><i class="fa fa-phone"></i> Téléphone : <?=$customer->getPhone();?></li>
+						<li><i class="fa fa-info"></i> SIRET : <?=$customer->getSiret();?></li>
+						<li><i class="fa fa-user"></i> Chargé d'affaire : <?=($representative!=null)?$representative->getRepresentativename().' ('.$representative->getRepresentativecode().')':'';?></li>
+						<li><i class="fa fa-map-marker"></i> <?=$customer->getAdresse().' '.$customer->getZipcode().' '.$customer->getCity().' '.$customer->getCountry();?></li>
+					</ul>
+				</div>
+				<!-- END MENU -->
+		</div>
+		<!-- END PORTLET MAIN --
+			<div class="portlet light">
+				<div>
+					<h4 style="color: #654e00; font-size: 16px;"
+						class="profile-desc-title">
+						<i class="fa fa-info-circle"></i> Notes globales
+					</h4>
+					<ul class="list-unstyled">
+						<li>Note : Nouveau</li>
+						<li>Taux de remplissage : <span class="badge badge-info" id="SPAN_TAUX_REMPLISSAGE">0 %</span></li>
+						<li>Ca Myhd : <span class="badge badge-success" id="STATS_CLIENT_CA">0 &euro;</span></li>
+						<li>Nb devis accepté : <span class="badge badge-success" id="SPAN_NB_DEVIS_ACCEPTE">0</span></li>
+						<li>Montant devis accepté : <span class="badge badge-success" id="SPAN_MANTANT_DEVIS_ACCEPTE">0 &euro;</span></li>
+						<li>Nb devis refusé : <span class="badge badge-danger" id="SPAN_NB_DEVIS_REFUS">0</span></li>
+						<li>Montant devis refusé : <span class="badge badge-danger" id="SPAN_MANTANT_DEVIS_REFUS">0 &euro;</span></li>
+						<li>Nb devis en attente(s) : <span class="badge badge-warning" id="SPAN_NB_DEVIS_TRANSMIS">0</span></li>
+						<li>Montant devis en attente(s) : <span class="badge badge-warning" id="SPAN_MANTANT_DEVIS_TRANSMIS">0 &euro;</span></li>
+						<li>Nb relance reportée : 10</li>
+						<li>Nb RDV : 2</li>
+					</ul>
+				</div>
+			</div>
+			<!-- PORTLET MAIN -->
+
+		<div class="col-md-7">
+			<div class="portlet light" style="margin-bottom: 5px;">
+				<!-- 		<h4 style="color: #654e00; font-size: 16px;"
+						class="profile-desc-title">
+						<i class="fa fa-users"></i> Contacts
+					</h4> -->
+				<div class="portlet-body" id="BLOCK_CONTACTS">
+
+					<div class="row">
+						<div class="col-md-4">
+							<a href="javascript:;" data-toggle="tooltip" id="newContact"
+								title="Créer un nouveau contact" class="btn btn-xs btn-primary"
+								onclick="getFormEditContact(0,<?=$customer->getIdcustomer();?>)"><i
+								class="fa fa-plus"></i> Contact </a>
+					<!--  		<a href="/new_client" class="btn btn-primary btn-xs"  data-toggle="tooltip" title="Créer un nouveau client"><i class="fa fa-plus"></i> Cient</a>
+					-->	</div>
+						<div class="col-md-8">
+							<div class="md-checkbox pull-right">
+								<input type="checkbox" name="FILTRE_SHOW_CONTACTS" value="1"
+									id="checkbox_show_contacts" class="md-check"> <label
+									for="checkbox_show_contacts"> <span></span> <span class="check"></span>
+									<span class="box"></span> Afficher tous les contact (Avec les
+									non actifs)
+								</label>
+							</div>
+						</div>
+					</div>
+					<div style="margin-bottom: 10px;"></div>
+					<div style="margin-bottom: 0px;"
+						class="alert alert-info table-responsive">
+						<table style="font-size: 12px;"
+							class="table table-striped table-hover" id="table_contacts">
+							<thead>
+								<tr style="display: none;">
+									<th></th>
+									<th></th>
+									<th></th>
+									<th></th>
+									<th></th>
+								</tr>
+							</thead>
+							<tbody>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="col-md-2" style="padding-right: 0px;">
+			<div class="portlet light" style="margin-bottom: 5px;">
+				<h4 style="color: #654e00; font-size: 16px;"
+					class="profile-desc-title">
+					<i class="fa fa-info-circle"></i> Notes globales 
+					<span class="pull-right"> 
+						<select class="form-control input-sm" id="selected_year">
+						<?php foreach($years as $y):?>
+							<option value="<?=$y ?>"><?=$y ?></option>
+						<?php endforeach;?>
+						</select></span>
+				</h4>
+				<ul class="list-unstyled">
+					<li>Note : Nouveau</li>
+					<li>Taux de remplissage : <span class="badge badge-info"
+						id="SPAN_TAUX_REMPLISSAGE">0 %</span></li>
+					<li>CA Myhd : <span class="badge badge-success"
+						id="STATS_CLIENT_CA">0 &euro;</span></li>
+					<li>Nb commandes : <span class="badge badge-success" id="SPAN_STATS_CLIENT_NB_COMMANDES">0</span></li>	
+					<li>Devis acceptés : <span class="badge badge-success"
+						id="SPAN_NB_DEVIS_ACCEPTE">0</span> | <span
+						class="badge badge-success" id="SPAN_MANTANT_DEVIS_ACCEPTE">0
+							&euro;</span></li>
+					<!--  		<li>Montant devis accepté : <span class="badge badge-success" id="SPAN_MANTANT_DEVIS_ACCEPTE">0 &euro;</span></li>
+						<li>Nb devis refusé : <span class="badge badge-danger" id="SPAN_NB_DEVIS_REFUS">0</span></li>
+				-->
+					<li>Devis refusés : <span class="badge badge-danger"
+						id="SPAN_NB_DEVIS_REFUS">0</span> | <span
+						class="badge badge-danger" id="SPAN_MANTANT_DEVIS_REFUS">0 &euro;</span></li>
+					<!--  		<li>Nb devis en attente(s) : <span class="badge badge-warning" id="SPAN_NB_DEVIS_TRANSMIS">0</span></li>
+				-->
+					<li>Devis en attentes : <span class="badge badge-warning"
+						id="SPAN_NB_DEVIS_TRANSMIS">0</span> | <span
+						class="badge badge-warning" id="SPAN_MANTANT_DEVIS_TRANSMIS">0
+							&euro;</span></li>
+					<li>Nb relance reportée : <span class="badge badge-primary" id="SPAN_NB_RELANCE_REPORTEE">0</span></li>
+					<li>Nb RDV : <span class="badge badge-primary" id="SPAN_NB_RDV">0</span></li>
+					<li>Anciens chiffres : 
+					<?php if($customer->getNbOldDevis()>0):?>
+						<span class="badge" style="background-color:#8bc34a" id="" title="Nombre de devis dans l'ancien CRM"><?=$customer->getNbOldDevis();?> Dv</span>
+					<?php endif;?>
+					<?php if($customer->getNbOldCommande()>0):?> 
+						<span class="badge" style="background-color:#9C27B0" title="Nombre de commandes dans l'ancien CRM"><?=$customer->getNbOldCommande();?> Cde</span></li>
+					<?php endif;?>
+				</ul>
+			</div>
+		</div>
+		<!-- END PORTLET MAIN 
+		</div>-->
+	</div>
+</div>
+<!-- END BEGIN PROFILE SIDEBAR -->
+<div class="row">
+	<div class="col-md-12">
+		<!-- BEGIN PROFILE CONTENT -->
+		<div class="profile-content">
+			<div class="row">
+				<div class="col-md-12">
+					<div class="portlet light" style="display: flex;">
+						<div class="portlet-title tabbable-line col-md-1"
+							style="border-right: 1px solid #eee;background-color: floralwhite;height: fit-content; width: auto;">
+							<!--  height: 370px;
+							<div class="caption caption-md">
+								<i class="icon-globe theme-font hide"></i> <span
+									class="caption-subject font-blue-madison bold uppercase">Help</span>
+							</div>
+							-->
+							<ul class="nav nav-tabs  tabs-left">
+								<!-- <li id="li_follow"><a href="#tab_1_0" id="btn_tab_1_0" data-toggle="tab"><i
+										class="fa fa-folder-open"></i> Suivi de la relation</a></li> -->
+								<li id="li_details"><a href="#tab_1_1" id="btn_tab_1_1" data-toggle="tab"><i
+										class="fa fa-folder-open"></i> Détails</a></li>
+								<li id="li_adresses"><a href="#tab_1_10" id="btn_tab_1_10" data-toggle="tab"><i
+										class="fa fa-map-marker"></i> Adresses</a></li>
+								<li id="li_synthese"><a href="#tab_1_2" data-toggle="tab"><i
+										class="fa fa-file-text"></i> Synthèse</a></li>
+								<li id="li_devis"><a href="#tab_1_3" data-toggle="tab"><i
+										class="fa fa-list-ul"></i> Devis</a></li>
+								<li id="li_commandes"><a href="#tab_1_4" data-toggle="tab"><i
+										class="fa fa-shopping-cart"></i> Commandes</a></li>
+								<li><a href="#tab_1_5" data-toggle="tab"><i
+										class="fa fa-calendar-o"></i> RDV</a></li>
+								<li class="active" ><a href="#tab_1_8" data-toggle="tab"><i
+										class="fa fa-tasks"></i> Taches</a></li>
+								<li id="li_commentaires"><a href="#tab_1_6" data-toggle="tab" id="btn_tab_cmnt"><i
+										class="fa fa-history"></i> Commentaires</a></li>
+								<li><a href="#tab_1_7" data-toggle="tab"><i
+										class="fa fa-sitemap"></i> Configuration</a></li>
+								<li id="li_satisfaction"><a href="#tab_1_9" data-toggle="tab"><i
+										class="fa fa-smile-o"></i> Satisfaction</a></li>
+								<li id="li_historique"><a href="#tab_1_11" data-toggle="tab"><i
+										class="fa fa-history"></i> Historique</a></li>
+								<li id="li_marketing" style=""><a href="#tab_1_12" data-toggle="tab"><i
+										class="fa fa-history"></i> Marketing</a></li>
+							</ul>
+						</div>
+						<div class="portlet-body col-md-11">
+							<div class="tab-content">
+								<!-- follow relation client -->
+								<div class="tab-pane " id="tab_1_0">
+									<div class="row">
+										<div class="col-md-12">
+											<div class="panel-group accordion" id="accordion0">
+												<div class="panel panel-warning">
+													<div class="panel-heading">
+														<h4 class="panel-title">
+															<a class="accordion-toggle accordion-toggle-styled"
+																data-toggle="collapse" data-parent="#accordion0"
+																href="#collapse_3_1"><i class="fa fa-info-circle"></i>
+																Filtrage </a>
+														</h4>
+													</div>
+													<div id="collapse_3_1" class="panel-collapse in">
+														<div class="panel-body">
+															<div class="row">
+																<div class="col-md-6">
+																	<ul class="list-group">
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Nom client :</div>
+																				<div class="col-md-8"><?=$customer->getNamecustomer();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Code client :</div>
+																				<div class="col-md-8"><?=$customer->getIntraprintcode();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Chargé d'affaire :</div>
+																				<div class="col-md-8"><?=($representative!=null)?$representative->getRepresentativename().' ('.$representative->getRepresentativecode().')':'';?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Téléphone Principale :</div>
+																				<div class="col-md-8"><?=$customer->getPhone();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">E-mail Principale :</div>
+																				<div class="col-md-8"><?=$customer->getEmailprincipal();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Secteur :</div>
+																				<div class="col-md-8"><?=$customer->getSecteur();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Effectif :</div>
+																				<div class="col-md-8"><?=$customer->getEffectif();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">SIRET :</div>
+																				<div class="col-md-8"><?=$customer->getSiret();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Forme société :</div>
+																				<div class="col-md-8"><?=$customer->getFormsociete();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">TVA Intracommunautaire :</div>
+																				<div class="col-md-8"><?=$customer->getTvainra();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">CA Annuel :</div>
+																				<div class="col-md-8"><?=$customer->getCaannuel();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Date de création :</div>
+																				<div class="col-md-8"><?=($customer->getCreationdate()!=null)?$customer->getCreationdate()->format('d-m-Y H:i:s'):'';?></div>
+																			</div>
+																		</li>
+
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Taux de marge :</div>
+																				<div class="col-md-8"><?=$customer->getTauxmarge();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Ca réalisé N HT :</div>
+																				<div class="col-md-8"><?=$customer->getTauxmarge();?> &euro;</div>
+																			</div>
+																		</li>
+																	</ul>
+																</div>
+																<div class="col-md-6">
+																	<ul class="list-group">
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Type :</div>
+																				<div class="col-md-8"><?=$customer->getTypeclient();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Expert :</div>
+																				<div class="col-md-8"><?=$customer->getExpert();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Fax :</div>
+																				<div class="col-md-8"><?=$customer->getFax();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Site Web :</div>
+																				<div class="col-md-8"><?=$customer->getSiteweb();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Domaine d'activité stratégique
+																					:</div>
+																				<div class="col-md-8"><?=$customer->getDomaineactivites();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Filiale :</div>
+																				<div class="col-md-8"><?=$customer->getFiliale();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">SIREN :</div>
+																				<div class="col-md-8"><?=$customer->getSiren();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Secteur géographique :</div>
+																				<div class="col-md-8"><?=$customer->getSecteurgeo();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Code APE :</div>
+																				<div class="col-md-8"><?=$customer->getCodeape();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Date de modification :</div>
+																				<div class="col-md-8"><?=($customer->getUpdatedate()!=null)?$customer->getUpdatedate()->format('d-m-Y'):'';?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Nb visites réalisées :</div>
+																				<div class="col-md-8"><?=$customer->getNbvisites();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Dernière Visite :</div>
+																				<div class="col-md-8"><?=($customer->getLastvisite()!=null)?$customer->getLastvisite()->format('d-m-Y'):'';?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Nb visites à réaliser :</div>
+																				<div class="col-md-8"><?=$customer->getNbvisitesarealise();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Statut :</div>
+																				<div class="col-md-8"><?=($customer->getIsactive()==1)?'Actif':'Non actif';?></div>
+																			</div>
+																		</li>
+																	</ul>
+																</div>
+															</div>
+														</div>
+													</div>
+												</div>
+												<div class="panel panel-warning">
+													<div class="panel-heading">
+														<h4 class="panel-title">
+															<a
+																class="accordion-toggle accordion-toggle-styled collapsed"
+																data-toggle="collapse" data-parent="#accordion3"
+																href="#collapse_3_2"><i class="fa fa-file-text-o"></i>
+																Détail financier </a>
+														</h4>
+													</div>
+													<div id="collapse_3_2" class="panel-collapse collapse">
+														<div class="panel-body">
+															<div class="row">
+																<div class="col-md-6">
+																	<ul class="list-group">
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Limite en-cours Credit Safe :</div>
+																				<div class="col-md-8"><?=$customer->getLimitCsafe();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Note Credit Safe :</div>
+																				<div class="col-md-8"><?=$customer->getNotecreditsafe();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Date CreditSafe :</div>
+																				<div class="col-md-8"><?=($customer->getDatecreditsafe()!=null)?$customer->getDatecreditsafe()->format('d-m-Y'):'';?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Délai de paiement :</div>
+																				<div class="col-md-8"><?=$customer->getDelaireglement();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Contact facturation :</div>
+																				<div class="col-md-8"><?=$customer->getNameContactFacturation();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Tél contact facturation :</div>
+																				<div class="col-md-8"><?=$customer->getTelContactFacturation();?></div>
+																			</div>
+																		</li>
+																	</ul>
+																</div>
+																<div class="col-md-6">
+																	<ul class="list-group">
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">TVA :</div>
+																				<div class="col-md-8"><?=$customer->getTva();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Méthode de règlement :</div>
+																				<div class="col-md-8"><?=$customer->getMethodereglement();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Mode de règlement :</div>
+																				<div class="col-md-8"><?=$customer->getModereglement();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Email facturation :</div>
+																				<div class="col-md-8"><?=$customer->getMailContactFacturation();?></div>
+																			</div>
+																		</li>
+																	</ul>
+																</div>
+															</div>
+														</div>
+													</div>
+												</div>
+												<div class="panel panel-warning">
+													<div class="panel-heading">
+														<h4 class="panel-title">
+															<a
+																class="accordion-toggle accordion-toggle-styled collapsed"
+																data-toggle="collapse" data-parent="#accordion3"
+																href="#collapse_3_3"><i class="fa fa-credit-card"></i>
+																Références bancaires </a>
+														</h4>
+													</div>
+													<div id="collapse_3_3" class="panel-collapse collapse">
+														<div class="panel-body">
+															<div class="row">
+																<div class="col-md-6">
+																	<ul class="list-group">
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Code Banque :</div>
+																				<div class="col-md-8"><?=$customer->getCodebp();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Numéro de compte :</div>
+																				<div class="col-md-8"><?=$customer->getNumerocpt();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Domiciliation :</div>
+																				<div class="col-md-8"><?=$customer->getDomiciliation();?></div>
+																			</div>
+																		</li>
+																	</ul>
+																</div>
+																<div class="col-md-6">
+																	<ul class="list-group">
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Code guichet :</div>
+																				<div class="col-md-8"><?=$customer->getCodeguichet();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Clé RIB :</div>
+																				<div class="col-md-8"><?=$customer->getClerib();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Domiciliation-IBAN :</div>
+																				<div class="col-md-8"><?=$customer->getDomiciliationiban();?></div>
+																			</div>
+																		</li>
+																	</ul>
+																</div>
+															</div>
+														</div>
+													</div>
+												</div>
+												<div class="panel panel-warning">
+													<div class="panel-heading">
+														<h4 class="panel-title">
+															<a
+																class="accordion-toggle accordion-toggle-styled collapsed"
+																data-toggle="collapse" data-parent="#accordion3"
+																href="#collapse_3_4"><i class="fa fa-map-marker"></i>
+																Détails de l'adresse </a>
+														</h4>
+													</div>
+													<div id="collapse_3_4" class="panel-collapse collapse">
+														<div class="panel-body">
+															<div class="row">
+																<div class="col-md-6">
+																	<ul class="list-group">
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Adresse :</div>
+																				<div class="col-md-8"><?=$customer->getAdresse();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Code Postal :</div>
+																				<div class="col-md-8"><?=$customer->getZipcode();?></div>
+																			</div>
+																		</li>
+																	</ul>
+																</div>
+																<div class="col-md-6">
+																	<ul class="list-group">
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Ville :</div>
+																				<div class="col-md-8"><?=$customer->getCity();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Pays :</div>
+																				<div class="col-md-8"><?=$customer->getCountry();?></div>
+																			</div>
+																		</li>
+																	</ul>
+																</div>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<!-- GENERAL QUESTION TAB -->
+								<div class="tab-pane " id="tab_1_1">
+
+									<div class="row">
+										<div class="col-md-12">
+											<div class="panel-group accordion" id="accordion3">
+												<div class="panel panel-warning">
+													<div class="panel-heading">
+														<h4 class="panel-title">
+															<a class="accordion-toggle accordion-toggle-styled"
+																data-toggle="collapse" data-parent="#accordion3"
+																href="#collapse_3_1"><i class="fa fa-info-circle"></i>
+																Détail du client </a>
+														</h4>
+													</div>
+													<div id="collapse_3_1" class="panel-collapse in">
+														<div class="panel-body">
+															<div class="row">
+																<div class="col-md-6">
+																	<ul class="list-group">
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Nom client :</div>
+																				<div class="col-md-8"><?=$customer->getNamecustomer();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Code client :</div>
+																				<div class="col-md-8"><?=$customer->getIntraprintcode();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Chargé d'affaire :</div>
+																				<div class="col-md-8"><?=($representative!=null)?$representative->getRepresentativename().' ('.$representative->getRepresentativecode().')':'';?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Téléphone Principale :</div>
+																				<div class="col-md-8"><?=$customer->getPhone();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">E-mail Principale :</div>
+																				<div class="col-md-8"><?=$customer->getEmailprincipal();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Secteur :</div>
+																				<div class="col-md-8"><?=$customer->getSecteur();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Effectif :</div>
+																				<div class="col-md-8"><?=$customer->getEffectif();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">SIRET :</div>
+																				<div class="col-md-8"><?=$customer->getSiret();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Forme société :</div>
+																				<div class="col-md-8"><?=$customer->getFormsociete();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">TVA Intracommunautaire :</div>
+																				<div class="col-md-8"><?=$customer->getTvainra();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">CA Annuel :</div>
+																				<div class="col-md-8"><?=$customer->getCaannuel();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Date de création :</div>
+																				<div class="col-md-8"><?=($customer->getCreationdate()!=null)?$customer->getCreationdate()->format('d-m-Y H:i:s'):'';?></div>
+																			</div>
+																		</li>
+
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Taux de marge :</div>
+																				<div class="col-md-8"><?=$customer->getTauxmarge();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Ca réalisé N HT :</div>
+																				<div class="col-md-8"><?=$customer->getTauxmarge();?> &euro;</div>
+																			</div>
+																		</li>
+																	</ul>
+																</div>
+																<div class="col-md-6">
+																	<ul class="list-group">
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Type :</div>
+																				<div class="col-md-8"><?=$customer->getTypeclient();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Expert :</div>
+																				<div class="col-md-8"><?=$customer->getExpert();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Fax :</div>
+																				<div class="col-md-8"><?=$customer->getFax();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Site Web :</div>
+																				<div class="col-md-8"><?=$customer->getSiteweb();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Domaine d'activité stratégique
+																					:</div>
+																				<div class="col-md-8"><?=$customer->getDomaineactivites();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Filiale :</div>
+																				<div class="col-md-8"><?=$customer->getFiliale();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">SIREN :</div>
+																				<div class="col-md-8"><?=$customer->getSiren();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Secteur géographique :</div>
+																				<div class="col-md-8"><?=$customer->getSecteurgeo();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Code APE :</div>
+																				<div class="col-md-8"><?=$customer->getCodeape();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Date de modification :</div>
+																				<div class="col-md-8"><?=($customer->getUpdatedate()!=null)?$customer->getUpdatedate()->format('d-m-Y'):'';?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Nb visites réalisées :</div>
+																				<div class="col-md-8"><?=$customer->getNbvisites();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Dernière Visite :</div>
+																				<div class="col-md-8"><?=($customer->getLastvisite()!=null)?$customer->getLastvisite()->format('d-m-Y'):'';?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Nb visites à réaliser :</div>
+																				<div class="col-md-8"><?=$customer->getNbvisitesarealise();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Statut :</div>
+																				<div class="col-md-8"><?=($customer->getIsactive()==1)?'Actif':'Non actif';?></div>
+																			</div>
+																		</li>
+																	</ul>
+																</div>
+															</div>
+														</div>
+													</div>
+												</div>
+												<div class="panel panel-warning">
+													<div class="panel-heading">
+														<h4 class="panel-title">
+															<a
+																class="accordion-toggle accordion-toggle-styled collapsed"
+																data-toggle="collapse" data-parent="#accordion3"
+																href="#collapse_3_2"><i class="fa fa-file-text-o"></i>
+																Détail financier </a>
+														</h4>
+													</div>
+													<div id="collapse_3_2" class="panel-collapse collapse">
+														<div class="panel-body">
+															<div class="row">
+																<div class="col-md-6">
+																	<ul class="list-group">
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Limite en-cours Credit Safe :</div>
+																				<div class="col-md-8"><?=$customer->getLimitCsafe();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Note Credit Safe :</div>
+																				<div class="col-md-8"><?=$customer->getNotecreditsafe();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Date CreditSafe :</div>
+																				<div class="col-md-8"><?=($customer->getDatecreditsafe()!=null)?$customer->getDatecreditsafe()->format('d-m-Y'):'';?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Délai de paiement :</div>
+																				<div class="col-md-8"><?=$customer->getDelaireglement();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Contact facturation :</div>
+																				<div class="col-md-8"><?=$customer->getNameContactFacturation();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Tél contact facturation :</div>
+																				<div class="col-md-8"><?=$customer->getTelContactFacturation();?></div>
+																			</div>
+																		</li>
+																	</ul>
+																</div>
+																<div class="col-md-6">
+																	<ul class="list-group">
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">TVA :</div>
+																				<div class="col-md-8"><?=$customer->getTva();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Méthode de règlement :</div>
+																				<div class="col-md-8"><?=$customer->getMethodereglement();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Mode de règlement :</div>
+																				<div class="col-md-8"><?=$customer->getModereglement();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Email facturation :</div>
+																				<div class="col-md-8"><?=$customer->getMailContactFacturation();?></div>
+																			</div>
+																		</li>
+																	</ul>
+																</div>
+															</div>
+														</div>
+													</div>
+												</div>
+												<div class="panel panel-warning">
+													<div class="panel-heading">
+														<h4 class="panel-title">
+															<a
+																class="accordion-toggle accordion-toggle-styled collapsed"
+																data-toggle="collapse" data-parent="#accordion3"
+																href="#collapse_3_3"><i class="fa fa-credit-card"></i>
+																Références bancaires </a>
+														</h4>
+													</div>
+													<div id="collapse_3_3" class="panel-collapse collapse">
+														<div class="panel-body">
+															<div class="row">
+																<div class="col-md-6">
+																	<ul class="list-group">
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Code Banque :</div>
+																				<div class="col-md-8"><?=$customer->getCodebp();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Numéro de compte :</div>
+																				<div class="col-md-8"><?=$customer->getNumerocpt();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Domiciliation :</div>
+																				<div class="col-md-8"><?=$customer->getDomiciliation();?></div>
+																			</div>
+																		</li>
+																	</ul>
+																</div>
+																<div class="col-md-6">
+																	<ul class="list-group">
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Code guichet :</div>
+																				<div class="col-md-8"><?=$customer->getCodeguichet();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Clé RIB :</div>
+																				<div class="col-md-8"><?=$customer->getClerib();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Domiciliation-IBAN :</div>
+																				<div class="col-md-8"><?=$customer->getDomiciliationiban();?></div>
+																			</div>
+																		</li>
+																	</ul>
+																</div>
+															</div>
+														</div>
+													</div>
+												</div>
+												<div class="panel panel-warning">
+													<div class="panel-heading">
+														<h4 class="panel-title">
+															<a
+																class="accordion-toggle accordion-toggle-styled collapsed"
+																data-toggle="collapse" data-parent="#accordion3"
+																href="#collapse_3_4"><i class="fa fa-map-marker"></i>
+																Détails de l'adresse </a>
+														</h4>
+													</div>
+													<div id="collapse_3_4" class="panel-collapse collapse">
+														<div class="panel-body">
+															<div class="row">
+																<div class="col-md-6">
+																	<ul class="list-group">
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Adresse :</div>
+																				<div class="col-md-8"><?=$customer->getAdresse();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Code Postal :</div>
+																				<div class="col-md-8"><?=$customer->getZipcode();?></div>
+																			</div>
+																		</li>
+																	</ul>
+																</div>
+																<div class="col-md-6">
+																	<ul class="list-group">
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Ville :</div>
+																				<div class="col-md-8"><?=$customer->getCity();?></div>
+																			</div>
+																		</li>
+																		<li class="list-group-item">
+																			<div class="row">
+																				<div class="col-md-4">Pays :</div>
+																				<div class="col-md-8"><?=$customer->getCountry();?></div>
+																			</div>
+																		</li>
+																	</ul>
+																</div>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+
+
+								</div>
+								<!-- END GENERAL QUESTION TAB -->
+								<!-- ADRESSES DE LIVRAISONS ET FACTURATION -->
+								<div class="tab-pane" id="tab_1_10">
+									<div class="row">
+										<div class="col-md-12">
+											<!-- <div class="alert alert-warning">-->
+
+											<div class="portlet">
+												<div class="portlet-title">
+													<div style="font-size: 16px;"
+														class="caption font-purple-plum">
+														<i class="icon-credit-card font-purple-plum"></i> <span
+															class="caption-subject"> Adresses de livraison et de
+															facturation</span>
+													</div>
+													<div class="actions btn-set">
+														<button data-toggle="tooltip" title="Créer une adresse"
+															onclick="getformaddadresse(0,<?=$customer->getIdcustomer();?>)"
+															class="btn btn-success btn-xs">
+															<i class="fa fa-plus"></i>
+														</button>
+														<button type="button" data-toggle="tooltip"
+															title="Supprimer la sélection des adresses"
+															onclick="DLadresse(0)" class="btn btn-danger btn-xs">
+															<i class="fa fa-trash"></i>
+														</button>
+													</div>
+												</div>
+												<div class="portlet-body">
+													<table
+														class="table table-striped table-bordered table-hover"
+														id="table_livraison">
+														<thead>
+															<tr>
+																<th class="table-checkbox"><input type="checkbox"
+																	class="group-checkable"
+																	data-set="#table_livraison .checkboxes" /></th>
+																<th>Type</th>
+																<th>Libelle</th>
+																<th>Adresse</th>
+																<th>Action</th>
+															</tr>
+														</thead>
+														<tbody>
+														</tbody>
+													</table>
+												</div>
+											</div>
+
+											<!--  </div>-->
+
+										</div>
+									</div>
+								</div>
+								<!-- MEMBERSHIP TAB -->
+								<div class="tab-pane" id="tab_1_2">
+									<div class="panel panel-body">
+										<div class="row">
+											<div class="col-md-6">
+												<table style="font-size: 12px;"
+													class="table table-striped table-bordered table-hover"
+													id="table_synthese_devis">
+													<thead>
+														<tr>
+															<th class="info" colspan="4"><i class="fa fa-history"></i>
+																Synthèse des devis</th>
+														</tr>
+														<tr>
+															<th class="info">ETAT</th>
+															<th class="info">NB</th>
+															<th class="info">MONTANT</th>
+															<th class="info">CA MYHD</th>
+														</tr>
+													</thead>
+													<tbody>
+													</tbody>
+												</table>
+											</div>
+											<div class="col-md-6">
+												<table style="font-size: 12px;"
+													class="table table-striped table-bordered table-hover"
+													id="table_synthese_jobs">
+													<thead>
+														<tr>
+															<th class="info" colspan="4"><i class="fa fa-history"></i>
+																Synthèse des commandes</th>
+														</tr>
+														<tr>
+															<th class="info">ETAT</th>
+															<th class="info">NB</th>
+															<th class="info">MONTANT</th>
+															<th class="info">CA MYHD</th>
+														</tr>
+													</thead>
+													<tbody>
+													</tbody>
+												</table>
+											</div>
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-md-12">
+											<div class="portlet light bordered">
+												<div class="portlet-title">
+													<div class="caption">
+														<i class="icon-bell font-blue-steel "></i> <span
+															class="caption-subject font-blue-steel  ">Liste des
+															encours demandant une action</span>
+													</div>
+													<div class="actions">
+														<div class="form-group">
+															<label class="col-md-4 control-label">Afficher : </label>
+															<div class="col-md-8">
+																<select id="SELECT_TYPE" class="form-control input-sm">
+																	<option value="0">Devis & Commandes</option>
+																	<option value="1">Devis</option>
+																	<option value="2">Commandes</option>
+																</select>
+															</div>
+														</div>
+													</div>
+												</div>
+												<div class="portlet-body">
+													<div class="row">
+														<div class="col-md-12">
+															<div class="alert alert-warning">
+																<p>- Les BATs des dossiers qui n'ont pas validés.</p>
+																<p>- Les Bats qui ont un etat "en attente d'élements"</p>
+																<p>- Les devis enregistré et transmis avec calcule de
+																	retard</p>
+															</div>
+														</div>
+													</div>
+													<div class="row">
+														<div class="col-md-12 col-sm-12">
+
+															<table
+																class="table table-striped table-bordered table-hover"
+																id="table_synthese_actions">
+																<thead>
+																	<tr>
+																		<th></th>
+																		<th class="info">RETARD</th>
+																		<th class="info">TYPE</th>
+																		<th class="info">ETAT</th>
+																		<th class="info">NUM</th>
+																		<th class="info">TITRE</th>
+																		<th class="info">DATE</th>
+																		<th class="info">QTE</th>
+																		<th class="info">PRIX</th>
+																		<th class="info">CONTACT</th>
+																		<th class="info">FRS</th>
+																		<th class="info">INFORMATION</th>
+																	</tr>
+																</thead>
+																<tbody>
+																</tbody>
+															</table>
+
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="col-md-12">
+											<div class="portlet light bordered">
+												<div class="portlet-title">
+													<div class="caption">
+														<i class="icon-book-open font-blue-steel "></i> <span
+															class="caption-subject font-blue-steel  ">Devis &
+															Commandes</span>
+													</div>
+													<div class="actions">
+														<div class="form-group">
+															<label class="col-md-4 control-label">Afficher : </label>
+															<div class="col-md-8">
+																<select id="SELECT_TYPE_2" class="form-control input-sm">
+																	<option value="0">Devis & Commandes</option>
+																	<option value="1">Devis</option>
+																	<option value="2">Commandes</option>
+																</select>
+															</div>
+														</div>
+													</div>
+												</div>
+												<div class="portlet-body">
+													<div class="row">
+														<div class="col-md-12 col-sm-12">
+															<table
+																class="table table-striped table-bordered table-hover"
+																id="table_synthese_devis_cmds">
+																<thead>
+																	<tr>
+																		<th></th>
+																		<th class="info">TYPE</th>
+																		<th class="info">ETAT</th>
+																		<th class="info">NUM</th>
+																		<th class="info">TITRE</th>
+																		<th class="info">DATE</th>
+																		<th class="info">QTE</th>
+																		<th class="info">PRIX</th>
+																		<th class="info">CONTACT</th>
+																		<th class="info">FRS</th>
+																	</tr>
+																</thead>
+																<tbody>
+																</tbody>
+															</table>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+
+
+								</div>
+								<!-- END MEMBERSHIP TAB -->
+								<!-- TERMS OF USE TAB -->
+								<div class="tab-pane" id="tab_1_3">
+									<!-- 				<div class="panel panel-default">
+										<div class="panel-body"> -->
+									<div style="display: none;" class="row">
+										<div class="col-md-12">
+											<form id="form_search_devis" style="margin-bottom: 5px;"
+												class="alert alert-warning alert-borderless">
+												<input type="hidden" name="id_customer"
+													value="<?=$customer->getIdcustomer();?>">
+												<div class="input-group">
+													<div class="input-cont">
+														<input
+															placeholder="Rechercher par n° devis, titre, quantité ..."
+															name="search_value" class="form-control input-sm"
+															type="text" required="required">
+													</div>
+													<span class="input-group-btn">
+														<button type="submit" class="btn yellow-crusta btn-sm">
+															Rechercher &nbsp; <span id="id_block_icone_search"><i
+																class="m-icon-swapright m-icon-white"></i></span>
+														</button>
+													</span>
+												</div>
+											</form>
+										</div>
+									</div>
+									<!-- FILTRE AVANCE -->
+									<div style="display: none;" class="row">
+										<div class="col-md-12">
+											<div class="alert alert-warning">
+												<div style="margin-bottom: 0px;"
+													class="panel-group accordion" id="accordion3">
+													<div class="panel panel-default">
+														<div class="panel-heading">
+															<h4 class="panel-title">
+																<a
+																	class="accordion-toggle accordion-toggle-styled collapsed"
+																	id="BTN_ACCORDION_FILTRE_AVANCE" data-toggle="collapse"
+																	data-parent="#accordion3" style="color: #1d1600;"
+																	href="#collapse_3_1" aria-expanded="false"><i
+																	class="fa fa-filter"></i> Filtre avancé </a>
+															</h4>
+														</div>
+														<div id="collapse_3_1" class="panel-collapse collapse"
+															aria-expanded="false" style="height: 0px;">
+															<div class="panel-body">
+																<form id="form_filter_devis">
+																	<div class="row">
+																		<div class="col-md-3">
+																			<div class="form-group">
+																				<div
+																					class="input-group input-sm date-picker input-daterange"
+																					data-date-format="dd-mm-yyyy">
+																					<span style="cursor: pointer;"
+																						class="input-group-addon">Date du</span> <input
+																						type="text" class="form-control filtre-group"
+																						name="FILTRE_DATE_DU" id="creation_from"
+																						autocomplete="off"> <span
+																						class="input-group-addon"> Au </span> <input
+																						type="text" autocomplete="off"
+																						class="form-control filtre-group"
+																						name="FILTRE_DATE_AU" id="creation_to">
+																				</div>
+																			</div>
+																		</div>
+																	</div>
+																	<div class="row">
+																		<input type="hidden" name="id_customer"
+																			value="<?=$customer->getIdcustomer();?>"> <input
+																			type="hidden" name="IS_FILTRE_AVANCE" value="1">
+																		<div class="col-md-3">
+																			<div class="form-group">
+																				<div class="form-group">
+																					<select name="FILTER_COMMERCIAL"
+																						id="SELECT_REPRESENTATIVE"
+																						class="form-control input-sm"></select>
+																				</div>
+																			</div>
+																		</div>
+																		<div class="col-md-3">
+																			<div class="form-group">
+																				<select name="FILTER_ID_FOURNISSEUR"
+																					style="width: 100%;" class="select2me filtre-group"
+																					id="FILTER_ID_FOURNISSEUR">
+																					<option selected value="">--- Choisissez un
+																						fournisseur ---</option>
+																				</select>
+																			</div>
+																		</div>
+																		<div class="col-md-6">
+																			<div class="form-group">
+																				<label>Etat devis : (Choix multiple)</label> <select
+																					id="FILTER_MULTIPL_SELECT_STATUS_DEVIS"
+																					name="FILTER_SELECT_STATUS_DEVIS[]" multiple=""
+																					class="form-control filtre-group">
+																					<option value="Enregistré">Enregistré</option>
+																					<option value="Transmis">Transmis</option>
+																					<option value="Accepté">Accepté</option>
+																					<option value="Refusé">Refusé</option>
+																					<option value="Annulé">Annulé</option>
+																				</select>
+																			</div>
+																		</div>
+																	</div>
+																	<div class="row">
+																		<div class="col-md-12">
+																			<div class="form-group">
+																				<button id="BTN_SUBMIT_FILTRE_AVANCE" type="submit"
+																					class="btn blue btn-xs pull-right">
+																					<i class="fa fa-filter"></i> Filtrer <span
+																						id="id_block_filter_laoder"></span>
+																				</button>
+																			</div>
+																		</div>
+																	</div>
+																</form>
+															</div>
+														</div>
+													</div>
+
+												</div>
+											</div>
+										</div>
+									</div>
+									<div style="display: none;" class="row">
+										<div class="col-md-12">
+											<div style="margin-bottom: 20px;"
+												class="btn-group pull-right">
+												<a href="/index_catalogue" id=""
+													title="Ajouter un nouveau devis"
+													class="btn btn-success btn-xs tooltips"><i
+													class="fa fa-plus"></i> Nouveau devis </a>
+												<button type="button" onclick="reload_table_devis();"
+													title="Actualiser la liste des devis"
+													class="btn btn-info btn-xs tooltips">
+													<i class="fa fa-refresh"></i> Actualiser
+												</button>
+												<!--  
+														<button type="button" onclick="EXPORT(0);"
+															title="Exporter la liste des devis"
+															class="btn btn-warning btn-xs tooltips">
+															<i class="fa fa-cloud-download"></i> Exporter
+														</button>
+														-->
+											</div>
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-md-12">
+											<div class="alert alert-warning">
+												<table
+													class="table table-striped table-bordered table-hover"
+													id="table_devis">
+													<thead>
+														<tr>
+															<th class="table-checkbox"><input type="checkbox"
+																class="group-checkable"
+																data-set="#table_devis .checkboxes" /></th>
+															<th>Date création</th>
+															<th>N° devis</th>
+															<th>Client</th>
+															<th>Titre</th>
+															<th>Quantité</th>
+															<th>Infos</th>
+															<th>Fournisseur</th>
+															<th>Prix (&euro;)</th>
+															<th>Infos</th>
+															<th>Etat</th>
+															<th>Action</th>
+														</tr>
+													</thead>
+													<tbody>
+													</tbody>
+												</table>
+											</div>
+										</div>
+									</div>
+								</div>
+								<!--		</div>
+								</div>
+								 END TERMS OF USE TAB -->
+								<!-- TERMS OF USE TAB -->
+								<div class="tab-pane" id="tab_1_4">
+									<div class="row">
+										<div class="col-md-12">
+											<div class="alert alert-warning">
+												<table
+													class="table table-striped table-bordered table-hover"
+													id="table_commandes">
+													<thead>
+														<tr>
+
+															<th class="table-checkbox"><input type="checkbox"
+																class="group-checkable"
+																data-set="#table_commandes .checkboxes" /></th>
+															<th style="display: none;"></th>
+															<th>Previsu</th>
+															<th>Date</th>
+															<th>N°</th>
+															<th>N° Devis</th>
+															<th>Libelle</th>
+															<th>FAB</th>
+															<th>Prix</th>
+															<th>Client</th>
+															<th>Réf</th>
+															<th>Frs</th>
+															<th>Infos</th>
+															<th>BL</th>
+															<th>Infos Cmd</th>
+															<th>Action</th>
+														</tr>
+													</thead>
+													<tbody>
+													</tbody>
+												</table>
+											</div>
+										</div>
+									</div>
+								</div>
+								<!-- END TERMS OF USE TAB -->
+								<!-- TERMS OF USE TAB -->
+								<div class="tab-pane" id="tab_1_5">
+									<ul class="chats">
+									<?php if($rdv != null):?>
+									<?php $year=''; foreach($rdv as $r):?>
+									<br>
+										<div>
+											<h4>
+												<b><?php if($r->getDateDebut()->format('Y')!=$year){ echo $r->getDateDebut()->format('Y');$year=$r->getDateDebut()->format('Y');}?></b>
+											</h4>
+										</div>
+									<?php
+											
+											$diff = (new \DateTime ())->diff ( $r->getDateDebut () )->format ( "%a" );
+											$diff = $diff < 2 && $r->getStatut () != 'Terminé' ? ' <i class="fa fa-warning danger" style="color: #ff5722;">' . (new \DateTime ())->diff ( $r->getDateDebut () )->format ( "%a" ) . 'j</i>' : '';
+											?>
+									<li class="in"><img class="avatar" alt=""
+											src="/ressources_myhd/assets/admin/layout/img/avatar1.jpg">
+											<div class="message">
+												<span class="arrow"></span> RDV planifié par <a
+													href="javascript:;" class="name"><?= $r->getCommercialName() ?></a>
+												pour <a href="javascript:;" class="name"><?= $r->getExpertName() ?> </a>
+												avec le contact <a href="javascript:;" class="name"><?= $r->getIdContact () != null ? $r->getIdContact ()->getFirstname().' '.$r->getIdContact ()->getLastname() : '' ?> </a>
+												<span class="badge" style="background-color: #607D8B;"><i
+													class="fa fa-phone" style="font-size: 11px;"></i>| <?= $r->getPhone()?> </span>
+												<span class="datetime">le <span class="badge badge-success"><?= $r->getDateDebut()->format('d/m/Y à H:i') ?></span> <?= $diff; ?></span>
+												<span class="body"> <b><?=$r->getSujet() ?> :</b><br>
+												<?php if( $r->getCompteRendu() != null ): echo $r->getCompteRendu();?>
+												<?php else:?>
+													<span class="badge badge-primary">Le compte rendu n'est pas
+														encore renseigné</span>
+													<button class="btn btn-xs btn-warning"
+														onclick="getFormTask(<?= $r->getId()?>,3)">
+														<i class="fa fa-plus"></i>Ajouter le compte rendu
+													</button>
+												<?php endif;?>	
+											</span>
+											</div></li>
+									<?php endforeach;?>
+									<?php else:?>
+									<div class="note note-danger" style="margin-top: 50px">Aucun
+											RDV n'est planifié pour ce client</div>
+									<?php endif;?>
+								</ul>
+								</div>
+								<!-- END TERMS OF USE TAB -->
+								<!-- TERMS OF USE TAB -->
+								<div class="tab-pane active" id="tab_1_8">
+									<div class="row">
+										<div class="col-md-12">
+											<table class="table table-striped table-hover"
+												id="table_taches">
+												<thead>
+													<tr>
+														<!-- 	<th class="table-checkbox"><input type="checkbox"
+															class="group-checkable"
+															data-set="#table_taches .checkboxes" /></th> -->
+														<th>#</th>
+														<th>ID</th>
+														<th width="240">Type</th>
+														<th>Source</th>
+														<th>Statut</th>
+														<th>Sujet</th>
+														<th>Date début</th>
+														<th>Nom compte</th>
+														<th>Nom contact</th>
+														<th>Chargé</th>
+														<th width="57">Détail</th>
+														<th width="150">Actions</th>
+													</tr>
+												</thead>
+												<tbody id="datatable_body">
+												</tbody>
+											</table>
+										</div>
+									</div>
+								</div>
+								<!-- END TERMS OF USE TAB -->
+								<!-- TERMS OF USE TAB -->
+								<div class="tab-pane" id="tab_1_6">
+									<div class="row">
+										<div class="col-md-12">
+											<div class="col-md-5 portlet-body "
+												style="margin-top: 6px; padding: 4px; background: #efe7dd url('https://my.havetdigital.fr/img/background_comments.jpg') repeat; background-size: cover;">
+												<div class="chat-form" style="background: none;margin-top: 5px;padding: 3px;">
+													<div class="input-cont">
+														<textarea class="form-control input-circle" type="text" id="fs_message" placeholder="Tapez votre commentaire ici ..."></textarea>
+													</div>
+													<div class="btn-cont">
+														<span class="arrow" style="top: 9px;">
+														</span>
+														<a onclick="sendTaskComment(0,<?= $customer->getIdcustomer() ?>)" class="btn btn-circle btn-primary icn-only" style="margin-top: 0px;">
+														<i class="fa fa-check icon-white"></i><span id="fs_comment_loader"></span>
+														</a>
+													</div>
+												</div>
+												<div class="scroller conversation" id="clScroller"
+													style="height: 500px;" data-always-visible="1"
+													data-rail-visible="1" data-rail-color="red"
+													data-handle-color="green">
+													<ul class="chats" id="cl_chats_body">
+														<?php if ($comments!=null){ $codeCom=$comments[0]->getIdUser()!=null?$comments[0]->getIdUser()->getRepresentativecode():'';$class='in';$pull='pull-right'?>
+															<?php foreach ($comments as $c):?>
+																<?php if ($c->getIdUser()!=null && $c->getIdUser()->getRepresentativecode()!=$codeCom){$class=$class=='out'?'in':'out';$pull=$pull=='pull-left'?'pull-right':'pull-left';$codeCom=$c->getIdUser()->getRepresentativecode();}?>
+																<li class="<?=$class ?>"><img class="avatar"
+																	src="<?php $icon = $c->getIdUser()!=null?$c->getIdUser()->getGenderuser().'.png':'LOGO_HD_AVATAR_200_200.png'; echo $this->basePath("img/$icon") ?>"
+																	alt="">
+																	<div class="message" style="border-radius: 5px;">
+																		<span class="datetime <?= $pull ?>"
+																			style="font-size: 10px;"
+																			title="<?=$c->getDateComment()->format('d/m/Y H:i:s');?>"><em><?=$c->getDateComment()->format('d/m/Y H:i');?></em>
+																			<?php if ($c->getIdUser()!=null && $loggedUser!=null && $c->getIdUser()->getIduser()== $loggedUser->getIduser()):?>
+																				<span title="Supprimer le commentaire" onclick="deleteComment(<?=$c->getId() ?>)" style="cursor: pointer;"><i class="fa fa-eye-slash"></i></span>
+																			<?php endif;?>	
+																		</span> <span class="arrow"> </span> 
+																		<?php if($c->getIdJob()!=null): ?>
+																			<span class="badge" style="background-color: #007e72"><a
+																			target="_blank"
+																			href="/commande/<?=$c->getIdJob ()->getIdjob()?>"
+																			style=""><?=$c->getIdJob()->getJobnumber()?></a></span>
+																		<?php elseif($c->getIdDevis()!=null): ?>
+																			<span class="badge badge-primary">Devis <a
+																			target="_blank"
+																			href="/edit_devis/<?=$c->getIdDevis ()->getId()?>"
+																			style=""><?=$c->getIdDevis()->getQuotenumber()?></a></span>
+																		<?php endif;?>
+																		<?php if($c->getIdTache() != null):?>
+																			<a class="badge" style="background-color: #67809F"
+																			title="Afficher la tache"
+																			onclick="getFormTask(<?=$c->getIdTache()->getId();?>,<?=$c->getIdTache()->getAction ()=='RDV'?3:0?>)">#<?=$c->getIdTache()->getId();?> </a> 
+																		<?php endif;?>
+																		<a href="javascript:;" class="name"
+																			style="font-size: 11px;"><?=$c->getNameUser();?> </a> <span
+																			class="body"> <?=$c->getCommentaire();?></span>
+																	</div></li>
+															<?php endforeach;?>	
+														<?php }?>	
+													</ul>
+												</div>
+											</div>
+											<div class="col-md-7">
+												<table
+													class="table table-striped table-bordered table-hover"
+													id="table_activities">
+													<thead>
+														<tr>
+															<th class="info"><i class="fa fa-history"></i> Fil des
+																événements</th>
+														</tr>
+													</thead>
+													<tbody>
+													</tbody>
+												</table>
+											</div>
+										</div>
+									</div>
+								</div>
+								<!-- END TERMS OF USE TAB -->
+								<!-- TERMS OF USE TAB -->
+								<div class="tab-pane" id="tab_1_7"></div>
+								<!-- END TERMS OF USE TAB -->
+								<div class="tab-pane" id="tab_1_9">
+
+									<div class="row">
+										<div class="col-md-12">
+											<div class="alert alert-info">
+												<h4 style="font-size: 15px; margin-bottom: 20px;">
+													<strong><i class="fa fa-check-square-o"></i> Réponses au
+														questionnaires : </strong>
+												</h4>
+												<table class="table table-striped table-hover"
+													id="table_results_test">
+													<thead>
+														<tr>
+															<th class="table-checkbox"><input type="checkbox"
+																class="group-checkable"
+																data-set="#table_results_test .checkboxes" /></th>
+															<th>N°</th>
+															<th>Date</th>
+															<th>Contact</th>
+															<th>Questionnaire</th>
+															<th>Taux (%)</th>
+															<th>Etat questionnaire</th>
+															<th>Action</th>
+														</tr>
+													</thead>
+													<tbody>
+													</tbody>
+												</table>
+											</div>
+										</div>
+									</div>
+
+									<div class="row">
+										<div class="col-md-12">
+											<div class="alert alert-warning">
+												<h4 style="font-size: 15px; margin-bottom: 20px;">
+													<strong><i class="fa fa-envelope-o"></i> Les invitations :
+													</strong>
+												</h4>
+												<table class="table table-striped table-hover"
+													id="table_invitations">
+													<thead>
+														<tr>
+															<th class="table-checkbox"><input type="checkbox"
+																class="group-checkable"
+																data-set="#table_invitations .checkboxes" /></th>
+															<th>N°</th>
+															<th>Date invitation</th>
+															<th>Contact</th>
+															<th>Email</th>
+															<th>Questionnaire</th>
+															<th>Status</th>
+															<th>Action</th>
+														</tr>
+													</thead>
+													<tbody>
+													</tbody>
+												</table>
+											</div>
+										</div>
+									</div>
+
+
+								</div>
+								<div class="tab-pane" id="tab_1_11">
+									<div class="row">
+										<div class="col-md-12">
+											<div class="alert alert-info">
+												<table class="table table-striped table-hover"
+													id="table_history">
+													<thead style="display: none;">
+														<tr>
+															<th></th>
+															<th></th>
+															<th></th>
+														</tr>
+													</thead>
+													<tbody>
+													</tbody>
+												</table>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="tab-pane" id="tab_1_12">
+									<div class="row">
+										<div class="col-md-12">
+												<table class="table table-striped table-hover"
+													id="table_campagne">
+													<thead>
+														<tr>
+															<th></th>
+															<th>Campagne</th>
+															<th>Nom</th>
+															<th>Email</th>
+															<th>Vu</th>
+															<th>Liens & Date dernier clic</th>
+														</tr>
+													</thead>
+													<tbody>
+													</tbody>
+												</table>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- END PROFILE CONTENT -->
+	</div>
+</div>
+<!-- END PAGE CONTENT-->
+
+<div class="row">
+	<div class="col-md-12 col-sm-12"></div>
+</div>
+<div id="modal_transmission" class="modal modal2 fade bs-modal-lg"
+	tabindex="-1" data-backdrop="static" data-keyboard="false"
+	style="width: 60%">
+	<form id="TASK_FORM" action="">
+		<div class="modal-header" style="padding: 10px 15px;">
+			<button type="button" class="close" data-dismiss="modal"
+				aria-hidden="true"></button>
+			<h4 style="margin: 0px">Gestion des tâches</h4>
+		</div>
+
+		<div class="modal-body" id="modal_body"></div>
+		<div id="modal_loading_body"
+			class="modal-content loading-message loading-message-boxed col-md-12 note note-success">
+
+		</div>
+		<div class="modal-footer" style="padding: 8px 15px;">
+			<button type="button" data-dismiss="modal"
+				class="btn btn-default btn-xs">Annuler</button>
+			<button id="btn-save" type="submit" class="btn blue btn-xs">Enregistrer</button>
+			<button id="btn-send" type="button" class="btn btn-primary btn-xs">Envoyer</button>
+		</div>
+	</form>
+</div>
+<div class="modal fade bs-modal-lg" id="modal_detail" tabindex="-1"
+	role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-lg" style="width: 80%;">
+		<div class="modal-content" id="content_detail"></div>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+</div>
+<!-- Modal loading -->
+<div class="modal fade bs-modal-sm" id="modal_loading" tabindex="-1"
+	data-backdrop="static" role="basic" aria-hidden="true">
+	<div class="modal-dialog modal-sm">
+		<div id="modal_loading_body2"
+			class="modal-content loading-message loading-message-boxed"></div>
+	</div>
+</div>
+
+<div class="modal fade bs-modal-lg" id="modal_details_quiz"
+	tabindex="-1" role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-lg" style="width: 60%;">
+		<div class="modal-content" id="modal_details_quiz_content"></div>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+</div>
+
+<div class="modal fade bs-modal-lg" id="MODAL_NEW_ADRESSE" tabindex="-1"
+	role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-lg">
+		<form id="FORM_ADRESSE">
+			<div class="modal-content" id="MODAL_ADRESSE_CONTENT"></div>
+		</form>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+</div>
+<div class="modal fade bs-modal-lg" id="MODAL_NEW_CONTACT" tabindex="-1"
+	role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-lg">
+		<form id="FORM_CONTACT">
+			<div class="modal-content" id="MODAL_CONTACT_CONTENT"></div>
+		</form>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+</div>
+<div class="modal fade bs-modal-lg" id="modal_new_letter" tabindex="-1"
+	role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-lg" style="width: 80%;">
+		<div class="modal-content"  id="content_modal_new_letter">
+			
+		</div>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+</div>
+
+
+<script type="text/javascript">
+$('li').removeClass('open');
+$('#menu_admin_crm').addClass('active-wtp');
+$('.date-picker').datepicker({
+	language: 'fr',
+    autoclose: true
+  });
+
+/*setTimeout(function(){
+//	alert($('#clScroller').prop("scrollHeight"));
+	$("#clScroller").animate({ scrollTop: $('#clScroller').prop("scrollHeight")}, 1000);
+},7000);*/
+
+var idCutomer=<?=$customer->getIdcustomer();?>;
+
+function getMonthFr($d)
+{
+	var moisFormated='';
+     // les noms de jours / mois
+     var jours = new Array("dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi");
+     var mois = new Array("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre");
+     // on recupere la date
+     var date = new Date($d);
+     // on construit le message
+     var message = jours[date.getDay()] + " ";   // nom du jour
+     message += date.getDate() + " ";   // numero du jour
+     message += mois[date.getMonth()] + " ";   // mois
+     moisFormated=mois[date.getMonth()];
+     message += date.getFullYear();
+     //return message;
+     return moisFormated;
+}
+
+//alert(dateFr('2019/04/13'));
+$('#dashboard-report-range').daterangepicker({
+        opens: (Metronic.isRTL() ? 'right' : 'left'),
+        startDate: '01/05/2018',//moment().subtract('days', 29),
+        endDate: moment(),
+        minDate: '01/01/2017',
+        //maxDate: '12/31/2025',
+        dateLimit: {
+            days: 60
+        },
+        showDropdowns: false,
+        showWeekNumbers: true,
+        timePicker: false,
+        timePickerIncrement: 1,
+        timePicker12Hour: true,
+        ranges: {
+            'Aujourd\'hui': [moment(), moment()],
+            'Hier': [moment().subtract('days', 1), moment().subtract('days', 1)],
+            '7 derniers jours': [moment().subtract('days', 6), moment()],
+            '30 derniers jours': [moment().subtract('days', 29), moment()],
+            'Mois encours': [moment().startOf('month'), moment().endOf('month')],
+            'Dernier mois': [moment().subtract('month', 1).startOf('month'), moment().subtract('month', 1).endOf('month')]
+        },
+        buttonClasses: ['btn btn-sm'],
+        applyClass: ' blue',
+        cancelClass: 'default',
+        format: 'DD/MM/YYYY',
+        separator: ' to ',
+        locale: {
+        	cancelLabel: 'Annuler',
+            applyLabel: 'Appliquer',
+            fromLabel: 'De',
+            toLabel: 'à',
+            customRangeLabel: 'Calendrier',
+            daysOfWeek: ['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'],
+            monthNames: ['Janvier','Fevrier','Mars','Avril','Mai','Juin','Juillet','Aout','Septembre','Octobre','Novembre','Decembre'],
+            firstDay: 1
+        }
+    },
+    function (start, end) {
+    	$('#dashboard-report-range span').html(getDateFrForDateRangePicker(start) + ' - ' + getDateFrForDateRangePicker(end));
+        //$('#dashboard-report-range span').html(start.format('DD MMMM YYYY') + ' - ' + end.format('DD MMMM YYYY'));
+    }
+);
+
+//$('#dashboard-report-range span').html(moment().subtract('days', 29).format('DD MMMM YYYY') + ' - ' + moment().format('DD MMMM YYYY'));
+//var firstDateLancementMyhd=new Date('2018 05 01');
+//console.log(firstDateLancementMyhd);
+
+var firstDateLancementMyhd=moment("2018-05-01", "YYYY-MM-DD");
+
+//console.log(moment());
+$('#dashboard-report-range span').html(getDateFrForDateRangePicker(firstDateLancementMyhd) + ' - ' + getDateFrForDateRangePicker(moment()));
+$('#dashboard-report-range').show();
+
+
+function getDateFrForDateRangePicker(d){
+	day=d.format('DD');
+	month=getMonthFr(d.format('YYYY MM DD'));
+	year=d.format('YYYY');
+	date=day+' '+month+' '+year;
+	return date;
+}
+
+//table_contacts
+var table_contacts = $('#table_contacts');
+var url_table_contacts="/sdt_table_contacts/"+idCutomer;
+
+ //begin first table
+ table_contacts.dataTable({
+ //Internationalisation. For more info refer to http://datatables.net/manual/i18n
+ "language": {
+ 	             "processing":"Traitement en cours...",
+ 	             "aria": {
+ 	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+ 	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+ 	             },
+ 	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+ 	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+ 	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+ 	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+ 	             "infoPostFix":    "",
+ 	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+ 	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+ 	             "search": "Filtrer&nbsp;:",
+ 	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+ 	             "paginate": {
+ 	                 "previous":"Pr&eacute;c&eacute;dent",
+ 	                 "next": "Suivant",
+ 	                 "last": "Dernier",
+ 	                 "first": "Premier"
+ 	             }
+ 			},
+ 			dom: "<'row'<'col-sm-3'l><'col-sm-3'f><'col-sm-6'p>>" +
+ 	         "<'row'<'col-sm-12'tr>>",
+ 	    "ajax": {
+ 			"url": url_table_contacts, // ajax source
+ 	     },		
+ 	  	"processing": true,
+ 	  	"searching":true,
+ 	  	"ordering":false,
+ 	  	//"order": ['1', 'desc'],
+ 	  	"paging":true,
+ 	  	"info":false,
+ 		"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+ 		"lengthMenu": [
+ 	  		    		 [4, 15, 20, -1],
+ 	  		    		 [4, 15, 20, "All"] // change per page values here
+ 	  		    		],
+ 	  	//set the initial value
+ 	  	"pageLength": 4,            
+ 	  	"pagingType": "bootstrap_full_number",
+ 		"drawCallback": function( settings ) {
+     		$('[data-toggle="tooltip"]').tooltip();
+     		$('.popovers').popover();        	
+ 		},
+ 		"fnInitComplete" : function(settings, json){ 
+     		$('[data-toggle="tooltip"]').tooltip();
+     		$('.popovers').popover();         
+ 		}
+ });
+
+
+var table_synthese_devis = $('#table_synthese_devis');
+var url_dt_synthese_devis='/sdt_fiche_synthese/'+idCutomer+'/1';
+var table_synthese_jobs = $('#table_synthese_jobs');
+var url_dt_synthese_jobs='/sdt_fiche_synthese/'+idCutomer+'/2';
+var table_synthese_actions = $('#table_synthese_actions');
+var url_synthese_actions="/sdt_fiche_synthese_actions/"+idCutomer;
+var table_synthese_devis_cmds = $('#table_synthese_devis_cmds');
+var url_synthese_devis_cmds="/sdt_fiche_synthese_devis_jobs/"+idCutomer;
+//begin first table
+$('#li_synthese').one('click',function(){
+	table_synthese_devis.dataTable({
+	 "language": {
+	          "processing":"Traitement en cours...",
+	          "aria": {
+	              "sortAscending": ": activer pour trier la colonne par ordre croissant",
+	              "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+	          },
+	          "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+	          "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+	          "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+	          "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+	          "infoPostFix":    "",
+	          "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+	          "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+	          "search": "Filtrer&nbsp;:",
+	          "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+	          "paginate": {
+	              "previous":"Pr&eacute;c&eacute;dent",
+	              "next": "Suivant",
+	              "last": "Dernier",
+	              "first": "Premier"
+	          }
+			},
+			"ajax": {
+			    "url": url_dt_synthese_devis, // ajax source
+			},	
+		 "processing": true,
+		 "paging":false,
+		 "info":false,
+		 "ordering":false,
+		 "searching": false,
+	     "bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+	});
+
+	//begin first table
+	table_synthese_jobs.dataTable({
+	 "language": {
+	          "processing":"Traitement en cours...",
+	          "aria": {
+	              "sortAscending": ": activer pour trier la colonne par ordre croissant",
+	              "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+	          },
+	          "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+	          "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+	          "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+	          "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+	          "infoPostFix":    "",
+	          "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+	          "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+	          "search": "Filtrer&nbsp;:",
+	          "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+	          "paginate": {
+	              "previous":"Pr&eacute;c&eacute;dent",
+	              "next": "Suivant",
+	              "last": "Dernier",
+	              "first": "Premier"
+	          }
+			},
+			"ajax": {
+			    "url": url_dt_synthese_jobs, // ajax source
+			},	
+		 "processing": true,
+		 "paging":false,
+		 "info":false,
+		 "ordering":false,
+		 "searching": false,
+	     "bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+	});
+	//begin first table
+	 table_synthese_actions.dataTable({
+	 //Internationalisation. For more info refer to http://datatables.net/manual/i18n
+	 "language": {
+	 	             "processing":"Traitement en cours...",
+	 	             "aria": {
+	 	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+	 	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+	 	             },
+	 	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+	 	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+	 	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+	 	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+	 	             "infoPostFix":    "",
+	 	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+	 	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+	 	             "search": "Filtrer&nbsp;:",
+	 	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+	 	             "paginate": {
+	 	                 "previous":"Pr&eacute;c&eacute;dent",
+	 	                 "next": "Suivant",
+	 	                 "last": "Dernier",
+	 	                 "first": "Premier"
+	 	             }
+	 			},
+	 	    "ajax": {
+	 			"url": url_synthese_actions, // ajax source
+	 	     },		
+	 	  	"processing": true,
+	 	  	"searching":true,
+	 	  	//"ordering":true,
+	 	  	"order": ['1', 'desc'],
+	 	  	"paging":true,
+	 	  	"info":true,
+	 		"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+	 		//Pour cacher la colomne qui contient la class des trs
+			 "columnDefs": [
+			                {
+			                    "targets": [ 0 ],
+			                    "visible": false,
+			                },
+			                {
+			                    "targets": [ 1 ],
+			                    "visible": false,
+			                }
+			            ],
+			 "createdRow": function (row, data, index) {
+				 $(row).addClass(data[0]);
+			 },
+	 		"drawCallback": function( settings ) {
+	     		$('[data-toggle="tooltip"]').tooltip();
+	     		$('.popovers').popover();        	
+	 		},
+	 		"fnInitComplete" : function(settings, json){ 
+	     		$('[data-toggle="tooltip"]').tooltip();
+	     		$('.popovers').popover();         
+	 		}
+	 });
+	//begin first table
+	 table_synthese_devis_cmds.dataTable({
+	 //Internationalisation. For more info refer to http://datatables.net/manual/i18n
+	 "language": {
+	 	             "processing":"Traitement en cours...",
+	 	             "aria": {
+	 	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+	 	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+	 	             },
+	 	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+	 	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+	 	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+	 	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+	 	             "infoPostFix":    "",
+	 	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+	 	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+	 	             "search": "Filtrer&nbsp;:",
+	 	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+	 	             "paginate": {
+	 	                 "previous":"Pr&eacute;c&eacute;dent",
+	 	                 "next": "Suivant",
+	 	                 "last": "Dernier",
+	 	                 "first": "Premier"
+	 	             }
+	 			},
+	 	    "ajax": {
+	 			"url": url_synthese_devis_cmds, // ajax source
+	 	     },		
+	 	  	"processing": true,
+	 	  	"searching":true,
+	 	  	"ordering":false,
+	 	  	//"order": ['1', 'desc'],
+	 	  	"paging":true,
+	 	  	"info":true,
+	 		"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+	 		//Pour cacher la colomne qui contient la class des trs
+			 "columnDefs": [
+			                {
+			                    "targets": [ 0 ],
+			                    "visible": false,
+			                },
+			            ],
+			 "createdRow": function (row, data, index) {
+				 $(row).addClass(data[0]);
+			 },
+	 		"drawCallback": function( settings ) {
+	     		$('[data-toggle="tooltip"]').tooltip();
+	     		$('.popovers').popover();        	
+	 		},
+	 		"fnInitComplete" : function(settings, json){ 
+	     		$('[data-toggle="tooltip"]').tooltip();
+	     		$('.popovers').popover();         
+	 		}
+	 });
+});
+
+var table_tasks = $('#table_taches');
+//begin first table
+var oTable = table_tasks.dataTable({
+		"language": {
+	             "processing":"Traitement en cours...",
+	             "aria": {
+	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+	             },
+	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+	             "infoPostFix":    "",
+	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+	             "search": "Filtrer&nbsp;:",
+	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+	             "paginate": {
+	                 "previous":"Pr&eacute;c&eacute;dent",
+	                 "next": "Suivant",
+	                 "last": "Dernier",
+	                 "first": "Premier"
+	             }
+			},
+	    "ajax": {
+			"url": "/dt_tache/<?=$customer->getIdcustomer();?>", // ajax source
+	     },		
+	  	"processing": true,
+	//  	"ordering":false,
+		"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+		"lengthMenu": [
+			 [5, 15, 20, -1],
+			 [5, 15, 20, "All"] // change per page values here
+		],
+		//set the initial value
+		"pageLength": 15,            
+		"pagingType": "bootstrap_full_number",
+		"order": [
+	  		        [5, "desc"]//[7, "asc"],[8, "asc"]
+	  		    ],
+		"columnDefs": [{
+			 "targets": [5],
+			 "type": 'date',
+			 'order': 'asc'
+				}
+		 ],
+      "drawCallback": function( settings ) {
+      	$('.popovers').popover();
+      	$('[data-toggle="tooltip"]').tooltip();
+      	//$('.popovers [data-toggle="tooltip"]').tooltip({'placement': 'top'});        	
+  	},
+      "initComplete": function(settings, json) {
+      	$('.popovers').popover();
+      	$('[data-toggle="tooltip"]').tooltip();
+      }
+});
+
+
+function reloadDatatableSynthese(startDate='',endDate='',url,type){
+
+	var id='table_synthese_devis';
+	if(type == 2){
+		id='table_synthese_jobs';
+	}
+	
+	$.ajax({			        
+      type : "POST",
+      dataType: 'json',
+      data: {START_DATE:startDate,END_DATE:endDate},
+      url: url,
+     	 success : function(response) {
+     			if (response.aaData.length==0) {
+	        		$('#'+id).dataTable().fnClearTable();
+	        		return 0;
+        		}   	    
+      			$('#'+id).dataTable().fnClearTable();
+				$('#'+id).dataTable().fnAddData(response.aaData, true);
+	        	},
+	     	error : function(){
+	        		$('#'+id).dataTable().fnClearTable();
+	        	}
+      
+	});
+}
+
+function LoaderBlockUI(){
+	Metronic.setAssetsPath("/ressources_myhd/assets/");
+	Metronic.blockUI({
+		message: 'Veuillez patienter...',
+		boxed: true
+	});
+}
+
+/**
+ * Encours demandant une action
+ */
+
+ function reloadTableSyntheseActions(type,startDate='',endDate='',url,idTable){
+
+		$.ajax({			        
+	      type : "POST",
+	      dataType: 'json',
+	      data: {TYPE:type,START_DATE:startDate,END_DATE:endDate},
+	      url: url,
+	     	 success : function(response) {
+	     			if (response.aaData.length==0) {
+		        		$('#'+idTable).dataTable().fnClearTable();
+		        		return 0;
+	        		}   	    
+	      			$('#'+idTable).dataTable().fnClearTable();
+					$('#'+idTable).dataTable().fnAddData(response.aaData, true);
+		        	},
+		     	error : function(){
+		        		$('#'+idTable).dataTable().fnClearTable();
+		        	}
+	      
+		});
+	}
+ 
+ $('#SELECT_TYPE').on('change', function() {
+	  var type=this.value;
+	  var startDate = $('#dashboard-report-range').data('daterangepicker').startDate.format('YYYY-MM-DD');
+	  var endDate = $('#dashboard-report-range').data('daterangepicker').endDate.format('YYYY-MM-DD');
+	  reloadTableSyntheseActions(type,startDate,endDate,url_synthese_actions,'table_synthese_actions');
+	  
+	 // var inspectMe = $("#dashboard-report-range").daterangepicker('getDate');
+	  
+	  //console.log(startDate+'===>'+endDate);
+});
+
+/**
+* LISTE DES DEVIS ET COMMANDES
+*/
+  
+ $('#SELECT_TYPE_2').on('change', function() {
+	  var type=this.value;
+	  var startDate = $('#dashboard-report-range').data('daterangepicker').startDate.format('YYYY-MM-DD');
+	  var endDate = $('#dashboard-report-range').data('daterangepicker').endDate.format('YYYY-MM-DD');
+	  reloadTableSyntheseActions(type,startDate,endDate,url_synthese_devis_cmds,'table_synthese_devis_cmds');
+});
+
+ $('#dashboard-report-range').on('apply.daterangepicker', function(ev, picker) {
+		//console.log(picker.startDate.format('YYYY-MM-DD'));
+	    //console.log(picker.endDate.format('YYYY-MM-DD'));
+
+	    var startDate=picker.startDate.format('YYYY-MM-DD');
+	    var endDate=picker.endDate.format('YYYY-MM-DD');
+
+	    //alert(startDate+' ==> '+endDate);
+	    LoaderBlockUI();
+
+		//Reload datatable type devis
+	    reloadDatatableSynthese(startDate,endDate,url_dt_synthese_devis,1);
+	  	//Reload datatable type devis
+	    reloadDatatableSynthese(startDate,endDate,url_dt_synthese_jobs,2);
+	    //Reload table encours
+	    var type1 = $('#SELECT_TYPE').val();
+	    //console.log(type1);
+	    reloadTableSyntheseActions(type1,startDate,endDate,url_synthese_actions,'table_synthese_actions');
+	    //Reload table Devis et commandes
+	    var type2 = $('#SELECT_TYPE_2').val();
+	    //console.log(type2);
+	    reloadTableSyntheseActions(type2,startDate,endDate,url_synthese_devis_cmds,'table_synthese_devis_cmds');
+	    
+	    Metronic.unblockUI();
+	}); 
+
+
+ function reload_table_contacts(){
+	 table_contacts.api().ajax.url( url_table_contacts).load();
+}
+ 
+//table_activities
+ var table_activities = $('#table_activities');
+ var url_table_activities="/sdt_table_events_customer/"+idCutomer;
+$('#li_commentaires').one('click',function(){
+ //begin first table
+  table_activities.dataTable({
+  //Internationalisation. For more info refer to http://datatables.net/manual/i18n
+  "language": {
+  	             "processing":"Traitement en cours...",
+  	             "aria": {
+  	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+  	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+  	             },
+  	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+  	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+  	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+  	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+  	             "infoPostFix":    "",
+  	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+  	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+  	             "search": "Filtrer&nbsp;:",
+  	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+  	             "paginate": {
+  	                 "previous":"Pr&eacute;c&eacute;dent",
+  	                 "next": "Suivant",
+  	                 "last": "Dernier",
+  	                 "first": "Premier"
+  	             }
+  			},
+  			dom: "<'row'<'col-sm-12'tr>>"+"<'row'<'col-sm-3'l><'col-sm-3'f><'col-sm-6'p>>",
+  	    "ajax": {
+  			"url": url_table_activities, // ajax source
+  	     },		
+  	  	"processing": true,
+  	  	"searching":true,
+  	  	"ordering":false,
+  	  	//"order": ['1', 'desc'],
+  	  	"paging":true,
+  	  	"info":false,
+  		"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+  		"lengthMenu": [
+  		    		 [5, 15, 20, -1],
+  		    		 [5, 15, 20, "All"] // change per page values here
+  		    		],
+  		 //set the initial value
+  		 "pageLength": 15,            
+  		 "pagingType": "bootstrap_full_number",
+  		"drawCallback": function( settings ) {
+      		$('[data-toggle="tooltip"]').tooltip();
+      		$('.popovers').popover();        	
+  		},
+  		"fnInitComplete" : function(settings, json){ 
+      		$('[data-toggle="tooltip"]').tooltip();
+      		$('.popovers').popover();         
+  		}
+  });
+});
+var urlDevisCustomer="/source_datatable_devis";
+var table_devis = $('#table_devis');
+$('#li_devis').one('click',function(){
+//begin first table
+table_devis.dataTable({
+//Internationalisation. For more info refer to http://datatables.net/manual/i18n
+"language": {
+	             "processing":"Traitement en cours...",
+	             "aria": {
+	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+	             },
+	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+	             "infoPostFix":    "",
+	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+	             "search": "Filtrer&nbsp;:",
+	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+	             "paginate": {
+	                 "previous":"Pr&eacute;c&eacute;dent",
+	                 "next": "Suivant",
+	                 "last": "Dernier",
+	                 "first": "Premier"
+	             }
+			},
+	    "ajax": {
+			"url": urlDevisCustomer, // ajax source
+ 			"type" : "POST",
+ 			"data":  {isFiche:1,id_customer:idCutomer},
+	     },		
+	  	"processing": true,
+	  	"ordering":false,
+		"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+		"lengthMenu": [
+		 [5, 15, 20, -1],
+		 [5, 15, 20, "All"] // change per page values here
+		],
+		//set the initial value
+		"pageLength": 5,            
+		"pagingType": "bootstrap_full_number",
+		"columnDefs": [{  // set default column settings
+		 'orderable': false,
+		 'targets': [0]
+		}, {
+		 "searchable": false,
+		 "targets": [0]
+		}],
+		"drawCallback": function( settings ) {
+      		$('[data-toggle="tooltip"]').tooltip();
+      		$('.popovers').popover();        	
+  		},
+  		"fnInitComplete" : function(settings, json){ 
+      		$('[data-toggle="tooltip"]').tooltip();
+      		$('.popovers').popover();     
+  		}
+});
+});
+var tableWrapper = jQuery('#table_devis_wrapper');
+
+table_devis.find('.group-checkable').change(function () {
+var set = jQuery(this).attr("data-set");
+var checked = jQuery(this).is(":checked");
+jQuery(set).each(function () {
+if (checked) {
+   $(this).attr("checked", true);
+   $(this).parents('tr').addClass("active");
+} else {
+   $(this).attr("checked", false);
+   $(this).parents('tr').removeClass("active");
+}
+});
+jQuery.uniform.update(set);
+});
+
+table_devis.on('change', 'tbody tr .checkboxes', function () {
+$(this).parents('tr').toggleClass("active");
+});
+
+tableWrapper.find('.dataTables_length select').addClass("form-control input-xsmall input-inline");
+
+function reload_table_devis(){
+	$.ajax({			        
+        type : "POST",
+        dataType: 'json',
+        data:  {id_customer:idCutomer},
+        url: urlDevisCustomer,
+        success : function(response) {
+	        	if (response.aaData.length==0) {
+	        		$('#table_devis').dataTable().fnClearTable();
+	        		return 0;
+	        	}  	    
+        		$('#table_devis').dataTable().fnClearTable();
+				$("#table_devis").dataTable().fnAddData(response.aaData, true);
+				
+   	        	},
+   	     error : function(){
+   	        		$('#table_devis').dataTable().fnClearTable();
+   	        	}
+            
+		});
+}
+function click_rafraichir(){
+	
+}
+$("#form_search_devis").submit(function(event){
+    $("#id_block_icone_search").html('<i class="fa fa-spinner fa-spin"></i>');			
+	$('#form_search_devis').attr('action', urlDevisCustomer);	  								
+		var formData = $(this).serializeArray();
+		$.ajax({			        
+        type : "POST",
+        dataType: 'json',
+        data:  formData,
+        url: $(this).attr("action"),
+        success : function(response) {
+        		$("#id_block_icone_search").html('<i class="m-icon-swapright m-icon-white"></i>');
+	        	if (response.aaData.length==0) {
+	        		$('#table_devis').dataTable().fnClearTable();
+	        		return 0;
+	        	}  	    
+        		$('#table_devis').dataTable().fnClearTable();
+				$("#table_devis").dataTable().fnAddData(response.aaData, true);
+				
+   	        	},
+   	     error : function(){
+   	    			$("#id_block_icone_search").html('<i class="m-icon-swapright m-icon-white"></i>');
+   	        		$('#table_devis').dataTable().fnClearTable();
+   	        	}
+            
+		});
+		return false;
+	});
+
+/*getRepresentatives();
+function getRepresentatives(){
+	var select = $('#SELECT_REPRESENTATIVE');
+	$.ajax({
+        url: '/get_representatives',
+        dataType: 'json',
+        success: function(json) {
+        	select.empty();
+        	select.html('<option  value="TOUT">-- Tout les commerciaux --</option>');
+            $.each(json, function(index, value) {
+            	var selected='';
+            	select.append('<option '+selected+' value='+ index +'>'+ value +'</option>');
+            });
+        }
+    });
+}
+getFournisseur();
+function getFournisseur(){
+	var select1 = $('#FILTER_ID_FOURNISSEUR');
+	$.ajax({
+        url: '/get_fournisseurs_filtre',
+        dataType: 'json',
+        success: function(json) {
+            $.each(json, function(index, value) {
+            	var selected='';
+            	select1.append('<option '+selected+' value='+ index +'>'+ value +'</option>');
+            });
+        }
+    }).done(function( data ) {
+    	
+    });
+}*/
+//JQUERY VALIDATION FORM FILTRE
+var form2 = $('#form_filter_devis');
+var error2 = $('.alert-danger', form2);
+var success2 = $('.alert-success', form2);
+	
+form2.validate({
+    errorElement: 'span', //default input error message container
+    errorClass: 'help-block help-block-error', // default input error message class
+    //focusInvalid: false, // do not focus the last invalid input
+    ignore: "",  // validate all fields including form hidden input
+    messages: {
+    },
+    rules: {
+    },
+    
+    invalidHandler: function (event, validator) { //display error alert on form submit              
+        success2.hide();
+        error2.show();
+        Metronic.scrollTo(error2, -200);
+    },
+
+    highlight: function (element) { // hightlight error inputs
+        $(element)
+            .closest('.form-group').addClass('has-error'); // set error class to the control group
+    },
+
+    unhighlight: function (element) { // revert the change done by hightlight
+        $(element)
+            .closest('.form-group').removeClass('has-error'); // set error class to the control group
+    },
+
+    success: function (label) {
+        label
+            .closest('.form-group').removeClass('has-error'); // set success class to the control group
+    },
+
+    submitHandler: function (form) {
+
+    	error2.hide();
+	        Metronic.setAssetsPath("/ressources_myhd/assets/");
+		   	Metronic.blockUI({
+		   		message: 'Veuillez patienter...',
+		   		boxed: true
+		   	});
+		   		
+       		$(form).attr('action', urlDevisCustomer);
+			var formData = $(form).serializeArray();
+			$.ajax({			
+		        url: $(form).attr("action"),          
+		        type : "POST",
+		        dataType:'json',
+		        data:  formData,
+		        success : function(response) {
+		        		Metronic.unblockUI();	 
+			        	if (response.aaData.length==0) {
+			        		$('#table_devis').dataTable().fnClearTable();
+			        		return 0;
+			        	}  	    
+		        		$('#table_devis').dataTable().fnClearTable();
+						$("#table_devis").dataTable().fnAddData(response.aaData, true);
+		         },
+		        error:function(err){
+		        	Metronic.unblockUI();
+		        	$("#id_block_filter_laoder").html('');
+   	        		$('#table_devis').dataTable().fnClearTable();
+			    }
+				}).done(function( data ) {Metronic.unblockUI();});
+ 			
+			return false;
+        
+    }
+});
+
+function ACTIONS_DEVIS(idDevis,numero,variante,type){
+	if(idDevis>0){
+	var param=0;
+	var msg="Voulez vous vraiment faire cette action sur le devis n° ";
+	var htmlMessageAction='<div class="row"><div class="col-md-12"></div></div>';
+	if(type=='VALIDATION'){
+		var msg="Voulez vous vraiment renvoyer le client pour le devis n° ";
+		param=1;
+	}else if(type=='REFUS'){
+		var msg="Voulez vous vraiment refuser le devis n° ";
+
+		var htmlniveauRefus='<div class="row"><div class="col-md-12"><div class="form-group"><label>Niveau de refus</label><select id="SELECT_TYPE_REFUS" class="form-control"></select></div></div></div>';
+		var jsScriptForLoadingTypeRefus='<script type="text/javascript">getNiveauRefusDevis();<\/script>';
+		
+		htmlMessageAction=htmlniveauRefus+jsScriptForLoadingTypeRefus+'<div class="row">' +
+        '<div class="col-md-12"> ' +
+        '<div class="alert alert-info">Veuillez expliquer la ou les raisons de refus du devis</div>'+                       
+        '<ul class="media-list">'+
+				'<li class="media">'+
+					'<div class="media-body">'+
+						'<textarea id="CONFIRM_COMMENT" placeholder="Ajouter un commentaire" rows="4"'+
+								'class="form-control todo-taskbody-taskdesc"></textarea>'+
+					'</div></li></ul></div></div>';
+	}else if(type=='ANNULATION'){
+		var msg="Voulez vous vraiment annuler le devis n° ";
+		htmlMessageAction='<div class="row">  ' +
+        '<div class="col-md-12"> ' +
+        '<div class="alert alert-info">Veuillez expliquer la ou les raisons d\'annulation du devis</div>'+                       
+        '<ul class="media-list">'+
+				'<li class="media">'+
+					'<div class="media-body">'+
+						'<textarea id="CONFIRM_COMMENT" placeholder="Ajouter un commentaire" rows="4"'+
+								'class="form-control todo-taskbody-taskdesc"></textarea>'+
+					'</div></li></ul></div></div>';
+	}
+
+	bootbox.dialog({
+        title: msg+numero+"/"+variante+" ?",
+        message:htmlMessageAction,
+        buttons: {
+        	CONFIRM: {
+                label: "<i class='fa fa-check'></i> Confirmer",
+                className: "btn-success",
+                callback: function () {
+
+                	var confirm_comment ='';
+                	if(type=='ACCEPTATION' || type=='REFUS' || type=='ANNULATION'){                       	
+                    	confirm_comment = $('#CONFIRM_COMMENT').val();
+                	}
+
+                	var select_type_refus='';
+                	if(type=='REFUS'){                       	
+                		select_type_refus = $('#SELECT_TYPE_REFUS').val();
+                	}
+               	
+                	$('#modal_loading_body').html(loader_modal_html);
+        			$('#modal_loading').modal('show');
+        			$.ajax({
+        				type : "POST",
+        		        dataType:'json',
+        		        data:  {TYPE_ACTION:type,ID_DEVIS:idDevis,PARAM:param,COMMENT_ACTION:confirm_comment,TYPE_REFUS:select_type_refus},
+        				url : "/manage_actions_devis",
+        				success : function(data){
+        					if(data.success){
+        						$('#modal_loading_body').html('');
+        						$('#modal_loading').modal('hide');
+        						reload_table_devis();
+        						toastr.success('Action effectuée avec succès', 'Succès');
+        					}else {
+        						toastr.error(data.message,'Erreur');
+        						$('#modal_loading_body').html('');
+        						$('#modal_loading').modal('hide');
+        						
+        					}
+        				}
+        			});
+                    
+                }
+            },
+            CANCEL: {
+                label: "<i class='fa fa-times'></i> Annuler"
+            }
+        }
+    });
+
+
+	}
+		
+}
+
+var table = $('#table_commandes');
+$('#li_commandes').one('click',function(){
+// begin first table
+table.dataTable({
+
+    // Internationalisation. For more info refer to http://datatables.net/manual/i18n
+    "language": {
+    	"processing":"Traitement en cours...",
+        "aria": {
+            "sortAscending": ": activer pour trier la colonne par ordre croissant",
+            "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+        },
+        "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+        "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+        "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+        "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+        "infoPostFix":    "",
+        "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+        "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+        "search": "Filtrer&nbsp;:",
+        "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+        "paginate": {
+            "previous":"Pr&eacute;c&eacute;dent",
+            "next": "Suivant",
+            "last": "Dernier",
+            "first": "Premier"
+        }
+	},
+	"ajax": {
+		"url": "/sourcedatatablecommandes", // ajax source
+			"type" : "POST",
+			"data":  {IS_FICHE:1,TYPE_OPERATION:'filtre',FILTER_CLIENT:idCutomer},
+     },	
+	"bStateSave": true, //
+	 "processing": true,
+	 "ordering":true,
+    "bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+    "lengthMenu": [
+        [5,10, 15, 20, -1],
+        [5,10, 15, 20, "All"] // change per page values here
+    ],
+    // set the initial value
+    "pageLength": 10,            
+    "pagingType": "bootstrap_full_number",
+    "columnDefs": [{  // set default column settings
+        'orderable': false,
+        'targets': [0]
+    }, {
+        "searchable": false,
+        "targets": [0]
+    },{  // set default column settings
+        'orderable': false,
+        "visible": false,
+        'targets': [1]
+    }, {
+        "searchable": false,
+        "targets": [1]
+    }],
+    "order": [
+		        [4, "desc"]
+		    ],
+    "drawCallback": function( settings ) {
+  		$('[data-toggle="tooltip"]').tooltip();
+  		$('.popovers').popover();        	
+		},
+		"createdRow": function (row, data, index) {
+		 $(row).addClass(data[1]);
+	 },
+		"fnInitComplete" : function(settings, json){ 
+  		$('[data-toggle="tooltip"]').tooltip();
+  		$('.popovers').popover();
+		}
+});
+});
+var tableWrapper = jQuery('#table_commandes_wrapper');
+
+table.find('.group-checkable').change(function () {
+    var set = jQuery(this).attr("data-set");
+    var checked = jQuery(this).is(":checked");
+    jQuery(set).each(function () {
+        if (checked) {
+            $(this).attr("checked", true);
+            $(this).parents('tr').addClass("active");
+        } else {
+            $(this).attr("checked", false);
+            $(this).parents('tr').removeClass("active");
+        }
+    });
+    jQuery.uniform.update(set);
+});
+
+table.on('change', 'tbody tr .checkboxes', function () {
+    $(this).parents('tr').toggleClass("active");
+});
+
+tableWrapper.find('.dataTables_length select').addClass("form-control input-xsmall input-inline"); // modify table per page dropdown
+
+var idcustomer=<?=$customer->getIdcustomer();?>;
+var year = $('#selected_year :selected').val();
+getStatsGlobals(idcustomer,year);
+$('#selected_year').change(function(){
+	getStatsGlobals(idcustomer,$('#selected_year :selected').val());
+});
+function getStatsGlobals(idcustomer,year){
+	$("#SPAN_NB_DEVIS_ACCEPTE,#SPAN_STATS_CLIENT_NB_COMMANDES,#SPAN_NB_DEVIS_REFUS,#SPAN_NB_DEVIS_TRANSMIS,#STATS_CLIENT_CA,#STATS_CLIENT_CA1,#SPAN_MANTANT_DEVIS_ACCEPTE,#SPAN_MANTANT_DEVIS_REFUS,#SPAN_MANTANT_DEVIS_TRANSMIS,#SPAN_TAUX_REMPLISSAGE,#SPAN_NB_RDV,#SPAN_NB_RELANCE_REPORTEE").html("<i class='fa fa-spinner fa-spin'></i>");
+	$.ajax({
+	        url : "/get_stats_dashboard_clients",
+	        dataType: 'json',
+	        type: 'POST',
+	        data: {ID_CUSTOMER:idcustomer,YEAR:year},
+	        success : function(data){
+
+	        	$("#SPAN_NB_DEVIS_ACCEPTE").html(data.STATS_SPAN_NB_DEVIS_ACCEPTE);
+	        	$("#SPAN_NB_DEVIS_REFUS").html(data.STATS_SPAN_NB_DEVIS_REFUS);
+	        	$("#SPAN_NB_DEVIS_TRANSMIS").html(data.STATS_SPAN_NB_DEVIS_TRANSMIS);
+	        	$("#STATS_CLIENT_CA").html(data.STATS_CLIENT_CAMYHD+' &euro;');
+
+	        	$("#SPAN_STATS_CLIENT_NB_COMMANDES").html(data.STATS_CLIENT_NB_COMMANDES);
+
+	        	$("#SPAN_MANTANT_DEVIS_ACCEPTE").html(data.STATS_SPAN_MANTANT_DEVIS_ACCEPTE+' &euro;');
+	        	$("#SPAN_MANTANT_DEVIS_REFUS").html(data.STATS_SPAN_MANTANT_DEVIS_REFUS+' &euro;');
+	        	$("#SPAN_MANTANT_DEVIS_TRANSMIS").html(data.STATS_SPAN_MANTANT_DEVIS_TRANSMIS+' &euro;');
+
+	        	$("#SPAN_TAUX_REMPLISSAGE").html(data.STATS_SPAN_TAUX_REMPLISSAGE+' %');
+		        
+	        	$("#SPAN_NB_RDV").html(data.STATS_NB_RDV);
+	        	$("#SPAN_NB_RELANCE_REPORTEE").html(data.STATS_NB_RELANCE_REPORTEE);
+	        	
+	        	//$("#STATS_CLIENT_NB_COMMANDES").html(data.STATS_CLIENT_NB_COMMANDES);
+	        	//$("#STATS_CLIENT_CA").html(data.STATS_CLIENT_CA+' &euro;');
+
+	        	//devis accepté
+	        	//$("#SPAN_PERCENT_DEVIS_ACCEPTE").html(data.STATS_SPAN_PERCENT_DEVIS_ACCEPTE);
+	        	//$("#SPAN_NB_DEVIS_ACCEPTE").html(data.STATS_SPAN_NB_DEVIS_ACCEPTE);
+	        	//$("#SPAN_MANTANT_DEVIS_ACCEPTE").html(data.STATS_SPAN_MANTANT_DEVIS_ACCEPTE);
+	        	//$('.easy-pie-chart .number.accept').data('easyPieChart').update(data.STATS_SPAN_PERCENT_DEVIS_ACCEPTE);
+
+	        	//devis refusé
+	        	//$("#SPAN_PERCENT_DEVIS_REFUS").html(data.STATS_SPAN_PERCENT_DEVIS_REFUS);
+	        	//$("#SPAN_NB_DEVIS_REFUS").html(data.STATS_SPAN_NB_DEVIS_REFUS);
+	        	//$("#SPAN_MANTANT_DEVIS_REFUS").html(data.STATS_SPAN_MANTANT_DEVIS_REFUS);
+	        	//$('.easy-pie-chart .number.refus').data('easyPieChart').update(data.STATS_SPAN_PERCENT_DEVIS_REFUS);
+
+	        	//devis TRANSMIS
+	        	//$("#SPAN_PERCENT_DEVIS_TRANSMIS").html(data.STATS_SPAN_PERCENT_DEVIS_TRANSMIS);
+	        	//$("#SPAN_NB_DEVIS_TRANSMIS").html(data.STATS_SPAN_NB_DEVIS_TRANSMIS);
+	        	//$("#SPAN_MANTANT_DEVIS_TRANSMIS").html(data.STATS_SPAN_MANTANT_DEVIS_TRANSMIS);
+	        	//$('.easy-pie-chart .number.wait').data('easyPieChart').update(data.STATS_SPAN_PERCENT_DEVIS_TRANSMIS);
+
+	        }
+	});
+}
+
+var urlTestQ='/sdt_tests/'+idcustomer;
+var table_results_test = $('#table_results_test');
+
+var tableWrapper = jQuery('#table_results_test_wrapper');
+
+table_results_test.find('.group-checkable').change(function () {
+var set = jQuery(this).attr("data-set");
+var checked = jQuery(this).is(":checked");
+jQuery(set).each(function () {
+if (checked) {
+ $(this).attr("checked", true);
+ $(this).parents('tr').addClass("active");
+} else {
+ $(this).attr("checked", false);
+ $(this).parents('tr').removeClass("active");
+}
+});
+jQuery.uniform.update(set);
+});
+
+table_results_test.on('change', 'tbody tr .checkboxes', function () {
+$(this).parents('tr').toggleClass("active");
+});
+
+tableWrapper.find('.dataTables_length select').addClass("form-control input-xsmall input-inline");
+
+function reload_table_results_test(){
+	table_results_test.api().ajax.url( url).load();
+}
+
+var loader_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Chargement en cours ...</center>";
+function GET_RESULTS_TEST(id){
+
+	$('#modal_details_quiz').modal('show');
+	
+	$('#modal_details_quiz_content').html(loader_html);
+	
+	$.ajax({
+		url : "/get_modal_result_test/"+id,
+		success : function(data){
+			$('#modal_details_quiz_content').html(data);
+		}
+	}).done(function( data ) {});
+}
+
+var urlInvitation='/sdt_invitations/'+idcustomer;
+var table_invitations = $('#table_invitations');
+$('#li_satisfaction').one('click',function(){
+	table_results_test.dataTable({
+	"language": {
+		             "processing":"Traitement en cours...",
+		             "aria": {
+		                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+		                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+		             },
+		             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+		             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+		             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+		             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+		             "infoPostFix":    "",
+		             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+		             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+		             "search": "Filtrer&nbsp;:",
+		             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+		             "paginate": {
+		                 "previous":"Pr&eacute;c&eacute;dent",
+		                 "next": "Suivant",
+		                 "last": "Dernier",
+		                 "first": "Premier"
+		             }
+				},
+		    "ajax": {
+				"url": urlTestQ,
+		     },		
+		  	"processing": true,
+		  	"ordering":false,
+		  	"info":false,
+			"bStateSave": true,
+			"lengthMenu": [
+			 [5, 15, 20, -1],
+			 [5, 15, 20, "All"]
+			],
+			"pageLength": 15,            
+			"pagingType": "bootstrap_full_number",
+			"columnDefs": [{
+			 'orderable': false,
+			 'targets': [0]
+			}, {
+			 "searchable": false,
+			 "targets": [0]
+			}],
+			"drawCallback": function( settings ) {
+	    		$('[data-toggle="tooltip"]').tooltip();
+	    		$('.popovers').popover();        	
+			},
+			"fnInitComplete" : function(settings, json){ 
+	    		$('[data-toggle="tooltip"]').tooltip();
+	    		$('.popovers').popover();    		         
+			}
+	});
+	
+table_invitations.dataTable({
+"language": {
+	             "processing":"Traitement en cours...",
+	             "aria": {
+	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+	             },
+	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+	             "infoPostFix":    "",
+	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+	             "search": "Filtrer&nbsp;:",
+	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+	             "paginate": {
+	                 "previous":"Pr&eacute;c&eacute;dent",
+	                 "next": "Suivant",
+	                 "last": "Dernier",
+	                 "first": "Premier"
+	             }
+			},
+	    "ajax": {
+			"url": urlInvitation,
+	     },		
+	  	"processing": true,
+	  	"ordering":false,
+	  	"info":false,
+		"bStateSave": true,
+		"lengthMenu": [
+		 [5, 15, 20, -1],
+		 [5, 15, 20, "All"]
+		],
+		"pageLength": 15,            
+		"pagingType": "bootstrap_full_number",
+		"columnDefs": [{
+		 'orderable': false,
+		 'targets': [0]
+		}, {
+		 "searchable": false,
+		 "targets": [0]
+		}],
+		"drawCallback": function( settings ) {
+    		$('[data-toggle="tooltip"]').tooltip();
+    		$('.popovers').popover();        	
+		},
+		"fnInitComplete" : function(settings, json){ 
+    		$('[data-toggle="tooltip"]').tooltip();
+    		$('.popovers').popover();    		         
+		}
+});
+});
+function GET_DETAILS_INVITATION(id){
+
+	$('#modal_details_quiz').modal('show');
+	$('#modal_details_quiz_content').html(loader_html);
+	
+	$.ajax({
+		url : "/get_modal_details_invitation/"+id,
+		success : function(data){
+			$('#modal_details_quiz_content').html(data);
+		}
+	}).done(function( data ) {});
+}
+
+function ACTIVATE_DETAILS(){
+	$('#btn_tab_1_1').click();
+}
+
+$('#li_follow').one('click',function(){
+	followRelation(idCutomer);
+});
+function followRelation(id){
+	$('#tab_1_0').html(loader_html);
+	$.ajax({
+		url : "/follow_relation/"+id,
+		success : function(data){
+			$('#tab_1_0').html(data);
+		}
+	}).done(function( data ) {});
+}
+
+
+
+$('#li_details').one('click',function(){
+GET_FORM_CLIENT(idCutomer);
+});
+function GET_FORM_CLIENT(id){
+	$('#tab_1_1').html(loader_html);
+	$.ajax({
+		url : "/form_client/"+id,
+		success : function(data){
+			$('#tab_1_1').html(data);
+		}
+	}).done(function( data ) {});
+}
+
+$("#btn_tab_1_1").click(); 
+
+//Traitement adresses de livraison
+var urlAdresse="/sourcedatatable_adresse_livraison/"+idCutomer;
+var table_livraison = $('#table_livraison');
+$('#li_adresses').one('click',function(){
+	table_livraison.dataTable({
+
+      // Internationalisation. For more info refer to http://datatables.net/manual/i18n
+      "language": {
+	             "processing":"Traitement en cours...",
+	             "aria": {
+	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+	             },
+	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+	             "infoPostFix":    "",
+	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+	             "search": "Filtrer&nbsp;:",
+	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+	             "paginate": {
+	                 "previous":"Pr&eacute;c&eacute;dent",
+	                 "next": "Suivant",
+	                 "last": "Dernier",
+	                 "first": "Premier"
+	             }
+			},
+	"ajax": {
+			"url": urlAdresse, // ajax source
+	   },		
+	  "processing": true,
+	  "ordering":false,
+      "bStateSave": true, // save datatable state(pagination, sort, etc) in cookie.
+      "lengthMenu": [
+          [5, 15, 20, -1],
+          [5, 15, 20, "All"] // change per page values here
+      ],
+      // set the initial value
+      "pageLength": 5,            
+      "pagingType": "bootstrap_full_number",
+      "columnDefs": [{  // set default column settings
+          'orderable': false,
+          'targets': [0]
+      }, {
+          "searchable": false,
+          "targets": [0]
+      }],
+  });
+});
+  var tableWrapper = jQuery('#table_livraison_commande');
+  table_livraison.find('.group-checkable').change(function () {
+      var set = jQuery(this).attr("data-set");
+      var checked = jQuery(this).is(":checked");
+      jQuery(set).each(function () {
+          if (checked) {
+              $(this).attr("checked", true);
+              $(this).parents('tr').addClass("active");
+          } else {
+              $(this).attr("checked", false);
+              $(this).parents('tr').removeClass("active");
+          }
+      });
+      jQuery.uniform.update(set);
+  });
+
+  table_livraison.on('change', 'tbody tr .checkboxes', function () {
+      $(this).parents('tr').toggleClass("active");
+  });
+
+  tableWrapper.find('.dataTables_length select').addClass("form-control input-xsmall input-inline");
+
+  function reload_datatable_livraison(){
+	  table_livraison.api().ajax.url( urlAdresse).load();
+  }
+
+  function getformaddadresse(idadresse,IdCustomer){
+		$('#MODAL_ADRESSE_CONTENT').html(loader_modal_html);
+		$('#MODAL_NEW_ADRESSE').modal('show');
+		$.ajax({
+			url : "/get_form_new_adress/"+idadresse+"/"+IdCustomer,
+			success : function(data){
+				$('#MODAL_ADRESSE_CONTENT').html(data);
+			}
+		});
+	}
+
+//JQUERY VALIDATION FORM add adresse
+  var form3 = $('#FORM_ADRESSE');
+  var error3 = $('.alert-danger', form3);
+  var success3 = $('.alert-success', form3);
+  	
+  form3.validate({
+      errorElement: 'span', //default input error message container
+      errorClass: 'help-block help-block-error', // default input error message class
+      focusInvalid: false, // do not focus the last invalid input
+      ignore: "",  // validate all fields including form hidden input
+      messages: {
+      },
+      rules: {  
+    	  Libelle:{
+              required: true,
+          },
+          Adresse1:{
+              required: true,
+          },
+          FILTER_CLIENT_adresse:{
+              required: true,
+          },
+      },
+
+      invalidHandler: function (event, validator) { //display error alert on form submit              
+          success3.hide();
+          error3.show();
+          Metronic.scrollTo(error3, -200);
+      },
+
+      highlight: function (element) { // hightlight error inputs
+          $(element)
+              .closest('.form-group').addClass('has-error'); // set error class to the control group
+      },
+
+      unhighlight: function (element) { // revert the change done by hightlight
+          $(element)
+              .closest('.form-group').removeClass('has-error'); // set error class to the control group
+      },
+
+      success: function (label) {
+          label
+              .closest('.form-group').removeClass('has-error'); // set success class to the control group
+      },
+
+      submitHandler: function (form) {
+          	error3.hide();
+         	$(form).attr('action', "/form_add_adresse");
+         	Metronic.setAssetsPath("/ressources_myhd/assets/");
+		   	Metronic.blockUI({
+		   		target: '#MODAL_ADRESSE_CONTENT',
+		   		message: 'Veuillez patienter...',
+		   		boxed: true
+		   	});		
+  			var formData = $(form).serializeArray();
+  			$.ajax({			
+  		        url: $(form).attr("action"),          
+  		        type : "POST",
+  		        dataType:'json',
+  		        data:  formData,
+  		        success : function(data) {
+  		        	if(data.success==true){
+    	        		$('#MODAL_NEW_ADRESSE').modal('hide');
+    	        		reload_datatable_livraison();
+    	        		reload_table_history();
+  		        	}
+  		         },
+  		        error:function(err){
+  		        	$('#MODAL_NEW_ADRESSE').modal('hide');
+  			    }
+  				}).done(function( data ) {Metronic.unblockUI('#MODAL_ADRESSE_CONTENT');});     			
+  			return false;
+          
+      }
+  });
+
+  function DLadresse(id){
+	  
+		var TableauIdProcess = new Array();
+		var j = 0;
+	    if(id>0){
+	    	TableauIdProcess[0]=id;
+	    }else{	
+	    	table_livraison.$('input[class="checkboxes"]').each(function(){
+	    	var checked = jQuery(this).is(":checked");
+	    	if(checked){
+	    		TableauIdProcess[j] = jQuery(this).val();
+	    		j++;
+	    	}
+	    	});
+	    }
+	    	
+	    	if(TableauIdProcess.length<1){
+	    		bootbox.dialog({
+	    	                title: "<i class='fa fa-warning'></i> Avertissement",
+	    	                message: 'Attention aucune ligne n\'est sélectionnée',
+	    	                buttons: {
+	    	                    CANCEL: {
+	    	                        label: "<i class='fa fa-times'></i> Ok"
+	    	                    }
+	    	                }
+	    	            });
+	    	}else{
+	    		bootbox.confirm("Voulez vous vraiment supprimer les adresses de livraison ou facturation ?", function(result) {
+	    			if(result==true){
+	    				
+		    				Metronic.setAssetsPath("/ressources_myhd/assets/");
+		    			   	Metronic.blockUI({
+		    			   		message: 'Veuillez patienter...',
+		    			   		boxed: true
+		    			   	});
+	    					$.ajax({
+	    			        url : "/deleteAdresseLivraison",
+	    			        type: 'POST',
+	    			        dataType: 'json',
+	    			        data: {selection:TableauIdProcess},
+	    			        success : function(response){
+	    			        	 
+	    			        	 if(response.success==true){
+	    			        		reload_datatable_livraison();
+	    			        		reload_table_history();
+	    			        		toastr.success('Suppression avec succès', 'Succès');
+	    			        	 }else if(response.success==false){
+	    			        		toastr.error('Erreur de suppression', 'Erreur');
+	    			        	 }
+	    			        	 
+	    			        }
+	    		    		}).done(function( data ) {Metronic.unblockUI();});
+	    			}
+	    		});
+	    	}
+	}
+
+//Traitement contact
+function getFormEditContact(idContact,IdCustomer){
+	$('#btn_tab_1_1').trigger('click');
+	$('#MODAL_CONTACT_CONTENT').html(loader_modal_html);
+	$('#MODAL_NEW_CONTACT').modal('show');
+	jQuery('#FORM_CONTACT').css("display","block");
+	$.ajax({
+		url : "/get_form_new_contact/"+idContact+"/"+IdCustomer,
+		success : function(data){
+			$('#MODAL_CONTACT_CONTENT').html(data);
+		}
+	});
+}
+
+function DLcontact(id){
+	var TableauIdProcess = new Array();
+	var j = 0;
+	
+	if(id>0){
+		TableauIdProcess[0]=id;
+	}else{	
+		table_files_commande.$('input[class="checkboxes"]').each(function(){
+		var checked = jQuery(this).is(":checked");
+		if(checked){
+			TableauIdProcess[j] = jQuery(this).val();
+			j++;
+		}
+		});
+	}
+	
+	if(TableauIdProcess.length<1){
+		bootbox.dialog({
+	                title: "<i class='fa fa-warning'></i> Avertissement",
+	                message: 'Attention aucune ligne n\'est sélectionnée',
+	                buttons: {
+	                    CANCEL: {
+	                        label: "<i class='fa fa-times'></i> Ok"
+	                    }
+	                }
+	            });
+	}else{
+		bootbox.confirm('<div class="alert alert-warning"><i class="fa fa-warning"></i> Voulez vous vraiment supprimer le(s) contact(s) sélectionnée(s) ? Attention ! La suppression du contact supprime ses identifiants de connexion MYHD !</div>', function(result) {
+			if(result==true){
+					Metronic.setAssetsPath("/ressources_myhd/assets/");
+				   	Metronic.blockUI({
+				   		message: 'Veuillez patienter...',
+				   		boxed: true
+				   	});
+					$.ajax({
+			        url : "/delete_contact_general",
+			        type: 'POST',
+			        dataType: 'json',
+			        data: {selection:TableauIdProcess},
+			        success : function(data){
+
+			        	 if(data.success==true){
+			        		 reload_table_contacts();
+			        		 reload_table_history();
+			        		toastr.success('Suppression avec succès', 'Succès');
+			        	 }else if(data.success==false){
+			        		toastr.error('Erreur de suppression', 'Erreur');
+			        	 }
+			        	 
+			        }
+		    		}).done(function( data ) {Metronic.unblockUI();});
+			}
+		});
+	}
+}
+
+//Activer - désactiver
+	function ADcontact(id){
+			//var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+			var TableauIdProcess = new Array();
+			var j = 0;
+			if(id>0){
+				TableauIdProcess[0]=id;
+			}else{	
+				table_contacts.$('input[class="checkboxes"]').each(function(){
+	   			var checked = jQuery(this).is(":checked");
+	   			if(checked){
+	   				TableauIdProcess[j] = jQuery(this).val();
+	   				j++;
+	   			}
+	   			});
+			}
+			
+			if(TableauIdProcess.length<1){
+				bootbox.dialog({
+			                title: "<i class='fa fa-warning'></i> Avertissement",
+			                message: 'Attention aucune ligne n\'est sélectionnée',
+			                buttons: {
+			                    CANCEL: {
+			                        label: "<i class='fa fa-times'></i> Ok"
+			                    }
+			                }
+			            });
+			}else{
+				bootbox.confirm("Voulez vous vraiment activer ou désactiver la sélection ?", function(result) {
+					if(result==true){
+							Metronic.setAssetsPath("/ressources_myhd/assets/");
+						   	Metronic.blockUI({
+						   		message: 'Veuillez patienter...',
+						   		boxed: true
+						   	});
+							$.ajax({
+	   					        url : "/activate_contact",
+	   					        type: 'POST',
+	   					        dataType: 'json',
+	   					        data: {selection:TableauIdProcess},
+	   					        success : function(data){
+	   					        	if(data.success==true){
+	   				        		 	reload_table_contacts();
+	   				        		 	reload_table_history();
+	   				        			toastr.success('Action avec succès', 'Succès');
+		   				        	 }else if(data.success==false){
+		   				        		toastr.error('Erreur de action', 'Erreur');
+		   				        	 }
+	   					        }
+				    		}).done(function( data ) {Metronic.unblockUI();}); 
+					}
+				});
+			}
+	}
+$("#checkbox_show_contacts").change(function() {
+		var param=1;
+	    if(this.checked) {
+	    	param=2;
+	    }
+	    reload_table_contact_param(param);
+});
+
+
+function reload_table_contact_param(param){
+		 Metronic.setAssetsPath("/ressources_myhd/assets/");
+		 Metronic.blockUI({
+			target: '#BLOCK_CONTACTS', 
+			message: 'Veuillez patienter...',
+			boxed: true
+		 });
+		$.ajax({			        
+	      type : "POST",
+	      dataType: 'json',
+	      data: {param:param},
+	      url: url_table_contacts,
+	     	 success : function(response) {
+	     			if (response.aaData.length==0) {
+		        		$('#table_contacts').dataTable().fnClearTable();
+		        		return 0;
+	        		}   	    
+	      			$('#table_contacts').dataTable().fnClearTable();
+					$("#table_contacts").dataTable().fnAddData(response.aaData, true);
+		        	},
+		     	error : function(){
+		        		$('#table_contacts').dataTable().fnClearTable();
+		        	}
+	      
+		}).done(function(data){
+	    	Metronic.unblockUI('#BLOCK_CONTACTS');
+	    });
+}
+
+var urlHistory="/sdt_events_customer/"+idCutomer;
+var table_history = $('#table_history');
+$('#li_historique').one('click',function(){
+	table_history.dataTable({
+
+      // Internationalisation. For more info refer to http://datatables.net/manual/i18n
+      "language": {
+	             "processing":"Traitement en cours...",
+	             "aria": {
+	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+	             },
+	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+	             "infoPostFix":    "",
+	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+	             "search": "Filtrer&nbsp;:",
+	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+	             "paginate": {
+	                 "previous":"Pr&eacute;c&eacute;dent",
+	                 "next": "Suivant",
+	                 "last": "Dernier",
+	                 "first": "Premier"
+	             }
+			},
+	"ajax": {
+			"url": urlHistory, // ajax source
+	   },		
+	  "processing": true,
+	  "ordering":false,
+	  "info":false,
+	  "searching":false,
+      "bStateSave": true, // save datatable state(pagination, sort, etc) in cookie.
+      "lengthMenu": [
+          [5, 15, 20, -1],
+          [5, 15, 20, "All"] // change per page values here
+      ],
+      // set the initial value
+      "pageLength": 15,            
+      "pagingType": "bootstrap_full_number",
+      "columnDefs": [{  // set default column settings
+          'orderable': false,
+          'targets': [0]
+      }, {
+          "searchable": false,
+          "targets": [0]
+      }],
+  });
+});
+	var table_campagne = $('#table_campagne');
+$('#li_marketing').one('click',function(){
+	table_campagne.dataTable({
+
+      // Internationalisation. For more info refer to http://datatables.net/manual/i18n
+      "language": {
+	             "processing":"Traitement en cours...",
+	             "aria": {
+	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+	             },
+	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+	             "infoPostFix":    "",
+	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+	             "search": "Filtrer&nbsp;:",
+	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+	             "paginate": {
+	                 "previous":"Pr&eacute;c&eacute;dent",
+	                 "next": "Suivant",
+	                 "last": "Dernier",
+	                 "first": "Premier"
+	             }
+			},
+	"ajax": {
+			"url": "/dt_campagne/"+idCutomer, // ajax source
+	   },		
+	  "processing": true,
+	  "ordering":false,
+	  "info":false,
+	  "searching":false,
+      "bStateSave": true, // save datatable state(pagination, sort, etc) in cookie.
+      "lengthMenu": [
+          [5, 15, 20, -1],
+          [5, 15, 20, "All"] // change per page values here
+      ],
+      // set the initial value
+      "pageLength": 15,            
+      "pagingType": "bootstrap_full_number",
+      "columnDefs": [{  // set default column settings
+          'orderable': false,
+          'targets': [0]
+      }, {
+          "searchable": false,
+          "targets": [0]
+      }],
+  });
+});
+  function reload_table_history(){
+	//   table_history.api().ajax.url( urlHistory).load();
+  }
+
+  function FORM_RESEND_NEWS(input){
+	var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+	$('#modal_new_letter').modal('show');
+		
+	$('#content_modal_new_letter').html(loader_modal_html);
+   	$('#modal_new_letter').modal('show');
+	$.ajax({
+   			url : "/get_form_send_newsletter/1",
+   			type: 'GET',
+   			success : function(data){
+   				$('#content_modal_new_letter').html(data);
+   				setTimeout(function(){
+   					$('#INPUT_EMAIL_tag').val($(input).attr('data-mail'));
+   				},500);
+   				
+   			}
+   	});
+			
+  }
+</script>
+
+<?php
+echo $this->headScript ()->prependFile ( $this->basePath ( 'ressources_myhd/scripts/task.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootbox/bootbox.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-daterangepicker/daterangepicker.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-daterangepicker/moment.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2_locale_fr.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-modal/js/bootstrap-modal.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-modal/js/bootstrap-modalmanager.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-datetimepicker/js/bootstrap-datetimepicker.min.js' ) )->prependFile ( $this->basePath ( 'js/localization_js_validation/messages_fr.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jquery-validation/js/jquery.validate.min.js' ) )
+;
+?>

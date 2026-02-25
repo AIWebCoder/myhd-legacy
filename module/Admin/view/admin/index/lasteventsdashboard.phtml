@@ -1,0 +1,25 @@
+<ul class="feeds">
+<?php if (count($events)>0):?>
+	<?php foreach ($events as $e):?>
+		<li>
+			<div class="col1">
+				<div class="cont">
+					<div class="cont-col1">
+						<div class="label label-sm label-<?=$tabClassEvent[$e->getId ()]['class'];?>">
+							<i class="fa <?=$tabClassEvent[$e->getId ()]['icon'];?>"></i>
+						</div>
+					</div>
+					<div class="cont-col2">
+						<div class="desc font-cl">
+							<?=$e->getContentevent ();?>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="col2" style="font-size: 10px;width: 100px;margin-left: -100px;">
+				<div class="date font-cl"><?=$tab[$e->getId ()];?></div>
+			</div>
+		</li>
+	<?php endforeach;?>	
+<?php endif;?>	
+</ul>

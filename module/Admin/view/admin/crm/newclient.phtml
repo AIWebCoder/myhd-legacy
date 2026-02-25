@@ -1,0 +1,21 @@
+<?php
+$title = 'Création du Nouveau Compte';
+$this->headTitle ( $title );
+?>
+<div id="BLOCK_FORM"></div>
+<script type="text/javascript">
+$('li').removeClass('open');
+$('#menu_admin_crm').addClass('active-wtp');
+var loader_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Chargement en cours ...</center>";
+
+GET_FORM_CLIENT(0);
+function GET_FORM_CLIENT(id){
+	$('#BLOCK_FORM').html(loader_html);
+	$.ajax({
+		url : "/form_client/"+id,
+		success : function(data){
+			$('#BLOCK_FORM').html(data);
+		}
+	}).done(function( data ) {});
+}
+</script>

@@ -1,0 +1,28 @@
+;base de donnees
+php vendor/doctrine/doctrine-module/bin/doctrine-module.php orm:schema-tool:update --force
+
+;Creation d'un module
+php vendor/zendframework/zftool/zf.php create module Cms
+
+;Creation d'un controller
+php vendor/zendframework/zftool/zf.php create controller <name> <module>
+
+;Creation action
+php vendor/zendframework/zftool/zf.php create action <name> <controller> <module>
+
+;How to generate entities from database schema using doctrine-orm-module and zf2
+
+
+php vendor/doctrine/doctrine-module/bin/doctrine-module.php orm:convert-mapping --namespace="Admin\Entity\" --force  --from-database annotation ./module/Admin/src/
+
+
+
+php vendor/doctrine/doctrine-module/bin/doctrine-module.php orm:generate-entities ./module/Admin/src/ --generate-annotations=true
+
+
+
+
+
+
+;Site help
+https://github.com/zendframework/ZFTool

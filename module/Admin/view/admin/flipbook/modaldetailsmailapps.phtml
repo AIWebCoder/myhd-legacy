@@ -1,0 +1,68 @@
+<div class="modal-header">
+	<button type="button" class="close" data-dismiss="modal"
+		aria-hidden="true"></button>
+	<h4 class="modal-title">
+		<i class="fa fa-envelope-o"></i> Détails du mail : <?=($h!=null)?'<span class="badge badge-info">Evenement n° : '.$h->getId().'</span>':''?> - Status : <?=($h->getIssendmail()==1)?'<span class="badge badge-success">Mail envoyé</span>':'<span class="badge badge-danger">Mail non envoyé</span>'?>
+	</h4>
+</div>
+<div class="modal-body alert alert-info" style="margin-bottom: 0px;">
+
+	<div class="row">
+		<div class="col-md-4">
+
+			<div class="form-group">
+				<label><i class="fa fa-question-circle"></i> Application : </label> <input type="text" class="form-control" value="<?=($h!=null)?$h->getAppname():'';?>">
+			</div>
+			
+			<div class="form-group">
+				<label><i class="fa fa-calendar"></i> Mail envoyé le : </label> <input type="text" class="form-control"
+					value="<?=($h->getCreationdate() != null) ?$h->getCreationdate()->format ( 'd-m-Y H:i:s' ) : '';?>">
+			</div>
+
+			<div class="form-group">
+				<label><i class="fa fa-envelope-o"></i> Adresse email : </label> <input type="text" class="form-control" value="<?=($h!=null)?$h->getMailto():'';?>">
+			</div>
+
+		</div>
+		<div class="col-md-8">
+			<div class="row">
+				<div class="col-md-12">
+					<div class="form-group">
+						<label><i class="fa fa-check-square-o"></i> Objet d'email : </label> <input type="text" class="form-control"
+							value="<?=($h!=null)?$h->getMailsubject():'';?>">
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-md-12">
+					<div class="form-group">
+						<label><i class="fa fa-envelope-o"></i> Contenu d'email: </label>
+						<textarea id="editor_mail" class="ckeditor form-control" rows="6"><?=($h!=null)?$h->getMailbody():'';?></textarea>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</div>
+<div class="modal-footer">
+	<button type="button" class="btn default btn-sm" data-dismiss="modal">
+		<i class="fa fa-times"></i> Fermer
+	</button>
+</div>
+<?php
+echo $this->headScript ()->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/ckeditor/ckeditor.js' ) );
+?>
+
+<script type="text/javascript">
+CKEDITOR.replace( 'editor_mail',
+    	{
+    	 			language : 'fr',
+    	 			fullPage: true,
+    	 			height: 400,
+    		        toolbar: [
+				            { name: 'basicstyles', items : [ 'Bold','Italic','Underline','Strike','Subscript','Superscript','-','RemoveFormat' ] },
+				            { name: 'insert', items: ['Image', 'Table', 'HorizontalRule', 'SpecialChar'] }
+    		          	]
+    });
+</script>

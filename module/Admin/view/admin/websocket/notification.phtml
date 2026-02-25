@@ -1,0 +1,74 @@
+<div class="row">
+	<div class="col-md-12 col-sm-12">
+		<div class="portlet light ">
+			<div class="portlet-title">
+				<div class="caption">
+					<i class="icon-share font-blue-steel hide"></i> <span
+						class="caption-subject font-blue-steel bold uppercase">Derniers notifications</span>
+				</div>
+				<div class="actions"></div>
+			</div>
+			<div class="portlet-body">
+				<div id="PORTLET_BODY_LAST_EVENTS" class="scroller"
+					style="height: 300px;" data-always-visible="1"
+					data-rail-visible="0">
+					<ul class="feeds">		
+					</ul>
+			</div>
+				<div class="scroller-footer" style="display: none;">
+					<div class="btn-arrow-link pull-right">
+						<a href="javascript:;">See All Records</a> <i
+							class="icon-arrow-right"></i>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</div>
+
+<script src="/js/socket.io.js"></script>
+
+<script type="text/javascript">
+
+var user_id=<?= $loggedUser->getIduser(); ?>;
+var token="<?= $loggedUser->getToken();?>";
+
+var socket = io.connect('http://localhost:3001',{ query: "ID="+user_id });
+// On demande le pseudo, on l'envoie au serveur et on l'affiche dans le titre
+
+startNotifications(user_id, token);
+
+function startNotifications(user_id, token){
+    socket.emit('notifications', {id: user_id});
+}
+
+socket.on('notifications', function(data) {
+
+	data.reverse();//Sort the id in the array in ascending order
+	
+	data.forEach(function(item){
+		insereNotifications(item);
+	});
+});
+
+function insereNotifications(data) {
+
+	var id=data.id;
+	var text=data.text;
+	var time_str=data.strDate
+	
+    //var time = new Date();
+    //var time_str = (time.getHours() + ':' + time.getMinutes());
+    var tpl = '';
+    tpl += '<li>';
+    tpl += '<div class="col1"><div class="cont">';
+    tpl +='<div class="cont-col1"><div class="label label-sm label-info"><i class="fa fa-bell"></i></div></div>';
+    tpl +='<div class="cont-col2"><div class="desc">('+id+') '+text+'</div></div>';
+    tpl += '</div></div>';
+    tpl += '<div class="col2" style="font-size: 10px;width: 100px;margin-left: -100px;"><div class="date">'+time_str+'</div></div>';
+    tpl += '</li>';
+    $('.feeds').prepend(tpl);
+}
+
+</script>

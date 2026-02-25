@@ -1,0 +1,208 @@
+<style>
+.page-breadcrumb {
+	display: inline-block;
+	float: left;
+	padding: 0px;
+	list-style: none;
+}
+
+.page-breadcrumb a {
+	color: #1d1600;
+	font-size: 12px;
+}
+
+.page-breadcrumb>li {
+	display: inline-block;
+}
+.pListCatalogue{
+	font-size: 10px;
+}
+</style>
+
+<div style="" class="portlet-title">
+	<div class="caption">
+		<ul class="page-breadcrumb uppercase">
+			<li><a style="cursor: pointer;"
+				onclick="GET_CATALOGUE_PRODUIT(0);">Catalogue de produit</a> <i
+				class="fa fa-angle-right"></i></li>
+			<?=$htmlFileArian;?>
+		</ul>
+	</div>
+	<div class="tools"></div>
+</div>
+<div class="portlet-body">
+	<!-- CATALOGUE DE PRODUITS -->
+	<div class="row">
+		
+		<?php if (count($list_familles)>0):?>
+			<?php foreach ($list_familles as $f):?>
+				<div class="col-sm-6 col-md-4">
+					<a onclick="GET_CATALOGUE_PRODUIT(<?=$f['family_id'];?>);" href="javascript:;" class="thumbnail"> <img
+						src="<?=$f['img_family'];?>"
+						alt="<?=$f['name_family'];?>" style="width: 100%; display: block;">
+						<div class="caption">
+							<p class="pListCatalogue"><?=$f['name_family'];?></p>
+						</div>
+					</a>
+				</div>
+			<?php endforeach;?>
+		<?php endif;?>
+		
+		
+		
+		<?php if (count($list_produits)>0):?>
+			
+			<div class="col-md-12">
+					<div class="note note-info">
+						<p>
+							<i class="fa-lg fa fa-angle-right"></i> Veuillez sélectionner un
+							produit pour faire un devis :
+						</p>
+					</div>
+			</div>
+		
+			<div class="col-md-12">
+				<?php foreach ($list_produits as $p):?>
+				<div class="col-sm-6 col-md-4">
+					<a href="/edit_devis2/0/<?=$p->getIdproduct ();?>" class="thumbnail"> <img
+						src="<?=base64_decode ($p->getImagepathproduct());?>"
+						alt="<?=$p->getNameproduct();?>" style="width: 100%; display: block;">
+						<div class="caption">
+							<p class="pListCatalogue"><?=$p->getNameproduct();?></p>
+						</div>
+					</a>
+				</div>	
+				<?php endforeach;?>
+			</div>
+			
+			
+			
+			
+		<?php elseif (count($list_produits)==0 && count($list_familles)==0):?>
+				<div class="col-md-12">
+					<div class="note note-danger">
+						<p>
+							<i class="fa-lg fa fa-warning"></i> Pas de produits. <a
+								style="cursor: pointer; color: #1d1600;"
+								onclick="GET_CATALOGUE_PRODUIT(0);">Cliquer ici pour revenir au
+								catalogue de produits.</a>
+						</p>
+					</div>
+				</div>
+		<?php endif;?>
+		
+		
+	</div>
+	<!-- END -->
+</div>
+
+
+
+
+<?php exit();?>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="row">
+	<div class="col-md-12">
+		<ul class="page-breadcrumb uppercase">
+			<li><i class="fa fa-angle-right"></i> <a style="cursor: pointer;"
+				onclick="GET_CATALOGUE_PRODUIT(0);">Catalogue de produit</a> <i
+				class="fa fa-angle-right"></i></li>
+			<?=$htmlFileArian;?>
+		</ul>
+	</div>
+</div>
+<?php if (count($list_familles)>0):?>
+<div class="tiles">
+	<?php foreach ($list_familles as $f):?>
+	<div class="tile selected">
+		<a style="cursor: pointer;"
+			onclick="GET_CATALOGUE_PRODUIT(<?=$f['family_id'];?>);">
+			<div class=""></div>
+			<div class=""></div>
+			<div class="tile-body">
+				<img width="260px;" src="<?=$f['img_family'];?>"
+					alt="<?=$f['name_family'];?>">
+			</div>
+			<div class="tile-object">
+				<div style="font-weight: bold;" class="name"><?=$f['name_family'];?></div>
+			</div>
+		</a>
+	</div>
+	<?php endforeach;?>
+</div>
+<?php endif;?>
+
+<?php if (count($list_produits)>0):?>
+<div class="row">
+	<div class="col-md-12">
+		<div class="note note-info">
+			<p>
+				<i class="fa-lg fa fa-angle-right"></i> Veuillez sélectionner un
+				produit pour faire un devis :
+			</p>
+		</div>
+	</div>
+</div>
+<div class="tiles">
+	<?php foreach ($list_produits as $p):?>
+	<div class="tile selected">
+		<a title="Cliquer pour faire un devis pour <?=$p->getNameproduct();?>"
+			href="/edit_devis2/0/<?=$p->getIdproduct ();?>">
+			<div class=""></div>
+			<div class=""></div>
+			<div class="tile-body">
+				<img width="260px;"
+					src="<?=base64_decode ($p->getImagepathproduct());?>" alt="">
+			</div>
+			<div class="tile-object">
+				<div class="name"><?=$p->getNameproduct();?></div>
+			</div>
+		</a>
+	</div>
+	<?php endforeach;?>
+</div>
+<?php elseif (count($list_produits)==0 && count($list_familles)==0):?>
+<div class="row">
+	<div class="col-md-12">
+		<div class="note note-danger">
+			<p>
+				<i class="fa-lg fa fa-warning"></i> Pas de produits. <a
+					style="cursor: pointer; color: #1d1600;"
+					onclick="GET_CATALOGUE_PRODUIT(0);">Cliquer ici pour revenir au
+					catalogue de produits.</a>
+			</p>
+		</div>
+	</div>
+</div>
+<?php endif;?>

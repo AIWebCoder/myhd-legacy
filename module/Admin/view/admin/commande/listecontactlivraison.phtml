@@ -1,0 +1,167 @@
+
+<div class="caption">
+
+	<input type="text" id="ID_LIV" name="ID_LIV"
+		class="form-control input-sm hidden"
+		value="<?=($adresse==null)?'0':$adresse->getId();?>"> <input
+		type="text" id="IdCostomer" name="IdCostomer"
+		class="form-control input-sm hidden" value="<?=$idcostomer;?>">
+		<div class="row">
+	<div class="col-md-12">
+		<div class="col-md-6">
+			<div class="form-group">
+				<label>Libelle <span style="color: red;"> * </span>:
+				</label>
+				<textarea id="Libelle" class="form-control input-sm" name="Libelle"
+					rows="1"><?=($adresse==null)?'':$adresse->getLibelle();?></textarea>
+			</div>
+			<div class="form-group">
+				<label>Adresse 1 <span style="color: red;"> * </span>:
+				</label>
+				<textarea id="Adresse1" class="form-control input-sm"
+					name="Adresse1" rows="2"><?=($adresse==null)?'':$adresse->getAdresse1();?></textarea>
+			</div>
+			<div class="form-group">
+				<label>Adresse 2 : </label>
+				<textarea class="form-control input-sm" name="Adresse2" rows="2"><?=($adresse==null)?'':$adresse->getAdresse2();?></textarea>
+			</div>
+			<div class="form-group">
+				<label>Adresse 3 : </label>
+				<textarea class="form-control input-sm" name="Adresse3" rows="2"><?=($adresse==null)?'':$adresse->getAdresse3();?></textarea>
+			</div>
+			<div class="form-group">
+				<label>Adresse 4 : </label>
+				<textarea class="form-control input-sm" name="Adresse4" rows="2"><?=($adresse==null)?'':$adresse->getAdresse4();?></textarea>
+			</div>
+			<div class="row">
+				<div class="col-md-6">
+					<div class="form-group">
+						<label>CP : </label> <input type="text" id="CodePostal"
+							name="CodePostal" class="form-control input-sm"
+							value="<?=($adresse==null)?'':$adresse->getCodePostal();?>">
+					</div>
+				</div>
+				<div class="col-md-6">
+					<div class="form-group">
+						<label>Ville : </label> <input type="text" id="Ville" name="Ville"
+							class="form-control input-sm"
+							value="<?=($adresse==null)?'':$adresse->getVille();?>">
+					</div>
+				</div>
+				<div class="col-md-6">
+					<div class="form-group">
+						<label>Pays : </label> <input type="text" id="Pays" name="Pays"
+							class="form-control input-sm"
+							value="<?=($adresse==null)?'':$adresse->getPays();?>">
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="col-md-6">
+		
+			<div >
+			<div class="form-group">
+				<label>Contact <span style="color: red;">  </span>:
+				</label> <select name="DEVIS_CONTACT" id="SELECT_CONTACT"
+					class="form-control input-sm"></select>
+			</div>
+			</div>
+			<div id="contact_ditail">
+    			<div class="form-group">
+    				<label>Nom contact <span style="color: red;"> * </span>:
+    				</label>
+    				<input id="Nomcontact" class="form-control input-sm" name="Nomcontact"
+    					value="<?=($adresse==null)?'':$adresse->getNomcontact();?>">
+    			</div>
+    			<div class="form-group">
+    				<label>Prénom Contact <span style="color: red;"> * </span>:
+    				</label>
+    				<input id="Prenomcontact" class="form-control input-sm" name="Prenomcontact"
+    					value="<?=($adresse==null)?'':$adresse->getPrenomcontact();?>">
+    					
+    			</div>
+    			<div class="form-group">
+    				<label>Email : </label>
+    				<input id="Email" class="form-control input-sm" name="Email"
+    					value="<?=($adresse==null)?'':$adresse->getEmail();?>">
+    				
+    			</div>
+    			<div class="form-group">
+    				<label>Téléphone : </label>
+    				<input id="Telephone" class="form-control input-sm" name="Telephone"
+    					value="<?=($adresse==null)?'':$adresse->getTelephone();?>">
+    				
+    			</div>
+    			<div class="form-group">
+    				<label>Fax : </label>
+    				<input id="id_Fax" class="form-control input-sm" name="Fax"
+    					value="<?=($adresse==null)?'':$adresse->getFax();?>">
+    				
+    			</div>
+    		</div>
+		</div>
+	</div>
+</div>
+
+</div>
+
+<script>
+getContacts(<?=$idcostomer?>);
+function getContacts(idCustomer,idcontact){
+	var select = $('#SELECT_CONTACT');
+	$.ajax({
+        url: '/get_contacts/'+idCustomer,
+        dataType: 'json',
+        success: function(json) {
+        	select.empty();
+            $.each(json, function(index, value) {
+            	var selected='';
+  //          	<php if ($d!=null):?>
+    //    		var id='<=$d->getIdfkcontact();?>';
+// 					if('"'+id+'"'==index){
+//             			selected='selected="selected"';
+// 					}
+//				<php endif;?>
+            	select.append('<option '+selected+' value='+ index +'>'+ value +'</option>');
+            });
+        }
+    }).done(function( data ) {
+    	$("#SELECT_CONTACT").val(idcontact);
+    	if(idcontact==0){
+    		$('#BLOCK_AUTRE_CONTACT').show();
+    	}else{
+    		$('#BLOCK_AUTRE_CONTACT').hide();
+    	}
+	});
+}
+
+$( "#SELECT_CONTACT" ).change(function() {
+	  var idContact=this.value;
+ 	  updateInfosContact(idContact);
+// 	  getAdressesLivraisons(idContact);
+// 	  if(idContact==0){
+// 		  $('#BLOCK_AUTRE_CONTACT').show();
+// 	  }else{
+// 		  $('#BLOCK_AUTRE_CONTACT').hide();
+// 	  }  	  
+});
+
+function updateInfosContact(idContact){
+	if(idContact>0){
+		$.ajax({
+	        url: '/get_infos_contact/'+idContact,
+	        dataType: 'json',
+	        success: function(json) {
+	            $('#Email').val(json.email);
+	            $('#Telephone').val(json.tel);
+	            $('#Prenomcontact').val(json.prenom);
+	            $('#Nomcontact').val(json.nom);
+	            $('#id_Fax').val(json.fax);
+	          
+	        }
+	    });
+    }else{
+    	$('#INPUT_DEVIS_CONTACT_EMAIL,#INPUT_DEVIS_CONTACT_TEL,#INPUT_DEVIS_CONTACT_MOBILE').val('');
+    }
+}
+</script>

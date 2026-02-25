@@ -1,0 +1,42 @@
+<style>
+.page-header .navbar .topbar-actions .btn-group-notification .external a:hover {
+	background-color: #21282e !important;
+	color: #fff;
+}
+</style>
+<button style="background-color: #1d1600;" type="button"
+	class="btn btn-sm dropdown-toggle" data-toggle="dropdown"
+	data-hover="dropdown" data-close-others="true">
+	<i class="icon-bell"></i> <span class="badge"><?=count($notifications);?></span>
+</button>
+<ul class="dropdown-menu-v2">
+	<li class="external">
+		<h3 style="color: #fdc300;font-weight: bold;">
+			Vous avez <span class="bold"><?=count($notifications);?></span>
+			nouvelle(s) notification(s)
+		</h3> <a id="SHOW_ALL" onclick="SHOW_ALL_NOTIFICATIONS(0);" style="cursor: pointer;">Afficher tout</a>
+	</li>
+	<li>
+		<ul class="dropdown-menu-list scroller"
+			style="height: 250px; padding: 0;" data-handle-color="#637283">
+		
+		<?php if (count($notifications)>0):?>
+			<?php foreach ($notifications as $n):?>
+				<li style="border-bottom: 1px solid #fdc300 !important;">
+					<a style="color: #fdc300;cursor: pointer;" onclick="REDIRECT_NOTIFICATIONS(<?=($n->getId())?$n->getId():0;?>,'<?=$n->getIdfknotification ()->getTypenotification();?>',<?=($n->getIdfknotification ()->getIdfkquote())?$n->getIdfknotification ()->getIdfkquote():0;?>,<?=($n->getIdfknotification ()->getIdjob())?$n->getIdfknotification ()->getIdjob():0;?>);"
+					
+					> <span class="details"> <span style="background-color:#fdc300;" class="label label-sm label-icon label-warning"> <i class="fa fa-bell-o"></i>
+					</span> <?=$n->getIdfknotification ()->getTextnotification();?>
+					</span> <span class="time"><?=$tab_formatage_date[$n->getIdfknotification ()->getId()];?></span>
+			</a></li>
+			<?php endforeach;?>
+		<?php endif;?>
+		
+	</ul>
+	</li>
+</ul>
+<script type="text/javascript">
+jQuery(document).ready(function() {    
+   	Metronic.init(); // init metronic core componets
+});
+</script>

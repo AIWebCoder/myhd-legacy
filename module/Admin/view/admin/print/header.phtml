@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>HEADER PDF || MYHD</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta content="width=device-width, initial-scale=1.0" name="viewport" />
+<meta http-equiv="Content-type" content="text/html; charset=utf-8">
+<!-- BEGIN GLOBAL MANDATORY STYLES -->
+<!--  <link
+	href="http://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700&subset=all"
+	rel="stylesheet" type="text/css" />-->
+<link
+	href="<?php echo $this->basePath('ressources_myhd/assets/global/plugins/font-awesome/css/font-awesome.min.css') ?>"
+	rel="stylesheet" type="text/css" />
+<link
+	href="<?php echo $this->basePath('ressources_myhd/assets/global/plugins/simple-line-icons/simple-line-icons.min.css') ?>"
+	rel="stylesheet" type="text/css" />
+<link
+	href="<?php echo $this->basePath('ressources_myhd/assets/global/plugins/bootstrap/css/bootstrap.min.css') ?>"
+	rel="stylesheet" type="text/css" />
+<link
+	href="<?php echo $this->basePath('ressources_myhd/assets/global/plugins/uniform/css/uniform.default.css') ?>"
+	rel="stylesheet" type="text/css" />
+<link
+	href="<?php echo $this->basePath('ressources_myhd/assets/global/plugins/bootstrap-switch/css/bootstrap-switch.min.css') ?>"
+	rel="stylesheet" type="text/css" />
+<!-- END GLOBAL MANDATORY STYLES -->
+<!-- BEGIN PAGE LEVEL STYLES -->
+<link
+	href="<?php echo $this->basePath('ressources_myhd/assets/admin/pages/css/invoice.css') ?>"
+	rel="stylesheet" type="text/css" />
+<!-- END PAGE LEVEL STYLES -->
+<!-- BEGIN THEME STYLES -->
+<link
+	href="<?php echo $this->basePath('ressources_myhd/assets/global/css/components-rounded.css') ?>"
+	id="style_components" rel="stylesheet" type="text/css" />
+<link
+	href="<?php echo $this->basePath('ressources_myhd/assets/global/css/plugins.css') ?>"
+	rel="stylesheet" type="text/css" />
+<link
+	href="<?php echo $this->basePath('ressources_myhd/assets/admin/layout3/css/layout.css') ?>"
+	rel="stylesheet" type="text/css" />
+<link id="style_color"
+	href="<?php echo $this->basePath('ressources_myhd/assets/admin/layout3/css/themes/default.css') ?>"
+	rel="stylesheet" type="text/css" />
+<link
+	href="<?php echo $this->basePath('ressources_myhd/assets/admin/layout3/css/custom.css') ?>"
+	rel="stylesheet" type="text/css" />
+<!-- END THEME STYLES -->
+<style type="text/css">
+body {
+	font-family: "Mark Pro", sans-serif !important;
+}
+
+@page {
+	size: A4;
+	margin: 0;
+}
+
+.page-content {
+	background: #fff !important;
+}
+
+.panel-default>.panel-heading {
+	background-color: #000;
+	color: #fff;
+}
+
+.table thead {
+	background-color: #000 !important;
+}
+
+.table thead tr th {
+	color: #fff !important;
+}
+
+@media print {
+	body {
+		-webkit-print-color-adjust: exact;
+	}
+	.panel-default>.panel-heading {
+		background-color: #000 !important;
+		color: #fff !important;
+	}
+	.panel-title {
+		color: #fff !important;
+	}
+	.table thead tr th {
+		background-color: #000 !important;
+	}
+	.table thead tr th {
+		color: #fff !important;
+	}
+}
+
+.margin-bottom-0 {
+	margin-bottom: 0px;
+}
+
+.pHeader {
+	font-size: 20px !important;
+	font-weight: bold;
+}
+
+.hr_ligne {
+	margin: 35px 0;
+	border: 0;
+	border-top: 2px solid #fdc300;
+	border-bottom: 0;
+}
+
+.img-center {
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.separator {
+	border-right: 2px solid #1d1600;
+	height: 50px;
+}
+
+.bgHeaderIcones {
+	background-image: url(img/HEADER_LETTRE_DEVIS.png);
+	background-repeat: no-repeat;
+}
+
+.bgDiv1 {
+	background-image: url(img/bg_div_1.png);
+	background-repeat: no-repeat;
+}
+</style>
+</head>
+<body>
+	<!-- BEGIN PAGE CONTAINER -->
+	<div class="page-container">
+		<!-- BEGIN PAGE CONTENT -->
+		<div class="page-content">
+			<div class="container">
+				<!-- BEGIN PAGE CONTENT-->
+				<div class="invoice" style="margin-bottom: 30px;">
+
+					<div class="row" style="margin-bottom: 20px;">
+						<div class="col-xs-4 hr_ligne" style="margin-right: -20px;"></div>
+						<div class="col-xs-4">
+							<img width="100%;" class="img-responsive img-center"
+								src="<?php echo $this->basePath('img/LOGO_HAVET_DIGITAL_BACKGROUND.png') ?>"
+								class="" alt="" />
+						</div>
+						<div class="col-xs-4 hr_ligne" style="margin-left: -20px;"></div>
+					</div>
+					<div class="row">
+						<div class="col-xs-12">
+							<div class="row">
+								<div class="col-xs-1"></div>
+								<div class="col-xs-2">
+									<ul class="list-unstyled" style="font-size: 12px;">
+										<li><p align="center">
+												<img width="20px"
+													src="<?php echo $this->basePath('img/ICONES_PDF_DEVIS/i-1.png') ?>"
+													class="" alt="" />
+											</p></li>
+										<li><p class="margin-bottom-0" align="center">03.21.63.19.19</p></li>
+										<li><p align="center">03.21.63.19.19</p></li>
+									</ul>
+								</div>
+								<div class="col-xs-2">
+									<ul class="list-unstyled" style="font-size: 12px;">
+										<li><p align="center">
+												<img width="20px"
+													src="<?php echo $this->basePath('img/ICONES_PDF_DEVIS/i-2.png') ?>"
+													class="" alt="" />
+											</p></li>
+										<li><p class="margin-bottom-0" align="center">Commercial</p></li>
+										<li><p align="center">service@havetdigital.fr</p></li>
+									</ul>
+								</div>
+								<div class="col-xs-2">
+									<ul class="list-unstyled" style="font-size: 12px;">
+										<li><p align="center">
+												<img width="20px"
+													src="<?php echo $this->basePath('img/ICONES_PDF_DEVIS/i-3.png') ?>"
+													class="" alt="" />
+											</p></li>
+
+										<li><p class="margin-bottom-0" align="center">Fabrication</p></li>
+										<li><p align="center">fab@havetdigital.fr</p></li>
+									</ul>
+								</div>
+								<div class="col-xs-2">
+									<ul class="list-unstyled" style="font-size: 12px;">
+										<li><p align="center">
+										<img width="20px"
+													src="<?php echo $this->basePath('img/ICONES_PDF_DEVIS/i-4.png') ?>"
+													class="" alt="" />
+												<!--  <i style="font-size: 25px;" class="fa fa-laptop"></i>-->
+											</p></li>
+										<li><p class="margin-bottom-0" align="center">www.havetdigital.fr</p></li>
+									</ul>
+								</div>
+								<div class="col-xs-2">
+									<ul class="list-unstyled" style="font-size: 12px;">
+										<li><p align="center">
+												  <i style="font-size: 25px;" class="fa fa-map-marker"></i>
+											</p></li>
+										<li><p class="margin-bottom-0" align="center">5879 Paris,France</p></li>
+									</ul>
+								</div>
+								<div class="col-xs-1"></div>
+							</div>
+
+						</div>
+					</div>
+					<!--  
+					<div class="row">
+						<div class="col-xs-1"></div>
+						<div class="col-xs-2 separator">
+							<ul class="list-unstyled">
+								<li><p align="center">
+										<img
+											src="<?php echo $this->basePath('img/ICONES_PDF_DEVIS/i-1.png') ?>"
+											class="" alt="" />
+									</p></li>
+								<li><p class="margin-bottom-0" align="center">03.21.63.19.19</p></li>
+								<li><p align="center">03.21.63.19.19</p></li>
+							</ul>
+						</div>
+						<div class="col-xs-2 separator">
+							<ul class="list-unstyled">
+								<li><p align="center">
+										<img
+											src="<?php echo $this->basePath('img/ICONES_PDF_DEVIS/i-2.png') ?>"
+											class="" alt="" />
+									</p></li>
+								<li><p class="margin-bottom-0" align="center">Commercial</p></li>
+								<li><p align="center">service@havetdigital.fr</p></li>
+							</ul>
+						</div>
+						<div class="col-xs-2 separator">
+							<ul class="list-unstyled">
+								<li><p align="center">
+										<img
+											src="<?php echo $this->basePath('img/ICONES_PDF_DEVIS/i-3.png') ?>"
+											class="" alt="" />
+									</p></li>
+								<li><p class="margin-bottom-0" align="center">Fabrication</p></li>
+								<li><p class="margin-bottom-0" align="center">fab@havetdigital.fr</p></li>
+							</ul>
+						</div>
+						<div class="col-xs-2 separator">
+							<ul class="list-unstyled">
+								<li><p align="center">
+									<i style="font-size: 30px;" class="fa fa-laptop"></i>
+									</p></li>
+								<li><p class="margin-bottom-0" align="center">www.havetdigital.fr</p></li>
+							</ul>
+						</div>
+						<div class="col-xs-2">
+							<ul class="list-unstyled infos-hd">
+								<li><p align="center">
+										<i style="font-size: 30px;" class="fa fa-map-marker"></i>
+									</p></li>
+								<li><p class="margin-bottom-0" align="center">5879 Paris,France</p></li>
+								<li><p class="margin-bottom-0" align="center">Rue charle, Av.
+										lebon</p></li>
+							</ul>
+						</div>
+						<div class="col-xs-1"></div>
+					</div>-->
+
+				</div>
+			</div>
+		</div>
+	</div>
+
+</body>
+</html>

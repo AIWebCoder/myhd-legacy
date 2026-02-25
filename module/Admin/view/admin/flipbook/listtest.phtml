@@ -1,0 +1,634 @@
+<?php
+$title = 'Liste des questionnaires passées | Admin HD DIGITAL';
+$this->headTitle ( $title );
+?>
+<?php
+
+echo $this->headLink ()
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/plupload/theme/default.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.css' ) )
+	->prependStylesheet($this->basePath('ressources_myhd/css/style.css'));
+// ->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/fontawesome-5.9.0-web/css/all.min.css' ) )
+
+?>
+
+
+
+<style>
+.page-content {
+	background: #F1F3FA;
+}
+
+.color-answer-1 {
+	color: #cf0505 !important;
+}
+
+.color-answer-2 {
+	color: #e6b01d !important;
+}
+
+.color-answer-3 {
+	color: #a3d552 !important;
+}
+
+.color-answer-4 {
+	color: #138f53 !important;
+}
+
+.ft-size-18 {
+	font-size: 18px !important;
+}
+</style>
+
+
+<div class="row">
+	<div class="col-md-6">
+		<div class="row">
+			<div class="col-md-12">
+				<div class="portlet light">
+					<div style="" class="portlet-title">
+						<div class="caption">
+							<span class="caption-subject font-blue-steel bold"><i
+								class="icon-screen-desktop font-blue-steel bold ft-size-18"></i>
+								Liste de questionnaires</span>
+						</div>
+						<div class="tools">
+						<a style="cursor: pointer;" onclick="reload_table_survey();"
+								class="reload" data-original-title="" title="Rafraichir"> </a>
+						</div>
+					</div>
+					<div class="portlet-body">
+						<div class="row">
+							<div class="col-md-12">
+								<table class="table table-striped table-bordered table-hover"
+									id="table_survey">
+									<thead>
+										<tr>
+											<!--<th class="table-checkbox"><input type="checkbox"
+												class="group-checkable" data-set="#table_survey .checkboxes" /></th>
+											<th>N°</th>-->
+											<th>Nom de questionnaire</th>
+											<th>Questions</th>
+											<th>Réponses</th>
+											<th>Status</th>
+											<th>Date</th>
+											<!-- <th>Action</th>-->
+										</tr>
+									</thead>
+									<tbody>
+									</tbody>
+								</table>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-12">
+				<div class="portlet light ">
+					<div class="portlet-title">
+						<div class="caption">
+							<span class="caption-subject font-purple-intense bold"><i
+								class="icon-envelope font-purple-intense bold ft-size-18"></i>
+								Dernieres invitations clients</span>
+						</div>
+						<div class="actions"></div>
+						<div class="tools">
+							<a style="cursor: pointer;" onclick="reload_table_invitations();"
+								class="reload" data-original-title="" title="Rafraichir"> </a>
+						</div>
+					</div>
+					<div class="portlet-body" id="porlet-body-invitations">
+						<div class="row">
+							<div class="col-md-12"><button style="margin-bottom: 10px;" type="button" class="btn btn-primary btn-xs pull-right" onclick="SHOW_MODAL_MULTI_INVITATIONS()"><i class="fa fa-envelope-o"></i> Envoyer les invitations</button></div>
+						</div>
+						<div class="row">
+							<div class="col-md-12">
+								<form id="form_search_invitations" style=""
+									class="alert alert-warning alert-borderless">
+									<div class="input-group">
+										<div class="input-cont">
+											<input
+												placeholder="Rechercher par code client, nom client ..."
+												name="search_value" class="form-control input-sm search-int"
+												type="text" required="required">
+										</div>
+										<span class="input-group-btn">
+											<button type="submit" class="btn yellow-crusta btn-sm search-devis">
+												<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search bi-svg" viewBox="0 0 16 16">
+													<path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
+												</svg>
+												Rechercher &nbsp; 
+											</button>
+										</span>
+									</div>
+								</form>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-md-12">
+								<table class="table table-striped table-hover"
+									id="table_invitations">
+									<thead>
+										<tr>
+											<th class="table-checkbox"><input type="checkbox"
+												class="group-checkable"
+												data-set="#table_invitations .checkboxes" /></th>
+											<th>N°</th>
+											<th>Date invitation</th>
+											<th>Client</th>
+											<th>Contact</th>
+											<th>Email</th>
+											<th>Questionnaire</th>
+											<th>Status</th>
+											<th>Action</th>
+										</tr>
+									</thead>
+									<tbody>
+									</tbody>
+								</table>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-md-12">
+				<div class="portlet light ">
+					<div class="portlet-title">
+						<div class="caption">
+							<i class="icon-cursor font-purple-intense hide"></i> <span
+								class="caption-subject font-green-sharp bold"><i
+								class="icon-users font-green-sharp bold ft-size-18"></i>
+								Derniers répondants</span>
+						</div>
+						<div class="actions"></div>
+						<div class="tools">
+							<a style="cursor: pointer;"
+								onclick="reload_table_results_test();" class="reload"
+								data-original-title="" title="Rafraichir"> </a>
+						</div>
+					</div>
+					<div class="portlet-body" id="porlet-body-repondants">
+						<div class="row">
+							<div class="col-md-12">
+								<form id="form_search_test" style=""
+									class="alert alert-warning alert-borderless">
+									<div class="input-group">
+										<div class="input-cont">
+											<input
+												placeholder="Rechercher par code client, nom client ..."
+												name="search_value" class="form-control input-sm search-int"
+												type="text" required="required">
+										</div>
+										<span class="input-group-btn">
+											<button type="submit" class="btn yellow-crusta btn-sm search-devis">
+												<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search bi-svg" viewBox="0 0 16 16">
+													<path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
+												</svg>
+												Rechercher &nbsp; 
+											</button>
+										</span>
+									</div>
+								</form>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-md-12">
+								<table class="table table-striped table-hover"
+									id="table_results_test">
+									<thead>
+										<tr>
+											<th class="table-checkbox"><input type="checkbox"
+												class="group-checkable"
+												data-set="#table_results_test .checkboxes" /></th>
+											<th>N°</th>
+											<th>Date</th>
+											<th>Client</th>
+											<th>Contact</th>
+											<th>Questionnaire</th>
+											<th>Taux (%)</th>
+											<th>Etat</th>
+											<th>Action</th>
+										</tr>
+									</thead>
+									<tbody>
+									</tbody>
+								</table>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="col-md-6">
+		<div class="row">
+			<div class="col-md-12">
+				<div class="portlet light ">
+					<div class="portlet-title">
+						<div class="caption">
+							<i class="icon-cursor font-purple-intense hide"></i> <span
+								class="caption-subject font-red-sunglo bold"><i
+								class="icon-pie-chart font-red-sunglo bold ft-size-18"></i>
+								Résultats</span>
+						</div>
+						<div class="actions">
+							<select id="SELECT_QTHEMES" class="form-control input-sm"></select>
+						</div>
+					</div>
+					<div class="portlet-body" id="PORLET_BODY_RESULTATS"></div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal fade bs-modal-lg" id="modal_details" tabindex="-1"
+	role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-lg" style="width: 60%;">
+		<div class="modal-content" id="modal_details_content"></div>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+</div>
+
+<!-- /.modal invitations-->
+<div class="modal fade bs-modal-lg" id="modal" tabindex="-1"
+	role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-lg" style="width: 60%;">
+		<div class="modal-content" id="modal_content"></div>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+</div>
+
+<?php
+echo $this->headScript ()
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jquery-easypiechart/jquery.easypiechart.min.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootbox/bootbox.min.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/media/js/jquery.dataTables.min.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2_locale_fr.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2.min.js' ) )
+->prependFile ( $this->basePath ( 'js/localization_js_validation/messages_fr.js' ) )
+->prependFile($this->basePath('ressources_myhd/assets/global/plugins/jquery-validation/js/jquery.validate.min.js'));
+?>
+
+<script type="text/javascript">
+$('li').removeClass('open');
+$('#menu_admin_statistiques').addClass('active-wtp');
+
+var loader_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Chargement en cours ...</center>";
+
+var urlServey='/sdt_servey/1';
+var table_survey = $('#table_survey');
+table_survey.dataTable({
+"language": {
+	             "processing":"Traitement en cours...",
+	             "aria": {
+	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+	             },
+	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+	             "infoPostFix":    "",
+	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+	             "search": "Filtrer&nbsp;:",
+	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+	             "paginate": {
+	                 "previous":"Pr&eacute;c&eacute;dent",
+	                 "next": "Suivant",
+	                 "last": "Dernier",
+	                 "first": "Premier"
+	             }
+			},
+	    "ajax": {
+			"url": urlServey,
+	     },		
+	  	"processing": true,
+	  	"ordering":false,
+		"bStateSave": true,
+		"lengthMenu": [
+		 [5, 15, 20, -1],
+		 [5, 15, 20, "All"]
+		],
+		"pageLength": 15,            
+		"pagingType": "bootstrap_full_number",
+		"columnDefs": [{
+		 'orderable': false,
+		 'targets': [0]
+		}, {
+		 "searchable": false,
+		 "targets": [0]
+		}],
+		"drawCallback": function( settings ) {
+    		$('[data-toggle="tooltip"]').tooltip();
+    		$('.popovers').popover();        	
+		},
+		"fnInitComplete" : function(settings, json){ 
+    		$('[data-toggle="tooltip"]').tooltip();
+    		$('.popovers').popover();    		         
+		}
+});
+
+var tableWrapper = jQuery('#table_survey_wrapper');
+
+table_survey.find('.group-checkable').change(function () {
+	var set = jQuery(this).attr("data-set");
+	var checked = jQuery(this).is(":checked");
+	jQuery(set).each(function () {
+	if (checked) {
+	 $(this).attr("checked", true);
+	 $(this).parents('tr').addClass("active");
+	} else {
+	 $(this).attr("checked", false);
+	 $(this).parents('tr').removeClass("active");
+	}
+	});
+	jQuery.uniform.update(set);
+});
+
+table_survey.on('change', 'tbody tr .checkboxes', function () {
+	$(this).parents('tr').toggleClass("active");
+});
+
+tableWrapper.find('.dataTables_length select').addClass("form-control input-xsmall input-inline");
+
+function reload_table_survey(){
+	table_survey.api().ajax.url( urlServey).load();
+}
+
+var url='/sdt_tests/0';
+var table_results_test = $('#table_results_test');
+table_results_test.dataTable({
+"language": {
+	             "processing":"Traitement en cours...",
+	             "aria": {
+	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+	             },
+	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+	             "infoPostFix":    "",
+	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+	             "search": "Filtrer&nbsp;:",
+	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+	             "paginate": {
+	                 "previous":"Pr&eacute;c&eacute;dent",
+	                 "next": "Suivant",
+	                 "last": "Dernier",
+	                 "first": "Premier"
+	             }
+			},
+	    "ajax": {
+			"url": url,
+	     },		
+	  	"processing": true,
+	  	"ordering":false,
+		"bStateSave": false,
+		"lengthMenu": [
+		 [5, 15, 20, -1],
+		 [5, 15, 20, "All"]
+		],
+		"pageLength": 15,            
+		"pagingType": "bootstrap_full_number",
+		"columnDefs": [{
+		 'orderable': false,
+		 'targets': [0]
+		}, {
+		 "searchable": false,
+		 "targets": [0]
+		}],
+		"drawCallback": function( settings ) {
+    		$('[data-toggle="tooltip"]').tooltip();
+    		$('.popovers').popover();        	
+		},
+		"fnInitComplete" : function(settings, json){ 
+    		$('[data-toggle="tooltip"]').tooltip();
+    		$('.popovers').popover();    		         
+		}
+});
+
+var tableWrapper = jQuery('#table_results_test_wrapper');
+
+table_results_test.find('.group-checkable').change(function () {
+var set = jQuery(this).attr("data-set");
+var checked = jQuery(this).is(":checked");
+jQuery(set).each(function () {
+if (checked) {
+ $(this).attr("checked", true);
+ $(this).parents('tr').addClass("active");
+} else {
+ $(this).attr("checked", false);
+ $(this).parents('tr').removeClass("active");
+}
+});
+jQuery.uniform.update(set);
+});
+
+table_results_test.on('change', 'tbody tr .checkboxes', function () {
+$(this).parents('tr').toggleClass("active");
+});
+
+tableWrapper.find('.dataTables_length select').addClass("form-control input-xsmall input-inline");
+
+function reload_table_results_test(){
+	table_results_test.api().ajax.url( url).load();
+}
+
+$("#form_search_test").submit(function(event){
+		Metronic.setAssetsPath("/ressources_myhd/assets/");
+		Metronic.blockUI({
+			target: '#porlet-body-repondants',
+			message: 'Veuillez patienter...',
+			boxed: true
+		}); 								
+		var formData = $(this).serializeArray();
+		$.ajax({			        
+        type : "POST",
+        dataType: 'json',
+        data:  formData,
+        url: url,
+        success : function(response) {
+	        	if (response.aaData.length==0) {
+	        		$('#table_results_test').dataTable().fnClearTable();
+	        		return 0;
+	        	}  	    
+        		$('#table_results_test').dataTable().fnClearTable();
+				$("#table_results_test").dataTable().fnAddData(response.aaData, true);
+				
+   	        	},
+   	     error : function(){
+   	        		$('#table_results_test').dataTable().fnClearTable();
+   	        	}
+            
+		}).done(function( data ) {Metronic.unblockUI('#porlet-body-repondants');});
+		return false;
+	});
+
+function GET_RESULTS_TEST(id){
+
+	$('#modal_details').modal('show');
+	
+	$('#modal_details_content').html(loader_html);
+	
+	$.ajax({
+		url : "/get_modal_result_test/"+id,
+		success : function(data){
+			$('#modal_details_content').html(data);
+		}
+	}).done(function( data ) {});
+}
+
+getQthemes();
+function getQthemes(){
+	var select = $('#SELECT_QTHEMES');
+	$.ajax({
+        url: '/get_qthemes',
+        dataType: 'json',
+        success: function(json) {
+        	select.empty();
+        	//select.html('<option  value="TOUT">-- Tout les commerciaux --</option>');
+            $.each(json, function(index, value) {
+            	var selected='';
+            	select.append('<option '+selected+' value='+ index +'>'+ value +'</option>');
+            });
+        }
+    }).done(function( data ) {
+    	var idTheme=$('#SELECT_QTHEMES option:selected').val();
+    	(idTheme>0)?GET_STATS_RESULTS(idTheme):'';
+     });
+}
+
+$('#SELECT_QTHEMES').on('change', function() {
+	GET_STATS_RESULTS(this.value);
+});
+
+//GET_STATS_RESULTS(1);
+function GET_STATS_RESULTS(idtheme){
+	$('#PORLET_BODY_RESULTATS').html(loader_html);
+	$.ajax({
+		url : "/get_stats_theme/"+idtheme,
+		success : function(data){
+			$('#PORLET_BODY_RESULTATS').html(data);
+		}
+	});
+}
+
+var urlInvitation='/sdt_invitations/0';
+var table_invitations = $('#table_invitations');
+table_invitations.dataTable({
+"language": {
+	             "processing":"Traitement en cours...",
+	             "aria": {
+	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+	             },
+	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+	             "infoPostFix":    "",
+	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+	             "search": "Filtrer&nbsp;:",
+	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+	             "paginate": {
+	                 "previous":"Pr&eacute;c&eacute;dent",
+	                 "next": "Suivant",
+	                 "last": "Dernier",
+	                 "first": "Premier"
+	             }
+			},
+	    "ajax": {
+			"url": urlInvitation,
+	     },		
+	  	"processing": true,
+	  	"ordering":false,
+		"bStateSave": false,
+		"lengthMenu": [
+		 [5, 15, 20, -1],
+		 [5, 15, 20, "All"]
+		],
+		"pageLength": 5,            
+		"pagingType": "bootstrap_full_number",
+		"columnDefs": [{
+		 'orderable': false,
+		 'targets': [0]
+		}, {
+		 "searchable": false,
+		 "targets": [0]
+		}],
+		"drawCallback": function( settings ) {
+    		$('[data-toggle="tooltip"]').tooltip();
+    		$('.popovers').popover();        	
+		},
+		"fnInitComplete" : function(settings, json){ 
+    		$('[data-toggle="tooltip"]').tooltip();
+    		$('.popovers').popover();    		         
+		}
+});
+
+var tableWrapper = jQuery('#table_invitations_wrapper');
+
+table_invitations.find('.group-checkable').change(function () {
+var set = jQuery(this).attr("data-set");
+var checked = jQuery(this).is(":checked");
+jQuery(set).each(function () {
+if (checked) {
+ $(this).attr("checked", true);
+ $(this).parents('tr').addClass("active");
+} else {
+ $(this).attr("checked", false);
+ $(this).parents('tr').removeClass("active");
+}
+});
+jQuery.uniform.update(set);
+});
+
+table_invitations.on('change', 'tbody tr .checkboxes', function () {
+$(this).parents('tr').toggleClass("active");
+});
+
+tableWrapper.find('.dataTables_length select').addClass("form-control input-xsmall input-inline");
+
+function reload_table_invitations(){
+	table_invitations.api().ajax.url( urlInvitation).load();
+}
+
+function GET_DETAILS_INVITATION(id){
+
+	$('#modal_details').modal('show');
+	$('#modal_details_content').html(loader_html);
+	
+	$.ajax({
+		url : "/get_modal_details_invitation/"+id,
+		success : function(data){
+			$('#modal_details_content').html(data);
+		}
+	}).done(function( data ) {});
+}
+
+var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+function SHOW_MODAL_MULTI_INVITATIONS(){
+	   $('#modal_content').html(loader_modal_html);
+	    $('#modal').modal('show');
+	    $.ajax({
+	    	url : "/get_form_multi_invitation",
+	    	success : function(data){
+	    		$('#modal_content').html(data);
+	    	}
+	    });
+}
+</script>

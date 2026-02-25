@@ -1,0 +1,893 @@
+	<?php
+	echo $this->headLink ()->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-datepicker/css/bootstrap-datepicker3.min.css' ) );
+	?>
+<style>
+.color-a-table{
+	color: #000;
+}
+</style>
+<div class="row">
+	<div class="col-md-12">
+
+		<div class="row">
+				<?php if (isset($loggedUser) && ($loggedUser->getRankuser () != 0)):?>
+					<div class="col-md-12 ">
+				<div class="table-toolbar">
+
+					<div class="btn-group pull-right">
+						<?php if (isset($loggedUser) && ($loggedUser->getRankuser () != 11)):?>
+						<button style="display: none;" onclick="expidie(0)" class="btn btn-warning btn-xs">
+							<i class="fa fa-check"></i> Expédier
+						</button>
+						<button
+							onclick="getformassocier(<?=($job==null)?0:$job->getIdjob();?>,1)"
+							class="btn btn-info btn-xs">
+							<i class="fa fa-info"></i> Associer Adresse livraison
+						</button>
+						<button
+							onclick="getformaddadresse(0,<?=($job==null)?0:(($job->getCustomerid()==null)?0:$job->getCustomerid());?>)"
+							class="btn btn-success btn-xs">
+							<i class="fa fa-plus"></i> Ajouter Adresse livraison
+						</button>
+						<?php endif;?>
+						
+						<button type="button"
+							onclick="reload_datatable_livraison_commande();"
+							class="btn btn-primary btn-xs">
+							<i class="fa fa-refresh"></i> Actualiser
+						</button>
+					</div>
+
+				</div>
+
+			</div>
+			<?php endif;?>
+					<div class="col-md-12">
+					<?php if (isset($loggedUser) && ($loggedUser->getRankuser () != 0)):?>
+						<div
+					class="col-md-12 form-group alert alert-warning <?php if($quantitenoassocier==0):?> hidden<?php endif;?>"
+					id="id_quantite_rest">
+
+					<i class='fa fa-warning'></i> il vous reste <b><span
+						id="quantite_rest"><?=($quantitenoassocier==null)?0:$quantitenoassocier;?></span></b>
+					à assosier !!!!
+				</div>
+
+				<div class="col-md-12 form-group alert alert-info"
+					id="DIV_ADRESSE_COMMANDE">
+					<div class="hidden">
+						<input type="" value="0" id="input_id_cmd_adresse"> <input type=""
+							value="<?=($job==null)?0:$job->getIdjob();?>" id="idcommande">
+						oldquantite<input type="number"
+							value="<?=($quantiteadress==null)?0:$quantiteadress;?>"
+							id="oldquantite"> <input type=""
+							value="<?=($job==null)?0:$job->getQuantity();?>"
+							id="quantitecommande">
+					</div>
+
+					<div class="col-md-12">
+						<div class="form-group">
+							<label class="control-label">Quantité de la commande: </label> <span
+								class="badge badge-roundless badge-success"><?=($job==null)?0:$job->getQuantity();?> EX</span>
+						</div>
+					</div>
+
+					<div class="col-md-4">
+						<div class="form-group" id="div-form-group-adr">
+							<label>Adresse <span style="color: red;"> * </span>:
+							</label> <select name="id_adresse_select"
+								title="Choisissez une adresee" style="width: 100%;"
+								class="select2me form-control input-sm" id="id_adresse_select">
+								<option selected value="">--- Choisissez une adresse ---</option>
+							</select>
+
+						</div>
+					</div>
+
+					<div class="col-md-4">
+						<div class="form-group" id="div-form-group-contact">
+							<label>Contact <span style="color: red;"> * </span>:
+							</label> <select name="id_adresse_contact"
+								title="Choisissez un contact" style="width: 100%;"
+								class="select2me form-control input-sm" id="id_adresse_contact">
+								<option selected value="0">--- Choisissez un Contact ---</option>
+							</select> <input class="form-control" id=idtextcontact value=""
+								type="text">
+						</div>
+					</div>
+
+					<div class="col-md-2">
+						<div class="form-group" id="div-form-group-qte">
+							<label class="control-label">Quantité <span style="color: red;">
+									* </span>:
+							</label> <input class="form-control input-sm" id="INUPUT_QTE"
+								value="" type="number">
+						</div>
+					</div>
+
+					<div class="col-md-2">
+						<button style="margin-top: 25px;" type="button"
+							onclick="SAVE_COMMANDE_ADRESSE()" class="btn btn-success btn-sm">
+							<i class="fa fa-check"></i> Ajouter <span id="LOADER_ADD_CONFIGS"></span>
+						</button>
+					</div>
+					<span class="col-md-12" id="LOADER_ADD_MSG"></span>
+				</div>
+						<?php endif;?>
+					</div>
+			<div class="col-md-12">
+				<div class="panel panel-default">
+					<div class="panel-body alert alert-info" style="margin-bottom: 0px;">
+						<p style="margin-bottom: 10px;">Statut de la commande : <span class="badge badge-default"><?=$job->getJobstatusid()->getNamestatus();?></span></p>	
+						<table class="table table-striped table-bordered table-hover"
+							id="table_livraison_commande">
+							<thead>
+								<tr>
+									<th class="table-checkbox"><input type="checkbox"
+										class="group-checkable"
+										data-set="#table_livraison_commande .checkboxes" /></th>
+									<th>Adresse</th>
+									<th>Quantité</th>
+									<th>N° BL</th>
+									<th>Transporteur</th>
+									<th>Date prévisionnelle</th>
+									<th>Date réelle</th>
+									<th>Etat</th>
+									<th>Action BL</th>
+									<th>Action</th>
+								</tr>
+							</thead>
+							<tbody>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- /.modal  -->
+<div class="modal fade bs-modal-lg" id="modal_add_livraison_adresse"
+	tabindex="-1" role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-lg" style="width: 70%;">
+		<div class="modal-content">
+			<form id="FORM_ADD_ADRESSE">
+				<div class="modal-header" style="background-color: #fcf8e3;">
+					<button type="button" class="close" data-dismiss="modal"
+						aria-hidden="true"></button>
+					<h4 class="modal-title">
+						<i class="fa fa-truck"></i> Ajouter une Adresse de livraison
+					</h4>
+				</div>
+				<div class="modal-body" id="modal_body_add_livraison_adresse"></div>
+				<div class="modal-footer">
+					<br />
+					<button type="button" data-dismiss="modal" class="btn btn-default">Annuler</button>
+					<button id="btn-save" type="submit" class="btn blue">Enregistrer</button>
+				</div>
+			</form>
+		</div>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+</div>
+<!-- /.modal -->
+
+<!-- /.modal  -->
+<div class="modal fade bs-modal-lg" id="modal_detail_livraison_adresse"
+	tabindex="-1" role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-lg" style="width: 70%;">
+		<div class="modal-content">
+
+
+			<div class="modal-body" id="modal_detail_livraison_adresse_body"></div>
+
+
+		</div>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+</div>
+<!-- /.modal -->
+
+
+<!-- /.modal add contact-->
+<div class="modal fade bs-modal-lg" id="modal_Contact" tabindex="-1"
+	role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-lg" style="width: 60%;">
+		<div class="modal-content" id="modal_Contact_body"></div>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+</div>
+<?php
+echo $this->headScript ()->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js' ) );
+?>
+<script type="text/javascript">
+	//table sourcedatatable_adresse_livraison
+	$('#DIV_ADRESSE_COMMANDE').hide();
+	$('#idtextcontact').hide();
+	var table_livraison_commande = $('#table_livraison_commande');
+	var oTable=table_livraison_commande.dataTable({
+
+      // Internationalisation. For more info refer to http://datatables.net/manual/i18n
+     "language": {
+         url: '//cdn.datatables.net/plug-ins/3cfcc339e89/i18n/French.json'
+     },
+	"ajax": {
+			"url": "/sourcedatatable_adresse_livraison_commande/<?=($job==null)?0:$job->getIdjob ();?>", // ajax source
+	   },		
+	  "processing": true,
+	  "ordering":false,
+	  "info":false,
+      "bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+      "lengthMenu": [
+          [5, 15, 20, -1],
+          [5, 15, 20, "All"] // change per page values here
+      ],
+      // set the initial value
+      "pageLength": 5,            
+      "pagingType": "bootstrap_full_number",
+      "columnDefs": [{  // set default column settings
+          'orderable': false,
+          'targets': [0]
+      }, {
+          "searchable": false,
+          "targets": [0]
+      },
+      
+      /*{
+          "targets": [2,3],
+          "visible": false,
+      },*/
+            
+      ],
+      "drawCallback": function( settings ) {
+      	$('.popovers').popover();
+      	$('[data-toggle="tooltip"]').tooltip(); 
+      	//$('.date-picker').datepicker({autoclose: true,language: 'fr'});	
+  	   },
+      "initComplete": function(settings, json) {
+      	$('.popovers').popover();
+      	$('[data-toggle="tooltip"]').tooltip();
+      	//$('.date-picker').datepicker({autoclose: true,language: 'fr'});
+      }
+  });
+
+	
+  	var tableWrapper = jQuery('#table_livraison_commande');
+
+	table_livraison_commande.find('.group-checkable').change(function () {
+		var set = jQuery(this).attr("data-set");
+		var checked = jQuery(this).is(":checked");
+		jQuery(set).each(function () {
+			if (checked) {
+				$(this).attr("checked", true);
+				$(this).parents('tr').addClass("active");
+			} else {
+				$(this).attr("checked", false);
+				$(this).parents('tr').removeClass("active");
+			}
+		});
+		jQuery.uniform.update(set);
+	});
+
+	table_livraison_commande.on('change', 'tbody tr .checkboxes', function () {
+		$(this).parents('tr').toggleClass("active");
+	});
+
+	tableWrapper.find('.dataTables_length select').addClass("form-control input-xsmall input-inline");
+
+  	function reload_datatable_livraison_commande(){
+	  	table_livraison_commande.api().ajax.url( "/sourcedatatable_adresse_livraison_commande/<?=($job==null)?0:$job->getIdjob ();?>").load();
+	}
+	
+	//end livraison
+	/*
+		var adresseSelect=$("#id_adresse_select").select2({
+			placeholder: "Chercher une adresse",
+			minimumInputLength: 1,
+			ajax: { // instead of writing the function to execute the request we use Select2's convenient helper
+				url: "/get_adresse_client?id=" + <?=($job==null)?0:(($job->getCustomerid()!=null)?$job->getCustomerid():0);?>,
+				dataType: 'json',
+				data: function (term, page) {
+					return {
+						q: term, // search term
+						page_limit: 10
+					};
+				},
+				results: function (data, page) { // parse the results into the format expected by Select2.
+					// since we are using custom formatting functions we do not need to alter remote JSON data
+					return {
+						results: data.results,
+						pagination: {
+							more: (page) < data.total_count
+						}
+					};
+				}
+			},
+			initSelection: function (element, callback) {
+				
+			},
+		});
+	*/
+
+    function DLAMCONFIGQA(id){
+    	var oldquantite=$('#oldquantite').val();
+    	var quantiteinp=$('#INUPUT_QTE').val();
+    	var quantitecmd=$('#quantitecommande').val();
+  	    var msg="Voulez vous vraiment supprimer l\'association ?";
+		bootbox.confirm(msg, function(result) {
+  	   		if(result==true){ 
+  		   		$.ajax({
+  			        url : "/deletehdCommandeHasAdresseLivraison/"+id,
+  			        dataType: 'json',
+  			        success : function(response){
+						toastr.success(response.message,response.title);
+						reload_datatable_livraison_commande();
+		        		$('#quantite_rest').html(response.restequantite);
+		        		$('#quantite_rest1').html(response.restequantite);
+		        		$('#oldquantite').val(response.quantitenew);
+		        		$('#INUPUT_QTE').val(0);
+		        		$('#input_id_cmd_adresse').val(0);
+		        		$('#id_quantite_rest').removeclass('hidden');
+		        		$('#id_quantite_rest1').removeclass('hidden');
+  			        }
+  		   		});
+  	   		}  	  
+		});			
+	}
+
+   	function EDITAMCONFIGQA(id){
+   		$('#DIV_ADRESSE_COMMANDE').show();
+  	 	$.ajax({
+			url : "/getinfoshdCommandeHasAdresseLivraison/"+id,
+			dataType: 'json',
+			success : function(response) {
+				$('#input_id_cmd_adresse').val(id); 
+				$('#INUPUT_QTE').val(response.qte);
+				$('#oldquantite').val(response.qteold);
+				$("#id_adresse_select").val(response.adr);
+				if(response.ctt>0){
+					getContactsClient(response.adr,response.ctt);
+				}else{
+					$('#idtextcontact').val(response.textcontact);
+					$('#idtextcontact').show();
+				}
+			}
+		});
+	}
+
+	function initialiseSelectsAdresse(isclient,iddata){
+		if(iddata>0){
+			$.ajax({
+				type: 'GET',
+				dataType: 'json',
+				url: '/get_adresse_client?id='+isclient+'&idadresse=' + iddata,
+				success: function(dt) {
+					var data=dt.results[0];
+					$("#id_adresse_select").select2('data', {id: data.id, text: data.text}); 
+				}
+			}).done(function( data ) {
+				
+			});
+		}
+	}
+
+	function SAVE_COMMANDE_ADRESSE(){
+		$('#LOADER_ADD_MSG').html("");
+		var input_id_cmd_adresse=$('#input_id_cmd_adresse').val();
+		
+		var adresse=$('#id_adresse_select').val();
+		var contact=$('#id_adresse_contact').val();
+		var oldquantite=$('#oldquantite').val();
+		var quantiteinp=$('#INUPUT_QTE').val();
+		var quantitecmd=$('#quantitecommande').val();
+		var txtcontact=$('#idtextcontact').val();
+		
+		// 	console.log('quantitecmd :'+quantitecmd);
+		// 	console.log('quantiteinp :'+quantiteinp);
+		// 	console.log('oldquantite :'+oldquantite);
+		// 	console.log('txtcontact :'+txtcontact);
+		var idcommande=$('#idcommande').val();
+		
+			if(quantiteinp =='' || quantiteinp ==0){
+				$('#div-form-group-qte').addClass('has-error');
+				setTimeout(function(){ $('#div-form-group-qte').removeClass('has-error'); }, 3000);
+			}
+			if(adresse==0){
+				console.log('adresse err'+adresse);
+				$('#div-form-group-adr').addClass('has-error');
+				setTimeout(function(){ $('#div-form-group-adr').removeClass('has-error'); }, 3000);
+			}
+			if(contact==0 || contact=="Autre" ){
+				console.log('contact err'+contact);
+				$('#div-form-group-contact').addClass('has-error');
+				setTimeout(function(){ $('#div-form-group-contact').removeClass('has-error'); }, 3000);
+			}
+			if(contact==0 ||( contact=="Text" && txtcontact=="") ){
+				console.log('contact err'+contact);
+				$('#div-form-group-contact').addClass('has-error');
+				setTimeout(function(){ $('#div-form-group-contact').removeClass('has-error'); }, 3000);
+			}
+			if(adresse>0 && quantiteinp>0 &&(contact>0 || txtcontact!="")){
+				console.log(parseInt(oldquantite)+parseInt(quantiteinp));
+				console.log(quantitecmd);
+				if(((parseInt(oldquantite)+parseInt(quantiteinp))<=quantitecmd) && quantitecmd>0){
+					$('#LOADER_ADD_CONFIGS').html("<i class='fa fa-spinner fa-spin'></i>");
+					
+					var datas = {id:input_id_cmd_adresse,adresse:adresse,contact:contact,quantite:quantiteinp,idcommande:idcommande,txtcontact:txtcontact};
+					$.ajax({
+						url: '/save_cmd_adresse_quantite',
+						dataType: 'json',
+						type: 'POST',
+						data: datas,
+						success: function(json) {
+							if(json.success==true){
+								$('#LOADER_ADD_CONFIGS').html("");
+								reload_datatable_livraison_commande();
+								$('#oldquantite').val(json.quantiteExp);
+								var var_quantite=parseInt(quantitecmd)-(parseInt(json.quantiteExp));
+								$('#quantite_rest').html(parseInt(quantitecmd)-(parseInt(json.quantiteExp)));
+								
+								$('#quantite_rest1').html(parseInt(quantitecmd)-(parseInt(json.quantiteExp)));
+								
+								$('#idtextcontact').val("");
+								$('#idtextcontact').hide();
+								$('#INUPUT_QTE').val(0);
+								$('#input_id_cmd_adresse').val(0);
+								$("#id_adresse_select").val(0);
+								var adresse_contact = $('#id_adresse_contact');
+								adresse_contact.html("");
+								adresse_contact.append('    <option value="0">--- Choisissez un Contact ---</option>');
+								// console.log('quantitecmd :'+quantitecmd);
+								// console.log('quantiteinp :'+quantiteinp);
+								// console.log('oldquantite :'+oldquantite);
+								if(var_quantite==0){
+									$('#DIV_ADRESSE_COMMANDE').hide();
+									$('#id_quantite_rest').hide();
+									
+								}
+								
+							}
+						}
+					});
+				} else{
+					
+					$('#LOADER_ADD_MSG').html("<div class='alert alert-warning'><i class='fa fa-warning'></i> Verifier votre quantité !!!!</div>");
+				}	
+			}
+		return false;
+	}	
+
+	function getformassocier(idjob){
+	  	$('#DIV_ADRESSE_COMMANDE').show();
+		$('#INUPUT_QTE').val(0);
+		$('#id_adresse_select').val(0);
+		$('#idtextcontact').val("");
+	}
+
+	function getformaddadresse(idadresse,IdCostomer){
+		//   if(IdCostomer=0){
+		// 	  toastr.error('Erreur pas de clinet sur commande !!!!!', 'Erreur');
+		//   }else{
+		$('#modal_body_add_livraison_adresse').html(loader_modal_html);
+		$('#modal_add_livraison_adresse').modal('show');
+		$.ajax({
+			url : "/get_add_livraison_adresse/"+idadresse+"/"+IdCostomer,
+			success : function(data){
+				$('#modal_body_add_livraison_adresse').html(data);
+			//	$("#client_id").addclass('hidden');
+			}
+		});
+	  	// }
+	}
+	
+	function getformdetailadresse(idadresse,etat){
+		$('#DIV_ADRESSE_COMMANDE').hide();
+		$('#modal_detail_livraison_adresse_body').html(loader_modal_html);
+		$('#modal_detail_livraison_adresse').modal('show');
+		$.ajax({
+			url : "/get_datail_livraison_adresse/"+idadresse+"/"+etat,
+			success : function(data){
+				$('#modal_detail_livraison_adresse_body').html(data);
+			}
+		});
+	}
+
+	//addAdresseLivrason if id client not null
+
+	//JQUERY VALIDATION FORM add adresse
+	var form3 = $('#FORM_ADD_ADRESSE');
+	var error3 = $('.alert-danger', form3);
+	var success3 = $('.alert-success', form3);
+		
+	form3.validate({
+		errorElement: 'span', //default input error message container
+		errorClass: 'help-block help-block-error', // default input error message class
+		focusInvalid: false, // do not focus the last invalid input
+		ignore: "",  // validate all fields including form hidden input
+		messages: {},
+		rules: {
+			Libelle:{
+				required: true,
+			},
+			Adresse1:{
+				required: true,
+			},
+		},
+
+		invalidHandler: function (event, validator) { //display error alert on form submit              
+			success3.hide();
+			error3.show();
+			Metronic.scrollTo(error3, -200);
+		},
+
+		highlight: function (element) { // hightlight error inputs
+			$(element)
+				.closest('.form-group').addClass('has-error'); // set error class to the control group
+		},
+
+		unhighlight: function (element) { // revert the change done by hightlight
+			$(element)
+				.closest('.form-group').removeClass('has-error'); // set error class to the control group
+		},
+
+		success: function (label) {
+			label
+				.closest('.form-group').removeClass('has-error'); // set success class to the control group
+		},
+
+		submitHandler: function (form) {
+			//success1.show();
+			error3.hide();
+			$(form).attr('action', "/form_add_adresse");
+			$('#modal_loading_body').html(loader_modal_html);
+			$('#modal_loading').modal('show');	
+			var formData = $(form).serializeArray();
+			$.ajax({			
+				url: $(form).attr("action"),          
+				type : "POST",
+				dataType:'json',
+				data:  formData,
+				success : function(data) {
+					if(data.success==true){
+						$('#modal_loading').modal('hide');
+						$('#modal_add_livraison_adresse').modal('hide');
+						getAdresseClient(<?=($job==null)?0:(($job->getCustomerid()!=null)?$job->getCustomerid():0);?>,data.idadresse)
+						reload_datatable_livraison_commande();
+					}
+				},
+				error:function(err){
+					$('#modal_loading').modal('hide');
+				}
+			});     			
+			return false;
+		}
+	});
+
+	function expidie(id){
+		
+		var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+		var TableauIdProcess = new Array();
+		var j = 0;
+		if(id>0){
+			TableauIdProcess[0]=id;
+		}else{	
+			table_livraison_commande.$('input[class="checkboxes"]').each(function(){
+			var checked = jQuery(this).is(":checked");
+			if(checked){
+				TableauIdProcess[j] = jQuery(this).val();
+				j++;
+			}
+			});
+		}
+		//  ALERT("ICI");
+		if(TableauIdProcess.length<1){
+			bootbox.dialog({
+				title: "<i class='fa fa-warning'></i> Avertissement",
+				message: 'Attention aucune ligne n\'est sélectionnée',
+				buttons: {
+					CANCEL: {
+						label: "<i class='fa fa-times'></i> Ok"
+					}
+				}
+			});
+		}else{
+			bootbox.confirm("Voulez vous vraiment passer la commande en expediée ?", function(result) {
+				if(result==true){
+					//console.log(TableauIdProcess);
+					$('#modal_loading_body').html(loader_modal_html);
+					$('#modal_loading').modal('show');
+					$.ajax({
+						url : "/change_expidie_commande_adresse/<?=($job==null)?0:$job->getIdjob();?>",
+						type: 'POST',
+						dataType: 'json',
+						data: {selection:TableauIdProcess},
+						success : function(response){
+							$('#modal_loading').modal('hide'); 
+							if(response.success==true){
+								reload_datatable_livraison_commande();
+								toastr.success('Modification d\'etat avec succès', 'Succès');
+							}else if(response.success==false){
+								reload_datatable_livraison_commande();
+								toastr.error('Erreur de Modification d\'etat', 'Erreur');
+							}
+						}
+					});
+				}
+			});
+		}
+	}
+
+	getAdresseClient(<?=($job==null)?0:(($job->getCustomerid()!=null)?$job->getCustomerid():0);?>,null);
+
+	function getAdresseClient(idclient,idadresse){
+		if(idclient>0){
+			var adresse_select = $('#id_adresse_select');
+			adresse_select.html("");
+			$.ajax({
+				url: '/get_adresse_client2/'+idclient,
+				dataType: 'json',
+				success: function(json) {
+					adresse_select.append('<option value="0">Veuillez sélectionner une adresse</option>');
+					$.each(json, function(index, value) {
+						var selected='';
+						// alert(idadresse);
+						if('"'+idadresse+'"'==index){
+							// selected='selected';
+						}
+
+						adresse_select.append('<option '+selected+' value='+ index +'>'+ value +'</option>');
+					});
+				}
+			});
+		}
+	}
+
+	 	//on change quantite $('#id_adresse_select')
+	$( "#id_adresse_select" ).change(function() {
+
+		var idAdresse=this.value;
+		console.log(idAdresse);
+		if(idAdresse>0){
+			getContactsClient(idAdresse,0);
+		}else{
+			var adresse_contact = $('#id_adresse_contact');
+				adresse_contact.html("");
+				adresse_contact.append('<option value="0">--- Choisissez un Contact ---</option>');
+		}
+	});
+
+	function getContactsClient(idadresse,id){
+		if(idadresse>0){
+			var adresse_contact = $('#id_adresse_contact');
+			adresse_contact.html("");
+			$.ajax({
+				url: '/get_adresse_contact/'+idadresse,
+				dataType: 'json',
+				success: function(json) {
+					adresse_contact.append('    <option value="0">--- Choisissez un Contact ---</option>');
+					
+					$.each(json, function(index, value) {
+						var selected='';
+							if(id>0){
+								if('"'+id+'"'==index){
+									selected='selected';
+								}
+							}
+
+								adresse_contact.append('<option '+selected+' value='+ index +'>'+ value +'</option>');
+					});
+				adresse_contact.append('<option value="Autre">Autre ...</option>');
+				adresse_contact.append('<option value="Text">Text Contact ...</option>');
+				
+				}
+			});
+		}
+	}
+	$( "#id_adresse_contact" ).change(function() {
+		var adresse=$('#id_adresse_select').val();
+		var idcontact=this.value;
+		var idclient=<?=($job==null)?0:(($job->getCustomerid()==null)?0:$job->getCustomerid());?>;
+		
+		console.log(idcontact);
+		if(idcontact=="Autre" && adresse>0){
+			getContactForm(0,adresse,idclient);
+		}
+		if(idcontact=="Text" && adresse>0){
+			$('#idtextcontact').show();
+		}
+	});
+
+	//get contactv form
+
+  	function getContactForm(id,adresse,idclient){
+		$('#modal_Contact_body').html(loader_modal_html);
+		$('#modal_Contact').modal('show');
+		$.ajax({
+			url : "/get_form_contact_liv/"+id+"/"+adresse+"/"+idclient,
+			success : function(data){
+				$('#modal_Contact_body').html(data);
+			}
+		});
+	}
+
+	//EDITABLE TABLE
+  	function restoreRow(oTable, nRow) {
+		var aData = oTable.fnGetData(nRow);
+		var jqTds = $('>td', nRow);
+
+		for (var i = 0, iLen = jqTds.length; i < iLen; i++) {
+			oTable.fnUpdate(aData[i], nRow, i, false);
+		}
+
+		oTable.fnDraw();
+  	}
+
+	function editRow(oTable, nRow) {
+		var aData = oTable.fnGetData(nRow);
+		var jqTds = $('>td', nRow);
+		//Bl
+		jqTds[3].innerHTML = '<input required="required" type="text" class="form-control input-small" value="' + aData[3] + '">';
+		//transporteur
+		jqTds[4].innerHTML = '<input required="required" type="text" class="form-control input-small" value="' + aData[4] + '">';
+		//date réelle   
+		jqTds[6].innerHTML ='<div class="form-group"><div class="input-group input-medium date date-picker" data-date-format="dd-mm-yyyy"> <input type="text" value="'+aData[6]+'" class="form-control"> <span class="input-group-btn"><button class="btn default" type="button"><i class="fa fa-calendar"></i></button></span></div></div>';
+
+		jqTds[8].innerHTML = '<a class="edit btn btn-success btn-xs" href="">Enregistrer</a> <a class="cancel btn btn-danger btn-xs" href="">Ignorer</a>';
+
+		$('.date-picker').datepicker({autoclose: true,language: 'fr'});
+	}
+
+	function saveRow(oTable, nRow) {
+		var jqInputs = $('input', nRow);
+		//console.log(jqInputs);	
+			//return false;	
+		//console.log(jqInputs[3].value);
+		
+		//oTable.fnUpdate(jqInputs[2].value, nRow, 2, false);
+		//oTable.fnUpdate(jqInputs[3].value, nRow, 3, false);
+		oTable.fnUpdate(jqInputs[4].value, nRow, 3, false);
+		oTable.fnUpdate(jqInputs[5].value, nRow, 4, false);
+		oTable.fnUpdate('<a class="edit btn btn-primary btn-xs" href=""><i class="fa fa-truck"></i> BL</a>', nRow, 8, false);
+		//oTable.fnUpdate('<a class="delete color-a-table" href="">Delete</a>', nRow, 5, false);
+		oTable.fnDraw();
+	}
+
+	function cancelEditRow(oTable, nRow) {
+		var jqInputs = $('input', nRow);
+		oTable.fnUpdate(jqInputs[4].value, nRow, 3, false);
+		oTable.fnUpdate(jqInputs[5].value, nRow, 4, false);
+		oTable.fnUpdate(jqInputs[6].value, nRow, 6, false);
+		oTable.fnUpdate('<a class="edit btn btn-primary btn-xs" href=""><i class="fa fa-truck"></i> BL</a>', nRow, 8, false);
+		oTable.fnDraw();
+	}
+
+	var nEditing = null;
+	var nNew = false;
+
+  	/*
+	$('#sample_editable_1_new').click(function (e) {
+		e.preventDefault();
+
+		if (nNew && nEditing) {
+			if (confirm("Previose row not saved. Do you want to save it ?")) {
+				saveRow(oTable, nEditing); // save
+				$(nEditing).find("td:first").html("Untitled");
+				nEditing = null;
+				nNew = false;
+
+			} else {
+				oTable.fnDeleteRow(nEditing); // cancel
+				nEditing = null;
+				nNew = false;
+				
+				return;
+			}
+		}
+
+		var aiNew = oTable.fnAddData(['', '', '', '', '', '']);
+		var nRow = oTable.fnGetNodes(aiNew[0]);
+		editRow(oTable, nRow);
+		nEditing = nRow;
+		nNew = true;
+	});
+  
+
+	table_livraison_commande.on('click', '.delete', function (e) {
+		e.preventDefault();
+
+		if (confirm("Are you sure to delete this row ?") == false) {
+			return;
+		}
+
+		var nRow = $(this).parents('tr')[0];
+		oTable.fnDeleteRow(nRow);
+		alert("Deleted! Do not forget to do some ajax to sync with backend :)");
+	});*/
+
+	table_livraison_commande.on('click', '.cancel', function (e) {
+		e.preventDefault();
+		if (nNew) {
+			oTable.fnDeleteRow(nEditing);
+			nEditing = null;
+			nNew = false;
+		} else {
+			restoreRow(oTable, nEditing);
+			nEditing = null;
+		}
+	});
+
+	table_livraison_commande.on('click', '.edit', function (e) {
+		e.preventDefault();
+
+		/* Get the row as a parent of the link that was clicked on */
+		var nRow = $(this).parents('tr')[0];
+
+		if (nEditing !== null && nEditing != nRow) {
+			/* Currently editing - but not this row - restore the old before continuing to edit mode */
+			restoreRow(oTable, nEditing);
+			editRow(oTable, nRow);
+			nEditing = nRow;
+		} else if (nEditing == nRow && this.innerHTML == "Enregistrer") {
+			var jqInputs = $('input', nRow);
+			/* Editing this row and want to save it */
+			saveRow(oTable, nEditing);
+			
+			//var aData = oTable.fnGetData( nRow );//get data of the clicked row
+			//console.log(oTable);
+			var id_commande_has_adr_livraison = jqInputs[1].value;//get column data id_commande_has_adr_livraison
+			var id_expedition_cmd_has_adr = jqInputs[2].value;//get column data id_commande_has_adr_livraison
+			var quantite_liv= jqInputs[3].value;//get column data quantité
+			var numBl = jqInputs[4].value;//get column data id_commande_has_adr_livraison
+			var transporteur = jqInputs[5].value;//get column data id_commande_has_adr_livraison
+			var dateExpedReel = jqInputs[6].value;
+			
+			nEditing = null;
+
+			//alert(dateExpedReel);	
+			
+			//alert("Updated! :) ID1 = "+id_commande_has_adr_livraison+' ID2 = '+id_expedition_cmd_has_adr+' BL ='+numBl+' TRS ='+transporteur+' QTE '+quantite_liv);	
+
+
+			var datas = {
+				id:id_expedition_cmd_has_adr,
+				input_id_cmd_adresse:id_commande_has_adr_livraison,
+				quantite_liv:quantite_liv,
+				num_bon_liv:numBl,
+				id_Transporteur:transporteur,
+				DATE_expedition:dateExpedReel
+			};
+
+
+			Metronic.setAssetsPath("/ressources_myhd/assets/");
+			Metronic.blockUI({
+				message: 'Veuillez patienter...',
+				boxed: true
+			});       
+			$.ajax({
+				url: '/save_expeditionquantite',
+				dataType: 'json',
+				type: 'POST',
+				data: datas,
+				success: function(json) {
+					if(json.success==true){
+						Metronic.unblockUI();
+						reload_datatable_livraison_commande();
+						getdetailbat(<?=($job==null)?0:$job->getIdjob();?>);
+						getformassocieradresse(<?=($job==null)?0:$job->getIdjob();?>);
+					}
+				}
+			}).done(function(data){
+				Metronic.unblockUI();
+			});
+			
+		} else {
+			/* No edit in progress - let's start one */
+			editRow(oTable, nRow);
+			nEditing = nRow;
+		}
+	});
+	
+</script>

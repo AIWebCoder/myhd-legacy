@@ -1,0 +1,102 @@
+<form id="FORM_ADD_COMMENT">
+<input name="HIDDEN_ID_OFFREPRIX" value="<?=$idOffrePrix;?>" type="hidden">
+<input name="HIDDEN_ID_RFQ" value="<?=$idRfq;?>" type="hidden">
+<input name="HIDDEN_ID_DEVIS" value="<?=$idDevis;?>" type="hidden">
+<div class="input-cont" style="margin-right: 0px;">
+	<!--  <input name="COMMENT" type="text" placeholder="Tapez un message ici..."
+		class="form-control">-->
+	<textarea class="form-control" name="COMMENT" placeholder="Tapez un message ici..." rows="5"></textarea>	
+</div>
+<!--  
+<div class="btn-cont">
+	<span class="arrow"> </span> <button id="BTN_SAVE"
+		class="btn blue icn-only" type="submit"> <i
+		class="fa fa-check icon-white"></i> <span id="ID_LOADER_BTN"></span>
+	</button>
+</div>
+-->
+<div class="row">
+	<div class="col-md-12" style="margin-top: 4px;">
+		<button id="BTN_SAVE"
+		class="btn blue pull-right btn-xs" type="submit"> <i
+		class="fa fa-check icon-white"></i> Ajouter <span id="ID_LOADER_BTN"></span>
+	</button>
+	</div>
+</div>
+</form>
+<script type="text/javascript">
+//FORM ADD FILE
+var formComment = $('#FORM_ADD_COMMENT');
+var error2 = $('.alert-danger', formComment);
+var success2 = $('.alert-success', formComment);
+	
+formComment.validate({
+    errorElement: 'span', //default input error message container
+    errorClass: 'help-block help-block-error', // default input error message class
+    focusInvalid: false, // do not focus the last invalid input
+    ignore: "",  // validate all fields including form hidden input
+    messages: {
+    },
+    rules: {
+    	COMMENT: {
+            required: true,
+        },
+    },
+
+    invalidHandler: function (event, validator) { //display error alert on form submit              
+        success2.hide();
+        error2.show();
+        Metronic.scrollTo(error2, -200);
+    },
+
+    highlight: function (element) { // hightlight error inputs
+        $(element)
+            .closest('.form-group').addClass('has-error'); // set error class to the control group
+    },
+
+    unhighlight: function (element) { // revert the change done by hightlight
+        $(element)
+            .closest('.form-group').removeClass('has-error'); // set error class to the control group
+    },
+
+    success: function (label) {
+        label
+            .closest('.form-group').removeClass('has-error'); // set success class to the control group
+    },
+
+    submitHandler: function (form) {
+        //success1.show();
+        error2.hide();
+        
+         $(form).attr('action', "/add_new_comment_processing");
+
+        	$('#ID_LOADER_BTN').html("<i class='fa fa-spinner fa-spin'></i>");
+			$('#BTN_SAVE').attr("disabled", true);
+			var formData = $(form).serializeArray();
+			$.ajax({			
+		        url: $(form).attr("action"),          
+		        type : "POST",
+		        data:  formData,
+		        dataType: 'json',
+		        success : function(json) {
+		        	if(json.success==true){
+		        		$('#ID_LOADER_BTN').html("");
+		    			$('#BTN_SAVE').attr("disabled", false);
+		    			get_comments(<?=$idOffrePrix;?>);
+		    			get_form_chat(<?=$idOffrePrix;?>,<?=$idRfq;?>,<?=$idDevis;?>);
+						<?php if ($loggedUser->getRankuser()==11):?>
+							reload_table_devis();
+		    			<?php else :?>
+		    				reload_table_demandes_offres_prix();
+		    			<?php endif;?>
+		    			$('#large_discussion').modal('hide');
+		    			toastr.success('Commentaire ajouté avec succès', 'Succès');
+	   	   	        }else{
+	   	   	      		toastr.success('Erreur d\'ajout de commentaire', 'Erreur');
+	   	   	        }
+		         }
+				});	     			
+			return false;
+    }
+});
+</script>

@@ -1,0 +1,367 @@
+<div class="modal-header " style="background-color: #fcf8e3;">
+	<h4 class="modal-title">
+		<i class="fa fa-plus-circle"></i> <?=($c==null)?'':'Association de produits au catalogue '.$c->getName().' ('.$c->getCode().')';?>
+	</h4>
+</div>
+
+<div class="modal-body form">
+	<div class="form-body">
+		<div class="panel panel-body">
+
+			<input type="hidden" id="ID_CATALOGUE"
+				value="<?=($c==null)?0:$c->getId();?>">
+			<div class="row">
+				<div class="col-md-6">
+
+					<div class="portlet light ">
+						<div class="portlet-title">
+							<div class="caption">
+								<i class="icon-equalizer font-green-sharp hide"></i> <span
+									class="caption-subject font-green-sharp bold uppercase"><i
+									class="fa fa-link"></i> Les produits associés au catalogue :</span>
+							</div>
+							<div class="tools">
+								<a style="cursor: pointer;"
+									onclick="reload_table_list_products_associations()" data-toggle="tooltip"
+									class="reload" data-original-title="Raffraichir le tableau"
+									title="Raffraichir le tableau"> </a>
+							</div>
+						</div>
+						<div class="portlet-body">
+
+							<div class="row">
+								<div class="col-md-12">
+									<button style="margin-bottom: 10px;" type="button" data-toggle="tooltip" title="Dissocier les produits sélectionnés"
+										onclick="ASSOCIATE_PRODUCTS(0,2)"
+										class="btn btn-danger btn-xs pull-right">
+										<i class="fa fa-unlink"></i>
+									</button>
+								</div>
+							</div>
+							<div class="alert alert-info">
+								<table class="table table-striped table-bordered table-hover"
+									id="table_list_products_associations">
+									<thead>
+										<tr>
+											<th class="table-checkbox"><input type="checkbox"
+												class="group-checkable"
+												data-set="#table_list_products_associations .checkboxes" /></th>
+											<th>Image</th>
+											<th>Produit</th>
+										</tr>
+									</thead>
+									<tbody>
+									</tbody>
+								</table>
+							</div>
+
+						</div>
+					</div>
+				</div>
+				<div class="col-md-6">
+
+					<div class="portlet light ">
+						<div class="portlet-title">
+							<div class="caption">
+								<i class="icon-equalizer font-purple-plum hide"></i> <span
+									class="caption-subject font-red-sunglo bold uppercase"><i
+									class="fa fa-link"></i> Tous les produits :</span>
+							</div>
+							<div class="tools">
+								<a style="cursor: pointer;"
+									onclick="reload_table_list_products()" class="reload" data-toggle="tooltip"
+									data-original-title="" title="Raffraichir la liste des produits"> </a>
+							</div>
+						</div>
+						<div class="portlet-body">
+							<div class="row">
+								<div class="col-md-12">
+									<button style="margin-bottom: 10px;" type="button" data-toggle="tooltip" title="Associer les produits sélectionnés"
+										onclick="ASSOCIATE_PRODUCTS(0,1)"
+										id="BTN_ADD_PRODUC" class="btn btn-primary btn-xs pull-right">
+										<i class="fa fa-link"></i>
+									</button>
+								</div>
+							</div>
+							<div class="alert alert-info">
+								<table class="table table-striped table-bordered table-hover"
+									id="table_list_products">
+									<thead>
+										<tr>
+											<th class="table-checkbox"><input type="checkbox"
+												class="group-checkable"
+												data-set="#table_list_products .checkboxes" /></th>
+											<th>Image</th>
+											<th>Produit</th>
+										</tr>
+									</thead>
+									<tbody>
+									</tbody>
+								</table>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="modal-footer">
+	<button type="button" id="BTN_CLOSE_MODAL"
+		class="btn btn-danger btn-xs" data-dismiss="modal">
+		<i class="fa fa-times"></i> Fermer
+	</button>
+</div>
+<script type="text/javascript">
+
+var idCat=<?=($c==null)?0:$c->getId();?>;
+
+var table_list_products_associations = $('#table_list_products_associations');
+var urlProductsCatalogue="/sdt_Produits_Catalogue/"+idCat;
+//begin first table
+table_list_products_associations.dataTable({
+//Internationalisation. For more info refer to http://datatables.net/manual/i18n
+"language": {
+	             "processing":"Traitement en cours...",
+	             "aria": {
+	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+	             },
+	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+	             "infoPostFix":    "",
+	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+	             "search": "Filtrer&nbsp;:",
+	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+	             "paginate": {
+	                 "previous":"Pr&eacute;c&eacute;dent",
+	                 "next": "Suivant",
+	                 "last": "Dernier",
+	                 "first": "Premier"
+	             }
+			},
+	    "ajax": {
+			"url": urlProductsCatalogue, // ajax source
+	     },		
+	  	"processing": true,
+	  	"ordering":false,
+	  	"info":false,
+		"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+		"lengthMenu": [
+		 [5, 15, 20, -1],
+		 [5, 15, 20, "All"] // change per page values here
+		],
+		//set the initial value
+		"pageLength": 5,            
+		"pagingType": "bootstrap_full_number",
+		"columnDefs": [{  // set default column settings
+		 'orderable': false,
+		 'targets': [0]
+		}, {
+		 "searchable": false,
+		 "targets": [0]
+		}],
+		"drawCallback": function( settings ) {
+      		$('[data-toggle="tooltip"]').tooltip();
+      		$('.popovers').popover();        	
+  		},
+  		"fnInitComplete" : function(settings, json){ 
+      		$('[data-toggle="tooltip"]').tooltip();
+      		$('.popovers').popover();         
+  		}
+});
+
+var tableWrapper = jQuery('#table_list_products_associations_wrapper');
+
+table_list_products_associations.find('.group-checkable').change(function () {
+var set = jQuery(this).attr("data-set");
+var checked = jQuery(this).is(":checked");
+jQuery(set).each(function () {
+if (checked) {
+   $(this).attr("checked", true);
+   $(this).parents('tr').addClass("active");
+} else {
+   $(this).attr("checked", false);
+   $(this).parents('tr').removeClass("active");
+}
+});
+jQuery.uniform.update(set);
+});
+
+table_list_products_associations.on('change', 'tbody tr .checkboxes', function () {
+$(this).parents('tr').toggleClass("active");
+});
+
+tableWrapper.find('.dataTables_length select').addClass("form-control input-xsmall input-inline");
+
+function reload_table_list_products_associations(){
+	table_list_products_associations.api().ajax.url( urlProductsCatalogue).load();
+}
+
+/**
+ * LISTE DES PRODUITS
+ */
+var table_list_products = $('#table_list_products');
+var urlProducts="/sdt_Produits_For_Association_Catalogue/"+idCat;
+//begin first table
+table_list_products.dataTable({
+//Internationalisation. For more info refer to http://datatables.net/manual/i18n
+"language": {
+	             "processing":"Traitement en cours...",
+	             "aria": {
+	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+	             },
+	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+	             "infoPostFix":    "",
+	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+	             "search": "Filtrer&nbsp;:",
+	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+	             "paginate": {
+	                 "previous":"Pr&eacute;c&eacute;dent",
+	                 "next": "Suivant",
+	                 "last": "Dernier",
+	                 "first": "Premier"
+	             }
+			},
+	    "ajax": {
+			"url": urlProducts, // ajax source
+	     },		
+	  	"processing": true,
+	  	"ordering":false,
+	  	"info":false,
+		"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+		"lengthMenu": [
+		 [5, 15, 20, -1],
+		 [5, 15, 20, "All"] // change per page values here
+		],
+		//set the initial value
+		"pageLength": 5,            
+		"pagingType": "bootstrap_full_number",
+		"columnDefs": [{  // set default column settings
+		 'orderable': false,
+		 'targets': [0]
+		}, {
+		 "searchable": false,
+		 "targets": [0]
+		}],
+		"drawCallback": function( settings ) {
+      		$('[data-toggle="tooltip"]').tooltip();
+      		$('.popovers').popover();        	
+  		},
+  		"fnInitComplete" : function(settings, json){ 
+      		$('[data-toggle="tooltip"]').tooltip();
+      		$('.popovers').popover();         
+  		}
+});
+
+var tableWrapper = jQuery('#table_list_products_wrapper');
+
+table_list_products.find('.group-checkable').change(function () {
+var set = jQuery(this).attr("data-set");
+var checked = jQuery(this).is(":checked");
+jQuery(set).each(function () {
+if (checked) {
+   $(this).attr("checked", true);
+   $(this).parents('tr').addClass("active");
+} else {
+   $(this).attr("checked", false);
+   $(this).parents('tr').removeClass("active");
+}
+});
+jQuery.uniform.update(set);
+});
+
+table_list_products.on('change', 'tbody tr .checkboxes', function () {
+$(this).parents('tr').toggleClass("active");
+});
+
+tableWrapper.find('.dataTables_length select').addClass("form-control input-xsmall input-inline");
+
+function reload_table_list_products(){
+	table_list_products.api().ajax.url( urlProducts).load();
+}
+
+//ASSOCIATION / DISSOCITION
+function ASSOCIATE_PRODUCTS(id,type){
+	var TableauIdProcess = new Array();
+	var j = 0;
+	
+	if(id>0){
+		TableauIdProcess[0]=id;
+	}else{	
+
+		if(type==1){
+			table_list_products.$('input[class="checkboxes"]').each(function(){
+				var checked = jQuery(this).is(":checked");
+				if(checked){
+					TableauIdProcess[j] = jQuery(this).val();
+					j++;
+				}
+			});
+		}else if(type==2){
+			table_list_products_associations.$('input[class="checkboxes"]').each(function(){
+				var checked = jQuery(this).is(":checked");
+				if(checked){
+					TableauIdProcess[j] = jQuery(this).val();
+					j++;
+				}
+			});
+		}
+	}
+	
+	if(TableauIdProcess.length<1){
+		bootbox.dialog({
+	                title: "<i class='fa fa-warning'></i> Avertissement",
+	                message: 'Attention aucune ligne n\'est sélectionnée',
+	                buttons: {
+	                    CANCEL: {
+	                        label: "<i class='fa fa-times'></i> Ok"
+	                    }
+	                }
+	            });
+	}else{
+		if(type==1){
+			var msg='<div class="alert alert-warning"><i class="fa fa-warning"></i> Voulez vous vraiment associer le(s) produit(s) sélectionnée(s) ?</div>';
+		}else if(type==2){
+			var msg='<div class="alert alert-warning"><i class="fa fa-warning"></i> Voulez vous vraiment dissocier le(s) produit(s) sélectionnée(s) ?</div>';
+		}
+		
+		
+		bootbox.confirm(msg, function(result) {
+			if(result==true){
+					Metronic.setAssetsPath("/ressources_myhd/assets/");
+				   	Metronic.blockUI({
+				   		message: 'Veuillez patienter...',
+				   		boxed: true
+				   	});
+					$.ajax({
+			        url : urlProductsCatalogue,
+			        type: 'POST',
+			        dataType: 'json',
+			        data: {typeOp:type,idCatalogue:idCat,selection:TableauIdProcess},
+			        success : function(data){
+
+			        	 if(data.success==true){
+			        		 reload_table_list_products_associations();
+			        		 reload_table_list_products();
+			        		toastr.success('Association avec succès', 'Succès');
+			        	 }else if(data.success==false){
+			        		toastr.error('Erreur de association', 'Erreur');
+			        	 }
+			        	 
+			        }
+		    		}).done(function( data ) {Metronic.unblockUI();});
+			}
+		});
+	}
+}
+
+</script>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--<![endif]-->
+<!-- BEGIN HEAD -->
+<head>
+<meta charset="utf-8" />
+<title>Dépliants et catalogues HAVET DIGITAL</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta content="width=device-width, initial-scale=1.0" name="viewport" />
+<meta http-equiv="Content-type" content="text/html; charset=utf-8">
+<meta content="" name="description" />
+<meta content="" name="author" />
+<!-- BEGIN GLOBAL MANDATORY STYLES -->
+<link
+	href="ressources_myhd/assets/global/plugins/font-awesome/css/font-awesome.min.css"
+	rel="stylesheet" type="text/css" />
+<link
+	href="ressources_myhd/assets/global/plugins/simple-line-icons/simple-line-icons.min.css"
+	rel="stylesheet" type="text/css" />
+<link
+	href="ressources_myhd/assets/global/plugins/bootstrap/css/bootstrap.min.css"
+	rel="stylesheet" type="text/css" />
+<link
+	href="ressources_myhd/assets/global/plugins/uniform/css/uniform.default.css"
+	rel="stylesheet" type="text/css" />
+<link
+	href="ressources_myhd/assets/global/plugins/bootstrap-switch/css/bootstrap-switch.min.css"
+	rel="stylesheet" type="text/css" />
+<!-- END GLOBAL MANDATORY STYLES -->
+<!-- BEGIN THEME STYLES -->
+<link href="ressources_myhd/assets/global/css/components.css"
+	id="style_components" rel="stylesheet" type="text/css" />
+<link href="ressources_myhd/assets/global/css/plugins.css"
+	rel="stylesheet" type="text/css" />
+<link href="ressources_myhd/assets/admin/layout/css/layout.css"
+	rel="stylesheet" type="text/css" />
+<link id="style_color"
+	href="ressources_myhd/assets/admin/layout/css/themes/darkblue.css"
+	rel="stylesheet" type="text/css" />
+<link href="ressources_myhd/assets/admin/layout/css/custom.css"
+	rel="stylesheet" type="text/css" />
+
+<!-- END THEME STYLES -->
+<link rel="shortcut icon" href="ressources_myhd/favicon.ico" />
+<style type="text/css">
+.page-header.navbar {
+	background-color: #fdc300 !important;
+}
+
+body {
+	font-family: "Mark Pro" !important;
+	color:#1d1d1b;
+	background-color: #fdc300 !important;
+}
+
+.container-flip {
+	height: 75vh;
+}
+a {
+    text-shadow: none;
+    color: #1d1d1b;
+}
+</style>
+</head>
+<!-- END HEAD -->
+<!-- BEGIN BODY -->
+<body class="page-header-fixed page-quick-sidebar-over-content">
+	<!-- BEGIN HEADER -->
+
+	<!-- END HEADER -->
+	<!-- BEGIN CONTAINER -->
+	<div style="margin-top: 0px;" class="page-container">
+		<!-- BEGIN SIDEBAR -->
+		<!-- END SIDEBAR -->
+		<!-- BEGIN CONTENT -->
+		<div class="page-content-wrapper">
+			<div class="page-content"
+				style="margin-left: 0px; background-color: #fdc300; background-image: url(FLIPBOOK/img/LAYER_FLIPBOOK_PAGE.png);">
+				<div class="row">
+					<div class="col-md-2"></div>
+					<div class="col-md-4">
+						<img style="" src="img/LOGO_HAVET_DIGITAL_WHITE_V2.png" width="360px"
+							alt="logo" class="logo-default" />
+					</div>
+					<div style="display: none;" class="col-md-4">
+						<p align="right" style="text-transform: uppercase; font-size: 18px; padding-top: 10px;margin-bottom: 0px;">c’est le moment de penser </p>
+						<p align="right" style="text-transform: uppercase; font-size: 18px;">à vos <strong style="text-shadow: 0px 2px 0 #ffe99d;">calendriers & sous mains</strong></p>
+					</div>
+					<div class="col-md-2"></div>
+				</div>
+				<div class="row">
+					<div class="col-md-12 container-flip" id="container"></div>
+				</div>
+				<div class="row">
+					<div class="col-md-2"></div>
+					<div class="col-md-4">
+						<a href="/contact" class="btn grey-cararra"><i class="fa fa-envelope-o"></i> Contactez-nous</a>
+					</div>
+					<div class="col-md-4">
+						<p align="right"><a href="tel:+33321631919">+33 (0)3 21 63 19 19</a></p>
+						<p align="right"><a href="mailto:service@havetdigital.fr">service@havetdigital.fr</a></p>
+						<p align="right">Arteparc, 9 Rue Des Bouleaux, 59810 LESQUIN</p>
+						<p align="right"><a href="http://www.havetdigital.fr/">www.havetdigital.fr</a></p>
+						<p style="display: none;" align="right"><a href="http://www.devconnectdigital.fr/">www.devconnectdigital.com</a></p>
+					</div>
+					<div class="col-md-2"></div>
+				</div>
+			</div>
+			<!-- END PAGE CONTENT-->
+		</div>
+	</div>
+	<!-- END CONTENT -->
+	</div>
+	<!-- END CONTAINER -->
+	<!-- BEGIN FOOTER -->
+	<div style="display: none;" class="page-footer">
+		<div class="page-footer-inner">
+		 <?php echo date('Y') ?> &copy; HAVET DIGITAL.
+	</div>
+		<div class="scroll-to-top">
+			<i class="icon-arrow-up"></i>
+		</div>
+	</div>
+	<!-- END FOOTER -->
+	<!-- BEGIN JAVASCRIPTS(Load javascripts at bottom, this will reduce page load time) -->
+	<!-- BEGIN CORE PLUGINS -->
+	<script src="FLIPBOOK/3d-flip-book/js/libs/jquery.min.js"></script>
+	<script src="FLIPBOOK/3d-flip-book/js/libs/html2canvas.min.js"></script>
+	<script src="FLIPBOOK/3d-flip-book/js/libs/three.min.js"></script>
+	<script src="FLIPBOOK/3d-flip-book/js/libs/pdf.min.js"></script>
+
+	<script src="FLIPBOOK/3d-flip-book/js/dist/3dflipbook.js"></script>
+	<!-- END JAVASCRIPTS -->
+	<script type="text/javascript">
+		var urlPdf='<?=$pathFile;?>';
+      // // Sample 3 {
+       $('#container').FlipBook({
+         pdf: urlPdf,
+         propertiesCallback: function(props) {
+           props.page.depth /= 2.5;
+           props.cover.padding = 0.002;
+           return props;
+         },
+         template: {
+           html: 'FLIPBOOK/3d-flip-book/templates/default-book-view.html',
+           styles: [
+             'FLIPBOOK/3d-flip-book/css/short-black-book-view.css'
+           ],
+           links: [
+             {
+               rel: 'stylesheet',
+               href: 'FLIPBOOK/3d-flip-book/css/font-awesome.min.css'
+             }
+           ],
+           script: 'FLIPBOOK/3d-flip-book/js/default-book-view.js',
+           sounds: {
+            startFlip: 'FLIPBOOK/3d-flip-book/sounds/start-flip.mp3',
+            endFlip: 'FLIPBOOK/3d-flip-book/sounds/end-flip.mp3'
+          }
+         }
+       });
+    </script>
+</body>
+<!-- END BODY -->
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

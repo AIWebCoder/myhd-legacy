@@ -1,0 +1,182 @@
+<div class="modal-header">
+	<h4 class="modal-title">
+		<i class="fa fa-plus-circle"></i> Ajouter des <?=$label;?>
+	</h4>
+</div>
+<div class="modal-body form">
+	<div class="form-body">
+		<table class="table table-striped table-bordered table-hover"
+			id="table_all_options_product">
+			<thead>
+				<tr>
+					<th class="table-checkbox"><input type="checkbox" class="group-checkable" data-set="#table_all_options_product .checkboxes" /></th>
+					<th>Code valeur</th>
+					<th>Valeur</th>
+				</tr>
+			</thead>
+			<tbody>
+			</tbody>
+		</table>
+	</div>
+</div>
+<div class="modal-footer">
+	<button type="button" id="BTN_CLOSE_MODAL" class="btn default btn-sm"
+		data-dismiss="modal">
+		<i class="fa fa-times"></i> Fermer
+	</button>
+	<button type="button" id="" onclick="ADD_NEW_LINES(0);" class="btn blue btn-sm">
+		<i class="fa fa-save"></i> Enregistrer <span id="ID_LOADER_BTN"></span>
+	</button>
+</div>
+<script type="text/javascript">
+var table_all_options_product = $('#table_all_options_product');
+var idProduct=$('#INPUT_HIDDEN_ID_PRODUCT').val();
+var url='/source_Datatable_All_Options/'+idProduct+'/<?=$type;?>';
+//begin first table
+table_all_options_product.dataTable({
+//Internationalisation. For more info refer to http://datatables.net/manual/i18n
+"language": {
+	             "processing":"Traitement en cours...",
+	             "aria": {
+	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+	             },
+	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+	             "infoPostFix":    "",
+	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+	             "search": "Filtrer&nbsp;:",
+	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+	             "paginate": {
+	                 "previous":"Pr&eacute;c&eacute;dent",
+	                 "next": "Suivant",
+	                 "last": "Dernier",
+	                 "first": "Premier"
+	             }
+			},
+	    "ajax": {
+			"url": url, // ajax source
+	     },		
+	  	"processing": true,
+	  	"ordering":false,
+		"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+		"lengthMenu": [
+		 [5, 15, 20, -1],
+		 [5, 15, 20, "All"] // change per page values here
+		],
+		//set the initial value
+		"pageLength": 5,            
+		"pagingType": "bootstrap_full_number",
+		"columnDefs": [{  // set default column settings
+		 'orderable': false,
+		 'targets': [0]
+		}, {
+		 "searchable": false,
+		 "targets": [0]
+		}],
+});
+
+var tableWrapper = jQuery('#table_all_options_product_wrapper');
+
+table_all_options_product.find('.group-checkable').change(function () {
+var set = jQuery(this).attr("data-set");
+var checked = jQuery(this).is(":checked");
+jQuery(set).each(function () {
+if (checked) {
+   $(this).attr("checked", true);
+   $(this).parents('tr').addClass("active");
+} else {
+   $(this).attr("checked", false);
+   $(this).parents('tr').removeClass("active");
+}
+});
+jQuery.uniform.update(set);
+});
+
+table_all_options_product.on('change', 'tbody tr .checkboxes', function () {
+$(this).parents('tr').toggleClass("active");
+});
+
+tableWrapper.find('.dataTables_length select').addClass("form-control input-xsmall input-inline");
+
+//AJOUTER DES OPTIONS
+function ADD_NEW_LINES(id){
+		var type=<?=$type;?>;
+	    var idProduct=$('#INPUT_HIDDEN_ID_PRODUCT').val();
+		//INPUT_HIDDEN_ID_PRODUCT
+		var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+		var TableauIdProcess = new Array();
+		var TableauForcerOffre = new Array();
+		var j = 0;
+		if(id>0){
+			TableauIdProcess[0]=id;
+		}else{	
+			table_all_options_product.$('input[class="checkboxes"]').each(function(){
+			var checked = jQuery(this).is(":checked");
+			if(checked){
+				TableauIdProcess[j] = jQuery(this).val();
+				j++;
+			}
+			});
+		}
+		
+		if(TableauIdProcess.length<1){
+			bootbox.dialog({
+                title: "<i class='fa fa-warning'></i> Avertissement",
+                message: 'Attention aucune ligne n\'est sélectionnée',
+                buttons: {
+                    CANCEL: {
+                        label: "<i class='fa fa-times'></i> Ok"
+                    }
+                }
+            });
+		}else{
+			bootbox.confirm("Voulez vous vraiment ajouter les valeurs sélectionnées ?", function(result) {
+				if(result==true){
+
+						Metronic.setAssetsPath("http://myhd.local/ressources_myhd/assets/");
+						Metronic.blockUI({
+							target: '#content_modal',
+							message: 'Veuillez patienter...',
+							boxed: true
+						});
+
+						//return false;
+					
+						$.ajax({
+					        url : "/add_configs_options_lines/"+idProduct+"/0",
+					        type: 'POST',
+					        dataType: 'json',
+					        data: {SELECTION:TableauIdProcess},
+					        success : function(data){
+						        if(data.success){
+			 						toastr.success('Les valeurs ont été ajouter avec succès', 'Succès');
+			 						if(type == 1){
+										reload_table_qtes();
+									}else if(type == 2){
+										reload_table_packings();
+									}else if(type == 3){
+										reload_table_assemblages();
+									}else if(type == 4){
+										reload_table_nb_models();
+									}else if(type == 5){
+										reload_table_transport();
+									}else if(type == 12){
+										reload_table_finitions();
+									}else if(type == 13){
+										reload_table_pao();
+									}
+			 						$('#modal').modal('hide');
+						        }else{
+			 						toastr.error('Erreur', 'Erreur');
+						        } 
+					        }
+			    		}).done(function( data ) {Metronic.unblockUI('#content_modal');}); 
+				}
+			});
+		}
+}
+</script>

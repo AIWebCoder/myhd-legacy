@@ -1,0 +1,275 @@
+<div class="modal-header " style="background-color: #fcf8e3;">
+	<h4 class="modal-title">
+		<i class="fa fa-plus-circle"></i> <?=($r==null)?'Nouveau':'Edition';?> commerciale
+	</h4>
+</div>
+
+<div class="modal-body form">
+	<div class="form-body">
+
+		<input type="hidden" name="idrepresentative"
+			value="<?=($r==null)?0:$r->getIdrepresentative();?>">
+
+		<div class="panel panel-body">
+
+			<div class="row">
+				<div class="form-group col-md-3">
+					<div class="md-checkbox">
+						<input type="checkbox"
+							<?=($r==null)?'checked="checked"':(($r->getRepresentativeactive()==1)?'checked="checked"':'');?>
+							name="representativeactive" value="1" id="checkbox_activer_rep"
+							class="md-check"> <label for="checkbox_activer_rep"> <span></span>
+							<span class="check"></span> <span class="box"></span> Activer
+						</label>
+					</div>
+				</div>
+				<div class="form-group col-md-3">
+					<div class="md-checkbox">
+						<input type="checkbox"
+							<?=($r==null)?'':($r->getAutoSendMail()==1)?'checked="checked"':'';?>
+							name="autoSendMail" value="1" id="checkbox_autoSendMail"
+							class="md-check"> <label for="checkbox_autoSendMail"> <span></span>
+							<span class="check"></span> <span class="box"></span> Emails
+							automatique
+						</label>
+					</div>
+				</div>
+				<div class="form-group col-md-3">
+					<div class="md-checkbox">
+						<input type="checkbox"
+							<?=($r==null)?'':($r->getIsexpert()==1)?'checked="checked"':'';?>
+							name="isexpert" value="1" id="checkbox_isexpert" class="md-check">
+						<label for="checkbox_isexpert"> <span></span> <span class="check"></span>
+							<span class="box"></span> Expert
+						</label>
+					</div>
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="form-group col-md-2">
+					<label>Code: </label> <input type="text" disabled="disabled"
+						class="form-control input-sm"
+						value="<?=($r==null)?'':$r->getRepresentativecode();?>">
+				</div>
+
+				<div class="form-group col-md-6">
+					<label>Nom (Complet):
+					</label> <input disabled="disabled" type="text" name="representativename"
+						class="form-control input-sm"
+						value="<?=($r==null)?'':$r->getRepresentativename();?>">
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-md-12">
+					<div class="row">
+						<div class="form-group col-md-3">
+							<label>Civilité</label> <select name="gender"
+								class="form-control input-sm">
+								<option
+									<?=($r==null)?'': ($r->getGender()=='MR' || $r->getGender()=='M' )?'selected="selected"':'';?>>M</option>
+								<option
+									<?=($r==null)?'': ($r->getGender()=='MRS' || $r->getGender()=='Mme' )?'selected="selected"':'';?>>Mme</option>
+								<option
+									<?=($r==null)?'': ($r->getGender()=='MISS' || $r->getGender()=='Mlle' )?'selected="selected"':'';?>>Mlle</option>
+							</select>
+						</div>
+
+						<div class="form-group col-md-4">
+							<label>Prénom <span style="color: red;"> * </span>:
+							</label> <input type="text" name="firstname"
+								class="form-control input-sm"
+								value="<?=($r==null)?'':$r->getFirstname();?>">
+						</div>
+
+						<div class="form-group col-md-5">
+							<label>Nom <span style="color: red;"> * </span>:
+							</label> <input type="text" name="lastname"
+								class="form-control input-sm"
+								value="<?=($r==null)?'':$r->getLastname();?>">
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="form-group col-md-6">
+					<label>Téléphone : </label> <input type="text" name="phone"
+						class="form-control input-sm"
+						value="<?=($r==null)?'':$r->getPhone();?>">
+				</div>
+				<div class="form-group col-md-6">
+					<label>Fax : </label> <input type="text" name="fax"
+						class="form-control input-sm"
+						value="<?=($r==null)?'':$r->getFax();?>">
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="form-group col-md-6">
+					<label>Email <span style="color: red;"> * </span>:
+					</label> <input type="email" name="representativemail"
+						class="form-control input-sm"
+						value="<?=($r==null)?'':$r->getRepresentativemail();?>">
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="form-group col-md-6">
+					<label>Adresse : </label>
+					<textarea name="adress" class="form-control" rows="3"><?=($r==null)?'':$r->getAdress();?></textarea>
+				</div>
+				<div class=" col-md-6">
+					<div class="col-md-4">
+						<div class="form-group">
+							<label>CP : </label> <input type="text" id="CodePostal"
+								name="zipcode" class="form-control input-sm"
+								value="<?=($r==null)?'':$r->getZipcode();?>">
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="form-group">
+							<label>Ville : </label> <input type="text" id="Ville" name="city"
+								class="form-control input-sm"
+								value="<?=($r==null)?'':$r->getCity();?>">
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="form-group">
+							<label>Pays : </label> <input type="text" id="Pays"
+								name="country" class="form-control input-sm"
+								value="<?=($r==null)?'':$r->getCountry();?>">
+						</div>
+					</div>
+				</div>
+			</div>
+			<?php if ($user!=null):?>
+			<div class="row">
+				<div class="col-md-12">
+					<div class="alert alert-info">
+						<div class="form-group">
+							<label>Identifiant MyHD :</label>
+							<div class="input-icon margin-top-10">
+								<i class="fa fa-envelope"></i> <input type="text"
+									disabled="disabled" class="form-control"
+									value="<?=$user->getLoginuser();?>">
+							</div>
+						</div>
+						<div class="form-group">
+							<label>Mot de passe :</label>
+							<div class="input-icon margin-top-10">
+								<i class="fa fa-user"></i> <input type="text"
+									disabled="disabled" class="form-control"
+									value="<?=$user->getPassworduser();?>">
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<?php endif;?>
+		</div>
+	</div>
+
+</div>
+<div class="modal-footer">
+	<button type="button" id="BTN_CLOSE_MODAL" class="btn default btn-xs"
+		data-dismiss="modal">
+		<i class="fa fa-times"></i> Fermer
+	</button>
+	<button type="submit" id="BTN_SUBMIT_FORM_CONTACT"
+		class="btn blue btn-xs">
+		<i class="fa fa-save"></i> Valider
+	</button>
+
+</div>
+
+<script type="text/javascript">
+
+var form_rep = $('#FORM_REP');
+var error3 = $('.alert-danger', form_rep);
+var success3 = $('.alert-success', form_rep);
+
+var representativemail='<?=($r==null)?0:$r->getRepresentativemail();?>';
+
+form_rep.validate({
+    errorElement: 'span', //default input error message container
+    errorClass: 'help-block help-block-error', // default input error message class
+    focusInvalid: false, // do not focus the last invalid input
+    ignore: "",  // validate all fields including form hidden input
+    messages: {
+    },
+    rules: {
+  	  	'firstname':{
+            required: true,
+        },
+        'lastname':{
+            required: true,
+        },
+        'representativemail':{
+            required: true,
+            email: true,
+            remote: {
+                url: "/check_exist_email/3",
+                type: "post",
+                data:{EMAIL_REP:representativemail}
+             }
+        },
+    },
+
+    invalidHandler: function (event, validator) { //display error alert on form submit              
+        success3.hide();
+        error3.show();
+        Metronic.scrollTo(error3, -200);
+    },
+
+    highlight: function (element) { // hightlight error inputs
+        $(element)
+            .closest('.form-group').addClass('has-error'); // set error class to the control group
+    },
+
+    unhighlight: function (element) { // revert the change done by hightlight
+        $(element)
+            .closest('.form-group').removeClass('has-error'); // set error class to the control group
+    },
+
+    success: function (label) {
+        label
+            .closest('.form-group').removeClass('has-error'); // set success class to the control group
+    },
+
+    submitHandler: function (form) {
+        	error3.hide();
+       		$(form).attr('action', "/form_representative_processing");
+
+	        Metronic.setAssetsPath("/ressources_myhd/assets/");
+		   	Metronic.blockUI({
+		   		target: '#modal_details_content',
+		   		message: 'Veuillez patienter...',
+		   		boxed: true
+		   	});
+		   	
+			var formData = $(form).serializeArray();
+			$.ajax({			
+		        url: $(form).attr("action"),          
+		        type : "POST",
+		        dataType:'json',
+		        data:  formData,
+		        success : function(data) {
+
+		        	if(data.success==true){
+			        	$('#modal_details').modal('hide');
+			        	reload_table_representatives();
+		        		toastr.success('Edition avec succès', 'Succès');
+		        	 }else if(data.success==false){
+		        		toastr.error('Erreur de modification', 'Erreur');
+		        	 }
+		        	 
+		         },
+		        error:function(err){
+		        	toastr.error('Erreur...', 'Erreur');
+			    }
+			}).done(function( data ) {Metronic.unblockUI('#modal_details_content');});     			
+			return false;
+    }
+});
+</script>

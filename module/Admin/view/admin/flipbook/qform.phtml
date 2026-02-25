@@ -1,0 +1,60 @@
+<div class="modal-header">
+	<h4 class="modal-title">
+		<i class="fa fa-envelope-o"></i> Formulaire
+	</h4>
+</div>
+<form id="FORM_S">
+	<div class="modal-body form alert alert-info"
+		style="margin-bottom: 0px;">
+<?php if ($type==1 && $theme!=null):?>
+		<div class="row">
+			<div class="col-md-12">
+				<input type="hidden" name="ID_THEME" id=""
+					value="<?php if($theme!=null) echo $theme->getIdtheme();?>" />
+				<div
+					class="form-group form-md-line-input has-info form-md-floating-label md-checkbox-inline col-md-12">
+
+					<div class="md-checkbox   pull-right">
+						<input value="1" name="IS_ACTIVE" type="checkbox" id="checkbox34"
+							class="md-check"
+							<?=($theme!=null && $theme->getIsactive() == 1)?'checked':''?>> <label
+							for="checkbox34"> <span></span> <span class="check"></span> <span
+							class="box"></span> Actif
+						</label>
+					</div>
+				</div>
+				<div
+					class="form-group form-md-line-input has-info form-md-floating-label">
+					<div class="input-group left-addon">
+						<span class="input-group-addon"> <i class="fa fa-bookmark"></i>
+						</span> <input name="LIBELLE" type="text"
+							class="form-control <?=($theme!=null)?'edited':''?>" id=""
+							value="<?=($theme!=null)?$theme->getName():''?>"> <label
+							for="form_control_1">Libellé</label>
+					</div>
+				</div>
+				<div
+					class="form-group form-md-line-input has-info form-md-floating-label">
+					<div class="input-group left-addon">
+						<span class="input-group-addon"> <i class="fa fa-bookmark"></i>
+						</span> <input name="NB_QUESTION" type="number" min="1"
+							class="form-control <?=($theme!=null)?'edited':''?>" id=""
+							value="<?=($theme!=null)?$theme->getNbquestion():''?>"> <label
+							for="form_control_1">Nombre de question</label>
+					</div>
+				</div>
+			</div>
+		</div>
+<?php endif;?>
+
+	</div>
+	<div class="modal-footer">
+		<button type="submit" id="" class="btn blue btn-sm">
+			<i class="fa fa-send-o"></i> Envoyer
+		</button>
+		<button type="button" class="btn btn-danger btn-sm"
+			data-dismiss="modal">
+			<i class="fa fa-times"></i> Fermer
+		</button>
+	</div>
+</form>

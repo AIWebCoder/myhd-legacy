@@ -1,0 +1,226 @@
+<?php
+$title = 'Gestion de questionnaires | Admin HD DIGITAL';
+$this->headTitle ( $title );
+?>
+<?php
+
+echo $this->headLink ()->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-modal/css/bootstrap-modal-bs3patch.css' ) )->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-modal/css/bootstrap-modal.css' ) )->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.css' ) )->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2.css' ) )->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.css' ) );
+
+?>
+<style>
+.portlet>.portlet-title>.caption {
+	font-size: 14px !important;
+}
+</style>
+<div class="row">
+	<div class="col-md-12">
+		<div class="panel panel-ehcg">
+			<div class="panel-heading">
+				<h3 class="panel-title">
+					<i style="color: #fdc300;" class="fa fa-chevron-right"></i> Gestion de questionnaires
+				</h3>
+			</div>
+			<div class="panel-body">
+				<div class="row">
+					<div class="col-md-4">
+						<div class="portlet purple box">
+							<div class="portlet-title">
+								<div class="caption">
+									<i class="fa fa-check-square-o"></i> Questionnaires
+								</div>
+								<div class="tools">
+									<a href="javascript:;" class="config" data-original-title=""
+										title=""> </a> <a href="javascript:;" class="reload"
+										onclick="reload_table_survey()" title="Rafraichir"> </a>
+								</div>
+							</div>
+							<div class="portlet-body">
+								<table class="table table-striped table-hover" id="table_survey">
+									<thead>
+										<tr>
+											<th>Questionnaire</th>
+											<th></th>
+										</tr>
+									</thead>
+									<tbody>
+									</tbody>
+								</table>
+							</div>
+						</div>
+					</div>
+					<div class="col-md-8">
+						<div class="portlet blue box">
+							<div class="portlet-title">
+								<div class="caption">
+									<i class="fa fa-question-circle"></i> Questions <span
+										id="theme_name" style="background-color: #F08200;"
+										class="badge"></span>
+								</div>
+								<div class="tools">
+									<a href="javascript:;" class="config" data-original-title=""
+										title=""> </a> <a href="javascript:;" class="reload"
+										onclick="getFormQuestion(0)" data-original-title="" title="">
+									</a>
+								</div>
+							</div>
+							<div class="portlet-body">
+								<table id="datatable_questions"
+									class="table table-striped table-bordered table-hover">
+									<thead>
+										<tr>
+											<th>Questions</th>
+											<th>Réponses</th>
+											<th>Actions</th>
+										</tr>
+									</thead>
+									<tbody id="datatable_body"></tbody>
+								</table>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal fade bs-modal-lg" id="modal_form" tabindex="-1"
+	role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-lg" style="width: 60%;">
+		<div class="modal-content" id="modal_form_content"></div>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+</div>
+
+<?php
+echo $this->headScript ()->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-modal/js/bootstrap-modal.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-modal/js/bootstrap-modalmanager.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootbox/bootbox.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/media/js/jquery.dataTables.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2_locale_fr.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2.min.js' ) );
+?>
+<script type="text/javascript">
+$('li').removeClass('open');
+$('#menu_admin_configs').addClass('active-wtp');
+
+var urlServey='/sdt_servey/2';
+var table_survey = $('#table_survey');
+table_survey.dataTable({
+	"language": {
+		"processing":"Traitement en cours...",
+		"aria": {
+			"sortAscending": ": activer pour trier la colonne par ordre croissant",
+			"sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+		},
+		"emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+		"info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+		"infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+		"infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+		"infoPostFix":    "",
+		"loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+		"lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+		"search": "Filtrer&nbsp;:",
+		"zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+		"paginate": {
+			"previous":"Pr&eacute;c&eacute;dent",
+			"next": "Suivant",
+			"last": "Dernier",
+			"first": "Premier"
+		}
+	},
+	"ajax": {
+		"url": urlServey,
+		},		
+	"processing": true,
+	"ordering":false,
+	"info":false,
+	"bStateSave": true,
+	"lengthMenu": [
+		[5, 15, 20, -1],
+		[5, 15, 20, "All"]
+	],
+	"pageLength": 15,            
+	"pagingType": "bootstrap_full_number",
+	"columnDefs": [{
+		'orderable': false,
+		'targets': [0]
+	}, {
+		"searchable": false,
+		"targets": [0]
+	}],
+	"drawCallback": function( settings ) {
+		$('[data-toggle="tooltip"]').tooltip();
+		$('.popovers').popover();        	
+	},
+	"fnInitComplete" : function(settings, json){ 
+		$('[data-toggle="tooltip"]').tooltip();
+		$('.popovers').popover();    		         
+	}
+});
+
+function reload_table_survey(){
+	table_survey.api().ajax.url( urlServey).load();
+}
+
+var datatable_questions = $('#datatable_questions');
+var urlDtQuestions='/questions_datatable';
+datatable_questions.dataTable({
+ 	"language": {
+ 		"processing":"Traitement en cours...",
+ 		"loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+            "aria": {
+                "sortAscending": ": activer pour trier la colonne par ordre croissant",
+                "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+            },
+            "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+            "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+            "infoEmpty": "Affichage de l'&eacute;l&eacute;ment 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+            "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+            "infoPostFix":    "",
+            "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+            "search": "Filtrer&nbsp;:",
+            "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+            "paginate": {
+                "previous":"Pr&eacute;c&eacute;dent",
+                "next": "Suivant",
+                "last": "Dernier",
+                "first": "Premier"
+            }
+    },
+    "ajax": {
+		  "url": urlDtQuestions, 
+		},
+    "bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+	"ordering": true,
+    "lengthMenu": [
+        [5, 10, 15, 20, -1],
+        [5, 10, 15, 20, "All"] // change per page values here
+    ],
+    // set the initial value
+    "pageLength": 10,
+    "order": [
+        [0, "desc"]
+    ]
+});
+
+function reload_questions_datatable(idTheme){
+	datatable_questions.api().ajax.url( urlDtQuestions+"/"+idTheme ).load();
+}
+
+function getQuestions(idTheme){
+	reload_questions_datatable(idTheme);
+}
+
+//qz_get_form
+var loderHtml="<div style='padding-top: 50%;'><i style='font-size:80px;color:#fff;' class='fa fa-spinner fa-spin'></i></div>";
+
+function getFormEdit(id,process){
+	$('#modal_form_content').html(loderHtml);
+	$('#modal_form').modal('show');
+	$.ajax({
+		type : "POST",
+		data:  {ID:id},
+		url: '/qz_get_form/'+process,
+		success: function(data) {
+			$('#modal_form_content').html(data);
+		}
+	});
+}
+</script>

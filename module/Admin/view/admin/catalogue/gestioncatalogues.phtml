@@ -1,0 +1,783 @@
+<?php
+$title = 'Gestion des catalogues de produits | Admin HD DIGITAL';
+$this->headTitle ( $title );
+?>
+<?php
+
+echo $this->headLink ()
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jstree/dist/themes/default/style.min.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-wysihtml5/bootstrap-wysihtml5.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.css' ) )
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/fancybox/source/jquery.fancybox.css' ) )
+    ->prependStylesheet($this->basePath('ressources_myhd/css/style.css'));
+?>
+<style>
+a:hover {
+	color: #337ab7;
+	font-weight: bold;
+}
+</style>
+<div class="row">
+	<div class="col-md-12">
+		<div class="panel panel-ehcg">
+			<div class="panel-heading">
+				<h3 class="panel-title">
+					<i style="color: #3C3C3B;" class="fa fa-chevron-right"></i> Gestion
+					des catalogues de produits
+				</h3>
+			</div>
+			<div class="panel-body">
+				<div class="row">
+					<div class="col-md-8">
+						<div class="panel panel-default">
+							<div class="panel-body">
+								<div class="row">
+									<div class="col-md-12">
+										<form id="form_search_catalogue" style="margin-bottom: 5px;"
+											class="alert alert-warning alert-borderless">
+											<div class="input-group">
+												<div class="input-cont">
+													<input placeholder="Rechercher par nom de catalogue, code"
+														name="search_value" class="form-control input-sm search-int"
+														type="text" required="required">
+												</div>
+												<span class="input-group-btn">
+													<button type="submit" class="btn yellow-crusta btn-sm search-devis">
+														<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search bi-svg" viewBox="0 0 16 16">
+															<path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
+														</svg>
+														Rechercher &nbsp; 
+													</button>
+												</span>
+											</div>
+										</form>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-md-12">
+										<div class="alert alert-warning alert-borderless">
+											<div class="table-toolbar" style="margin-bottom: 0px;">
+												<div class="row">
+													<div class="col-md-6">
+														<form class="form-inline" role="form" style="">
+
+															<div class="panel-group accordion" id="accordion3">
+																<div class="panel panel-info">
+																	<div class="panel-heading">
+																		<h4 class="panel-title">
+																			<a
+																				class="accordion-toggle accordion-toggle-styled collapsed"
+																				data-toggle="collapse" data-parent="#accordion3"
+																				href="#collapse_f_3_1" aria-expanded="false">
+																				Filtrer par parent </a>
+																		</h4>
+																	</div>
+																	<div id="collapse_f_3_1"
+																		class="panel-collapse collapse" aria-expanded="false"
+																		style="height: 0px;">
+																		<div class="panel-body">
+																			<div class="row">
+																				<div class="col-md-12">
+																					<p>
+																					
+																					
+																					<div class="btn-group btn-group-xs btn-group-solid">
+																						<button type="button"
+																							onclick="ExpandCollapseAll('tree_filtre','EXPAND')"
+																							class="btn green">
+																							<i class="fa fa-chevron-down"></i> Élargir tous
+																						</button>
+																						<button type="button"
+																							onclick="ExpandCollapseAll('tree_filtre','COLLAPSE')"
+																							class="btn red">
+																							<i class="fa fa-chevron-up"></i> Réduire tous
+																						</button>
+																					</div>
+																					</p>
+																				</div>
+																			</div>
+																			<div id="tree_filtre" class="tree-demo"></div>
+																		</div>
+																	</div>
+																</div>
+															</div>
+
+															<!--  
+															<div class="form-group">
+																<label class="" for="exampleInputEmail2">Filtrer par parent : </label>
+															</div>
+															<div class="form-group">
+																<select id="SELECT_PARENT_ALL"
+																	class="form-control input-sm">
+																</select>
+															</div>-->
+
+														</form>
+													</div>
+													<div class="col-md-6">
+														<div class="btn-group pull-right">
+															<a style="cursor: pointer;" onclick="GET_EDIT_CAT(0)"
+																class="btn btn-primary btn-xs"><i class="fa fa-plus"></i>
+																Nouveau </a> 
+																<a style="cursor: pointer;" data-toggle="tooltip" onclick="EXPORT_ALL_CATALOGUE();" title="Exporter tous le catalogue"
+																class="btn btn-success btn-xs"><i class="fa fa-file-excel-o"></i>
+																Exporter </a>
+																
+															<button type="button"
+																onclick="reload_table_catalogues();"
+																class="btn btn-warning btn-xs btn-srch1">
+																<i class="fa fa-refresh"></i> Actualiser
+															</button>
+															<!-- Actions en masse -->
+															<div class="btn-group">
+																<button type="button" class="btn btn-primary btn-xs">Actions</button>
+																<button type="button" class="btn btn-primary btn-xs dropdown-toggle" data-toggle="dropdown" aria-expanded="false"><i class="fa fa-angle-down"></i></button>
+																<ul class="dropdown-menu" role="menu">
+																	<li>
+																		<a href="javascript:;" onclick="DELETE_CAT(0)"><i class="fa fa-trash"></i> Supprimer </a>
+																	</li>
+																	<li>
+																		<a href="javascript:;" onclick="BULK_ACTIONS_CATALOGUE(0,'ACTIVATE')"><i class="fa fa-check"></i> Activer</a>
+																	</li>
+																	<li>
+																		<a href="javascript:;" onclick="BULK_ACTIONS_CATALOGUE(0,'DISACTIVATE')"><i class="fa fa-ban"></i> Désactiver</a>
+																	</li>
+																	<li>
+																		<a href="javascript:;" onclick="BULK_ACTIONS_CATALOGUE(0,'SHOW_IN_CATALOGUE')"><i class="fa fa-eye"></i> Afficher dans le catalogue</a>
+																	</li>
+																	<li>
+																		<a href="javascript:;" onclick="BULK_ACTIONS_CATALOGUE(0,'DISABLE_IN_CATALOGUE')"><i class="fa fa-eye-slash"></i> Ne pas afficher dans le catalogue</a>
+																	</li>
+																	<li>
+																		<a href="javascript:;" onclick="BULK_ACTIONS_CATALOGUE(0,'SHOW_CLIENTS')"><i class="fa fa-eye"></i> Visible pour clients</a>
+																	</li>
+																	<li>
+																		<a href="javascript:;" onclick="BULK_ACTIONS_CATALOGUE(0,'DISABLE_SHOW_CLIENTS')"><i class="fa fa-eye-slash"></i> Non visible pour clients</a>
+																	</li>
+																	<li>
+																		<a href="javascript:;" onclick="BULK_ACTIONS_CATALOGUE(0,'SHOW_INTERNE')"><i class="fa fa-eye"></i> Visible en interne</a>
+																	</li>
+																	<li>
+																		<a href="javascript:;" onclick="BULK_ACTIONS_CATALOGUE(0,'DISABLE_SHOW_INTERNE')"><i class="fa fa-eye-slash"></i> Non visible en interne</a>
+																	</li>										
+																	<li class="divider"></li>
+																	<li>
+																		<a href="javascript:;" onclick="BULK_ACTIONS_CATALOGUE(0,'SHOW_MENU')"><i class="fa fa-th-large"></i> Afficher en menu</a>
+																	</li>
+																	<li>
+																		<a href="javascript:;" onclick="BULK_ACTIONS_CATALOGUE(0,'SHOW_CHOIX')"><i class="fa fa-circle-thin"></i> Afficher en choix</a>
+																	</li>
+																	
+																</ul>
+															</div>
+															<!-- Actions en masse -->
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<table class="table table-striped table-bordered table-hover"
+									id="table_catalogues">
+									<thead>
+										<tr>
+											<th class="table-checkbox"><input type="checkbox"
+												class="group-checkable"
+												data-set="#table_catalogues .checkboxes" /></th>
+											<th>Image</th>
+											<th>Nom</th>
+											<th>Parent</th>
+											<th>Action</th>
+										</tr>
+									</thead>
+									<tbody>
+									</tbody>
+								</table>
+							</div>
+						</div>
+					</div>
+					<!-- PREVISUE ALL CATALOGUE -->
+					<div class="col-md-4">
+						<div class="panel panel-default">
+							<div class="panel-body">
+								<p>
+									Prévisualisation des catalogues :
+									<button type="button" data-toggle="tooltip" title="Raffraichir"
+										class="btn btn-danger btn-xs ref-btn"
+										onclick="resfreshJSTreeCatalogues()">
+										<i class="fa fa-refresh"></i>
+									</button>
+								
+								
+								<div class="btn-group btn-group-xs btn-group-solid">
+									<button type="button"
+										onclick="ExpandCollapseAll('tree_catalogue','EXPAND')"
+										class="btn green">
+										<i class="fa fa-chevron-down"></i> Élargir tous
+									</button>
+									<button type="button"
+										onclick="ExpandCollapseAll('tree_catalogue','COLLAPSE')"
+										class="btn red">
+										<i class="fa fa-chevron-up"></i> Réduire tous
+									</button>
+								</div>
+								</p>
+								<div id="tree_catalogue" class="tree-demo"></div>
+							</div>
+						</div>
+					</div>
+					<!-- END -->
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="modal fade bs-modal-lg" id="modal_cat" tabindex="-1"
+	role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-lg" style="width: 80%;">
+		<div class="modal-content" id="modal_cat_content"></div>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+</div>
+<?php
+echo $this->headScript ()->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootbox/bootbox.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/media/js/jquery.dataTables.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2_locale_fr.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2.min.js' ) );
+?>
+
+<?php
+echo $this->headScript ()->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jstree/dist/jstree.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-wysihtml5/bootstrap-wysihtml5.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-wysihtml5/wysihtml5-0.3.0.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.js' ) )->
+// ->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.js' ) )
+// ->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootbox/bootbox.min.js' ) )
+// ->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/fancybox/source/jquery.fancybox.pack.js' ) )
+// ->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2_locale_fr.js' ) )
+// ->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2.min.js' ) )
+prependFile ( $this->basePath ( 'js/localization_js_validation/messages_fr.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jquery-validation/js/jquery.validate.min.js' ) );
+
+?>
+
+<script type="text/javascript">
+	$('li').removeClass('open');
+	$('#menu_admin_configs').addClass('active-wtp');
+
+
+
+	$('#tree_catalogue').jstree({
+        "core" : {
+            "themes" : {
+                "responsive": false
+            },
+         	// so that create works
+            "check_callback" : true,
+            'data' : {
+                'url' : function (node) {
+                  return '/load_json_catalogues/2';
+                },
+                'data' : function (node) {
+                  return { 'parent' : node.id };
+                }
+            }           
+        },
+        "types" : {
+            "default" : {
+                "icon" : "fa fa-folder icon-state-warning icon-lg"
+            },
+            "file" : {
+                "icon" : "fa fa-file icon-state-warning icon-lg"
+            }
+        },
+        "plugins": ["types","dnd","state"]
+    });
+
+    // handle link clicks in tree nodes(support target="_blank" as well)
+    $('#tree_catalogue').on('select_node.jstree', function(e,data) { 
+        var link = $('#' + data.selected).find('a');
+        if (link.attr("href") != "#" && link.attr("href") != "javascript:;" && link.attr("href") != "") {
+            if (link.attr("target") == "_blank") {
+                link.attr("href").target = "_blank";
+            }
+            document.location.href = link.attr("href");
+            return false;
+        }
+    });
+
+
+    function resfreshJSTreeCatalogues() {
+        $('#tree_catalogue').jstree(true).refresh();
+    }
+	
+	var loader_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Chargement en cours ...</center>";
+
+
+	//getParents(0);
+	function getParents(id){
+		var select = $('#SELECT_PARENT_ALL');	
+		$.ajax({
+	        url: '/get_parents_cat/'+id,
+	        dataType: 'json',
+	        success: function(json) {
+	        	select.empty();
+	        	select.html('<option value="TOUT">-- Tout --</option>');
+	            $.each(json, function(index, value) {
+	            	var selected='';
+	            	select.append('<option '+selected+' value='+ index +'>'+ value +'</option>');
+	            });
+	        }
+	    }).done(function( data ) {});
+	}
+
+
+	function GET_EDIT_CAT(id){
+		$('#modal_cat').modal('show');
+		$('#modal_cat_content').html(loader_html);
+		$.ajax({
+			url : "/form_cat/"+id,
+			success : function(data){
+				$('#modal_cat_content').html(data);
+			}
+		}).done(function( data ) {});
+	}
+	
+	function GET_PRODUCTS(id){
+		$('#modal_cat').modal('show');
+		$('#modal_cat_content').html(loader_html);
+		$.ajax({
+			url : "/form_association_products/"+id,
+			success : function(data){
+				$('#modal_cat_content').html(data);
+			}
+		}).done(function( data ) {});
+	}
+	
+	var table_catalogues = $('#table_catalogues');
+	var url="/sdt_catalogues_produits";
+	//begin first table
+	table_catalogues.dataTable({
+		//Internationalisation. For more info refer to http://datatables.net/manual/i18n
+		"language": {
+			"processing":"Traitement en cours...",
+			"aria": {
+				"sortAscending": ": activer pour trier la colonne par ordre croissant",
+				"sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+			},
+			"emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+			"info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+			"infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+			"infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+			"infoPostFix":    "",
+			"loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+			"lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+			"search": "Filtrer&nbsp;:",
+			"zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+			"paginate": {
+				"previous":"Pr&eacute;c&eacute;dent",
+				"next": "Suivant",
+				"last": "Dernier",
+				"first": "Premier"
+			}
+		},
+		"ajax": {
+			"url": url, // ajax source
+		},		
+		"processing": true,
+		"ordering":false,
+		"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+		"lengthMenu": [
+			[5, 15, 20, -1],
+			[5, 15, 20, "All"] // change per page values here
+		],
+		//set the initial value
+		"pageLength": 20,            
+		"pagingType": "bootstrap_full_number",
+		"columnDefs": [{  // set default column settings
+			'orderable': false,
+			'targets': [0]
+		}, {
+			"searchable": false,
+			"targets": [0]
+		}],
+		"drawCallback": function( settings ) {
+			$('[data-toggle="tooltip"]').tooltip();
+			$('.popovers').popover();        	
+		},
+		"fnInitComplete" : function(settings, json){ 
+			$('[data-toggle="tooltip"]').tooltip();
+			$('.popovers').popover();         
+		}
+	});
+
+	var tableWrapper = jQuery('#table_catalogues_wrapper');
+
+	table_catalogues.find('.group-checkable').change(function () {
+	var set = jQuery(this).attr("data-set");
+	var checked = jQuery(this).is(":checked");
+	jQuery(set).each(function () {
+	if (checked) {
+	   $(this).attr("checked", true);
+	   $(this).parents('tr').addClass("active");
+	} else {
+	   $(this).attr("checked", false);
+	   $(this).parents('tr').removeClass("active");
+	}
+	});
+	jQuery.uniform.update(set);
+	});
+
+	table_catalogues.on('change', 'tbody tr .checkboxes', function () {
+	$(this).parents('tr').toggleClass("active");
+	});
+
+	tableWrapper.find('.dataTables_length select').addClass("form-control input-xsmall input-inline");
+
+	function reload_table_catalogues(){
+		table_catalogues.api().ajax.url( url).load();
+	}
+	
+	$("#form_search_catalogue").submit(function(event){
+	    $("#id_block_icone_search").html('<i class="fa fa-spinner fa-spin"></i>');			
+		$('#form_search_catalogue').attr('action', url);	  								
+			var formData = $(this).serializeArray();
+			$.ajax({			        
+	        type : "POST",
+	        dataType: 'json',
+	        data:  formData,
+	        url: $(this).attr("action"),
+	        success : function(response) {
+	        		$("#id_block_icone_search").html('<i class="m-icon-swapright m-icon-white"></i>');
+		        	if (response.aaData.length==0) {
+		        		$('#table_catalogues').dataTable().fnClearTable();
+		        		return 0;
+		        	}  	    
+	        		$('#table_catalogues').dataTable().fnClearTable();
+					$("#table_catalogues").dataTable().fnAddData(response.aaData, true);
+					
+	   	        	},
+	   	     error : function(){
+	   	    			$("#id_block_icone_search").html('<i class="m-icon-swapright m-icon-white"></i>');
+	   	        		$('#table_catalogues').dataTable().fnClearTable();
+	   	        	}
+	            
+			});
+			return false;
+		});
+
+
+	
+	function DELETE_CAT(id){	
+		var TableauIdProcess = new Array();
+		var j = 0;
+		if(id>0){
+			TableauIdProcess[0]=id;
+		}else{	
+			table_catalogues.$('input[class="checkboxes"]').each(function(){
+			var checked = jQuery(this).is(":checked");
+			if(checked){
+				TableauIdProcess[j] = jQuery(this).val();
+				j++;
+			}
+			});
+		}
+		
+		if(TableauIdProcess.length<1){
+			bootbox.dialog({
+		                title: "<i class='fa fa-warning'></i> Avertissement",
+		                message: 'Attention aucune ligne n\'est sélectionnée',
+		                buttons: {
+		                    CANCEL: {
+		                        label: "<i class='fa fa-times'></i> Ok"
+		                    }
+		                }
+		            });
+		}else{
+			
+			bootbox.confirm("Voulez vous vraiment supprimer le(s) catalogue(s)?", function(result) {
+				if(result==true){	
+						Metronic.setAssetsPath("/ressources_myhd/assets/");
+				    	Metronic.blockUI({
+				    		message: 'Veuillez patienter...',
+				    		boxed: true
+				    	});
+						$.ajax({
+					        url : url,
+					        type: 'POST',
+					        dataType: 'json',
+					        data: {typeAction:'DELETE',selection:TableauIdProcess},
+					        success : function(data){
+					        	if(data.success){
+					        		Metronic.unblockUI();
+					        		reload_table_catalogues();
+					        		resfreshJSTreeCatalogues();
+					        		resfreshJSTreeFilter();
+	        						toastr.success('Action effectuée avec succès', 'Succès');
+	        					}else {
+	        						toastr.error('Erreur d\'action','Erreur');
+	        						reload_table_catalogues();
+	        						resfreshJSTreeCatalogues();
+	        						resfreshJSTreeFilter();
+	        					} 
+					        }
+			    		}).done(function(data){
+			    		Metronic.unblockUI();
+			    	 }); 
+				}
+			});
+				
+		}
+	}
+	
+
+	$('#SELECT_PARENT_ALL').on('change', function() {
+		  var val=this.value;
+
+		  if(val=="TOUT"){
+			  reload_table_catalogues();
+			  return 0;
+		  }
+
+		  $.ajax({			        
+		        type : "POST",
+		        dataType: 'json',
+		        data:  {ID_PARENT:val},
+		        url: url,
+		        success : function(response) {
+			        	if (response.aaData.length==0) {
+			        		$('#table_catalogues').dataTable().fnClearTable();
+			        		
+			        		return 0;
+			        	}  	    
+		        		$('#table_catalogues').dataTable().fnClearTable();
+						$("#table_catalogues").dataTable().fnAddData(response.aaData, true);
+						
+		   	        	},
+		   	     error : function(){
+		   	        		$('#table_catalogues').dataTable().fnClearTable();
+		   	        	}
+		            
+				});
+		  
+	});
+
+
+	function FILTER(val) {
+		  //alert(val);	
+		  if(val==0){
+			  reload_table_catalogues();
+			  return 0;
+		  }
+
+		  $.ajax({			        
+		        type : "POST",
+		        dataType: 'json',
+		        data:  {ID_PARENT:val},
+		        url: url,
+		        success : function(response) {
+			        	if (response.aaData.length==0) {
+			        		$('#table_catalogues').dataTable().fnClearTable();
+			        		
+			        		return 0;
+			        	}  	    
+		        		$('#table_catalogues').dataTable().fnClearTable();
+						$("#table_catalogues").dataTable().fnAddData(response.aaData, true);
+						
+		   	        	},
+		   	     error : function(){
+		   	        		$('#table_catalogues').dataTable().fnClearTable();
+		   	        	}
+		            
+				});
+		  
+	};
+	
+
+
+
+	$('#tree_filtre').jstree({
+        "core" : {
+            "themes" : {
+                "responsive": false
+            },
+         	// so that create works
+            "check_callback" : true,
+            'data' : {
+                'url' : function (node) {
+                  return '/load_json_catalogues/3';
+                },
+                'data' : function (node) {
+                  return { 'parent' : node.id };
+                }
+            }           
+        },
+        "types" : {
+            "default" : {
+                "icon" : "fa fa-folder icon-state-warning icon-lg"
+            },
+            "file" : {
+                "icon" : "fa fa-file icon-state-warning icon-lg"
+            }
+        },
+        "plugins": ["types","dnd","state"]
+    });
+
+    // handle link clicks in tree nodes(support target="_blank" as well)
+    $('#tree_filtre').on('select_node.jstree', function(e,data) { 
+        var link = $('#' + data.selected).find('a');
+        if (link.attr("href") != "#" && link.attr("href") != "javascript:;" && link.attr("href") != "") {
+            if (link.attr("target") == "_blank") {
+                link.attr("href").target = "_blank";
+            }
+            document.location.href = link.attr("href");
+            return false;
+        }
+    });
+
+    function resfreshJSTreeFilter() {
+        $('#tree_filtre').jstree(true).refresh();
+    }
+
+
+    function ExpandCollapseAll(idTree,type){
+		if(idTree!='' && type!=''){
+			var action='';
+	    	if(type=='EXPAND'){
+	        	action='open_all';
+	    	}else if(type=='COLLAPSE'){
+	    		action='close_all';
+	    	}
+	    	if(action!=''){
+	    		$('#'+idTree).jstree(action);
+	    	}
+		}
+    }
+
+
+    function BULK_ACTIONS_CATALOGUE(id,typeAction){	
+		var TableauIdProcess = new Array();
+		var j = 0;
+		if(id>0){
+			TableauIdProcess[0]=id;
+		}else{	
+			table_catalogues.$('input[class="checkboxes"]').each(function(){
+			var checked = jQuery(this).is(":checked");
+			if(checked){
+				TableauIdProcess[j] = jQuery(this).val();
+				j++;
+			}
+			});
+		}
+		
+		if(TableauIdProcess.length<1){
+			bootbox.dialog({
+		                title: "<i class='fa fa-warning'></i> Avertissement",
+		                message: 'Attention aucune ligne n\'est sélectionnée',
+		                buttons: {
+		                    CANCEL: {
+		                        label: "<i class='fa fa-times'></i> Ok"
+		                    }
+		                }
+		            });
+		}else{
+
+			var msg='Voulez vous vraiment supprimer le(s) catalogue(s)?';
+
+			if(typeAction=='ACTIVATE'){
+				msg='Voulez vous vraiment activer le(s) catalogue(s)?';
+			}if(typeAction=='DISACTIVATE'){
+				msg='Voulez vous vraiment désactiver le(s) catalogue(s)?';
+			}else if(typeAction=='SHOW_IN_CATALOGUE'){
+				msg='Voulez vous vraiment afficher la sélection dans le catalogue?';
+			}else if(typeAction=='DISABLE_IN_CATALOGUE'){
+				msg='Voulez vous vraiment ne pas afficher la sélection dans le catalogue?';
+			}
+			else if(typeAction=='SHOW_CLIENTS'){
+				msg='Voulez vous vraiment afficher la sélection des catalogues pour les clients?';
+			}else if(typeAction=='DISABLE_SHOW_CLIENTS'){
+				msg='Voulez vous vraiment ne pas afficher la sélection des catalogues pour les clients?';
+			}
+			else if(typeAction=='SHOW_INTERNE'){
+				msg='Voulez vous vraiment afficher la sélection des catalogues en interne?';
+			}else if(typeAction=='DISABLE_SHOW_INTERNE'){
+				msg='Voulez vous vraiment ne pas afficher la sélection des catalogues en interne?';
+			}else if(typeAction=='SHOW_MENU'){
+				msg='Voulez vous vraiment afficher la sélection dans le menu?';
+			}else if(typeAction=='SHOW_CHOIX'){
+				msg='Voulez vous vraiment afficher la sélection dans la liste des choix?';
+			}
+			
+			bootbox.confirm(msg, function(result) {
+				if(result==true){	
+						Metronic.setAssetsPath("/ressources_myhd/assets/");
+				    	Metronic.blockUI({
+				    		message: 'Veuillez patienter...',
+				    		boxed: true
+				    	});
+						$.ajax({
+					        url : url,
+					        type: 'POST',
+					        dataType: 'json',
+					        data: {typeAction:typeAction,selection:TableauIdProcess},
+					        success : function(data){
+					        	if(data.success){
+					        		Metronic.unblockUI();
+					        		reload_table_catalogues();
+					        		resfreshJSTreeCatalogues();
+					        		resfreshJSTreeFilter();
+	        						toastr.success('Action effectuée avec succès', 'Succès');
+	        					}else {
+	        						toastr.error('Erreur d\'action','Erreur');
+	        						reload_table_catalogues();
+	        						resfreshJSTreeCatalogues();
+	        						resfreshJSTreeFilter();
+	        					} 
+					        }
+			    		}).done(function(data){
+			    		Metronic.unblockUI();
+			    	 }); 
+				}
+			});
+				
+		}
+	}
+
+function EXPORT_ALL_CATALOGUE(){
+	Metronic.setAssetsPath("/ressources_myhd/assets/");
+	Metronic.blockUI({
+		message: 'Veuillez patienter...',
+		boxed: true
+	});
+	$.ajax({
+        url : url,
+        type: 'POST',
+        dataType: 'json',
+        data: {EXPORT:1},
+        success : function(data){
+        	Metronic.unblockUI(); 
+        }
+	}).done(function(data){
+		Metronic.unblockUI();
+	     var $a = $("<a>");
+	     $a.attr("href",data.file);
+	     $("body").append($a);
+	
+	  // Return today's date and time
+	     var currentTime = new Date();
+	
+	     // returns the month (from 0 to 11)
+	     var month = currentTime.getMonth() + 1;
+	
+	     // returns the day of the month (from 1 to 31)
+	     var day = currentTime.getDate();
+	
+	     // returns the year (four digits)
+	     var year = currentTime.getFullYear();
+	     
+	     $a.attr("download","export_catalogues_"+day+month+year+".xls");
+	     
+	     $a[0].click();
+	     $a.remove();
+ 	});
+}
+	
+</script>

@@ -1,0 +1,345 @@
+<?php
+echo $this->headLink ()->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.css' ) );
+?>
+<form id="FORM_ADD_OFFRE_PRIX">
+	<div class="modal-header" style="background-color: #fcf8e3;">
+		<button type="button" class="close" data-dismiss="modal"
+			aria-hidden="true"></button>
+		<h4 class="modal-title">
+			<i class="fa fa-search"></i> <?=($loggedUser->getRankuser()==11)?'Ajouter':'Forçer';?> une offre de prix
+			<button type="submit" id="BTN_ADD_NEW_OFFRE" style="margin-right: 20px;"
+			class="btn btn-primary btn-xs pull-right">
+			<i class="fa fa-save"></i> Enregistrer <span id="ID_LOADER_BTN"></span>
+			</button>
+		</h4>
+	</div>
+	<div id="OFFRE_MODAL_CONTACT_CONTENT" class="modal-body">
+		<?php if ($loggedUser->getRankuser()!=11):?>
+		<div class="row">
+			<div class="col-md-12">
+				<div class="alert alert-warning">
+					<strong><i class="fa fa-warning"></i> Attention ! </strong> Le
+					forçage du prix va annuler toutes les autres demandes de prix et
+					leurs offres concernant ce devis.
+				</div>
+			</div>
+		</div>
+		<?php endif;?>
+		
+		<div class="row">
+			<div class="col-md-8">
+
+				<div class="panel panel-primary">
+					<div class="panel-heading">
+						<h3 class="panel-title">
+							<i class="fa fa-arrow-circle-o-right"></i> Prix pour <b><?=$qte;?></b>
+							ex
+						</h3>
+					</div>
+					<div class="panel-body">
+						<div style="margin-bottom: 0px;" class="alert alert-info">
+							<input type="hidden" name="OFFRE_ID_SUPPLIER"
+								value="<?=$idSupplier;?>"> <input type="hidden"
+								name="OFFRE_ID_RFQ" value="<?=$idRfq;?>"> <input type="hidden"
+								name="OFFRE_IS_FORCAGE"
+								value="<?=($loggedUser->getRankuser()==11)?0:1;?>">
+							<?php if ($loggedUser->getRankuser()==11):?>
+								<div class="form-group form-md-checkboxes">
+								<div class="md-checkbox-list">
+									<div class="md-checkbox">
+										<input value="1" name="OFFRE_ELEMENTS_MANQUANT"
+											class="md-check" id="actif_checkbox_offre_manquant"
+											type="checkbox"> <label for="actif_checkbox_offre_manquant">
+											<span class="inc"></span> <span class="check"></span> <span
+											class="box"></span> Eléments manquants
+										</label>
+									</div>
+								</div>
+							</div>
+							<?php endif;?>
+							<div class="form-group">
+								<input type="hidden" name="OFFRE_QTE" value="<?=$qte;?>">
+								<label>Qte : </label> <input disabled="disabled" type="text" name=""
+									id="" class="form-control input-sm" value="<?=$qte;?>">
+							</div>
+							<div class="form-group">
+								<label>Prix <span style="color: red;"> * </span>: </label> <input type="text" name="OFFRE_PRIX"
+									id="ID_OFFRE_PRIX" class="form-control input-sm" value="">
+							</div>
+							<div class="form-group">
+								<label>Délai de livraison (J) <span style="color: red;"> * </span>: </label> <input type="text"
+									id="ID_OFFRE_DELAI" name="OFFRE_DELAI"
+									class="form-control input-sm" value="">
+							</div>
+					
+					<?php if ($loggedUser->getRankuser()!=11):?>
+					<div class="form-group">
+								<label>Remarque : </label>
+								<textarea class="form-control input-sm" name="OFFRE_REMARQUE"
+									rows="4"></textarea>
+							</div>
+				<?php endif;?>
+					<?php if ($loggedUser->getRankuser()==11):?>
+					<div class="form-group">
+								<label>Votre référence : </label> <input type="text"
+									name="OFFRE_REFERENCE" class="form-control input-sm" value="">
+							</div>
+					<?php endif;?>
+				
+							
+						</div>
+					</div>
+				</div>
+
+				<?php if ($loggedUser->getRankuser()==11):?>
+					<div class="panel panel-primary">
+					<div class="panel-heading">
+						<h3 class="panel-title">
+							<i class="fa fa-file"></i> Fichiers
+						</h3>
+					</div>
+					<div class="panel-body">
+						<!-- Possibilté de charger un fichier -->
+						<div style="margin-bottom: 0px;" class="alert alert-info">
+							<div class="form-group">
+								<label>Type de fichier : </label> <select id="SELECT_TYPE_FILE"
+									name="FILE_TYPE" class="form-control input-sm">
+
+								</select>
+							</div>
+							<div style="margin-bottom: 0px;" class="form-group">
+								<label>Télécharger un fichier : </label>
+							</div>
+							<div class="form-group">
+								<label></label>
+								<div class="fileinput fileinput-new" data-provides="fileinput">
+									<div class="input-group input-large">
+										<div
+											class="form-control uneditable-input input-fixed input-medium"
+											data-trigger="fileinput">
+											<i class="fa fa-file fileinput-exists"></i>&nbsp; <span
+												class="fileinput-filename"> </span>
+										</div>
+										<span class="input-group-addon btn default btn-file"> <span
+											class="fileinput-new"> Sélectionner le fichier </span> <span
+											class="fileinput-exists"> Changer </span> <input type="file"
+											name="FILE_DEVIS">
+										</span> <a href="javascript:;"
+											class="input-group-addon btn red fileinput-exists"
+											data-dismiss="fileinput"> Supprimer </a>
+									</div>
+								</div>
+							</div>
+							<div class="form-group">
+								<label>Description : </label>
+								<textarea class="form-control input-sm" name="FILE_DESC"
+									rows="4"></textarea>
+							</div>
+						</div>
+					</div>
+				</div>
+					
+				<?php endif;?>
+				
+				
+			</div>
+			<?php if (count($qtesVars)>0):?>
+			<div class="col-md-4">
+				<div class="panel panel-primary">
+					<div class="panel-heading">
+						<h3 class="panel-title">
+							<i class="fa fa-sitemap"></i> Quantités des variantes
+						</h3>
+					</div>
+					<div class="panel-body">
+						<?php foreach ($qtesVars as $qv):?>
+							<?php if ($qv->getQte()!=$qte):?>
+								<div class="well well-lg">
+									<div class="row">
+										<div class="col-md-6">
+											<input type="hidden" value="<?=$qv->getId();?>">
+											<div class="form-group">
+												<label style="font-size: 12px;">Qte : </label> <input
+													disabled="disabled" type="text" name="" id=""
+													class="form-control input-sm" value="<?=$qv->getQte();?>">
+											</div>
+										</div>
+										<div class="col-md-6">
+											<div class="form-group">
+												<label style="font-size: 12px;">Prix <span style="color: red;"> * </span>: </label> <input required="required"
+													type="text" name="PA[<?=$qv->getId();?>]" id="" class="form-control input-sm"
+													value="">
+											</div>
+										</div>
+									</div>
+								</div>
+							<?php endif;?>
+						<?php endforeach;?>
+						
+					</div>
+				</div>
+			</div>
+			<?php endif;?>
+			
+		</div>
+
+
+	</div>
+	<div class="modal-footer">
+		<button type="button" id="BTN_CLOSE_MODAL" class="btn btn-danger btn-xs"
+			data-dismiss="modal">
+			<i class="fa fa-times"></i> Fermer
+		</button>
+		
+	</div>
+</form>
+<?php
+echo $this->headScript ()->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.js' ) );
+?>
+<script type="text/javascript">
+
+
+$('#actif_checkbox_offre_manquant').change(function () {
+	if(this.checked) {
+		$('#ID_OFFRE_PRIX,#ID_OFFRE_DELAI').val(0);
+    }else{
+    	$('#ID_OFFRE_PRIX,#ID_OFFRE_DELAI').val('');
+    }
+ });
+
+var form2 = $('#FORM_ADD_OFFRE_PRIX');
+var error2 = $('.alert-danger', form2);
+var success2 = $('.alert-success', form2);
+	
+form2.validate({
+    errorElement: 'span', //default input error message container
+    errorClass: 'help-block help-block-error', // default input error message class
+    focusInvalid: false, // do not focus the last invalid input
+    ignore: "",  // validate all fields including form hidden input
+    messages: {
+    },
+    rules: {
+    	OFFRE_PRIX: {
+            required: true,
+            number: true,
+        },
+        OFFRE_DELAI: {
+        	required: true,
+            number: true,
+            max:60,
+            min: 1,
+        },
+    },
+
+    invalidHandler: function (event, validator) { //display error alert on form submit              
+        success2.hide();
+        error2.show();
+        Metronic.scrollTo(error2, -200);
+    },
+
+    highlight: function (element) { // hightlight error inputs
+        $(element)
+            .closest('.form-group').addClass('has-error'); // set error class to the control group
+    },
+
+    unhighlight: function (element) { // revert the change done by hightlight
+        $(element)
+            .closest('.form-group').removeClass('has-error'); // set error class to the control group
+    },
+
+    success: function (label) {
+        label
+            .closest('.form-group').removeClass('has-error'); // set success class to the control group
+    },
+
+    submitHandler: function (form) {
+        //success1.show();
+        error2.hide();
+       $(form).attr('action', "/form_add_offre_processing");
+	       	Metronic.setAssetsPath("/ressources_myhd/assets/");
+		   	Metronic.blockUI({
+		   		target: '#OFFRE_MODAL_CONTACT_CONTENT',
+		   		message: 'Traitement encours. Veuillez patienter...',
+		   		boxed: true
+		   	});
+		   	//return false;
+       		//$('#ID_LOADER_BTN').html("<i class='fa fa-spinner fa-spin'></i>");
+			//$('#BTN_ADD_NEW_OFFRE,#BTN_CLOSE_MODAL').attr("disabled", true);	
+			//var formData = $(form).serializeArray();
+			<?php if ($loggedUser->getRankuser()==11):?>
+				var $form    = $(form),
+		        formData = new FormData(),
+		        params   = $form.serializeArray(),
+		        files    = $form.find('[name="FILE_DEVIS"]')[0].files;
+				
+			    $.each(files, function(i, file) {
+			        formData.append('UPLOADED_FILES', file);
+			    });
+			
+			    $.each(params, function(i, val) {
+			        formData.append(val.name, val.value);
+			    });
+ 			<?php else :?>
+ 				var formData = $(form).serializeArray();
+ 			<?php endif;?>
+			
+			$.ajax({			
+		        url: $(form).attr("action"),          
+		        type : "POST",
+		        dataType:'json',
+		        data:  formData,
+		        <?php if ($loggedUser->getRankuser()==11):?>
+		        mimeType: "multipart/form-data",
+		        async: false,
+		        cache: false,
+		        contentType: false,
+		        processData: false,
+		        <?php endif;?>
+		        success : function(data) {
+		        	if(data.success){
+			        	//$('#ID_LOADER_BTN').html("");
+ 						//$('#BTN_ADD_NEW_OFFRE,#BTN_CLOSE_MODAL').attr("disabled", false);
+ 						toastr.success('Offre de prix créer avec succès', 'Succès');
+ 						$('#modal_add_offre_prix').modal('hide');
+ 						<?php if ($loggedUser->getRankuser()==11):?>
+ 							reload_table_devis();
+ 						<?php else :?>
+ 							reload_table_demandes_offres_prix();
+ 						<?php endif;?>
+			        }else{
+			        	//$('#ID_LOADER_BTN').html("");
+ 						//$('#BTN_ADD_NEW_OFFRE,#BTN_CLOSE_MODAL').attr("disabled", false);
+ 						toastr.error('Erreur d ajout d offre de prix', 'Erreur');
+ 						$('#modal_add_offre_prix').modal('hide');
+			        }
+		         },
+		        error:function(err){
+		        	
+			    }
+				}).done(function( data ) {Metronic.unblockUI('#OFFRE_MODAL_CONTACT_CONTENT');});     			
+			return false;
+        
+    }
+});
+
+<?php if ($loggedUser->getRankuser()==11):?>
+getTypesFile();
+<?php endif;?>
+
+function getTypesFile(){
+	var select = $('#SELECT_TYPE_FILE');
+	$.ajax({
+        url: '/get_types_file',
+        dataType: 'json',
+        success: function(json) {
+            $.each(json, function(index, value) {
+            	var selected='';
+            	if(index=='"DEVIS"'){
+            		select.append('<option '+selected+' value='+ index +'>'+ value +'</option>');
+            	}
+            });
+        }
+    });
+}
+
+</script>

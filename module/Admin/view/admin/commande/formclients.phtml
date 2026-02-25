@@ -1,0 +1,926 @@
+<?php
+$title = 'Gestion clients | Admin HD DIGITAL';
+$this->headTitle($title);
+?>
+<?php
+
+echo $this->headLink()
+    ->prependStylesheet($this->basePath('ressources_myhd/assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.css'))
+    ->prependStylesheet($this->basePath('ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.css'))
+    ->prependStylesheet($this->basePath('ressources_myhd/assets/global/plugins/fancybox/source/jquery.fancybox.css'))
+    ->prependStylesheet($this->basePath('ressources_myhd/assets/global/plugins/select2/select2.css'))
+    ->prependStylesheet($this->basePath('ressources_myhd/plupload/js/jquery.ui.plupload/css/jquery.ui.plupload.css'))
+    ->prependStylesheet($this->basePath('ressources_myhd/plupload/theme/default.css'))
+    ->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jstree/dist/themes/default/style.min.css' ) )
+    ->prependStylesheet($this->basePath('ressources_myhd/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.css'))
+    ->prependStylesheet($this->basePath('ressources_myhd/assets/global/plugins/bootstrap-datepicker/css/bootstrap-datepicker3.min.css'))
+    ->prependStylesheet($this->basePath('ressources_myhd/css/style.css'));
+?>
+<style>
+.class_btn_back_list_commandes {
+	color: #fdc300 !important;
+}
+</style>
+<div class="row">
+	<div class="col-md-12">
+		<div class="panel panel-ehcg">
+			<div class="panel-heading">
+				<h3 class="panel-title">
+					<i style="color: #3C3C3B;" class="fa fa-chevron-right"></i>
+					Gestion des clients
+				</h3>
+			</div>
+			<div class="panel-body">
+
+			
+				<div class="row">
+					<div class="col-md-12">
+
+						<div class="panel panel-default">
+							<div class="panel-body">
+								<div class="table-toolbar" style="margin-bottom: 0px;">
+									<div class="row">
+									 <div class="col-md-12">
+											<div class="col-md-8 note note-warning fen-war">
+												<div class="col-md-6" style="">
+													<div id="tree_commercial" class="tree-demo">
+														<ul>
+															<?php foreach($rep as $r):if(strlen($r->getRepresentativename())>3):?>
+																
+																<li class="col-md-6"  id="<?=$r->getRepresentativecode() ?>">
+																	<?=substr($r->getRepresentativename(), 0,strpos($r->getRepresentativename(), " ")) ?>
+																</li>
+																
+															<?php endif; endforeach;?>
+															<li class="col-md-12" id="0">Non Affectés</li>
+														</ul>
+													</div>
+												</div>
+												<div class="col-md-6" >
+													<form id="filtre">
+														<div class="form-group">
+															<select id="DAS" class="form-control input-sm" name="DAS" style="height: 22px;padding: 0px 10px;">
+																<option value="">--- DAS ---</option>
+																<?php foreach($das as $d):if($d->getSecteur()!=null):?>
+																	<option value="<?=$d->getSecteur() ?>"><?=$d->getSecteur() ?></option>
+																<?php endif; endforeach;?>
+															</select>
+														</div>
+														<div class="" style="display: flex;margin-left: 0px;">
+															<div class="md-radio" style="padding-right: 15px;">
+														         <input type="radio" class="md-radiobtn" name="type" id="radio_type0" value="" checked="">
+														         <label for="radio_type0"> <span></span> <span class="check"></span> <span class="box"></span>All</label>
+														    </div>
+															<div class="md-radio" style="padding-right: 15px;">
+														         <input type="radio" class="md-radiobtn" name="type" id="radio_type1" value="Client">
+														         <label for="radio_type1"> <span></span> <span class="check"></span> <span class="box"></span>Client</label>
+														    </div>
+														    <div class="md-radio" style="padding-right: 15px;">
+														         <input type="radio" class="md-radiobtn" name="type" id="radio_type2" value="Prospect">
+														         <label for="radio_type2"> <span></span> <span class="check"></span> <span class="box"></span>Prospect</label>
+														    </div>
+														    <div class="md-radio" style="padding-right: 10px;">
+														         <input type="radio" class="md-radiobtn" name="type" id="radio_type3" value="Suspect">
+														         <label for="radio_type3"> <span></span> <span class="check"></span> <span class="box"></span>Suspect</label>
+														    </div>
+													    </div>
+													    <div class="btn-group" style="padding-top: 10px;">
+																			<div
+																				class="input-group input-sm date-picker input-daterange"
+																				data-date-format="dd/mm/yyyy">
+																				<span style="cursor: pointer;" class="input-group-addon">Création Du</span> <input type="text"
+																					class="form-control" name="creation_from" id="creation_from"
+																					autocomplete="off"> <span class="input-group-addon"> Au
+																				</span> <input type="text" autocomplete="off"
+																					class="form-control" name="creation_to" id="creation_to">
+																			</div>
+																		</div>
+													    <div  style="margin-top: 50px;">
+													    	<input class="form-control" type="checkbox" name="limite" value="1" checked=""> Limite 1000 clients
+													    	<button class="btn btn-xs yellow-crusta pull-right search-devis" type="submit">Filtrer</button>
+													    </div>
+													</div>
+												</form>
+											</div>
+											<div class="col-md-4">
+												<div class="btn-group pull-right">
+											  	
+												  	<a href="/new_client" class="btn btn-primary btn-xs">
+														<i class="fa fa-plus"></i> Nouveau Client
+													</a>
+													<?php if($loggedUser->getRankuser() == 3):?>
+													<button type="button" onclick="Dlclient(0)"
+														class="btn btn-danger btn-xs ref-btn ">
+														<i class="fa fa-trash"></i> Supprimer
+													</button>
+													<button type="button" onclick="ADClient(0)"
+														class="btn purple btn-xs btn-srch11">
+														<i class="fa fa-check"></i> Activer / Désactiver
+													</button>
+													<button type="button" onclick="AffectClient()" title="Affecter une liste des clients à un commercial"
+														class="btn red btn-xs btn-danger ref-btn ">
+														<i class="fa fa-random"></i> 
+													</button>
+													<?php endif;?>
+													<?php if($loggedUser->getRankuser() == 3 && $loggedUser->getProfileid()->getIdprofile() == 1):?>
+													<button type="button" onclick="EXPORT_CL(0);" title="Exporter la liste des clients" class="btn btn-warning btn-xs btn-srch" style="margin-left:2px;">
+																	<i class="fa fa-cloud-download"></i> Exporter
+																</button>
+													<?php endif;?>
+													<button type="button"
+														onclick="reload_datatable_clients();"
+														class="btn btn-success btn-xs">
+														<i class="fa fa-refresh"></i> Actualiser
+													</button>
+												</div>
+												<div class="btn-group pull-right" style="padding-top: 25px;">
+													<form id="form_search_clients" >
+														<div class="input-group">
+															<div class="input-cont">
+																<input
+																	placeholder="Rech: code, nom, email, tél, siret ..."
+																	name="search_value" class="form-control input-sm search-int"
+																	type="text" required="required">
+															</div>
+															<span class="input-group-btn">
+																<button type="submit" class="btn yellow-crusta btn-sm search-devis">
+																	<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search bi-svg" viewBox="0 0 16 16">
+																		<path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
+																	</svg>
+																	Rechercher &nbsp; 
+																</button>
+															</span>
+														</div>
+													</form>
+												</div>
+											<?php if($loggedUser->getRankuser() == 3):?>
+											<div class="fileinput fileinput-new pull-right" data-provides="fileinput" style="margin-top: 20px;">
+												<span id="id_block_import" style="padding: 12px;font-size: 11px;"></span>
+												<div class="input-group input-large">
+													<div class="form-control uneditable-input input-fixed"
+														style="" data-trigger="fileinput">
+														<i class="fa fa-file fileinput-exists"></i>&nbsp; <span
+															class="fileinput-filename" id="filename"> </span>
+													</div>
+													<span class="input-group-addon btn btn-file alert-success">
+														<span class="fileinput-new"> <i class="fa fa-file-excel-o"></i>
+															Importer Affectation
+													</span> <span class="fileinput-exists"> <i
+															class="fa fa-retweet"></i>
+													</span> <input type="file" name="..." id="filexls">
+													</span> <a href="javascript:;"
+														class="input-group-addon btn red fileinput-exists"
+														data-dismiss="fileinput"> <i class="fa fa-trash"></i>
+													</a> <span
+														class="input-group-addon btn green btn-file fileinput-exists">
+														&nbsp;<span id="btn_file_import_xls"
+														class="fileinput-exists" onclick="dataImport('')"> Importer</span>
+												
+												</div>
+											</div>
+											<div class="fileinput fileinput-new pull-right" data-provides="fileinput" style="">
+												<div class="input-group input-large">
+													<div class="form-control uneditable-input input-fixed"
+														style="" data-trigger="fileinput">
+														<i class="fa fa-file fileinput-exists"></i>&nbsp; <span
+															class="fileinput-filename" id="filename_cli"> </span>
+													</div>
+													<span class="input-group-addon btn btn-file alert-success">
+														<span class="fileinput-new"> <i class="fa fa-file-excel-o"></i>
+															Importer Liste client&nbsp;
+													</span> <span class="fileinput-exists"> <i
+															class="fa fa-retweet"></i>
+													</span> <input type="file" name="..." id="filexls_cli">
+													</span> <a href="javascript:;"
+														class="input-group-addon btn red fileinput-exists"
+														data-dismiss="fileinput"> <i class="fa fa-trash"></i>
+													</a> <span
+														class="input-group-addon btn green btn-file fileinput-exists">
+														&nbsp;<span id="btn_file_import_xls_cli"
+														class="fileinput-exists" onclick="dataImport('client')"> Importer</span>
+												
+												</div>
+											</div>
+											<?php endif;?>
+										</div>
+									</div>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<table class="table table-striped table-bordered table-hover"
+							id="table_clients">
+							<thead>
+								<tr>
+									<th class="table-checkbox"><input type="checkbox"
+										class="group-checkable"
+										data-set="#table_clients .checkboxes" /></th>
+									<th>Code Client</th>
+									<th>Nom</th>
+									<th>Siret</th>
+									<th>Adresse</th>
+									<th>Chargé</th>
+									<th>Active</th>
+									<th>Web To Print</th>
+									<th width="15%">Contact</th>
+									<th width="20%">Lien qsc</th>
+									<th>Action</th>
+								</tr>
+							</thead>
+							<tbody id="dt_body">
+							</tbody>
+						</table>
+
+
+
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</div>
+</div>
+</div>
+<!-- Modal loading -->
+<div class="modal fade bs-modal-sm" id="modal_loading" tabindex="-1"
+	data-backdrop="static" role="basic" aria-hidden="true">
+	<div class="modal-dialog modal-sm">
+		<div id="modal_loading_body"
+			class="modal-content loading-message loading-message-boxed"></div>
+	</div>
+</div>
+<!--  End loading -->
+
+<!-- /.modal add contact-->
+<div class="modal fade bs-modal-lg" id="modal_add_contact" tabindex="-1"
+	role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-lg" style="width: 60%;">
+		<div class="modal-content" id="modal_content_add_contact"></div>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+</div>
+
+
+<!-- /.modal PDF PROD -->
+<div class="modal fade bs-modal-lg" id="modal_add_livraison_adresse"
+	tabindex="-1" role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-lg">
+		<div class="modal-content">
+			<form id="FORM_ADD_ADRESSE">
+				<div class="modal-header">
+					<button type="button" class="close" data-dismiss="modal"
+						aria-hidden="true"></button>
+					<h4 class="modal-title">
+						<i class="fa fa-truck"></i> Ajouter une Adresse de livraison
+					</h4>
+				</div>
+				<div class="modal-body" id="modal_body_add_livraison_adresse"></div>
+				<div class="modal-footer">
+					<br />
+					<button type="button" data-dismiss="modal" class="btn btn-default">Annuler</button>
+					<button id="btn-save" type="submit" class="btn blue">Enregistrer</button>
+				</div>
+			</form>
+		</div>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+</div>
+<!-- /.modal -->
+<div class="modal fade bs-modal-lg" id="modal_edit_qtes" tabindex="-1"
+	role="dialog" aria-hidden="true">
+	<div class="modal-dialog" id="modal_content_edit_qtes"></div>
+	<!-- /.modal-dialog -->
+</div>
+<!-- /.modal -->
+
+<!-- /.modal invitation-->
+<div class="modal fade bs-modal-lg" id="modal" tabindex="-1"
+	role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-lg" style="width: 60%;">
+		<div class="modal-content" id="modal_content"></div>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+</div>
+
+<?php
+echo $this->headScript()
+	->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/clipboard.min.js' ) )
+    ->prependFile($this->basePath('ressources_myhd/assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.js'))
+    ->prependFile($this->basePath('ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.js'))
+    ->prependFile($this->basePath('ressources_myhd/assets/global/plugins/bootbox/bootbox.min.js'))
+    ->prependFile($this->basePath('ressources_myhd/assets/global/plugins/fancybox/source/jquery.fancybox.pack.js'))
+    ->prependFile($this->basePath('ressources_myhd/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.js'))
+    ->prependFile($this->basePath('ressources_myhd/assets/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js'))
+    ->prependFile($this->basePath('ressources_myhd/assets/global/plugins/datatables/media/js/jquery.dataTables.min.js'))
+    ->prependFile($this->basePath('ressources_myhd/assets/global/plugins/select2/select2_locale_fr.js'))
+    ->prependFile($this->basePath('ressources_myhd/assets/global/plugins/select2/select2.min.js'))
+    ->prependFile($this->basePath('ressources_myhd/plupload/js/i18n/fr.js'))
+    ->prependFile($this->basePath('ressources_myhd/plupload/js/jquery.ui.plupload/jquery.ui.plupload.js'))
+    ->prependFile($this->basePath('ressources_myhd/plupload/js/plupload.full.min.js'))
+    ->prependFile($this->basePath('js/localization_js_validation/messages_fr.js'))
+    ->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jstree/dist/jstree.min.js' ) )
+    ->prependFile($this->basePath('ressources_myhd/assets/global/plugins/jquery-validation/js/jquery.validate.min.js'))
+    ->prependFile($this->basePath('ressources_myhd/assets/global/plugins/jquery-ui/jquery-ui.min.js'));
+?>
+<script type="text/javascript">
+$('li').removeClass('open');
+$('#menu_admin_clients').addClass('active-wtp');
+
+$("a.fancybox-button").fancybox();
+var clipboard = new Clipboard('.clipboard');
+
+$('.date-picker').datepicker({
+    autoclose: true,
+    language: 'fr'
+});
+
+var loader_html = "<div class='loading-message loading-message-boxed'><center><i style='font-size:20px;color:#444868' class='fa fa-spinner fa-spin'></i> Traitement en cours ...veuillez patientez</center></div>";
+var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+
+//table sourcedatatable_adresse_livraison
+	   var table_clients = $('#table_clients');
+	   table_clients.dataTable({
+
+      // Internationalisation. For more info refer to http://datatables.net/manual/i18n
+      "language": {
+	             "processing":"Traitement en cours...",
+	             "aria": {
+	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+	             },
+	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+	             "infoPostFix":    "",
+	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+	             "search": "Filtrer&nbsp;:",
+	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+	             "paginate": {
+	                 "previous":"Pr&eacute;c&eacute;dent",
+	                 "next": "Suivant",
+	                 "last": "Dernier",
+	                 "first": "Premier"
+	             }
+			},
+	"ajax": {
+			"url": "/sourcedatatable_clients/0", // ajax source
+	   },		
+	  "processing": true,
+	  "ordering":false,
+      "bStateSave": true, // save datatable state(pagination, sort, etc) in cookie.
+      "lengthMenu": [
+          [5, 15, 20, -1],
+          [5, 15, 20, "All"] // change per page values here
+      ],
+      // set the initial value
+      "pageLength": 5,            
+      "pagingType": "bootstrap_full_number",
+      "columnDefs": [{  // set default column settings
+          'orderable': false,
+          'targets': [0]
+      }, {
+          "searchable": false,
+          "targets": [0]
+      }],
+  });
+
+  var tableWrapper = jQuery('#table_livraison_commande');
+
+  table_clients.find('.group-checkable').change(function () {
+      var set = jQuery(this).attr("data-set");
+      var checked = jQuery(this).is(":checked");
+      jQuery(set).each(function () {
+          if (checked) {
+              $(this).attr("checked", true);
+              $(this).parents('tr').addClass("active");
+          } else {
+              $(this).attr("checked", false);
+              $(this).parents('tr').removeClass("active");
+          }
+      });
+      jQuery.uniform.update(set);
+  });
+
+  table_clients.on('change', 'tbody tr .checkboxes', function () {
+      $(this).parents('tr').toggleClass("active");
+  });
+
+  tableWrapper.find('.dataTables_length select').addClass("form-control input-xsmall input-inline");
+
+  function reload_datatable_clients(){
+	  table_clients.api().ajax.url( "/sourcedatatable_clients/0").load();
+	}
+
+	//end livraison
+$('#tree_commercial').jstree({
+	"plugins": ["wholerow", "checkbox", "types"],
+    "core" : {
+        "themes" : {
+            "responsive": false
+        },
+ //       "multiple": false,
+    },
+    "types" : {
+        "default" : {
+            "icon" : "fa fa-user icon-state-success icon-lg"
+        },
+        "file" : {
+            "icon" : "fa fa-file icon-state-warning icon-lg"
+        }
+    },
+//                "plugins": ["types"]
+});
+/*$('#tree_commercial').click(function(){
+	$("#id_block_icone_search").html('<i class="fa fa-spinner fa-spin"></i>');
+	$('#dt_body').html('<tr><td colspan="11"><center><i class="fa fa-spinner fa-spin"></i> Chargement en cours ...</center></td></tr>');
+	var formData=[];
+	$("#tree_commercial").find(".jstree-clicked").parent('li').each(function(i, element){
+		 formData.push({name:"commercial[]",value:$(element).attr("id")});	
+	 });
+	$.ajax({			        
+        type : "POST",
+        dataType: 'json',
+        data:  formData,
+        url: "/sourcedatatable_clients",
+        success : function(response) {
+        		$("#id_block_icone_search").html('<i class="m-icon-swapright m-icon-white"></i>');
+        	//console.log(response.aaData.length);
+	        	if (response.aaData.length==0) {
+	        		$('#table_clients').dataTable().fnClearTable();
+	        		
+	        		return 0;
+	        	}  	    
+        		$('#table_clients').dataTable().fnClearTable();
+				$("#table_clients").dataTable().fnAddData(response.aaData, true);
+				
+   	        	},
+   	     error : function(){
+   	    		$("#id_block_icone_search").html('<i class="m-icon-swapright m-icon-white"></i>');
+   	        		$('#table_clients').dataTable().fnClearTable();
+   	        	}
+            
+		});
+});*/
+//SUPPRIMER FICHIER 
+	function Dlclient(id){
+			var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+			var TableauIdProcess = new Array();
+			var j = 0;
+		if(id>0){
+			TableauIdProcess[0]=id;
+		}else{	
+			table_clients.$('input[class="checkboxes"]').each(function(){
+			var checked = jQuery(this).is(":checked");
+			if(checked){
+				TableauIdProcess[j] = jQuery(this).val();
+				j++;
+			}
+			});
+		}
+			
+			if(TableauIdProcess.length<1){
+				bootbox.dialog({
+			                title: "<i class='fa fa-warning'></i> Avertissement",
+			                message: 'Attention aucune ligne n\'est sélectionnée',
+			                buttons: {
+			                    CANCEL: {
+			                        label: "<i class='fa fa-times'></i> Ok"
+			                    }
+			                }
+			            });
+			}else{
+				bootbox.confirm("Voulez vous vraiment supprimer la sélection ?", function(result) {
+					if(result==true){
+						//console.log(TableauIdProcess);
+							$('#modal_loading_body').html(loader_modal_html);
+							$('#modal_loading').modal('show');
+							$.ajax({
+					        url : "/delete_client",
+					        type: 'POST',
+					        dataType: 'json',
+					        data: {selection:TableauIdProcess},
+					        success : function(response){
+					        	 $('#modal_loading').modal('hide'); 
+					        	 if(response.success==true){
+					        		 reload_datatable_clients();
+					        		toastr.success('Suppression avec succès', 'Succès');
+					        	 }else if(response.success==false){
+					        		toastr.error('Erreur de suppression', 'Erreur');
+					        	 }
+					        }
+				    		});
+					}
+				});
+			}
+}
+
+
+
+
+
+//addAdresseLivrason if id client not null
+
+//JQUERY VALIDATION FORM add adresse
+	  var form3 = $('#FORM_ADD_ADRESSE');
+	  var error3 = $('.alert-danger', form3);
+	  var success3 = $('.alert-success', form3);
+		
+	  form3.validate({
+	      errorElement: 'span', //default input error message container
+	      errorClass: 'help-block help-block-error', // default input error message class
+	      focusInvalid: false, // do not focus the last invalid input
+	      ignore: "",  // validate all fields including form hidden input
+	      messages: {
+	      },
+	      rules: {
+
+	    	  
+	    	  Libelle:{
+	              required: true,
+	          },
+	          Adresse1:{
+	              required: true,
+	          },
+// 	    	  EMAIL:{
+// 	              email: true
+// 	          },
+	 
+	          
+	      },
+
+	      invalidHandler: function (event, validator) { //display error alert on form submit              
+	          success3.hide();
+	          error3.show();
+	          Metronic.scrollTo(error3, -200);
+	      },
+
+	      highlight: function (element) { // hightlight error inputs
+	          $(element)
+	              .closest('.form-group').addClass('has-error'); // set error class to the control group
+	      },
+
+	      unhighlight: function (element) { // revert the change done by hightlight
+	          $(element)
+	              .closest('.form-group').removeClass('has-error'); // set error class to the control group
+	      },
+
+	      success: function (label) {
+	          label
+	              .closest('.form-group').removeClass('has-error'); // set success class to the control group
+	      },
+
+	      submitHandler: function (form) {
+	          //success1.show();
+	          error3.hide();
+	         $(form).attr('action', "/form_add_adresse");
+				$('#modal_loading_body').html(loader_modal_html);
+				$('#modal_loading').modal('show');	
+				var formData = $(form).serializeArray();
+				$.ajax({			
+			        url: $(form).attr("action"),          
+			        type : "POST",
+			        dataType:'json',
+			        data:  formData,
+			        success : function(data) {
+			        	if(data.success==true){
+	    	        		$('#modal_loading').modal('hide');
+	    	        		$('#modal_add_livraison_adresse').modal('hide');
+	    	        		
+	    	        		reload_datatable_livraison();
+			        	}
+			         },
+			        error:function(err){
+			        	$('#modal_loading').modal('hide');
+			        
+				    }
+					});     			
+				return false;
+	          
+	      }
+	  });
+	  function getformaddadresse(idadresse,IdCostomer){
+		  if(IdCostomer=0){
+			  toastr.error('Erreur pas de clinet sur commande !!!!!', 'Erreur');
+		  }else{
+			$('#modal_body_add_livraison_adresse').html(loader_modal_html);
+			$('#modal_add_livraison_adresse').modal('show');
+			$.ajax({
+				url : "/get_add_livraison_adresse/"+idadresse+"/"+IdCostomer,
+				success : function(data){
+					$('#modal_body_add_livraison_adresse').html(data);
+				}
+			});
+		  }
+		}
+	 	//Activer - désactiver
+	   	function ADClient(id){
+	   			var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+	    			var TableauIdProcess = new Array();
+	    			var j = 0;
+	 			if(id>0){
+	 				TableauIdProcess[0]=id;
+	 			}else{	
+	 				table_clients.$('input[class="checkboxes"]').each(function(){
+	 	   			var checked = jQuery(this).is(":checked");
+	 	   			if(checked){
+	 	   				TableauIdProcess[j] = jQuery(this).val();
+	 	   				j++;
+	 	   			}
+	 	   			});
+	 			}
+	    			
+	    			if(TableauIdProcess.length<1){
+	    				bootbox.dialog({
+	    			                title: "<i class='fa fa-warning'></i> Avertissement",
+	    			                message: 'Attention aucune ligne n\'est sélectionnée',
+	    			                buttons: {
+	    			                    CANCEL: {
+	    			                        label: "<i class='fa fa-times'></i> Ok"
+	    			                    }
+	    			                }
+	    			            });
+	    			}else{
+	    				bootbox.confirm("Voulez vous vraiment activer ou désactiver la sélection ?", function(result) {
+	    					if(result==true){
+	    	   					//console.log(TableauIdProcess);
+	    	   						$('#modal_loading_body').html(loader_modal_html);
+	    							$('#modal_loading').modal('show');
+	    							$.ajax({
+	 	   					        url : "/activate_client",
+	 	   					        type: 'POST',
+	 	   					        dataType: 'json',
+	 	   					        data: {selection:TableauIdProcess},
+	 	   					        success : function(response){
+	 	   					        	 $('#modal_loading').modal('hide'); 
+	 	   					        	 if(response.success==true){
+	 	   					        		table_clients.DataTable().ajax.reload();
+	 	   					        		toastr.success('Activation ou désactivation avec succès', 'Succès');
+	 	   					        	 }
+	 	   					        }
+	    				    		}); 
+	    					}
+	    				});
+	    			}
+	 	}
+	  //Affecter client comm
+	   	function AffectClient(){
+   			var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+			var TableauIdProcess = new Array();
+			var j = 0;
+		
+			table_clients.$('input[class="checkboxes"]').each(function(){
+       			var checked = jQuery(this).is(":checked");
+       			if(checked){
+       				TableauIdProcess[j] = jQuery(this).val();
+       				j++;
+       			}
+   			});
+	    			
+			if(TableauIdProcess.length<1){
+				bootbox.dialog({
+			                title: "<i class='fa fa-warning'></i> Avertissement",
+			                message: 'Attention aucune ligne n\'est sélectionnée',
+			                buttons: {
+			                    CANCEL: {
+			                        label: "<i class='fa fa-times'></i> Ok"
+			                    }
+			                }
+			            });
+			}else{
+				var slct ='<select id="select_com" class="form-control"><option value="">- Veuillez sélectionner un commercial -</option>';
+				<?php foreach($rep as $r):if(strlen($r->getRepresentativename())>3):?>
+					slct += '<option  value="<?=$r->getRepresentativecode() ?>"><?=substr($r->getRepresentativename(), 0,strpos($r->getRepresentativename(), " ")) ?></option>';
+			    <?php endif; endforeach;?>
+			    slct +='</select>';
+				bootbox.confirm("Voulez vous vraiment affecter la sélection ? <br><br>"+slct, function(result) {
+					
+					if(result==true){
+   						$('#modal_loading_body').html(loader_modal_html);
+						$('#modal_loading').modal('show');
+						$.ajax({
+    				        url : "/user_action/0/Affecter_cli",
+    				        type: 'POST',
+    				        dataType: 'json',
+    				        data: {selection:TableauIdProcess,codecomm:$('#select_com option:selected').val()},
+    				        success : function(response){
+    				        	 $('#modal_loading').modal('hide'); 
+    				        	 if(response.success==true){
+    				        		table_clients.DataTable().ajax.reload();
+    				        		toastr.success('Affectation client avec succès', 'Succès');
+    				        	 }
+    				        }
+			    		}); 
+					}
+				});
+			}
+	 	}
+
+	    $("#form_search_clients,#filtre").submit(function(event){
+	        $("#id_block_icone_search").html('<i class="fa fa-spinner fa-spin"></i>');			
+	        $(this).attr('action', "/sourcedatatable_clients");	  								
+				var formData = $(this).serializeArray();
+				$('#dt_body').html('<tr><td colspan="11"><center><i class="fa fa-spinner fa-spin"></i> Chargement en cours ...</center></td></tr>');
+				$("#tree_commercial").find(".jstree-clicked").parent('li').each(function(i, element){
+					 formData.push({name:"commercial[]",value:$(element).attr("id")});	
+				 });
+				$.ajax({			        
+		        type : "POST",
+		        dataType: 'json',
+		        data:  formData,
+		        url: $(this).attr("action"),
+		        success : function(response) {
+		        		$("#id_block_icone_search").html('<i class="m-icon-swapright m-icon-white"></i>');
+		        	//console.log(response.aaData.length);
+			        	if (response.aaData.length==0) {
+			        		$('#table_clients').dataTable().fnClearTable();
+			        		
+			        		return 0;
+			        	}  	    
+		        		$('#table_clients').dataTable().fnClearTable();
+						$("#table_clients").dataTable().fnAddData(response.aaData, true);
+						
+		   	        	},
+		   	     error : function(){
+		   	    		$("#id_block_icone_search").html('<i class="m-icon-swapright m-icon-white"></i>');
+		   	        		$('#table_clients').dataTable().fnClearTable();
+		   	        	}
+		            
+				});
+				return false;
+			});
+		
+var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+function SHOW_MODAL_INVITATION(idUser){
+	   $('#modal_content').html(loader_modal_html);
+	    $('#modal').modal('show');
+	    $.ajax({
+	    	url : "/get_form_invitation/"+idUser,
+	    	success : function(data){
+	    		$('#modal_content').html(data);
+	    	}
+	    });
+}
+function EXPORT_CL(){
+	Metronic.setAssetsPath("/ressources_myhd/assets/");
+	Metronic.blockUI({
+		message: 'Veuillez patienter...',
+		boxed: true
+	});
+	var TableauIdProcess = new Array();
+	var j = 0;
+		
+	table_clients.$('input[class="checkboxes"]').each(function(){
+		var checked = jQuery(this).is(":checked");
+		if(checked){
+			TableauIdProcess[j] = jQuery(this).val();
+			j++;
+		}
+	});
+	var exp = 0;
+	if(TableauIdProcess.length<1){
+		bootbox.confirm("Voulez vous vraiment exporter tous les clients ?", function(result) {
+			if(result==true){
+				$.ajax({
+			        url : "/export_clients",
+		//	        type: 'POST',
+			        dataType: 'json',
+		//	        data: {selection:TableauIdProcess},//,champsSelection:TableauIdsChamps
+			        success : function(data){
+			        	Metronic.unblockUI(); 
+			        }
+				}).done(function(data){
+					Metronic.unblockUI();
+				     var $a = $("<a>");
+				     $a.attr("href",data.file);
+				     $("body").append($a);
+				
+				  // Return today's date and time
+				     var currentTime = new Date();
+				
+				     // returns the month (from 0 to 11)
+				     var month = currentTime.getMonth() + 1;
+				
+				     // returns the day of the month (from 1 to 31)
+				     var day = currentTime.getDate();
+				
+				     // returns the year (four digits)
+				     var year = currentTime.getFullYear();
+				     					    	     
+				     $a.attr("download","comptes_"+day+month+year+".xls");
+				     $a[0].click();
+				     $a.remove();
+			 });
+			}else{
+				Metronic.unblockUI();
+			}
+		});
+	}else{
+		bootbox.confirm("Voulez vous vraiment exporter la sélection ?", function(result) {
+			if(result==true){
+				$.ajax({
+			        url : "/export_clients",
+			        type: 'POST',
+			        dataType: 'json',
+			        data: {selection:TableauIdProcess},//,champsSelection:TableauIdsChamps
+			        success : function(data){
+			        	Metronic.unblockUI(); 
+			        }
+				}).done(function(data){
+					Metronic.unblockUI();
+				     var $a = $("<a>");
+				     $a.attr("href",data.file);
+				     $("body").append($a);
+				
+				  // Return today's date and time
+				     var currentTime = new Date();
+				
+				     // returns the month (from 0 to 11)
+				     var month = currentTime.getMonth() + 1;
+				
+				     // returns the day of the month (from 1 to 31)
+				     var day = currentTime.getDate();
+				
+				     // returns the year (four digits)
+				     var year = currentTime.getFullYear();
+				     					    	     
+				     $a.attr("download","comptes_"+day+month+year+".xls");
+				     $a[0].click();
+				     $a.remove();
+			 });
+			}else{
+				Metronic.unblockUI();
+			}
+		});
+	}
+}
+function dataImport(type){
+	var data = new FormData();
+	var vl = null;
+	var extensionsValides=new Array('xls','xlsx');
+	if(type == 'client'){
+		vl = $('#filexls_cli').val();
+		$.each($('#filexls_cli')[0].files, function(i, file) {
+    	    data.append('file', file);
+    	});
+	}else{
+		vl = $('#filexls').val();
+		$.each($('#filexls')[0].files, function(i, file) {
+    	    data.append('file', file);
+    	});
+	}
+	
+	
+	if(vl){
+		if(verifFileExtension(vl,extensionsValides)){
+			$('#id_block_import').html("<i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> En cours ...");
+			$.ajax({
+			    url: '/get_task_form/importExcelClient/'+type,
+			    data: data,
+				mimeType:"multipart/form-data",
+			    cache: false,
+			    contentType: false,
+			    processData: false,
+			    dataType: 'json',
+			    type: 'POST',
+			    success: function(data){
+			    	if(data.success){
+ 				    	$('#id_block_import').html(data.message);
+ 				    	table_clients.DataTable().ajax.reload();
+			    	}
+			    	$('.fileinput').fileinput('clear');
+			    }
+			}).done(function( data ) {
+				Metronic.init();
+				$('#resultSearch2').click();
+		    });	
+		}
+	}
+}
+function getExtension(filename)
+{
+    var parts = filename.split(".");
+    return (parts[(parts.length-1)]);
+}    
+
+function verifFileExtension(champ,listeExt)
+{
+	
+	filename = champ;
+	fileExt = getExtension(filename);
+	for (i=0; i < listeExt.length; i++)
+	{
+		if ( fileExt == listeExt[i] ) 
+		{
+			//alert("OK");
+			return (true);
+		}
+	}
+	return (false);
+ }
+</script>

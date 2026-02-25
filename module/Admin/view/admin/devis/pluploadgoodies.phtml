@@ -1,0 +1,109 @@
+<div class="modal-header">
+	<button type="button" class="close" data-dismiss="modal"
+		aria-hidden="true"></button>
+	<h4 class="modal-title"><i class="fa fa-wrench"></i> Importer les emails goodies</h4>
+</div>
+<div class="modal-body">
+	<div class="row">
+		<div class="col-md-12">
+			<div id="message_plupload_goodies"></div>
+			<!-- PLUPLOAD -->
+			<div id="plupload_goodies"></div>
+			<!-- PLUPLOAD -->
+		</div>
+	</div>
+</div>
+<div class="modal-footer">
+	<button type="button" id="BTN_CLOSE_MODAL" class="btn default btn-sm"
+		data-dismiss="modal">
+		<i class="fa fa-times"></i> Fermer
+	</button>
+</div>
+<script type="text/javascript">
+$(function() {
+    $("#plupload_goodies").plupload({
+        // General settings
+        runtimes : 'html5,flash,silverlight,html4',
+        url : "/upload_goodies",
+ 
+        // Maximum file size
+        max_file_size : '300mb',
+ 
+        chunk_size: '2000mb',
+
+ 
+        // Specify what files to browse for
+        filters : [
+			{ title: "Document files", extensions: "txt" },
+        ],
+ 
+        // Rename files by clicking on their titles
+        rename: true,
+         
+        // Sort files
+        sortable: false,
+ 
+        // Enable ability to drag'n'drop files onto the widget (currently only HTML5 supports that)
+        dragdrop: true,
+ 		//
+ 		unique_names:true,
+			//One file
+ 		//multi_selection:false,
+        // Views to activate
+        views: {
+            list: true,
+            thumbs: true, // Show thumbs
+            active: 'thumbs'
+        },
+ 
+        // Flash settings
+        flash_swf_url : '<?php echo $this->basePath('ressources_myhd/plupload/js/Moxie.swf') ?>',
+     
+        // Silverlight settings
+        silverlight_xap_url : '<?php echo $this->basePath('ressources_myhd/plupload/js/Moxie.xap') ?>',
+
+        init: {
+
+            FilesAdded: function (up, files) {
+                },
+            UploadProgress: function(up, file) {
+              	Metronic.setAssetsPath("/ressources_myhd/assets/");
+     		   	Metronic.blockUI({
+     		   		message: 'Veuillez patienter...',
+     		   		boxed: true,
+     		   		baseZ: 1000,
+     		   	});	
+             	var alertMessage='<div class="alert alert-info fade in"><i class="fa fa-spinner fa-spin"></i>  <strong> Traitement en cours ...veuillez patientez</strong></div>';
+             	$('#message_plupload_goodies').html(alertMessage);  
+            },
+            FileUploaded: function (up, files, object) {
+            		//var json = $.parseJSON(object.response);
+                    //console.log(json);     	                         	 
+            },
+            UploadComplete: function (up, files) {
+            	Metronic.unblockUI();  
+            	//console.log(files.length);
+            	if(up.total.failed==0){
+					if(files.length==1){
+                    	var message = files.length + ' fichier a été envoyé avec succès.';
+                    	var styleMessage='<div class="alert alert-success fade in"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>'+
+        	    		'<i class="fa fa-check-circle fa-fw fa-lg"></i> <strong>'+message+'</strong></div>';
+                    }else{
+                    	var message = files.length + ' fichiers ont été envoyés avec succès.';
+                    	var styleMessage='<div class="alert alert-success fade in"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>'+
+        	    		'<i class="fa fa-check-circle fa-fw fa-lg"></i> <strong>'+message+'</strong></div>';
+                    }
+					//reload_table_devis();
+				}else{
+					var message ='Erreur: échec de l\'envoi de fichier (s).';
+					var styleMessage='<div class="alert alert-danger fade in"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>'+
+    	    		'<i class="fa fa-times-circle fa-fw fa-lg"></i> <strong>'+message+'</strong></div>';	
+				}
+				$('#message_plupload_goodies').html(styleMessage);
+				reload_table_devis();
+	        }
+                  
+        }
+    });
+});
+</script>

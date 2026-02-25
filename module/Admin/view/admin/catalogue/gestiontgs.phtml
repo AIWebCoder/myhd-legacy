@@ -1,0 +1,514 @@
+<?php
+$title = 'Gestion des groupes techniques | Admin HD DIGITAL';
+$this->headTitle ( $title );
+?>
+<?php
+
+echo $this->headLink ()->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.css' ) )->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2.css' ) )->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.css' ) );
+?>
+<div class="row">
+	<div class="col-md-12">
+		<div class="panel panel-ehcg">
+			<div class="panel-heading">
+				<h3 class="panel-title">
+					<i style="color: #3C3C3B;" class="fa fa-chevron-right"></i> Gestion
+					des groupes techniques
+				</h3>
+			</div>
+			<div class="panel-body">
+				<div class="row">
+					<div class="col-md-4">
+						<form id="form_search_tgs" style="margin-bottom: 5px;"
+							class="alert alert-warning alert-borderless">
+							<div class="input-group">
+								<div class="input-cont">
+									<input placeholder="Rechercher par code, valeur, type ..."
+										name="search_value" class="form-control input-sm search-int" type="text"
+										required="required">
+								</div>
+								<span class="input-group-btn">
+									<button type="submit" class="btn yellow-crusta btn-sm search-devis">
+										<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search bi-svg" viewBox="0 0 16 16">
+											<path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
+										</svg>
+										Rechercher &nbsp; 
+									</button>
+								</span>
+							</div>
+						</form>
+					</div>
+					<div class="col-md-8">
+						<div class="alert alert-warning alert-borderless">
+							<div class="table-toolbar" style="margin-bottom: 0px;">
+								<div class="row">
+									<div class="col-md-4">
+										<form class="form-inline" role="form">
+											<div class="form-group">
+												<label class="" for="exampleInputEmail2">Code : </label>
+											</div>
+											<div class="form-group">
+												<select id="SELECT_CODE_TECHNICAL_GROUPS"
+													class="form-control input-sm">
+													<option value="TOUT">Tout</option>
+												</select>
+											</div>
+										</form>
+									</div>
+									<div class="col-md-2">
+										<div class="md-checkbox">
+												<input type="checkbox" id="filtre_checkbox_without_code_valeur" class="md-check"> <label
+													for="filtre_checkbox_without_code_valeur"> <span></span> <span class="check"></span>
+													<span class="box"></span> Sans code valeur
+												</label>
+											</div>
+									</div>
+									<div class="col-md-6">
+										<div class="btn-group pull-right">
+											<a style="cursor: pointer;"
+												onclick="GET_FORM_GROUPES_TECHNIQUES(0);"
+												class="btn btn-primary btn-sm"><i class="fa fa-plus"></i>
+												Ajouter groupe technique </a>
+											<button type="button"
+												onclick="reload_table_groupes_techniques();"
+												class="btn btn-info btn-sm btn-srch1">
+												<i class="fa fa-refresh"></i> Actualiser
+											</button>
+											<button type="button" onclick="DL_TG(0);"
+												class="btn btn-danger btn-sm ref-btn">
+												<i class="fa fa-trash"></i> Supprimer
+											</button>
+											<button type="button" onclick="EXPORT(0);"
+												title="Exporter la liste des groupes techniques"
+												class="btn btn-primary btn-sm">
+												<i class="fa fa-cloud-download"></i> Exporter
+											</button>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-md-12">
+						<div class="panel panel-default">
+							<div class="panel-body">
+								<table class="table table-striped table-bordered table-hover"
+									id="table_groupes_techniques">
+									<thead>
+										<tr>
+											<th class="table-checkbox"><input type="checkbox"
+												class="group-checkable"
+												data-set="#table_groupes_techniques .checkboxes" /></th>
+											<th>Code</th>
+											<th>Code valeur (CODE RAPIDE)</th>
+											<th>Valeur</th>
+											<th>Type</th>
+											<th>Action</th>
+										</tr>
+									</thead>
+									<tbody>
+									</tbody>
+								</table>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- /.modal -->
+<div class="modal fade bs-modal-lg" id="modal" tabindex="-1"
+	role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-lg" style="width: 60%;">
+		<div class="modal-content" id="modal_content"></div>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+</div>
+<?php
+echo $this->headScript ()->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootbox/bootbox.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/media/js/jquery.dataTables.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2_locale_fr.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2.min.js' ) )->prependFile ( $this->basePath ( 'js/localization_js_validation/messages_fr.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jquery-validation/js/jquery.validate.min.js' ) );
+?>
+<script type="text/javascript">
+	$('li').removeClass('open');
+	$('#menu_admin_configs').addClass('active-wtp');
+
+	var table_groupes_techniques = $('#table_groupes_techniques');
+	var url="/sdt_technicals_groups";
+	//begin first table
+	table_groupes_techniques.dataTable({
+	//Internationalisation. For more info refer to http://datatables.net/manual/i18n
+	"language": {
+		             "processing":"Traitement en cours...",
+		             "aria": {
+		                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+		                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+		             },
+		             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+		             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+		             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+		             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+		             "infoPostFix":    "",
+		             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+		             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+		             "search": "Filtrer&nbsp;:",
+		             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+		             "paginate": {
+		                 "previous":"Pr&eacute;c&eacute;dent",
+		                 "next": "Suivant",
+		                 "last": "Dernier",
+		                 "first": "Premier"
+		             }
+				},
+		    "ajax": {
+				"url": url, // ajax source
+		     },		
+		  	"processing": true,
+		  	"ordering":false,
+			"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+			"lengthMenu": [
+			 [5, 15, 20, -1],
+			 [5, 15, 20, "All"] // change per page values here
+			],
+			//set the initial value
+			"pageLength": 15,            
+			"pagingType": "bootstrap_full_number",
+			"columnDefs": [{  // set default column settings
+			 'orderable': false,
+			 'targets': [0]
+			}, {
+			 "searchable": false,
+			 "targets": [0]
+			}],
+			"drawCallback": function( settings ) {
+	      		$('[data-toggle="tooltip"]').tooltip();
+	      		$('.popovers').popover();        	
+	  		},
+	  		"fnInitComplete" : function(settings, json){ 
+	      		$('[data-toggle="tooltip"]').tooltip();
+	      		$('.popovers').popover();         
+	  		}
+	});
+
+	var tableWrapper = jQuery('#table_groupes_techniques_wrapper');
+
+	table_groupes_techniques.find('.group-checkable').change(function () {
+	var set = jQuery(this).attr("data-set");
+	var checked = jQuery(this).is(":checked");
+	jQuery(set).each(function () {
+	if (checked) {
+	   $(this).attr("checked", true);
+	   $(this).parents('tr').addClass("active");
+	} else {
+	   $(this).attr("checked", false);
+	   $(this).parents('tr').removeClass("active");
+	}
+	});
+	jQuery.uniform.update(set);
+	});
+
+	table_groupes_techniques.on('change', 'tbody tr .checkboxes', function () {
+	$(this).parents('tr').toggleClass("active");
+	});
+
+	tableWrapper.find('.dataTables_length select').addClass("form-control input-xsmall input-inline");
+
+	function reload_table_groupes_techniques(){
+		var val=$('#SELECT_CODE_TECHNICAL_GROUPS').val();
+
+		var isWithoutCodeValue=null;
+		if ($('#filtre_checkbox_without_code_valeur').is(':checked')) {
+			isWithoutCodeValue='OUI';
+		}
+		//alert(isWithoutCodeValue);
+		if(val=="TOUT"){
+			if(isWithoutCodeValue=='OUI'){
+				$.ajax({			        
+			        type : "POST",
+			        dataType: 'json',
+			        data:  {option:isWithoutCodeValue},
+			        url: url,
+			        success : function(response) {
+				        	if (response.aaData.length==0) {
+				        		$('#table_groupes_techniques').dataTable().fnClearTable();
+				        		
+				        		return 0;
+				        	}  	    
+			        		$('#table_groupes_techniques').dataTable().fnClearTable();
+							$("#table_groupes_techniques").dataTable().fnAddData(response.aaData, true);
+							
+			   	        	},
+			   	     error : function(){
+			   	        		$('#table_groupes_techniques').dataTable().fnClearTable();
+			   	        	}
+			            
+					});
+			}else{
+			 table_groupes_techniques.api().ajax.url( url).load();
+			}
+			 return 0;
+		}else{
+			$.ajax({			        
+		        type : "POST",
+		        dataType: 'json',
+		        data:  {filtre_value:val,option:isWithoutCodeValue},
+		        url: url,
+		        success : function(response) {
+			        	if (response.aaData.length==0) {
+			        		$('#table_groupes_techniques').dataTable().fnClearTable();
+			        		
+			        		return 0;
+			        	}  	    
+		        		$('#table_groupes_techniques').dataTable().fnClearTable();
+						$("#table_groupes_techniques").dataTable().fnAddData(response.aaData, true);
+						
+		   	        	},
+		   	     error : function(){
+		   	        		$('#table_groupes_techniques').dataTable().fnClearTable();
+		   	        	}
+		            
+				});
+		}
+	}
+
+	$("#form_search_tgs").submit(function(event){
+	    $("#id_block_icone_search").html('<i class="fa fa-spinner fa-spin"></i>');			
+		$('#form_search_tgs').attr('action', url);	  								
+			var formData = $(this).serializeArray();
+			$.ajax({			        
+	        type : "POST",
+	        dataType: 'json',
+	        data:  formData,
+	        url: $(this).attr("action"),
+	        success : function(response) {
+	        		$("#id_block_icone_search").html('<i class="m-icon-swapright m-icon-white"></i>');
+		        	if (response.aaData.length==0) {
+		        		$('#table_groupes_techniques').dataTable().fnClearTable();
+		        		return 0;
+		        	}  	    
+	        		$('#table_groupes_techniques').dataTable().fnClearTable();
+					$("#table_groupes_techniques").dataTable().fnAddData(response.aaData, true);
+					
+	   	        	},
+	   	     error : function(){
+	   	    			$("#id_block_icone_search").html('<i class="m-icon-swapright m-icon-white"></i>');
+	   	        		$('#table_groupes_techniques').dataTable().fnClearTable();
+	   	        	}
+	            
+			});
+			return false;
+		});
+
+	$('#SELECT_CODE_TECHNICAL_GROUPS').on('change', function() {
+		  var val=this.value;
+
+		 	 var isWithoutCodeValue=null;
+			if ($('#filtre_checkbox_without_code_valeur').is(':checked')) {
+				isWithoutCodeValue='OUI';
+			}
+			
+		  if(val=="TOUT"){
+			  if(isWithoutCodeValue=='OUI'){
+					$.ajax({			        
+				        type : "POST",
+				        dataType: 'json',
+				        data:  {option:isWithoutCodeValue},
+				        url: url,
+				        success : function(response) {
+					        	if (response.aaData.length==0) {
+					        		$('#table_groupes_techniques').dataTable().fnClearTable();
+					        		
+					        		return 0;
+					        	}  	    
+				        		$('#table_groupes_techniques').dataTable().fnClearTable();
+								$("#table_groupes_techniques").dataTable().fnAddData(response.aaData, true);
+								
+				   	        	},
+				   	     error : function(){
+				   	        		$('#table_groupes_techniques').dataTable().fnClearTable();
+				   	        	}
+				            
+						});
+				}else{
+			  		reload_table_groupes_techniques();
+				}
+			  return 0;
+		  }
+
+		  $.ajax({			        
+		        type : "POST",
+		        dataType: 'json',
+		        data:  {filtre_value:val,option:isWithoutCodeValue},
+		        url: url,
+		        success : function(response) {
+			        	if (response.aaData.length==0) {
+			        		$('#table_groupes_techniques').dataTable().fnClearTable();
+			        		
+			        		return 0;
+			        	}  	    
+		        		$('#table_groupes_techniques').dataTable().fnClearTable();
+						$("#table_groupes_techniques").dataTable().fnAddData(response.aaData, true);
+						
+		   	        	},
+		   	     error : function(){
+		   	        		$('#table_groupes_techniques').dataTable().fnClearTable();
+		   	        	}
+		            
+				});
+		  
+	});
+	getCodesTechnicalsGroups();
+	function getCodesTechnicalsGroups(){
+		var select = $('#SELECT_CODE_TECHNICAL_GROUPS');
+		$.ajax({
+	        url: '/get_codes_tg',
+	        dataType: 'json',
+	        success: function(json) {
+	        	select.empty();
+	            $.each(json, function(index, value) {
+	            	var selected='';
+	            	select.append('<option '+selected+' value='+ index +'>'+ value +'</option>');
+	            });
+	        }
+	    }).done(function( data ) {
+	    	
+		});
+	}
+	
+	var loader_html = "<div class='loading-message loading-message-boxed'><center><i style='font-size:20px;color:#444868' class='fa fa-spinner fa-spin'></i> Traitement en cours ...veuillez patientez</center></div>";
+	var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+
+	function GET_FORM_GROUPES_TECHNIQUES(id){
+		$('#modal_content').html(loader_modal_html);
+		$('#modal').modal('show');
+		$.ajax({
+			type : "POST",
+			url : "/get_form_groupes_techniques/"+id+"/0",
+			success : function(data){
+				$('#modal_content').html(data);
+			}
+		});
+	}
+
+	function DL_TG(id){
+		var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+		var TableauIdProcess = new Array();
+		var j = 0;
+		if(id>0){
+			TableauIdProcess[0]=id;
+		}else{	
+			table_groupes_techniques.$('input[class="checkboxes"]').each(function(){
+			var checked = jQuery(this).is(":checked");
+			if(checked){
+				TableauIdProcess[j] = jQuery(this).val();
+				j++;
+			}
+			});
+		}
+		
+		if(TableauIdProcess.length<1){
+			bootbox.dialog({
+		                title: "<i class='fa fa-warning'></i> Avertissement",
+		                message: 'Attention aucune ligne n\'est sélectionnée',
+		                buttons: {
+		                    CANCEL: {
+		                        label: "<i class='fa fa-times'></i> Ok"
+		                    }
+		                }
+		            });
+		}else{
+			bootbox.confirm("Attention ! Voulez vous vraiment supprimer la sélection ?", function(result) {
+				if(result==true){
+
+						Metronic.setAssetsPath("/ressources_myhd/assets/");
+					   	Metronic.blockUI({
+					   		message: 'Veuillez patienter...',
+					   		boxed: true
+					   	});	
+					
+						$.ajax({
+					        url : "/delete_tg",
+					        type: 'POST',
+					        dataType: 'json',
+					        data: {selection:TableauIdProcess},
+					        success : function(response){
+					        	 Metronic.unblockUI();
+					        	 if(response.success==true){
+					        		 reload_table_groupes_techniques();
+					        		toastr.success('Suppression avec succès', 'Succès');
+					        	 }else if(response.success==false){
+					        		toastr.error('Erreur de suppression', 'Erreur');
+					        	 }
+					        }
+			    		}).done(function( data ) {Metronic.unblockUI();});
+				}
+			});
+		}
+	}
+
+//Afficher la liste des produits associeés au groupe techniques
+function SHOW_PRD(id){
+		$('#modal_content').html(loader_modal_html);
+		$('#modal').modal('show');
+		$.ajax({
+			url : "/get_associed_products/"+id,
+			success : function(data){
+				$('#modal_content').html(data);
+			}
+		});
+}
+
+$('#filtre_checkbox_without_code_valeur').change(function () {
+	reload_table_groupes_techniques();
+});
+/**
+ * Exporter la liste des groupes techniques
+ */
+function EXPORT(id){     	   
+
+	bootbox.confirm("Voulez vous vraiment exporter la liste des groupes techniques ?", function(result) {
+		if(result==true){	
+				Metronic.setAssetsPath("/ressources_myhd/assets/");
+		    	Metronic.blockUI({
+		    		message: 'Veuillez patienter...',
+		    		boxed: true
+		    	});
+				$.ajax({
+			        url : "/export_tg",
+			        //type: 'POST',
+			        dataType: 'json',
+			        //data: {selection:TableauIdProcess},
+			        success : function(data){
+			        	Metronic.unblockUI(); 
+			        }
+	    		}).done(function(data){
+	    		Metronic.unblockUI();
+	    	     var $a = $("<a>");
+	    	     $a.attr("href",data.file);
+	    	     $("body").append($a);
+
+
+	    	  // Return today's date and time
+	    	     var currentTime = new Date();
+
+	    	     // returns the month (from 0 to 11)
+	    	     var month = currentTime.getMonth() + 1;
+
+	    	     // returns the day of the month (from 1 to 31)
+	    	     var day = currentTime.getDate();
+
+	    	     // returns the year (four digits)
+	    	     var year = currentTime.getFullYear();
+	    	     	    	     
+	    	     $a.attr("download","export_list_groupes_techniques_"+day+month+year+".xls");
+	    	     $a[0].click();
+	    	     $a.remove();
+	    	 }); 
+		}
+	});
+
+	return false;
+}
+	
+</script>

@@ -1,0 +1,267 @@
+<?php
+$title = 'Liste des devis | Admin HD DIGITAL';
+$this->headTitle ( $title );
+?>
+
+<?php
+
+echo $this->headLink ()
+->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/admin/pages/css/invoice.css' ) )
+->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.css' ) )
+->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.css' ) )->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2.css' ) )->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.css' ) );
+?>
+<div class="row">
+	<div class="col-md-12">
+		<div class="panel panel-ehcg">
+			<div class="panel-heading">
+				<h3 class="panel-title">
+					<i style="color: #fdc300;" class="fa fa-chevron-right"></i> Liste
+					des devis
+				</h3>
+			</div>
+			<div class="panel-body">
+				<div class="row">
+					<div class="col-md-12">
+						<div class="panel panel-default">
+							<div class="panel-body">
+
+								<div class="row">
+									<div class="col-md-6">
+										<form id="form_search_devis" style="margin-bottom: 5px;"
+											class="alert alert-warning alert-borderless">
+											<div class="input-group">
+												<div class="input-cont">
+													<input
+														placeholder="Rechercher par n° devis, code client, nom client ..."
+														name="search_value" class="form-control input-sm"
+														type="text" required="required">
+												</div>
+												<span class="input-group-btn">
+													<button type="submit" class="btn yellow-crusta btn-sm">
+														Rechercher &nbsp; <span id="id_block_icone_search"><i
+															class="m-icon-swapright m-icon-white"></i></span>
+													</button>
+												</span>
+											</div>
+										</form>
+									</div>
+									<div class="col-md-6">
+										<div class="alert alert-warning alert-borderless">
+											<div class="table-toolbar" style="margin-bottom: 0px;">
+												<div class="row">
+													<div class="col-md-6"></div>
+													<div class="col-md-6">
+														<div class="btn-group pull-right">
+															<button type="button" onclick="reload_table_devis();"
+																class="btn btn-default btn-sm">
+																<i class="fa fa-refresh"></i> Actualiser
+															</button>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-md-12">
+										<div class="panel panel-default">
+											<div class="panel-body">
+												<table
+													class="table table-striped table-bordered table-hover"
+													id="table_devis">
+													<thead>
+														<tr>
+															<th class="table-checkbox"><input type="checkbox"
+																class="group-checkable"
+																data-set="#table_devis .checkboxes" /></th>
+															<th>Date création</th>
+															<th>N° devis</th>
+															<th>Titre</th>
+															<th>Quantité - Prix (&euro;)</th>
+															<!--  <th>Prix (&euro;)</th>-->
+															<th>Délai (J)</th>
+															<th>Etat</th>
+															<th>Action</th>
+														</tr>
+													</thead>
+													<tbody>
+													</tbody>
+												</table>
+											</div>
+										</div>
+									</div>
+								</div>
+
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+<!-- /.modal new rfq-->
+<div class="modal fade bs-modal-lg" id="modal_details_devis"
+	tabindex="-1" role="dialog" aria-hidden="true">
+	<div class="modal-dialog modal-lg" style="width: 60%;">
+		<div class="modal-content" id="modal_details_devis_content">
+			
+		</div>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+</div>
+
+<!-- Modal loading -->
+<div class="modal fade bs-modal-sm" id="modal_loading" tabindex="-1"
+	data-backdrop="static" role="basic" aria-hidden="true">
+	<div class="modal-dialog modal-sm">
+		<div id="modal_loading_body"
+			class="modal-content loading-message loading-message-boxed"></div>
+	</div>
+</div>
+<!--  End loading -->
+<?php
+echo $this->headScript ()
+->prependFile ( $this->basePath ( 'js/scriptdevisTools.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootbox/bootbox.min.js' ) )->
+
+prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/media/js/jquery.dataTables.min.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2_locale_fr.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2.min.js' ) )->
+
+prependFile ( $this->basePath ( 'js/localization_js_validation/messages_fr.js' ) )->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jquery-validation/js/jquery.validate.min.js' ) );
+
+?>
+<script type="text/javascript">
+$('li').removeClass('open');
+$('#menu_admin_devis').addClass('active-wtp');
+
+var loader_html = "<div class='loading-message loading-message-boxed'><center><i style='font-size:20px;color:#444868' class='fa fa-spinner fa-spin'></i> Traitement en cours ...veuillez patientez</center></div>";
+var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+
+var table_devis = $('#table_devis');
+//begin first table
+table_devis.dataTable({
+//Internationalisation. For more info refer to http://datatables.net/manual/i18n
+"language": {
+	             "processing":"Traitement en cours...",
+	             "aria": {
+	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+	             },
+	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+	             "infoPostFix":    "",
+	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+	             "search": "Filtrer&nbsp;:",
+	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+	             "paginate": {
+	                 "previous":"Pr&eacute;c&eacute;dent",
+	                 "next": "Suivant",
+	                 "last": "Dernier",
+	                 "first": "Premier"
+	             }
+			},
+	    "ajax": {
+			"url": "/source_datatable_cdevis/<?=($this->loggedUser->getIdcustomer ())?$this->loggedUser->getIdcustomer ():0;?>", // ajax source
+	     },		
+	  	"processing": true,
+	  	"ordering":false,
+		"bStateSave": true, // save datatable state(pagination, sort, etc) in cookie.
+		"lengthMenu": [
+		 [5, 15, 20, -1],
+		 [5, 15, 20, "All"] // change per page values here
+		],
+		//set the initial value
+		"pageLength": 15,            
+		"pagingType": "bootstrap_full_number",
+		"columnDefs": [{  // set default column settings
+		 'orderable': false,
+		 'targets': [0]
+		}, {
+		 "searchable": false,
+		 "targets": [0]
+		}],
+		"drawCallback": function( settings ) {
+      		$('[data-toggle="tooltip"]').tooltip();
+      		$('.popovers').popover();        	
+  		},
+  		"fnInitComplete" : function(settings, json){ 
+      		$('[data-toggle="tooltip"]').tooltip();
+      		$('.popovers').popover();         
+  		}
+});
+
+var tableWrapper = jQuery('#table_devis_wrapper');
+
+table_devis.find('.group-checkable').change(function () {
+var set = jQuery(this).attr("data-set");
+var checked = jQuery(this).is(":checked");
+jQuery(set).each(function () {
+if (checked) {
+ $(this).attr("checked", true);
+ $(this).parents('tr').addClass("active");
+} else {
+ $(this).attr("checked", false);
+ $(this).parents('tr').removeClass("active");
+}
+});
+jQuery.uniform.update(set);
+});
+
+table_devis.on('change', 'tbody tr .checkboxes', function () {
+$(this).parents('tr').toggleClass("active");
+});
+
+tableWrapper.find('.dataTables_length select').addClass("form-control input-xsmall input-inline");
+
+function reload_table_devis(){
+	table_devis.api().ajax.url( "/source_datatable_cdevis/<?=($this->loggedUser->getIdcustomer ())?$this->loggedUser->getIdcustomer ():0;?>").load();
+}
+
+setInterval(function(){reload_table_devis();}, 30000);
+
+$("#form_search_devis").submit(function(event){
+    $("#id_block_icone_search").html('<i class="fa fa-spinner fa-spin"></i>');			
+	$('#form_search_devis').attr('action', "/source_datatable_cdevis/<?=($this->loggedUser->getIdcustomer ())?$this->loggedUser->getIdcustomer ():0;?>");	  								
+		var formData = $(this).serializeArray();
+		$.ajax({			        
+        type : "POST",
+        dataType: 'json',
+        data:  formData,
+        url: $(this).attr("action"),
+        success : function(response) {
+        		$("#id_block_icone_search").html('<i class="m-icon-swapright m-icon-white"></i>');
+	        	if (response.aaData.length==0) {
+	        		$('#table_devis').dataTable().fnClearTable();
+	        		return 0;
+	        	}  	    
+        		$('#table_devis').dataTable().fnClearTable();
+				$("#table_devis").dataTable().fnAddData(response.aaData, true);
+				
+   	        	},
+   	     error : function(){
+   	    			$("#id_block_icone_search").html('<i class="m-icon-swapright m-icon-white"></i>');
+   	        		$('#table_devis').dataTable().fnClearTable();
+   	        	}
+            
+		});
+		return false;
+	});
+
+function SHOW_DETAILS_DEVIS(idDevis){
+	$('#modal_details_devis_content').html(loader_modal_html);
+	$('#modal_details_devis').modal('show');
+	$.ajax({
+		url : "/get_details_devis/"+idDevis,
+		success : function(data){
+			$('#modal_details_devis_content').html(data);
+		}
+	});
+}
+</script>

@@ -1,0 +1,69 @@
+<div class="row">
+	<div class="col-md-12">
+		<div class="panel panel-default">
+			<div class="panel-heading">
+				<h4 class="panel-title">
+					<i class="fa fa-file-pdf-o"></i>  -- Version : <span class="badge badge-danger">
+<!-- 					<php echo $this->escape($this->nameBat);?> -->
+<!-- 						<php echo $this->escape($this->versionDoc);?> -->
+						</span>
+				</h4>
+			</div>
+			<div id="collapseOne" class="panel-collapse collapse in">
+				<div class="panel-body">
+					<div class="row">
+						<div class="col-md-12">
+							<div class="alert alert-warning">
+								<i class="fa fa-warning fa-fw fa-lg"></i> <strong>Attention!</strong>
+								seules les 10 premières pages sont affichées. Vous pouvez télécharger le fichier BAT afin de valider le document complet.
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-md-12">
+							<div id="accordion" class="panel-group accordion">
+								<div class="panel panel-default">
+									<div class="panel-heading">
+										<h4 class="panel-title">
+											<a href="#collapseHelpAnnotation" data-parent="#accordion"
+												data-toggle="collapse" class="accordion-toggle collapsed"
+												aria-expanded="false"> <i class="fa fa-info-circle"></i>
+												Comment utiliser l'outil d'annotations?
+											</a>
+										</h4>
+									</div>
+									<div class="panel-collapse collapse"
+										id="collapseHelpAnnotation" aria-expanded="false"
+										style="height: 2px;">
+										<div class="panel-body">
+											<center>
+												<img alt=""
+													src="">
+<!-- 													<=$this->baseUrl('resources_fo_ehcg/img/annotations-icons/help-zoom-full.png');?> -->
+											</center>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-md-12">
+							<center>
+								  <iframe id="iframe-zoom" frameborder="0" allowfullscreen
+									marginwidth="0" marginheight="0"
+									style="min-height: 550px;" width="90%"
+									src="http://zoombat.local/php/split_document.php?doc=C97042_TRV_R_50x50_CORPORATE-BOX.pdf"> </iframe>
+								<!-- iframe id="iframe-zoom" frameborder="0" allowfullscreen
+									marginwidth="0" marginheight="0"
+									src="http://flexpaper.ehcg.fr/php/split_document.php?doc=<?=nameBatAvecVersion?>&userid=<?=$idUser;?>&jobid=<?=$idJob?>&versiondoc=<?=$versionDoc?>"
+									src="<php echo $this->urlFlexPaper;?>" width="90%"
+									style="min-height: 550px;"> </iframe-->
+							</center>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

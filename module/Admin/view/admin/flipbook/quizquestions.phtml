@@ -1,0 +1,504 @@
+<style>
+/*.App-header {
+	background-color: #222;
+	padding: 10px;
+	color: white;
+	text-align: center;
+	background: url(<?=$this->basePath ( 'ressources_myhd/img/img_app_satisfaction/IMG_HEADER_1.png' );?>) no-repeat;
+	background-size: cover;
+	min-height: 400px;
+	margin-left: -16px;
+	margin-top: -16px;
+	margin-right: -16px;
+}*/
+body{
+background-color: #fafafa;
+}
+.bg-img-header-1{
+	background: url(<?=$this->basePath ( 'ressources_myhd/img/img_app_satisfaction/IMG_HEADER_1.png' );?>) no-repeat !important;
+}
+.bg-img-header-2{
+	background: url(<?=$this->basePath ( 'ressources_myhd/img/img_app_satisfaction/IMG_HEADER_2.png' );?>) no-repeat !important;
+}
+.bg-img-header-3{
+	background: url(<?=$this->basePath ( 'ressources_myhd/img/img_app_satisfaction/IMG_HEADER_3.png' );?>) no-repeat !important;
+}
+.bg-img-header-4{
+	background: url(<?=$this->basePath ( 'ressources_myhd/img/img_app_satisfaction/IMG_HEADER_4.png' );?>) no-repeat !important;
+}
+.bg-img-header-5{
+	background: url(<?=$this->basePath ( 'ressources_myhd/img/img_app_satisfaction/IMG_HEADER_5.png' );?>) no-repeat !important;
+}
+.bg-img-header-6{
+	background: url(<?=$this->basePath ( 'ressources_myhd/img/img_app_satisfaction/IMG_HEADER_6.png' );?>) no-repeat !important;
+}
+.bg-img-header-7{
+	background: url(<?=$this->basePath ( 'ressources_myhd/img/img_app_satisfaction/IMG_HEADER_7.png' );?>) no-repeat !important;
+}
+.bg-img-header-8{
+	background: url(<?=$this->basePath ( 'ressources_myhd/img/img_app_satisfaction/IMG_HEADER_8.png' );?>) no-repeat !important;
+}
+.App-title {
+	width: 80%;
+	border-radius: 50px !important;
+	margin: auto;
+	position: relative;
+	/*bottom: -93%;*/
+	z-index: 2;
+	box-shadow: 2px 2px 12px -5px #000000;
+	padding: 20px;
+	top: 360;
+	color: #fff;
+	text-align: center;
+}
+
+.color-title-1 {
+	background-image: linear-gradient(-37deg, #e5B204, #fccc2a) !important;
+}
+.color-title-2 {
+	background-image: linear-gradient(-37deg, #81d4fa, #60b4db) !important;
+}
+.color-title-3 {
+	background-image: linear-gradient(-37deg, #fb84a5, #f2537f) !important;
+}
+.color-title-4 {
+	background-image: linear-gradient(-37deg, #bea2e9, #7a639e) !important;
+}
+
+.question-level-1{
+	font-size: 16px !important;
+}
+.question-level-2{
+	font-size: 14px !important;
+	font-style: italic;
+	font-weight: bold;
+}
+.btn-group-toggle>.btn, .btn-group-toggle>.btn-group>.btn {
+    margin-right: 30px !important;
+}
+/**
+* STYLE DES 5 BTN ANSWERS
+*/
+.btn-app-0{
+	border-radius: 5px !important;
+	background-color: #fdc300 !important;
+	border-width: inherit !important;
+	cursor: pointer;
+}
+.btn-app-0:hover, .btn-app-0:focus, .btn-app-0:active, .btn-app-0.active {
+    background-color: #1a98d1 !important;
+}
+
+.btn-app-1{
+	border-radius: 5px !important;
+	background-color: #cf0505 !important;
+	border-width: inherit !important;
+	cursor: pointer;
+}
+.btn-app-1:hover, .btn-app-1:focus, .btn-app-1:active, .btn-app-1.active {
+    background-color: #1a98d1 !important;
+}
+.btn-app-2{
+	border-radius: 5px !important;
+	background-color: #e6b01d !important;
+	border-width: inherit !important;
+	cursor: pointer;
+}
+.btn-app-2:hover, .btn-app-2:focus, .btn-app-2:active, .btn-app-2.active {
+    background-color: #1a98d1 !important;
+}
+.btn-app-3{
+	border-radius: 5px !important;
+	background-color: #a3d552 !important;
+	border-width: inherit !important;
+	cursor: pointer;
+}
+.btn-app-3:hover, .btn-app-3:focus, .btn-app-3:active, .btn-app-3.active {
+    background-color: #1a98d1 !important;
+}
+.btn-app-4{
+	border-radius: 5px !important;
+	background-color: #138f53 !important;
+	border-width: inherit !important;
+	cursor: pointer;
+}
+.btn-app-4:hover, .btn-app-4:focus, .btn-app-4:active, .btn-app-4.active {
+    background-color: #1a98d1 !important;
+}
+
+.popover {
+	border-radius: 20px !important;
+	/*background-color: #f0f0ee !important;*/
+	background-color: rgba(240, 240, 238, .8);
+	border: 0px;
+}
+
+.lb-1{
+	border-radius: 4px !important;
+	background-color: #cf0505 !important;
+}
+.lb-2{
+	border-radius: 4px !important;
+	background-color: #e6b01d !important;
+}
+.lb-3{
+	border-radius: 4px !important;
+	background-color: #a3d552 !important;
+}
+.lb-4{
+	border-radius: 4px !important;
+	background-color: #138f53 !important;
+}
+
+.class-error
+{
+display: block;
+color:red;
+}
+
+/***
+Customized Bootstrap Pagination
+***/
+.pagination {
+  display: inline-block;
+  /*padding-left: inherit !important;
+  margin: 20px 0;
+  border-radius: 4px;
+  margin-left: 30%;*/
+}
+.pagination > li {
+  display: inline;
+}
+.pagination > li > a,
+.pagination > li > span {
+  position: relative;
+  float: left;
+  padding: 3px 3px;
+  margin-left: 6px;
+  line-height: 0.6;
+  color: #fff;
+  text-decoration: none;
+  background-color: #929291;
+  border: 1px solid #ddd;
+  border-radius: 25px !important;
+}
+.pagination > li:first-child > a,
+.pagination > li:first-child > span {
+  margin-left: 0;
+  border-top-left-radius: 4px;
+  border-bottom-left-radius: 4px;
+}
+.pagination > li:last-child > a,
+.pagination > li:last-child > span {
+  border-top-right-radius: 4px;
+  border-bottom-right-radius: 4px;
+}
+.pagination > li > a:hover,
+.pagination > li > span:hover,
+.pagination > li > a:focus,
+.pagination > li > span:focus {
+  z-index: 3;
+  color: #23527c;
+  background-color: #eee;
+  border-color: #ddd;
+}
+.pagination > .active > a,
+.pagination > .active > span,
+.pagination > .active > a:hover,
+.pagination > .active > span:hover,
+.pagination > .active > a:focus,
+.pagination > .active > span:focus {
+  z-index: 2;
+  color: #fff;
+  cursor: default;
+  background-color: #337ab7;
+  border-color: #337ab7;
+}
+.pagination > .disabled > span,
+.pagination > .disabled > span:hover,
+.pagination > .disabled > span:focus,
+.pagination > .disabled > a,
+.pagination > .disabled > a:hover,
+.pagination > .disabled > a:focus {
+  color: #fff;
+  cursor: not-allowed;
+  background-color: #fdc300;
+  border-color: #ddd;
+}
+.pagination-lg > li > a,
+.pagination-lg > li > span {
+  padding: 10px 16px;
+  font-size: 18px;
+  line-height: 1.3333333;
+}
+.pagination-lg > li:first-child > a,
+.pagination-lg > li:first-child > span {
+  border-top-left-radius: 6px;
+  border-bottom-left-radius: 6px;
+}
+.pagination-lg > li:last-child > a,
+.pagination-lg > li:last-child > span {
+  border-top-right-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+.pagination-sm > li > a,
+.pagination-sm > li > span {
+  padding: 5px 10px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.pagination-sm > li:first-child > a,
+.pagination-sm > li:first-child > span {
+  border-top-left-radius: 3px;
+  border-bottom-left-radius: 3px;
+}
+.pagination-sm > li:last-child > a,
+.pagination-sm > li:last-child > span {
+  border-top-right-radius: 3px;
+  border-bottom-right-radius: 3px;
+}
+
+.classHelp{
+	color: #fdc300;
+	font-size: 25px !important;
+	cursor: pointer;
+	float: right;
+}
+.app-separator{
+	margin-bottom: 50px;
+}
+.btn-myhd {
+	color:#fff;
+    background-color: #f6cc07;
+    border-color: #fdc300;
+    border-radius: 20px !important;
+}
+.btn-myhd:hover {
+    color: #212529;
+    background-color: #e0a800;
+    border-color: #d39e00;
+}
+.popover-content {
+	font-size: 10px;
+	padding: 8px;
+}
+</style>
+<?php if ($isResult):?>
+	
+	<div class="page-content cover-background-result text-center">
+		<div class="row">
+			<div class="col-md-12">
+				<div class="wizard-card-hd card-hd">
+					<div class="cover-heading margin-bottom-1">
+						<img width="300px" class="responsive"
+							src="<?=$this->basePath ( '/ressources_myhd/img/LOGO_HAVET_DIGITAL.png');?>">
+					</div>
+					<h2 class="">Merci <?=($userTab!=null)?$userTab['firstnameuser'].' '.$userTab['lastnameuser']:'';?></h2>
+					<p style="" class="lead">Havet Digital vous remercie pour votre retour et votre fidélité. Nous prendrons en considération votre avis afin de répondre au mieux à vos attentes.</p>
+				</div>
+			</div>
+		</div>
+		
+		<p><a href="https://my.havetdigital.fr/visualisation?k=49" class="btn btn-myhd">Voir notre plaquette <i class="fa fa-long-arrow-right"></i></a></p>
+		<p style="margin-bottom: 20px;"><a href="http://my.havetdigital.fr" class="btn btn-myhd">Visiter notre site web <i class="fa fa-long-arrow-right"></i></a></p>
+		<?php echo $this->partial('footer_app'); ?>
+	</div>		
+	<script type="text/javascript">
+	//$( "body" ).addClass( "text-center" );
+	$( "#ID_CONTENT" ).addClass( "cover-background-result" );
+
+	//Envoyer un mail de remerciement
+	
+	sendMailThnx(<?=($userTab!=null)?$userTab['iduser']:0;?>);
+
+	function sendMailThnx(idUser){
+			//console.log('USER : '+idUser);
+			if(idUser>0){
+				$.ajax({
+					url : "/sdt_servey",
+			        type : "POST",
+			        dataType:'json',
+			        data:  {ID_USER:idUser},
+					success : function(data){
+						
+					}
+				}).done(function( data ) {});
+			}
+	}
+	
+	</script>
+<?php else :?>
+	
+	<?php if (count($tabQuestionsAnswers)>0):?>
+	
+	<div class="App-header <?=$CLASS_IMG_HEADER;?>" style="zoom: 0.8;">
+		<div class="App-title <?=$CLASS_COLOR_HEADER;?>">
+			<h4><?=$TXT_HEADER;?></h4>
+		</div>
+	</div>
+		
+	<div class="page-content">
+		<div class="app-separator"></div>
+				<!-- BEGIN PAGE CONTENT-->
+			<div class="row" style="min-height: 230px">
+					<div class="col-md-12">
+						 <form id="FORM_QUESTIONS">
+						 <?php foreach ($tabQuestionsAnswers as $TB):?>
+					<?php foreach ($TB as $i=>$T):?>
+						
+						<p style="margin-left: 3%;margin-right: 3%;text-align: justify;margin-bottom: 20px;margin-top: <?=$i==0&&count($TB)==1&&$T['REQUIRE_FIELDS']!=1?'15px':'5px';?>;font-size: 15px !important;" class="question-level-<?=$T['CLASS_QUESTION'];?>"><?=$T['CONTENT_QUESTION'];?></p>					
+						<?php //var_dump($i);?>
+						<?php if( $i==0):?>
+							<?php if ($SHOW_HELP==true):?>
+								<!-- Content for Popover #1 -->
+								<div class="hidden" id="help-answers"> 
+								  <div class="popover-body">
+								  	<?php if (count($qHelps)>0):?>
+									    <?php foreach ($qHelps as $h):?>
+									    	<p><span class="label label-primary lb-<?=$h->getCode();?>" style="font-size: 9px;padding: 2px 4px 2px 4px;"><?=$h->getCode();?></span> <?=$h->getLabel();?></p>
+									   	<?php endforeach;?>
+								    <?php endif;?>
+								  </div>
+								</div>
+								<p><i id="myHelpPopovers" data-toggle="popover" data-placement="bottom" data-trigger="click" data-popover-content='#help-answers' style="right: 40px !important;position: relative;" class="fa fa-question-circle classHelp"></i></p>		
+							<?php endif;?>
+						<?php endif;?>
+						
+						<?php if ($T['REQUIRE_FIELDS']==1):?>
+							<div class="form-group"><textarea class="form-control" name="TDATA_ANSWERS[<?=$T['ID_QUESTION'];?>][]" placeholder="Message..." rows="6" required="required"></textarea></div>
+							<div class="form-group form-check" style="display: inline-flex;">
+							    <input type="checkbox" checked="checked" class="form-check-input" name="TDATA_ANSWERS[<?=$T['ID_QUESTION'];?>][]" value="1" id="rd1" style="margin: 4px 4px 0 0;">
+							    <label class="form-check-label" for="rd1"> J'accepte que mon avis soit publié sur le site web et les réseaux sociaux de Havet Digital en respectant l'anonymat de mes informations personnelles  ( exemple :  Nicolas M , Société X )</label>
+							  </div>
+						<?php endif;?>
+						
+						<?php if (count($T['ANSWERS'])>0):?>
+							<div class="error-inner"></div>
+							<center>
+								<div class="btn-group btn-group-toggle margin-bottom-1 margin-left-25 group-btn-radio" data-toggle="buttons" style="margin-left: 7%;">
+									<?php foreach ($T['ANSWERS'] as $A):?>
+										<label class="btn btn-primary <?=($A['CLASS_ANSWER']!='')?$A['CLASS_ANSWER']:''?>"> <input type="radio" class="name_radio" value="<?=$A['ID_ANSWER'];?>" name="TDATA_ANSWERS[<?=$T['ID_QUESTION'];?>]" id="option<?=$A['ID_ANSWER'];?>"> <?=$A['CONTENT_ANSWER'];?></label>
+									<?php endforeach;?>
+								</div>
+							</center>
+						<?php endif;?>
+					<?php endforeach;?>
+				<?php endforeach;?>
+				
+				<p>
+					<button style="margin-top: 40px;margin-bottom: 5px;right: 40px !important;position: relative;" type="submit" class="btn btn-start pull-right"><?=($ordreQuestion==11)?'Envoyer':'Suivant';?> <span aria-hidden="true" class="icon-arrow-right"></span></button>
+				</p>
+						 </form>
+					</div>
+				</div>
+				
+				<div class="row" style="height: 180px;">
+					<div class="col-md-12">
+						<div id="dynamic_pager" class="text-center"></div>
+					</div>
+				</div>
+				<!-- END PAGE CONTENT-->
+	</div>
+			
+	<?php endif;?>
+	
+	<?php echo $this->headScript ()
+		->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jquery-bootpag/jquery.bootpag.min.js' ) )
+		->prependFile ( $this->basePath ( 'js/localization_js_validation/messages_fr.js' ) )
+		->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jquery-validation/js/jquery.validate.min.js' ) );
+	?>
+	
+	<script type="text/javascript">
+
+	$('#dynamic_pager').bootpag({
+        paginationClass: 'pagination pagination-sm',
+        next: null,
+        prev: null,
+        total: <?=$NB_QUESTIONS;?>,
+        page: <?=$ordreQuestion;?>,
+        maxVisible: <?=$NB_QUESTIONS;?>,
+        leaps: true, 
+    }).on('page', function(event, num){
+        //$("#dynamic_pager_content2").html("Page " + num + " content here"); // or some ajax content loading...
+    });
+
+	$('#dynamic_pager ul li a').each(function(i){
+			$(this).html(''); // This is your rel value
+			//console.log($( this ));
+	});
+	
+	/*
+	$( "#FORM_QUESTIONS" ).submit(function( event ) {
+		  //console.log( $( this ).serializeArray() );
+		  var data=$( this ).serializeArray();
+		  nextQuestion(<?=$idTheme;?>,<?=$idTest;?>,<?=$ordreNext;?>,data);
+		  event.preventDefault();
+	});
+	*/
+	
+	//JQUERY VALIDATION FORM
+	var form2 = $('#FORM_QUESTIONS');
+	var error2 = $('.alert-danger', form2);
+	var success2 = $('.alert-success', form2);
+		
+	form2.validate({
+	    errorElement: 'span', //default input error message container
+	    errorClass: 'help-block help-block-error', // default input error message class
+	    focusInvalid: false, // do not focus the last invalid input
+	    ignore: "",  // validate all fields including form hidden input
+	    messages: {
+	    },
+	    rules: {
+	    	
+	    },
+	    errorElement: 'span',
+	    errorClass: 'class-error',
+	    errorPlacement: function(error, element) {
+	    	/*if (element.attr("type") == "radio") {
+	            error.insertBefore(element);
+	        } else {
+	            error.insertAfter(element);
+	        }*/
+	
+	        if ( element.is(":radio") ) {
+	            //console.log(element.parent().parent());
+	            //error.prependTo( element.parent().parent().parent().find("div.error-inner") );
+	            //error.prependTo( element.parent().parent().parent().find("p") );
+	        	error.insertAfter( element.parent().parent() );
+	        }
+	        else { // This is the default behavior of the script
+	            error.insertAfter( element );
+	        }
+	        
+	    },
+	    submitHandler: function (form) {
+				var formData = $(form).serializeArray();
+				//console.log(formData);
+				nextQuestion(<?=$idTheme;?>,<?=$idTest;?>,<?=$ordreNext;?>,formData);
+				return false;   
+	    }
+	});
+	
+	
+	
+	$('.name_radio').each(function() {
+	    $(this).rules("add", 
+	        {
+	            required: true,
+	            messages: {
+	                required: "Veuillez sélectionner une réponse ! ",
+	            }
+	        });
+	});
+	
+	
+	$("#myHelpPopovers").popover({
+		html : true, 
+	    placement : 'bottom',
+	    content: function() {
+	        var content = $(this).attr("data-popover-content");
+	        return $(content).children(".popover-body").html();
+	    }
+	});	
+	</script>
+<?php endif;?>

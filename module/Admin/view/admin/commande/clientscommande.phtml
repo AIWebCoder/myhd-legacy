@@ -1,0 +1,422 @@
+<?php
+$title = 'Liste des commandes | Admin HD DIGITAL';
+$this->headTitle($title);
+?>
+<?php
+
+echo $this->headLink()
+	->prependStylesheet($this->basePath('ressources_myhd/assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.css'))
+	->prependStylesheet($this->basePath('ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.css'))
+	->prependStylesheet($this->basePath('ressources_myhd/assets/global/plugins/select2/select2.css'))
+	->prependStylesheet($this->basePath('ressources_myhd/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.css'))
+	->prependStylesheet($this->basePath('ressources_myhd/css/style.css'));
+?>
+<style>
+	tr>td.details2 {
+		background-color: #fce6cc !important;
+	}
+</style>
+<div class="row">
+	<div class="col-md-12">
+		<div class="panel panel-ehcg">
+			<div class="panel-heading">
+				<h3 class="panel-title">
+					<i style="color: #3C3C3B;" class="fa fa-chevron-right"></i> Liste clients commandes
+				</h3>
+			</div>
+			<div class="panel-body">
+				<div class="row">
+					<div class="col-md-12">
+						<div class="panel panel-default">
+							<div class="panel-body">
+
+								<div class="row">
+									<div class="col-md-6">
+										<form id="form_search_jobs" style="margin-bottom: 5px;"
+											class="alert alert-warning alert-borderless">
+											<div class="input-group">
+												<div class="input-cont">
+													<input placeholder="Rechercher par client, nom client ..."
+														name="search_value" class="form-control input-sm search-int"
+														type="text" required="required">
+												</div>
+												<span class="input-group-btn">
+													<button type="submit" class="btn yellow-crusta btn-sm search-devis">
+														<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+															fill="currentColor" class="bi bi-search bi-svg"
+															viewBox="0 0 16 16">
+															<path
+																d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z" />
+														</svg>
+														Rechercher &nbsp;
+													</button>
+												</span>
+											</div>
+										</form>
+									</div>
+									<div class="col-md-6">
+										<div class="alert alert-warning alert-borderless">
+											<div class="table-toolbar" style="margin-bottom: 0px;">
+												<div class="row">
+													<div class="col-md-8">
+
+														<!--<form  id="FORM_SEARCH_DEVIS_BY_NUMBER" class="form-inline" role="form"> -->
+														<!--	<div class="form-group"> -->
+														<!--		<label class="sr-only" for="InputNumDevis">N° devis</label> <input type="text" name="DEVIS_NUMERO" -->
+														<!--			class="form-control input-sm" id="InputNumDevis" -->
+														<!--			placeholder="N° devis"> -->
+														<!--	</div> -->
+														<!--	<div class="form-group"> -->
+														<!--		<label class="sr-only" for="InputVarDevis">Variante</label> -->
+														<!--		<input type="text" class="form-control input-sm" name="DEVIS_VAR" -->
+														<!--			id="InputVarDevis" placeholder="N° variante"> -->
+														<!--	</div> -->
+														<!--	<button title="Rechercher le devis" type="submit" class="btn btn-primary btn-sm tooltips"><i class="fa fa-search"></i></button> -->
+														<!--</form> -->
+
+
+														<form id="FORM_RANGE_DATE">
+															<div style="margin-bottom: 0px;" class="form-group">
+																<div class="col-md-8">
+																	<div style="width: 100% !important;"
+																		class="input-group input-medium date-picker input-daterange"
+																		data-date="15-12-2020"
+																		data-date-format="dd-mm-yyyy">
+																		<span class="input-group-addon">Du </span>
+																		<input type="text"
+																			value="<?= $dateInitialSystem->format('d-m-Y'); ?>"
+																			class="form-control"
+																			placeholder="jj-mm-yyyy"
+																			id="INPUT_DATE_RANGE_TO_RECAP"
+																			name="DATE_RANGE_TO">
+																		<span class="input-group-addon">Au </span>
+																		<input type="text"
+																			value="<?= $dateNow->format('d-m-Y'); ?>"
+																			class="form-control"
+																			placeholder="jj-mm-yyyy"
+																			id="INPUT_DATE_RANGE_TO_RECAP"
+																			name="DATE_RANGE_TO">
+																	</div>
+																	<!-- /input-group -->
+																</div>
+																<div class="col-md-2">
+																	<button type="submit" id=""
+																		class="btn btn-sm blue btn-srch11">
+																		<i class="fa fa-refresh"></i> Mettre à jour
+																	</button>
+																</div>
+															</div>
+														</form>
+
+													</div>
+													<div class="col-md-4">
+														<div class="btn-group pull-right">
+															<!-- <a href="/edit_devis/0" id="" -->
+															<!-- class="btn btn-default btn-sm"><i class="fa fa-plus"></i> -->
+															<!-- Nouveau devis </a> -->
+															<button type="button" onclick="reload_table_commandes();"
+																class="btn btn-info btn-sm tooltips btn-srch1">
+																<i class="fa fa-refresh"></i> Actualiser
+															</button>
+															<button type="button" onclick="EXPORT(0);"
+																title="Exporter toute la liste des clients"
+																class="btn red btn-sm tooltips btn-srch">
+																<i class="fa fa-cloud-download"></i> Exporter
+															</button>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-md-12">
+										<div class="panel panel-default">
+											<div class="panel-body">
+												<table class="table table-striped table-bordered table-hover"
+													id="table_commandes">
+													<thead>
+														<tr>
+															<th width="10"></th>
+															<th>ID</th>
+															<th>Client</th>
+															<th>Nb devis</th>
+															<th>Nb commandes</th>
+															<th>Ca Myhd (&euro;)</th>
+															<th>Ca CMD (&euro;)</th>
+															<th>Ca Facturation (&euro;)</th>
+															<!--
+															<th>Total validé (&euro;)</th>
+															-->
+															<th>Nombre commandes par état</th>
+														</tr>
+													</thead>
+													<tbody>
+													</tbody>
+												</table>
+											</div>
+										</div>
+									</div>
+								</div>
+
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- Modal loading -->
+<div class="modal fade bs-modal-sm" id="modal_loading" tabindex="-1" data-backdrop="static" role="basic"
+	aria-hidden="true">
+	<div class="modal-dialog modal-sm">
+		<div id="modal_loading_body" class="modal-content loading-message loading-message-boxed"></div>
+	</div>
+</div>
+<!--  End loading -->
+<?php
+echo $this->headScript()->
+		// ->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.js' ) )
+	prependFile($this->basePath('ressources_myhd/assets/global/plugins/bootstrap-toastr/toastr.min.js'))->prependFile($this->basePath('ressources_myhd/assets/global/plugins/bootbox/bootbox.min.js'))->
+		// ->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/fancybox/source/jquery.fancybox.pack.js' ) )
+	prependFile($this->basePath('ressources_myhd/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.js'))->prependFile($this->basePath('ressources_myhd/assets/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js'))->prependFile($this->basePath('ressources_myhd/assets/global/plugins/datatables/media/js/jquery.dataTables.min.js'))->prependFile($this->basePath('ressources_myhd/assets/global/plugins/select2/select2_locale_fr.js'))->prependFile($this->basePath('ressources_myhd/assets/global/plugins/select2/select2.min.js'))->
+		// ->prependFile ( $this->basePath ( 'ressources_myhd/plupload/js/i18n/fr.js' ) )
+// ->prependFile ( $this->basePath ( 'ressources_myhd/plupload/js/jquery.ui.plupload/jquery.ui.plupload.js' ) )
+// ->prependFile ( $this->basePath ( 'ressources_myhd/plupload/js/plupload.full.min.js' ) )
+	prependFile($this->basePath('js/localization_js_validation/messages_fr.js'))->prependFile($this->basePath('ressources_myhd/assets/global/plugins/jquery-validation/js/jquery.validate.min.js'));
+// ->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jquery-ui/jquery-ui.min.js' ) )
+
+?>
+<script type="text/javascript">
+	$('li').removeClass('open');
+	$('#menu_admin_commandes').addClass('active-wtp');
+
+	$('.date-picker').datepicker({
+		language: 'fr',
+		autoclose: true,
+	});
+
+	var loader_html = "<div class='loading-message loading-message-boxed'><center><i style='font-size:20px;color:#444868' class='fa fa-spinner fa-spin'></i> Traitement en cours ...veuillez patientez</center></div>";
+	var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+
+	var table_commandes = $('#table_commandes');
+	var url = '/dt_clients_commandes';
+	//begin first table
+	var oTable = table_commandes.dataTable({
+		"language": {
+			"processing": "Traitement en cours...",
+			"aria": {
+				"sortAscending": ": activer pour trier la colonne par ordre croissant",
+				"sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+			},
+			"emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+			"info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+			"infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+			"infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+			"infoPostFix": "",
+			"loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+			"lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+			"search": "Filtrer&nbsp;:",
+			"zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+			"paginate": {
+				"previous": "Pr&eacute;c&eacute;dent",
+				"next": "Suivant",
+				"last": "Dernier",
+				"first": "Premier"
+			}
+		},
+		"ajax": {
+			"url": url, // ajax source
+		},
+		"processing": true,
+		"ordering": true,
+		"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+		"lengthMenu": [
+			[5, 15, 20, -1],
+			[5, 15, 20, "All"] // change per page values here
+		],
+		//set the initial value
+		"pageLength": 15,
+		"pagingType": "bootstrap_full_number",
+		"columnDefs": [
+			{  // set default column settings
+				'orderable': false,
+				'targets': [0]
+			}, {
+				"searchable": false,
+				"targets": [0]
+			},
+			{
+				"targets": [1],
+				"visible": false,
+				"searchable": false
+			}
+		]
+	});
+
+	table_commandes.find('.group-checkable').change(function () {
+		var set = jQuery(this).attr("data-set");
+		var checked = jQuery(this).is(":checked");
+		jQuery(set).each(function () {
+			if (checked) {
+				$(this).attr("checked", true);
+				$(this).parents('tr').addClass("active");
+			} else {
+				$(this).attr("checked", false);
+				$(this).parents('tr').removeClass("active");
+			}
+		});
+		jQuery.uniform.update(set);
+	});
+
+	table_commandes.on('change', 'tbody tr .checkboxes', function () {
+		$(this).parents('tr').toggleClass("active");
+	});
+
+	table_commandes.on('click', ' tbody td .row-details', function () {
+
+		var nTr = $(this).parents('tr')[0];
+		if (oTable.fnIsOpen(nTr)) {
+
+			/* This row is already open - close it */
+			$(this).addClass("row-details-close").removeClass("row-details-open");
+			oTable.fnClose(nTr);
+
+		} else {
+			/* Open this row */
+			var idClient = this.id;
+			//alert(idClient);
+			getDevisClient(this.id);
+			$(this).addClass("row-details-open").removeClass("row-details-close");
+			oTable.fnOpen(nTr, fnFormatDetails(oTable, nTr), 'details details2');
+		}
+	});
+
+	function reload_table_commandes() {
+		table_commandes.api().ajax.url(url).load();
+	}
+
+	function fnFormatDetails(oTable, nTr) {
+		var aData = oTable.fnGetData(nTr);
+		var sOut = '<div id="table_commandes_' + aData[1] + '"></div>';
+		return sOut;
+	}
+
+	function getDevisClient(idClient) {
+		$.ajax({
+			url: '/get_list_devis/' + idClient,
+			success: function (data) {
+				$('#table_commandes_' + idClient).html(data);
+			}
+		}).done(function () {
+
+		});
+	}
+
+	$("#form_search_jobs").submit(function (event) {
+		$("#id_block_icone_search").html('<i class="fa fa-spinner fa-spin"></i>');
+		$('#form_search_jobs').attr('action', url);
+		var formData = $(this).serializeArray();
+		$.ajax({
+			type: "POST",
+			dataType: 'json',
+			data: formData,
+			url: $(this).attr("action"),
+			success: function (response) {
+				$("#id_block_icone_search").html('<i class="m-icon-swapright m-icon-white"></i>');
+				if (response.aaData.length == 0) {
+					$('#table_commandes').dataTable().fnClearTable();
+					return 0;
+				}
+				$('#table_commandes').dataTable().fnClearTable();
+				$("#table_commandes").dataTable().fnAddData(response.aaData, true);
+
+			},
+			error: function () {
+				$("#id_block_icone_search").html('<i class="m-icon-swapright m-icon-white"></i>');
+				$('#table_commandes').dataTable().fnClearTable();
+			}
+
+		});
+		return false;
+	});
+
+	function EXPORT(id) {
+		Metronic.setAssetsPath("/ressources_myhd/assets/");
+		Metronic.blockUI({
+			message: 'Veuillez patienter...',
+			boxed: true
+		});
+
+		var d1 = $("#INPUT_DATE_RANGE_FROM_RECAP").val();
+		var d2 = $("#INPUT_DATE_RANGE_TO_RECAP").val();
+
+		//console.log(d1+'============>'+d2);return false;
+
+		$.ajax({
+			url: url,
+			type: 'POST',
+			dataType: 'json',
+			data: { EXPORT: 1, EXPORT_DATE_RANGE_FROM: d1, EXPORT_DATE_RANGE_TO: d2 },
+			success: function (data) {
+				Metronic.unblockUI();
+			}
+		}).done(function (data) {
+			Metronic.unblockUI();
+			var $a = $("<a>");
+			$a.attr("href", data.file);
+			$("body").append($a);
+
+			// Return today's date and time
+			var currentTime = new Date();
+
+			// returns the month (from 0 to 11)
+			var month = currentTime.getMonth() + 1;
+
+			// returns the day of the month (from 1 to 31)
+			var day = currentTime.getDate();
+
+			// returns the year (four digits)
+			var year = currentTime.getFullYear();
+
+			$a.attr("download", "export_list_clients_cmds_" + day + month + year + ".xls");
+			$a[0].click();
+			$a.remove();
+		});
+	}
+
+	$("#FORM_RANGE_DATE").submit(function (event) {
+
+		Metronic.setAssetsPath("/ressources_myhd/assets/");
+		Metronic.blockUI({
+			message: 'Veuillez patienter...',
+			boxed: true
+		});
+
+		$('#FORM_RANGE_DATE').attr('action', url);
+		var formData = $(this).serializeArray();
+		$.ajax({
+			type: "POST",
+			dataType: 'json',
+			data: formData,
+			url: $(this).attr("action"),
+			success: function (response) {
+				if (response.aaData.length == 0) {
+					$('#table_commandes').dataTable().fnClearTable();
+					return 0;
+				}
+				$('#table_commandes').dataTable().fnClearTable();
+				$("#table_commandes").dataTable().fnAddData(response.aaData, true);
+
+			},
+			error: function () {
+				$('#table_commandes').dataTable().fnClearTable();
+			}
+
+		}).done(function (data) { Metronic.unblockUI(); });
+		return false;
+	});
+
+</script>

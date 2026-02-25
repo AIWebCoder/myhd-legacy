@@ -1,0 +1,413 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+<meta property="og:title" content="*|MC:SUBJECT|*" />
+<title><?php echo $this->title_mail;?></title>
+<!--  <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css?family=Maven+Pro"/>-->
+<style type="text/css">
+.font-havet-digital{
+	font-family: Mark Pro;
+}
+.table {
+    font-family: Mark Pro;
+    width: 100%;
+    max-width: 100%;
+    background-color: transparent;
+    border-spacing: 0;
+    border-collapse: collapse;
+    display: table;
+    border-color: grey;
+}
+.table thead {
+    background-color: #000 !important;
+}
+.table tbody {
+    display: table-row-group;
+    vertical-align: middle;
+    border-color: inherit;
+}
+.table-striped > tbody > tr:nth-of-type(odd) {
+  background-color: #f9f9f9;
+}
+
+.table>tbody>tr>td, .table>tbody>tr>th, .table>tfoot>tr>td, .table>tfoot>tr>th, .table>thead>tr>td, .table>thead>tr>th {
+    padding: 8px;
+    line-height: 1.42857143;
+    vertical-align: top;
+    border-top: 1px solid #1d1600;
+}
+
+#outlook a {
+	padding: 0;
+}
+
+body {
+	width: 100% !important;
+}
+
+.ReadMsgBody {
+	width: 100%;
+}
+
+.ExternalClass {
+	width: 100%;
+}
+
+body {
+	-webkit-text-size-adjust: none;
+}
+
+body {
+	margin: 0;
+	padding: 0;
+}
+
+img {
+	border: 0;
+	height: auto;
+	line-height: 100%;
+	outline: none;
+	text-decoration: none;
+}
+
+table td {
+	border-collapse: collapse;
+}
+
+#backgroundTable {
+	height: 100% !important;
+	margin: 0;
+	padding: 0;
+	width: 100% !important;
+}
+
+body, #backgroundTable {
+	background-color: #EEEEEE;
+}
+
+#templateContainer {
+	/*border: 1px solid #fdc300;*/
+}
+
+p {
+	margin-top: 2px;
+	margin-bottom: 2px;
+}
+
+h1, .h1 {
+	color: #202020;
+	display: block;
+	font-family: Mark Pro;
+	font-size: 34px;
+	font-weight: bold;
+	line-height: 100%;
+	margin-top: 0;
+	margin-right: 0;
+	margin-bottom: 10px;
+	margin-left: 0;
+	text-align: left;
+}
+
+h2, .h2 {
+	color: #202020;
+	display: block;
+	font-family: Mark Pro;
+	font-size: 30px;
+	font-weight: bold;
+	line-height: 100%;
+	margin-top: 0;
+	margin-right: 0;
+	margin-bottom: 10px;
+	margin-left: 0;
+	text-align: left;
+}
+
+h3, .h3 {
+	color: #202020;
+	display: block;
+	font-family: Mark Pro;
+	font-size: 26px;
+	font-weight: bold;
+	line-height: 100%;
+	margin-top: 0;
+	margin-right: 0;
+	margin-bottom: 10px;
+	margin-left: 0;
+	text-align: left;
+}
+
+h4, .h4 {
+	color: #202020;
+	display: block;
+	font-family: Mark Pro;
+	font-size: 22px;
+	font-weight: bold;
+	line-height: 100%;
+	margin-top: 0;
+	margin-right: 0;
+	margin-bottom: 10px;
+	margin-left: 0;
+	text-align: left;
+}
+
+h5, .h5 {
+	color: #202020;
+	display: block;
+	font-family: Mark Pro;
+	font-size: 20px;
+	font-weight: bold;
+	line-height: 100%;
+	margin-top: 8px;
+	margin-right: 0;
+	margin-bottom: 0px;
+	margin-left: 0;
+	text-align: center;
+}
+
+#templateHeader {
+	background-color: #FFFFFF;
+	border-bottom: 0;
+}
+
+.headerContent {
+	color: #202020;
+	font-family: Mark Pro;
+	font-size: 34px;
+	font-weight: bold;
+	line-height: 100%;
+	padding: 0;
+	text-align: center;
+	vertical-align: middle;
+}
+
+.headerContent a:link, .headerContent a:visited, .headerContent a .yshortcuts
+	{
+	color: #58DDD0;
+	font-weight: normal;
+	text-decoration: underline;
+}
+
+#headerImage {
+	height: auto;
+	max-width: 600px !important;
+}
+
+#templateContainer, .bodyContent {
+	background-color: #FFFFFF;
+}
+
+.bodyContent div {
+	color: #505050;
+	font-family: Mark Pro;
+	font-size: 14px;
+	line-height: 150%;
+	text-align: left;
+}
+
+.bodyContent div a:link, .bodyContent div a:visited, .bodyContent div a .yshortcuts
+	{
+	color: #58DDD0;
+	font-weight: normal;
+	text-decoration: underline;
+}
+
+.templateDataTable {
+	background-color: #FFFFFF;
+	border: 1px solid #DDDDDD;
+}
+
+.dataTableHeading {
+	background-color: #eaeaea;
+	/*color: #fdc300;*/
+	font-family: Mark Pro;
+	font-size: 14px;
+	font-weight: normal;
+	line-height: 150%;
+	text-align: left;
+}
+
+.dataTableHeading a:link, .dataTableHeading a:visited, .dataTableHeading a .yshortcuts
+	{
+	color: #FFFFFF;
+	font-weight: bold;
+	text-decoration: underline;
+}
+
+.dataTableContent {
+	border-top: 1px solid #DDDDDD;
+	border-bottom: 0;
+	color: #202020;
+	font-family: Mark Pro;
+	font-size: 12px;
+	font-weight: bold;
+	line-height: 150%;
+	text-align: left;
+}
+
+.dataTableContent a:link, .dataTableContent a:visited, .dataTableContent a .yshortcuts
+	{
+	color: #202020;
+	font-weight: bold;
+	text-decoration: underline;
+}
+
+.templateButton {
+	background-color: #fdc300;
+	border: 0;
+	border-collapse: separate !important;
+	border-bottom: 4px solid #c7a01b;
+}
+
+.templateButton, .templateButton a:link, .templateButton a:visited,
+	.templateButton a .yshortcuts {
+	color: #1d1600;
+	font-family: Mark Pro;
+	font-size: 14px;
+	font-weight: bold;
+	letter-spacing: -.5px;
+	line-height: 100%;
+	text-align: center;
+	text-decoration: none;
+}
+
+.bodyContent img {
+	display: inline;
+	height: auto;
+}
+
+#templateFooter {
+	background-color: #FFFFFF;
+	border-top: 0;
+}
+
+.footerContent div {
+	color: #707070;
+	font-family: Mark Pro;
+	font-size: 12px;
+	line-height: 125%;
+	text-align: center;
+}
+
+.footerContent div a:link, .footerContent div a:visited, .footerContent div a .yshortcuts
+	{
+	color: #58DDD0;
+	font-weight: normal;
+	text-decoration: underline;
+}
+
+.footerContent img {
+	display: inline;
+}
+
+#utility {
+	background-color: #FFFFFF;
+	border: 0;
+}
+
+#utility div {
+	text-align: center;
+}
+
+#monkeyRewards img {
+	max-width: 190px;
+}
+.alert {
+	font-size: 13px;
+	padding: 5px;
+	margin-bottom: 20px;
+	border: 1px solid transparent;
+}
+
+.alert-warning {
+	background-color: #fcf8e3;
+	border-color: #faebcc;
+	color: #8a6d3b;
+}
+tr, td, th, tbody, thead, tfoot {
+    page-break-inside: avoid !important;
+}
+
+.infos{
+	position: absolute;
+	top: 20px;
+	right: 30px;
+	float: right;
+}
+
+.content{
+	margin: 80px 30px 0px 50px;
+}
+
+.cb{clear: both;}
+
+.items{
+	margin: 20px 0;
+	width: 100%;
+	border-spacing: 0;
+	border-collapse: collapse;
+}
+
+.items tbody tr:nth-child(odd){
+	background: #f6f6f6;
+}
+
+.items th{
+	
+	border-top: none;
+	text-align: left;
+	padding: 5px 3px;
+	font-size: 0.9em;
+}
+
+.items td{
+	border: 1px solid #cccccc;
+	padding: 5px;
+	border-left: none;
+	border-right: none;
+	font-size: 0.8em;
+}
+
+.total{
+	background-color: transparent !important;
+}
+
+.total td{
+	border: none !important;
+	padding: 5px 10px;
+}
+
+.total-first td{
+	padding-top: 20px;
+}
+.total-big td{
+	padding-top: 10px;
+	font-size: 1.0em;
+	font-weight: bold;
+}
+
+.total_label{
+	text-align: right;
+}
+.alert {
+    border-width: 1px;
+}
+.alert-success {
+    background-color: #dff0d8;
+    border-color: #d6e9c6;
+    color: #3c763d;
+}
+.alert-warning {
+    background-color: #fcf8e3;
+    border-color: #faebcc;
+    color: #8a6d3b;
+}
+</style>
+
+</head>
+<body leftmargin="0" marginwidth="0" topmargin="0" marginheight="0" offset="0">
+	<center><?php echo $this->body_mail;?></center>
+</body>
+</html>

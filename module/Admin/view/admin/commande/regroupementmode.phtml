@@ -1,0 +1,184 @@
+<?php if($action=="adresse"):?>
+<?php if(count($adressescommande)>0):?>
+    <?php foreach ($adressescommande as $key=>$adr):?>
+<div class="row alert alert-success" id="div_A<?=$key?>">
+	<div class="col-md-12">
+		<div class="caption">
+
+			<div class="table-toolbar">
+				<div class="row">
+					<div class="col-md-12">
+					<div class="col-md-6" id="tab_loader_<?=$key?>"></div>
+						<div class="col-md-6 btn-group pull-right">
+						<button onclick="generateBonprepa('adresse',<?=$key?>)" class="btn btn-default btn-sm pull-right">
+								<i class="fa fa-road"></i> Génération
+							</button>
+							
+<!-- 								<button onclick="DLF(0)" type="button"
+<!-- 								class="btn btn-default btn-sm"> -->
+<!-- 								<i class="fa fa-print"></i> Impression -->
+<!-- 							</button> -->
+<!-- 							<a target="__blank" href="/pdf_preparation/1" class="btn btn-xs purple"><i class="fa fa-download"></i></a> -->
+						</div>
+					</div>
+
+				</div>
+			</div>
+			<b><h3>Bon de préparation du <?=$datenow->format ( 'd-m-Y' );?></h3></b>
+			
+    <?php if(count($adr)>0):?>
+    	<p>
+			<p>
+		ADRESSE : <?=($adr[0]->getIdAdresseLivraison()!=null)?($adr[0]->getIdAdresseLivraison()->getLibelle().', '.$adr[0]->getIdAdresseLivraison()->getAdresse1().' '.$adr[0]->getIdAdresseLivraison()->getAdresse2().' '.$adr[0]->getIdAdresseLivraison()->getCodePostal()):' -- ';?>
+		</p>
+
+			<table class="table table-striped table-bordered table-hover">
+        			<tr>
+    					<tH>Client</th>
+    					<tH>Commande</th>
+    					<tH>Produit</th>
+    					<tH>Contact</th>
+    					<tH>Date de BAT</th>
+    					<tH>Qté</th>
+    				</tr>
+    				<?php $cmdt="";?>
+        		<?php foreach ($adr as $adrcmd):?>
+        		<?php $cmdt.=$adrcmd->getId()."_";?>
+        			<tr>
+    					<td><?=($adressescommandecostomer[$adrcmd->getId()]!=null)?$adressescommandecostomer[$adrcmd->getId()]:'';?></td>
+    					<td><?=$adrcmd->getIdCommande()->getJobnumber();?></td>
+    					<td><?=$adrcmd->getIdCommande()->getProduct();?></td>
+    					<td><?=($adressescommandecontact[$adrcmd->getId()]!=null)?$adressescommandecontact[$adrcmd->getId()]:'';?></td>
+    					<td><?=($adrcmd->getIdCommande()->getBatdate()!=null)?$adrcmd->getIdCommande()->getBatdate()->format ( 'd-m-Y' ):'--';?></td>
+    					<td><?=$adrcmd->getQuantite();?></td>
+    
+    				</tr>
+        		<?php endforeach;?>
+        	</table>
+    		<div id="Id_A<?=$key?>" class="hidden"><?=$cmdt?></div>
+    	</p>
+    <?php endif;?>
+    	
+
+		</div>
+	</div>
+</div>
+<?php endforeach;?>
+
+<?php else:?>
+<div class="col-md-12 form-group alert alert-warning">
+	<i class='fa fa-warning'></i> pas des adresses de livraison assosier
+	!!!!
+</div>
+<?php endif;?>
+<?php if(count($adresseexiste)>0):?>
+    <?php foreach ($adresseexiste as $key=>$cmd):?>
+    <?php if($cmd==false):?>
+<div class="col-md-12 form-group alert alert-danger">
+	<i class='fa fa-warning'></i> pas des adresses de livraison assosier
+	pour la commande <strong><?=$key;?></strong> !!!!
+</div>
+<?php endif;?>
+	<?php endforeach;?>
+<?php endif;?>
+
+<?php endif;?>
+<?php if($action=="commande"):?>
+<?php if(count($commandereg)>0):?>
+    <?php foreach ($commandereg as $keyreg=>$adr):?>
+ 		<?php if($adr!=false):?>
+
+            <div class="row alert alert-success" id="div_A<?=$keyreg?>">
+            	<div class="col-md-12">
+            		<div class="caption">
+            
+            			<div class="table-toolbar">
+            				<div class="row">
+            					<div class="col-md-12">
+            						<div class="col-md-6" id="tab_loader_<?=$keyreg?>"></div>
+            						<div class=" col-md-6 btn-group pull-right">
+            								<button onclick="generateBonprepa('commande',<?=$keyreg?>)" class="btn btn-default btn-sm pull-right">
+                								<i class="fa fa-road"></i> Génération
+                							</button>
+            						</div>
+            					</div>
+            
+            				</div>
+            			</div>
+            			<b><h3>Bon de préparation du <?=$datenow->format ( 'd-m-Y' );?></h3></b>
+            			<p>
+            			  <?php if(count($adr)>0):?>
+                	
+<!--             			<p> 
+            		ADRESSE : <=($adr[0]->getIdAdresseLivraison()!=null)?($adr[0]->getIdAdresseLivraison()->getLibelle().', '.$adr[0]->getIdAdresseLivraison()->getAdresse1().' '.$adr[0]->getIdAdresseLivraison()->getAdresse2().' '.$adr[0]->getIdAdresseLivraison()->getCodePostal()):' -- ';?>
+<!--             		</p> -->
+            
+            			<table class="table table-striped table-bordered table-hover">
+            
+            
+            				<tr>
+            					<tH>Client</th>
+            					<tH>Commande</th>
+            					<tH>Produit</th>
+            					<tH>Adresse</th>
+            					<tH>Contact</th>
+            					<tH>Date de BAT</th>
+            					<tH>Qté</th>
+            				</tr>
+            				<?php $cmdt="";?>
+                		<?php foreach ($adr as $adrcmd):?>
+                		<?php $cmdt.=$adrcmd->getId()."_";?>
+                		<tr>
+            					<td><?=($adressescommandecostomer[$adrcmd->getId()]!=null)?$adressescommandecostomer[$adrcmd->getId()]:'';?></td>
+            					<td><?=$adrcmd->getIdCommande()->getJobnumber();?></td>
+            					<td><?=$adrcmd->getIdCommande()->getProduct();?></td>
+            				
+            					<td><?=($adrcmd->getIdAdresseLivraison()!=null)?($adrcmd->getIdAdresseLivraison()->getLibelle().' <br>'.$adrcmd->getIdAdresseLivraison()->getAdresse1().' '.$adrcmd->getIdAdresseLivraison()->getAdresse2().' '.$adrcmd->getIdAdresseLivraison()->getVille().' '.$adrcmd->getIdAdresseLivraison()->getCodePostal()):'--';?></td>
+            					<td><?=($adressescommandecontact[$adrcmd->getId()]!=null)?$adressescommandecontact[$adrcmd->getId()]:'';?></td>
+            					<td><?=($adrcmd->getIdCommande()->getBatdate()!=null)?$adrcmd->getIdCommande()->getBatdate()->format ( 'd-m-Y' ):'--';?></td>
+            					<td><?=$adrcmd->getQuantite();?></td>
+            
+            				</tr>
+                		<?php endforeach;?>
+                	</table>
+                	<div id="Id_A<?=$keyreg?>" class="hidden"><?=$cmdt?></div>
+                <?php endif;?>
+                	</p>
+            
+            		</div>
+            	</div>
+            </div>
+		<?php else:?>
+            <div class="col-md-12 form-group alert alert-warning">
+            	<i class='fa fa-warning'></i> pas des adresses de livraison assosier à la commande <strong>N°<?=$keyreg?></strong>  !!!!!
+            	!!!!
+            </div> 
+         <?php endif;?>
+    <?php endforeach;?>
+  <?php endif;?>
+<?php endif;?>
+
+
+<script type="text/javascript">
+function generateBonprepa(type,key){
+	var adressecommande=$("#Id_A"+key).html();
+	 $('#tab_loader_'+key).html(loader_modal_html);
+		$.ajax({
+			url : "/pdf_preparation",
+		 	type: 'POST',
+	        dataType: 'json',
+	        data: {type:type,selection:adressecommande},
+		success : function(data){
+			if(data.success==true){ 
+			 if(data.outFile!=null){
+				 $('#div_A'+key).html("");
+				 $('#div_A'+key).html('Voici le lien de bon prépatation générer  <a target="_blank" href="'+data.outFile+'" data-toggle="tooltip" title="" class="btn btn-xs yellow" data-original-title="Télecharger PDF du devis"><i class="fa fa-file-pdf-o"></i></a>   ');
+				 reload_datatable_commandes();
+				 }
+			}else{
+				 $('#tab_loader_'+key).html("Erreur de génération de bon de préparation !!!");
+			}
+		}
+	});
+}
+</script>

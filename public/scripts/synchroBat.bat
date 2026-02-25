@@ -1,0 +1,1 @@
+C:/xampp/apache/bin/curl https://my.havetdigital.fr/run_script_auto_bat

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>IMPRESSION PDF DEVIS || HD DIGITAL</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta content="width=device-width, initial-scale=1.0" name="viewport" />
+<meta http-equiv="Content-type" content="text/html; charset=utf-8">
+<!-- BEGIN GLOBAL MANDATORY STYLES -->
+<!--  <link
+	href="http://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700&subset=all"
+	rel="stylesheet" type="text/css" />-->	
+<link
+	href="<?php echo $this->basePath('ressources_myhd/assets/global/plugins/font-awesome/css/font-awesome.min.css') ?>"
+	rel="stylesheet" type="text/css" />
+<link
+	href="<?php echo $this->basePath('ressources_myhd/assets/global/plugins/simple-line-icons/simple-line-icons.min.css') ?>"
+	rel="stylesheet" type="text/css" />
+<link
+	href="<?php echo $this->basePath('ressources_myhd/assets/global/plugins/bootstrap/css/bootstrap.min.css') ?>"
+	rel="stylesheet" type="text/css" />
+<link
+	href="<?php echo $this->basePath('ressources_myhd/assets/global/plugins/uniform/css/uniform.default.css') ?>"
+	rel="stylesheet" type="text/css" />
+<link
+	href="<?php echo $this->basePath('ressources_myhd/assets/global/plugins/bootstrap-switch/css/bootstrap-switch.min.css') ?>"
+	rel="stylesheet" type="text/css" />
+<!-- END GLOBAL MANDATORY STYLES -->
+<!-- BEGIN PAGE LEVEL STYLES -->
+<link
+	href="<?php echo $this->basePath('ressources_myhd/assets/admin/pages/css/invoice.css') ?>"
+	rel="stylesheet" type="text/css" />
+<!-- END PAGE LEVEL STYLES -->
+<!-- BEGIN THEME STYLES -->
+<link
+	href="<?php echo $this->basePath('ressources_myhd/assets/global/css/components-rounded.css') ?>"
+	id="style_components" rel="stylesheet" type="text/css" />
+<link
+	href="<?php echo $this->basePath('ressources_myhd/assets/global/css/plugins.css') ?>"
+	rel="stylesheet" type="text/css" />
+<link
+	href="<?php echo $this->basePath('ressources_myhd/assets/admin/layout3/css/layout.css') ?>"
+	rel="stylesheet" type="text/css" />
+<link id="style_color"
+	href="<?php echo $this->basePath('ressources_myhd/assets/admin/layout3/css/themes/default.css') ?>"
+	rel="stylesheet" type="text/css" />
+<link
+	href="<?php echo $this->basePath('ressources_myhd/assets/admin/layout3/css/custom.css') ?>"
+	rel="stylesheet" type="text/css" />
+<!-- END THEME STYLES -->
+<link rel="shortcut icon"
+	href="<?php echo $this->basePath('ressources_myhd/favicon.ico') ?>" />
+<style type="text/css">
+
+body{
+    font-family: "Mark Pro" !important;
+}
+
+@page {
+	size: A4;
+	margin: 0;
+}
+
+.page-content {
+	background: #fff !important;
+}
+
+.panel-default>.panel-heading {
+	background-color: #000;
+	color: #fff;
+}
+
+.table thead {
+	background-color: #000 !important;
+}
+
+.table thead tr th {
+	color: #fff !important;
+}
+
+.table tbody tr td{
+		border-top: 1px solid #1d1600 !important;
+}
+
+@media print {
+	body {
+		-webkit-print-color-adjust: exact;
+	}
+	.panel-default>.panel-heading {
+		background-color: #000 !important;
+		color: #fff !important;
+	}
+	.panel-title {
+		color: #fff !important;
+	}
+	/*
+
+	.panel-title {
+		color: inherit !important;
+		font-size: 14px !important;
+		margin-bottom: 0 !important;
+		margin-top: 0 !important;
+	}
+	.badge {
+		font-size: 11px !important;
+		font-weight: 300 !important;
+		text-align: center !important;
+		height: 18px !important;
+		padding: 3px 6px 3px 6px !important;
+		-webkit-border-radius: 12px !important;
+		-moz-border-radius: 12px !important;
+		border-radius: 12px !important;
+		text-shadow: none !important;
+		text-align: center !important;
+		vertical-align: middle !important;
+		color: #fff !important;
+	}
+	.badge-success {
+		background-color: #45B6AF !important;
+		background-image: none !important;
+	}
+	.badge-danger {
+		background-color: #F3565D !important;
+		background-image: none !important;
+	}
+	.fa:before {
+		color: #000 !important;
+	}
+	.title-commande {
+		color: #444868 !important;
+	}
+	.title-commande>.muted {
+		color: #444868 !important;
+	}
+	.table thead{
+		background-color: #000 !important;
+	}
+	.table thead tr th {
+		color: #fff !important;
+	} */
+		
+	.table thead tr th {
+		background-color: #000 !important;
+	}
+	.table thead tr th {
+		color: #fff !important;
+	}
+}
+</style>
+</head>
+<body>
+	<!-- BEGIN PAGE CONTAINER -->
+	<div class="page-container">
+		<!-- BEGIN PAGE CONTENT -->
+		<div class="page-content">
+			<div class="container">
+				<!-- BEGIN PAGE CONTENT-->
+				<div class="invoice">
+					<div class="row">
+						<div class="col-xs-9">
+							<ul style="font-size: 14px;margin-bottom: 20px;" class="list-unstyled">
+								<li><?=$nameCustomer;?></li>
+								<li><?=($contact)?$contact['firstname'].' '.$contact['lastname']:'';?></li>
+								<li>2079 RUE DE ROBEC</li>
+								<li><?=$d->getEmailcontact();?></li>
+							</ul>
+						</div>
+						<div class="col-xs-3">
+							<!-- <div class="well" style="margin-bottom: 0px;padding: 10px;color: #fff;background-color: #6069A1 !important;"> -->
+							<p align="center" style="margin-bottom: 0px;font-weight: bold;">Prix HT pour <?=$d->getQuantity();?> ex</p>
+							<p align="center" style="margin-bottom: 0px;font-size: 20px;font-weight: bold;"><?=$d->getPrixpropose();?> €</p>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-xs-4">
+							<p>LESQUIN LE <?=$dNow->format('d/m/Y');?></p>
+							<p>
+								<strong>Devis n° <?=$d->getQuotenumber().'/'.$d->getvarnumber();?></strong>
+							</p>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-xs-12">
+							<p style="margin-bottom: 0px;">Monsieur,</p>
+							<p style="margin-bottom: 0px;">Nous vous remercions pour votre
+								demande et vous prions de trouver ci-dessous notre offre pour la
+								réalisation suivante :</p>
+						</div>
+					</div>
+
+					<div class="row">
+						<div class="col-xs-12">
+							<table style="margin: 15px 0 10px 0; font-size: 12px;"
+								class="table table-striped table-hover">
+								<thead style="display: none;">
+									<tr>
+										<th>Element</th>
+										<th>Format / Support / Impression</th>
+										<th class="hidden-480">Options</th>
+										<th class="hidden-480">Description</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr style="background-color: #E6E7E8;">
+										<td colspan="4" style="font-size: 14px;"><strong><?=$d->getQuotetitle();?></strong></td>
+									</tr>
+									<tr>
+										<td colspan="4">Prépresse : <?=$optionPaoPrepress[$d->getTxtoptionpao()];?></td>
+									</tr>
+							<?php if (count($elements)>0):?>
+								<?php foreach ($elements as $e):?>
+								<tr>
+										<td><?=$e->getElementtitle();?></td>
+										<td>
+											<p>Format : <?=$e->getTxtformat();?></p>
+											<p>Support : <?=$TAB_PAPERS[$e->getId()];?></p>
+											<p>Impression : <?=$e->getTxtprint();?></p>
+										</td>
+										<td class="hidden-480">
+											<?php if ($e->getTxtfaconnage()!=''):?><p>Façonnage : <?=$e->getTxtfaconnage();?></p><?php endif;?>
+											<?php if ($e->getTxtfinition()!=''):?><p>Finition : <?=$e->getTxtfinition();?></p><?php endif;?>
+										</td>
+										<td class="hidden-480"><?=$e->getTxtelementdescription();?></td>
+									</tr>
+								<?php endforeach;?>
+							<?php endif;?>
+									<?php if ($d->getTxtassemblage()!=''):?>
+									<tr>
+										<td colspan="4">Assemblage : <?=$d->getTxtassemblage();?></td>
+									</tr>
+									<?php endif;?>
+									<?php if ($d->getTxtemballage()!=''):?>
+									<tr>
+										<td colspan="4">Emballage : <?=$d->getTxtemballage();?></td>
+									</tr>
+									<?php endif;?>
+									<?php if ($d->getTxtexpedition()!=''):?>
+									<tr>
+										<td colspan="4">Livraison : <?=$d->getTxtexpedition();?></td>
+									</tr>
+									<?php endif;?>
+									<tr>
+										<td colspan="4" align="center" style="font-size: 16px;"><strong>Prix HT pour <?=$d->getQuantity();?> ex: <?=$d->getPrixpropose();?> €</strong></td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+				<!-- END PAGE CONTENT-->
+			</div>
+		</div>
+	</div>
+</body>
+</html>

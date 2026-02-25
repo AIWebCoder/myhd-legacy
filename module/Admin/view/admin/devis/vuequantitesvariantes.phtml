@@ -1,0 +1,229 @@
+<div class="panel panel-warning">
+	<div class="panel-heading">
+		<h3 class="panel-title">
+			<i class="fa fa-sitemap"></i> Quantités
+		</h3>
+	</div>
+	<div class="panel-body">
+		<div class="row">
+			<div class="col-md-12">
+				<div style="margin-bottom: 0px;" class="table-toolbar">
+					<div class="panel panel-default">
+						<div class="panel-body alert alert-warning"
+							style="margin-bottom: 0px;">
+
+							<div class="row">
+								<div class="col-md-4">
+									<p>
+										<i class="fa fa-warning"></i> Maximum 5 quantités
+									</p>
+								</div>
+								<div class="col-md-8">
+									<div class="btn-group pull-right">
+										<?php if ($d!=null):?>
+											<?php if(in_array($d->getQuotestatus(), array('Enregistré'))):?>
+												<button type="button" data-toggle="tooltip"
+													title="Actualiser le tableau des quantités"
+													onclick="reload_table_qtes_variantes();"
+													class="btn btn-info btn-xs">
+													<i class="fa fa-refresh"></i>
+												</button>
+												<button type="button" data-toggle="tooltip" title="" onclick="EDIT_QTES(0,<?=($d==null)?0:$d->getId ();?>,0)" class="btn btn-xs blue" data-original-title="Multiple edition"><i class="fa fa-edit"></i></button>
+												<?php if ($nbRowsQtesVars<5):?>
+												<button id="" type="button"
+													onclick="EDIT_QTES(0,<?=($d==null)?0:$d->getId ();?>,1);"
+													class="btn btn-success btn-xs">
+													<i class="fa fa-plus"></i>
+												</button>
+												<?php endif;?>
+												<button id="" type="button" onclick="DLQ(0);"
+													class="btn btn-danger btn-xs">
+													<i class="fa fa-trash-o"></i>
+												</button>
+											<?php endif;?>
+										<?php endif;?>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div style="margin-bottom: 0px;" class="panel panel-default">
+					<div class="panel-body alert alert-warning"
+						style="margin-bottom: 0px;">
+						<table class="table table-striped table-bordered table-hover"
+							id="table_qtes_variantes">
+							<thead>
+								<tr>
+									<th class="table-checkbox"><input type="checkbox"
+										class="group-checkable"
+										data-set="#table_qtes_variantes .checkboxes" /></th>
+									<th>QTE</th>
+									<th>Prix pao</th>
+									<th>Prix achat</th>
+									<th>Prix de vente</th>
+									<th>Action</th>
+								</tr>
+							</thead>
+							<tbody>
+							</tbody>
+						</table>
+					</div>
+				</div>
+
+			</div>
+		</div>
+	</div>
+</div>
+<script type="text/javascript">
+
+	var urlQtesVars="/sdt_qtes_variantes/<?=($d==null)?0:$d->getId ();?>";
+	
+	var table_qtes_variantes = $('#table_qtes_variantes');
+	//begin first table
+	table_qtes_variantes.dataTable({
+	//Internationalisation. For more info refer to http://datatables.net/manual/i18n
+	"language": {
+		             "processing":"Traitement en cours...",
+		             "aria": {
+		                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+		                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+		             },
+		             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+		             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+		             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+		             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+		             "infoPostFix":    "",
+		             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+		             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+		             "search": "Filtrer&nbsp;:",
+		             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+		             "paginate": {
+		                 "previous":"Pr&eacute;c&eacute;dent",
+		                 "next": "Suivant",
+		                 "last": "Dernier",
+		                 "first": "Premier"
+		             }
+				},
+		    "ajax": {
+				"url": urlQtesVars, // ajax source
+		     },		
+		  	"processing": true,
+		  	"ordering":false,
+		  	"info":false,
+			"bStateSave": true, // save datatable state(pagination, sort, etc) in cookie.
+			"lengthMenu": [
+			 [5, 15, 20, -1],
+			 [5, 15, 20, "All"] // change per page values here
+			],
+			//set the initial value
+			"pageLength": 15,            
+			"pagingType": "bootstrap_full_number",
+			"columnDefs": [{  // set default column settings
+			 'orderable': false,
+			 'targets': [0]
+			}, {
+			 "searchable": false,
+			 "targets": [0]
+			}],
+			"drawCallback": function( settings ) {
+	        	$('[data-toggle="tooltip"]').tooltip();       	
+	    	},
+	    	"fnInitComplete" : function(settings, json){ 
+	        	$('[data-toggle="tooltip"]').tooltip();        
+	    	}
+	});
+
+	var tableWrapper = jQuery('#table_qtes_variantes_wrapper');
+
+	table_qtes_variantes.find('.group-checkable').change(function () {
+	var set = jQuery(this).attr("data-set");
+	var checked = jQuery(this).is(":checked");
+	jQuery(set).each(function () {
+	 if (checked) {
+	     $(this).attr("checked", true);
+	     $(this).parents('tr').addClass("active");
+	 } else {
+	     $(this).attr("checked", false);
+	     $(this).parents('tr').removeClass("active");
+	 }
+	});
+	jQuery.uniform.update(set);
+	});
+
+	table_qtes_variantes.on('change', 'tbody tr .checkboxes', function () {
+	$(this).parents('tr').toggleClass("active");
+	});
+
+	tableWrapper.find('.dataTables_length select').addClass("form-control input-xsmall input-inline");
+
+	function reload_table_qtes_variantes(){
+		table_qtes_variantes.api().ajax.url( urlQtesVars ).load();
+	}
+	function EDIT_QTES(id,idDevis,isNewQte){
+		$('#content_modal').html(loader_modal_html);
+		$('#modal').modal('show');
+		$.ajax({
+			url : "/form_edit_multiqtes/"+id+"/"+idDevis+"/"+isNewQte,
+			success : function(data){
+				$('#content_modal').html(data);
+			}
+		});
+	}
+	function DLQ(id){
+		var TableauIdProcess = new Array();
+		var j = 0;
+		
+		if(id>0){
+			TableauIdProcess[0]=id;
+		}else{	
+			table_qtes_variantes.$('input[class="checkboxes"]').each(function(){
+			var checked = jQuery(this).is(":checked");
+			if(checked){
+				TableauIdProcess[j] = jQuery(this).val();
+				j++;
+			}
+			});
+		}
+		
+		if(TableauIdProcess.length<1){
+			bootbox.dialog({
+		                title: "<i class='fa fa-warning'></i> Avertissement",
+		                message: 'Attention aucune ligne n\'est sélectionnée',
+		                buttons: {
+		                    CANCEL: {
+		                        label: "<i class='fa fa-times'></i> Ok"
+		                    }
+		                }
+		            });
+		}else{
+			bootbox.confirm('<div class="alert alert-warning"><i class="fa fa-warning"></i> Voulez vous vraiment supprimer le(s) quantités(s) variantes(s) ?</div>', function(result) {
+				if(result==true){
+						Metronic.setAssetsPath("/ressources_myhd/assets/");
+					   	Metronic.blockUI({
+					   		message: 'Veuillez patienter...',
+					   		boxed: true
+					   	});
+						$.ajax({
+				        url : "/delete_qtes_vars",
+				        type: 'POST',
+				        dataType: 'json',
+				        data: {selection:TableauIdProcess},
+				        success : function(data){
+
+				        	 if(data.success==true){
+				        		reload_table_qtes_variantes();
+				        		LOAD_VUE_QTES_VARIANTES(<?=($d==null)?0:$d->getId ();?>);
+				        		toastr.success('Suppression avec succès', 'Succès');
+				        	 }else if(data.success==false){
+				        		toastr.error('Erreur de suppression', 'Erreur');
+				        	 }
+				        	 
+				        }
+			    		}).done(function( data ) {Metronic.unblockUI();});
+				}
+			});
+		}
+	}
+	</script>

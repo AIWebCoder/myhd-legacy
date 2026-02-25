@@ -1,0 +1,303 @@
+<div class="panel panel-ehcg">
+	<div class="panel-body">
+		<div class="row">
+			<div class="col-md-12">
+				<input type="hidden" name="DEVIS_ELEMENT[<?=$number?>][ID]"
+					value="<?=($e==null)?0:$e->getId();?>"> <input type="hidden"
+					id="ID_CONFIGURED_ELEMENT_<?=$number?>"
+					name="DEVIS_ELEMENT[<?=$number?>][ID_CONFIGURED_ELEMENT]"
+					value="<?php if($e==null):?><?php if($elconf!=null):?><?=$elconf->getIdproductelement();?><?php endif;?><?php else :?><?=$e->getIdconfiguredelement();?><?php endif;?>">
+
+				<div class="row">
+					<div class="col-md-4">
+						<div class="form-group">
+							<label class="">Titre :</label> <input type="text"
+								required="required"
+								onkeyup="METTREAJOUR_TIRE_TAB_ELEMENT(<?=$number?>);"
+								name="DEVIS_ELEMENT[<?=$number?>][TITRE]"
+								id="INPUT_TITRE_<?=$number?>" class="form-control input-sm"
+								value="<?php if($e==null):?><?php if($elconf!=null):?><?=$elconf->getTitleelement();?><?php else :?>Elément <?=$number?><?php endif;?><?php else :?><?=$e->getElementtitle();?><?php endif;?>">
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div class="form-group">
+							<label>Format <?=($manageFormatOuvert==1)?'fermé':'';?> (cm): </label>
+							<select
+								onchange="FUNCTION_CHANGE_SELECT_ELEMENT_TG(<?=$number?>,'HD_FORMAT');"
+								id="SELECT_FORMATS_<?=$number?>"
+								name="DEVIS_ELEMENT[<?=$number?>][FORMAT_SELECT]"
+								class="form-control input-sm">
+								<?php if (count($TAB_CONFIGURED_FORMATS)>0):?>
+									<?php foreach ($TAB_CONFIGURED_FORMATS as $k=>$v):?>
+										<option <?php if($e==null):?> <?php if ($v['isDefault']==1):?>
+									selected="selected" <?php endif;?> <?php else :?>
+									<?php if ($v['valeur']==$e->getTxtformatselect()):?>
+									selected="selected" <?php endif;?> <?php endif;?>
+									value="<?=$v['valeur'];?>"><?=$v['valeur'];?></option>
+									<?php endforeach;?>
+								<?php endif;?>
+								<option <?php if($e!=null):?>
+									<?php if ($e->getTxtformatselect()=='AUTRE'):?>
+									selected="selected" <?php endif;?> <?php endif;?> value="AUTRE">Autre</option>
+							</select>
+						</div>
+						<div style="display: none;" id="BLOCK_AUTRE_FORMAT_<?=$number?>"
+							class="form-group">
+							<label>Autre format (cm): <a data-toggle="tooltip"
+								title="attention merci de préciser ici le format ouvert et le format fermé si besoin, ainsi que l'unité de mesure. Ex : Ouvert 21x29,7 cm / Fermé 210 x 147mm"
+								style="cursor: pointer; color: #1d1600;"><i
+									class="fa fa-info-circle"></i></a>
+							</label> <input type="text" required="required"
+								name="DEVIS_ELEMENT[<?=$number?>][FORMAT]"
+								class="form-control input-sm"
+								id="INPUT_AUTRE_FORMAT_<?=$number?>"
+								value="<?php if($e==null):?><?php else :?><?=htmlspecialchars($e->getTxtformat());?><?php endif;?>">
+						</div>
+						<?php if ($manageFormatOuvert==1):?>
+						<div class="alert alert-info">
+							<div class="form-group">
+								<label>Nb pli : </label> <select <?=($autorizedModifNbPli==0)?'readonly="readonly"':'';?> name="DEVIS_ELEMENT[<?=$number?>][NB_PLI]"
+									class="form-control input-sm">
+									<option <?=($e!=null)?(($e->getTxtelementnbpli()==1)?'selected="selected"':''):'';?> value="1">1</option>
+									<option <?=($e!=null)?(($e->getTxtelementnbpli()==2)?'selected="selected"':''):'';?> value="2">2</option>
+									<option <?=($e!=null)?(($e->getTxtelementnbpli()==3)?'selected="selected"':''):'';?> value="3">3</option>
+									<option <?=($e!=null)?(($e->getTxtelementnbpli()==4)?'selected="selected"':''):'';?> value="4">4</option>
+								</select>
+							</div>
+							<div class="form-group">
+								<label>Format ouvert (cm): </label> <select
+									onchange="FUNCTION_CHANGE_SELECT_ELEMENT_TG(<?=$number?>,'HD_FORMAT_OUVERT');"
+									id="SELECT_FORMATS_OUVERT_<?=$number?>"
+									name="DEVIS_ELEMENT[<?=$number?>][FORMAT_OUVERT_SELECT]"
+									class="form-control input-sm">
+									<?php if (count($TAB_CONFIGURED_FORMATS_OUVERT)>0):?>
+										<?php foreach ($TAB_CONFIGURED_FORMATS_OUVERT as $k=>$v):?>
+											<option <?php if($e==null):?><?php if ($v['isDefault']==1):?>
+										selected="selected" <?php endif;?> <?php else :?>
+										<?php if ($v['valeur']==$e->getTxtelementformatouvertselect()):?>
+										selected="selected" <?php endif;?> <?php endif;?>
+										value="<?=$v['valeur'];?>"><?=$v['valeur'];?></option>
+										<?php endforeach;?>
+									<?php endif;?>
+									<option <?php if($e!=null):?>
+										<?php if ($e->getTxtelementformatouvertselect()=='AUTRE'):?>
+										selected="selected" <?php endif;?> <?php endif;?> value="AUTRE">Autre</option>
+								</select>
+							</div>
+							<div style="display: none;" id="BLOCK_AUTRE_FORMAT_OUVERT_<?=$number?>" class="form-group">
+								<label>Autre format ouvert (cm): </label> <input
+									class="form-control input-sm" id="INPUT_AUTRE_FORMAT_OUVERT_<?=$number?>" type="text" value="<?=($e!=null)?htmlspecialchars($e->getTxtelementformatouvert()):'';?>" name="DEVIS_ELEMENT[<?=$number?>][FORMAT_OUVERT]">
+							</div>
+						</div>
+						<?php endif;?>
+					</div>
+					<div class="col-md-4">
+						<div class="form-group">
+							<label>Impression : </label> <select
+								onchange="FUNCTION_CHANGE_SELECT_ELEMENT_TG(<?=$number?>,'HD_PRINT');"
+								id="SELECT_IMPRESSIONS_<?=$number?>"
+								name="DEVIS_ELEMENT[<?=$number?>][IMPRESSION_SELECT][]"
+								class="bs-select form-control" multiple>
+								<?php if (count($TAB_CONFIGURED_IMPRESSIONS)>0):?>
+									<?php foreach ($TAB_CONFIGURED_IMPRESSIONS as $k=>$v):?>
+										<option <?php if($e==null):?> 
+										<?php if ($v['isDefault']==1):?> selected="selected" <?php endif;?> 
+										<?php else :?>
+									<?php if (in_array($v['valeur'],$TAB_SELECTED_IMPRESSION_ELEMENT)/*$v['valeur']==$e->getTxtprintselect()*/):?>
+									selected="selected" 
+									<?php endif;?> 
+									<?php endif;?>
+									value="<?=$v['valeur'];?>"><?=$v['valeur'];?></option>
+									<?php endforeach;?>
+								<?php endif;?>
+								<option <?php if($e!=null):?>
+									<?php if ($e->getTxtprintselect()=='AUTRE'):?>
+									selected="selected" <?php endif;?> <?php endif;?> value="AUTRE">Autre</option>
+							</select>
+						</div>
+						<div style="display: none;"
+							id="BLOCK_AUTRE_IMPRESSIONS_<?=$number?>" class="form-group">
+							<label>Autre impression : </label> <input type="text"
+								required="required"
+								name="DEVIS_ELEMENT[<?=$number?>][IMPRESSION]"
+								class="form-control input-sm"
+								id="INPUT_AUTRE_IMPRESSIONS_<?=$number?>"
+								value="<?php if($e==null):?><?php else :?><?=htmlspecialchars($e->getTxtprint());?><?php endif;?>">
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-md-6">
+						<input type="hidden" id="INPUT_HELP_IDPAPER_<?=$number?>" value="0">
+						<input type="hidden" id="INPUT_HIDDEN_IDSUPPORT_<?=$number?>"
+							value="<?php if($e==null):?><?=$DEFAULT_ID_CONFIGURED_PAPER;?><?php else :?><?=$e->getTxtsupport();?><?php endif;?>">
+						<div class="form-group">
+							<label>Support: </label> <select
+								name="DEVIS_ELEMENT[<?=$number?>][SUPPORT]"
+								id="SELECT_PAPERS_<?=$number?>"
+								class="form-control input-sm CLASS_SELECT_PAPERS_ELEMENT select2me">
+
+							</select>
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="row" style="display: none;"
+							id="BLOCK_AUTRE_SUPPORT_<?=$number?>">
+							<div class="col-md-12">
+								<div class="form-group">
+									<label>Autre support : </label> <input type="text"
+										name="DEVIS_ELEMENT[<?=$number?>][AUTRE_SUPPORT]"
+										class="form-control input-sm"
+										value="<?php if($e==null):?><?php else :?><?=htmlspecialchars($e->getTxtautresupport());?><?php endif;?>">
+								</div>
+							</div>
+						</div>
+
+						<div class="form-group" id="BLOCK_GRAMMAGE_SUPPORT_<?=$number?>">
+							<input type="hidden" id="INPUT_HIDDEN_IDGRAMMAGE_<?=$number?>"
+								value="<?php if($e==null):?><?=$DEFAULT_ID_CONFIGURED_PAPER;?><?php else :?><?=$e->getTxtgrammage();?><?php endif;?>">
+							<label>Grammage: </label> <select
+								name="DEVIS_ELEMENT[<?=$number?>][GRAMMAGE]"
+								id="SELECT_PAPERS_<?=$number?>_GRAMMAGES"
+								class="form-control input-sm">
+
+							</select>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-md-12" style="<?=($isActiveNbPage!=1)?'display: none;':'';?>">
+						<div class="form-group">
+							<label>Nb pages : </label> <select
+								onchange="FUNCTION_CHANGE_SELECT_ELEMENT_TG(<?=$number?>,'HD_PAGE');"
+								id="SELECT_NBPAGES_<?=$number?>"
+								name="DEVIS_ELEMENT[<?=$number?>][DESC_SELECT]"
+								class="form-control input-sm">
+								<?php if (count($TAB_CONFIGURED_NBPAGES)>0):?>
+									<?php foreach ($TAB_CONFIGURED_NBPAGES as $k=>$v):?>
+										<option <?php if($e==null):?> <?php if ($v['isDefault']==1):?>
+									selected="selected" <?php endif;?> <?php else :?>
+									<?php if ($v['valeur']==$e->getTxtelementdescriptionselect()):?>
+									selected="selected" <?php endif;?> <?php endif;?>
+									value="<?=$v['valeur'];?>"><?=$v['valeur'];?></option>
+									<?php endforeach;?>
+								<?php endif;?>
+								<option <?php if($e!=null):?>
+									<?php if ($e->getTxtelementdescriptionselect()=='AUTRE'):?>
+									selected="selected" <?php endif;?> <?php endif;?> value="AUTRE">Autre</option>
+							</select>
+						</div>
+						<div style="display: none;" id="BLOCK_AUTRE_NBPAGES_<?=$number?>"
+							class="form-group">
+							<label>Autre : <a data-toggle="tooltip"
+								title="attention merci de préciser ici les informations de nombre de pages et de numérotations si besoin, ainsi que tout élément utile à la comprehension technique du produit. EX : 36 pages - Numérotation à partir de 2330 par pas de 2"
+								style="cursor: pointer; color: #1d1600;"><i
+									class="fa fa-info-circle"></i></a></label>
+							<textarea id="TEXTAREA_AUTRE_NBPAGES_<?=$number?>"
+								class="form-control input-sm"
+								placeholder="attention merci de préciser ici les informations de nombre de pages et de numérotations si besoin, ainsi que tout élément utile à la comprehension technique du produit. EX : 36 pages - Numérotation à partir de 2330 par pas de 2"
+								name="DEVIS_ELEMENT[<?=$number?>][DESC]" rows="3"><?php if($e==null):?><?php else :?><?=htmlspecialchars($e->getTxtelementdescription());?><?php endif;?></textarea>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-md-6">
+						<div class="alert alert-info">					
+							<div class="form-group">
+								<label><strong><i class="fa fa-chevron-right"></i> Assemblage et façonnage : </strong></label> <select
+									onchange="FUNCTION_CHANGE_SELECT_ELEMENT_TG(<?=$number?>,'HD_FACONNAGE');"
+									id="SELECT_FACONNAGES_<?=$number?>"
+									name="DEVIS_ELEMENT[<?=$number?>][FACONNAGE_SELECT][]"
+									class="bs-select form-control" multiple>
+									<?php if (count($TAB_CONFIGURED_FACONNAGES)>0):?>
+										<?php foreach ($TAB_CONFIGURED_FACONNAGES as $k=>$v):?>
+											<option <?php if($e==null):?> <?php if ($v['isDefault']==1):?> class="<?=($v['isRequired']==1)?'requiredOptionSelect':'';?>"
+										selected="selected" <?php endif;?> <?php else :?>
+										<?php if (in_array($v['valeur'],$TAB_SELECTED_FACONNAGE_ELEMENT) /*$v['valeur']==$e->getTxtfaconnageselect()*/):?>
+										selected="selected" <?php endif;?> <?php endif;?>
+										value="<?=$v['valeur'];?>"><?=$v['valeur'];?></option>
+										<?php endforeach;?>
+									<?php endif;?>
+									<option <?php if($e!=null):?>
+										<?php if ($e->getTxtfaconnageselect()=='SANS'):?>
+										selected="selected" <?php endif;?> <?php endif;?> value="SANS">Sans façonnage</option>
+									<option <?php if($e!=null):?>
+										<?php if ($e->getTxtfaconnageselect()=='AUTRE'):?>
+										selected="selected" <?php endif;?> <?php endif;?> value="AUTRE">Autre</option>
+								</select>
+							</div>
+							<div style="display: none;"
+								id="BLOCK_AUTRE_FACONNAGES_<?=$number?>" class="form-group">
+								<label><strong><i class="fa fa-angle-double-right"></i> Autre assemblage et façonnage :</strong> </label>
+								<textarea class="form-control input-sm"
+									id="TEXTAREA_AUTRE_FACONNAGES_<?=$number?>"
+									name="DEVIS_ELEMENT[<?=$number?>][FACONNAGE]" rows="3"><?php if($e==null):?><?php else :?><?=htmlspecialchars($e->getTxtfaconnage());?><?php endif;?></textarea>
+							</div>
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="alert alert-info">
+							<div class="form-group">
+								<label><strong><i class="fa fa-chevron-right"></i> Finition : </strong></label> <select
+									onchange="FUNCTION_CHANGE_SELECT_ELEMENT_TG(<?=$number?>,'HD_FINITION');"
+									id="SELECT_FINITIONS_<?=$number?>"
+									name="DEVIS_ELEMENT[<?=$number?>][FINITION_SELECT][]"
+									class="bs-select form-control" multiple>
+									<?php if (count($TAB_CONFIGURED_FINITIONS)>0):?>
+										<?php foreach ($TAB_CONFIGURED_FINITIONS as $k=>$v):?>
+											<option <?php if($e==null):?> <?php if ($v['isDefault']==1):?> class="<?=($v['isRequired']==1)?'requiredOptionSelect':'';?>"
+										selected="selected" <?php endif;?> <?php else :?>
+										<?php if (in_array($v['valeur'],$TAB_SELECTED_FINITION_ELEMENT)/*$v['valeur']==$e->getTxtfinitionselect()*/):?>
+										selected="selected" <?php endif;?> <?php endif;?>
+										value="<?=$v['valeur'];?>"><?=$v['valeur'];?></option>
+										<?php endforeach;?>
+									<?php endif;?>
+									<option <?php if($e!=null):?>
+										<?php if ($e->getTxtfinitionselect()=='SANS'):?>
+										selected="selected" <?php endif;?> <?php endif;?> value="SANS">Sans finition</option>
+									<option <?php if($e!=null):?>
+										<?php if ($e->getTxtfinitionselect()=='AUTRE'):?>
+										selected="selected" <?php endif;?> <?php endif;?> value="AUTRE">Autre</option>
+								</select>
+							</div>
+							<div style="display: none;"
+								id="BLOCK_AUTRE_FINITIONS_<?=$number?>" class="form-group">
+								<label><strong><i class="fa fa-angle-double-right"></i> Autre finition :</strong> </label>
+								<textarea class="form-control input-sm"
+									id="TEXTAREA_AUTRE_FINITIONS_<?=$number?>"
+									name="DEVIS_ELEMENT[<?=$number?>][FINITION]" rows="3"><?php if($e==null):?><?php else :?><?=htmlspecialchars($e->getTxtfinition());?><?php endif;?></textarea>
+							</div>
+						</div>
+					</div>
+					
+				</div>
+			</div>
+		</div>
+
+	</div>
+</div>
+<script type="text/javascript">
+	$("#SELECT_PAPERS_<?=$number?>").select2();
+
+	$('#SELECT_IMPRESSIONS_<?=$number?>').multiSelect({
+		selectableHeader: "<div class='custom-header bck'>Options sélectionnables</div>",
+		selectionHeader: "<div class='custom-header bck'>Options choisies</div>",
+	});
+
+	$('#SELECT_FACONNAGES_<?=$number?>').multiSelect({
+		selectableHeader: "<div class='custom-header bck'>Options sélectionnables</div>",
+		selectionHeader: "<div class='custom-header bck'>Options choisies</div>",
+	});
+
+	$('#SELECT_FINITIONS_<?=$number?>').multiSelect({
+		selectableHeader: "<div class='custom-header bck'>Options sélectionnables</div>",
+		selectionHeader: "<div class='custom-header bck'>Options choisies</div>",
+	});
+
+	FUNCTION_CHANGE_SELECT_ELEMENT_TG(<?=$number?>,'HD_FORMAT');
+	FUNCTION_CHANGE_SELECT_ELEMENT_TG(<?=$number?>,'HD_FORMAT_OUVERT');
+	FUNCTION_CHANGE_SELECT_ELEMENT_TG(<?=$number?>,'HD_PRINT');
+	FUNCTION_CHANGE_SELECT_ELEMENT_TG(<?=$number?>,'HD_FACONNAGE');
+	FUNCTION_CHANGE_SELECT_ELEMENT_TG(<?=$number?>,'HD_FINITION');
+	FUNCTION_CHANGE_SELECT_ELEMENT_TG(<?=$number?>,'HD_PAGE');
+</script>

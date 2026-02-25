@@ -1,0 +1,297 @@
+<div class="modal-content">
+	<div class="modal-header">
+		<button type="button" class="close" data-dismiss="modal"
+			aria-hidden="true"></button>
+		<h4 class="modal-title"><?=($user==null)?'Création':'Edition';?> utilisateur</h4>
+	</div>
+	<div class="modal-body">
+		<input type="hidden" name="USER_ID"
+			value="<?=($user==null)?0:$user->getId();?>">
+
+		<div class="row">
+			<div class="col-md-6">
+				<div class="panel panel-default">
+					<div class="panel-body">
+						<div class="form-body">
+
+							<div class="form-group form-md-line-input">
+								<div class="col-md-12">
+									<div class="md-checkbox-inline">
+										<div class="md-checkbox">
+											<input name="USER_ACTIF" id="USER_ACTIF" value="1"
+												<?=($user==null)?'':(($user->getEtat()==1)?'checked="checked"':'');?>
+												class="md-check" type="checkbox"> <label for="USER_ACTIF"> <span></span>
+												<span class="check"></span> <span class="box"></span>
+												Activer
+											</label>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<input type="hidden" name="USER_OLD_LOGIN" id="" value="<?=($user==null)?'':(($duplicate=='duplicate')?'':$user->getLogin ());?>" />
+							<div class="form-group has-success">
+								<label class="control-label">Civilité : </label>
+
+								<div class="form-group">
+									<select class="form-control" name="USER_GENDER">
+																				<?php if (isset ($user) && $user!=null):?>
+																					<option value="M"
+											<?php if (strtolower($user->getCivilite ())=="m"):?>
+											selected="selected" <?php endif;?>>M.</option>
+										<option value="Mme"
+											<?php if (strtolower($user->getCivilite ())=="mme"):?>
+											selected="selected" <?php endif;?>>Mme.</option>
+										<option value="Melle"
+											<?php if (strtolower($user->getCivilite ())=="melle"):?>
+											selected="selected" <?php endif;?>>Melle.</option>
+																				<?php else:?>
+																					<option value="M">M.</option>
+										<option value="Mme">Mme.</option>
+										<option value="Melle">Melle.</option>
+																				<?php endif;?>
+																				</select>
+
+								</div>
+							</div>
+							<div class="form-group has-success">
+								<label class="control-label">Prénom : </label>
+								<div id="" class="form-group">
+									<input type="text" class="form-control" placeholder="Prénom"
+										name="USER_PRENOM" id="USER_PRENOM"
+										value="<?=(isset ($user) && $user!=null) ? $user->getPrenom() : null;?>">
+								</div>
+							</div>
+							<div class="form-group has-success">
+								<label class="control-label">Nom : </label>
+								<div id="" class="form-group">
+									<input type="text" class="form-control" placeholder="Nom"
+										name="USER_NOM" id="USER_NOM"
+										value="<?=(isset ($user) && $user!=null) ? $user->getNom() : null;?>">
+								</div>
+							</div>
+
+							<div class="form-group has-success">
+								<label class="control-label">Email : </label> <input
+									name="USER_EMAIL" class="form-control"
+									value="<?=($user==null)?'':$user->getEmail ();?>" type="text">
+								<input type="hidden" name="USER_OLD_EMAIL" id=""
+									value="<?=($user==null)?'':$user->getEmail ();?>" />
+							</div>
+							<div class="form-group has-success">
+								<label class="control-label">Profil bo :</label> 
+								<select
+									id="USER_PROFIL" class="form-control" name="USER_ADMIN_PROFIL">
+									<option <?=($user==null)?'':(($user->getCodeProfilAdminBo()=='ADMIN')?'selected="selected"':'');?>  value="ADMIN">Administrateur bo</option>
+									<option <?=($user==null)?'':(($user->getCodeProfilAdminBo()=='FAB')?'selected="selected"':'');?> value="FAB">Fabricant</option>
+									<option <?=($user==null)?'':(($user->getCodeProfilAdminBo()=='COMPTA')?'selected="selected"':'');?> value="COMPTA">Comptabilité</option>
+									<option <?=($user==null)?'':(($user->getCodeProfilAdminBo()=='EXPED')?'selected="selected"':'');?> value="EXPED">Expédition</option>
+								</select>
+							</div>
+							<div class="form-group has-success">
+								<label class="control-label">Login : </label> <input
+									name="USER_LOGIN" class="form-control"
+									value="<?=($user==null)?'':$user->getLogin();?>" type="text">
+							</div>
+							<div class="form-group has-success">
+								<label class="control-label">Mot de passe : </label> <input
+									name="USER_PASSWORD" id="USER_PASSWORD" class="form-control"
+									value="" type="password">
+							</div>
+							<div class="form-group has-success">
+								<label class="control-label">Confirmation : </label> <input
+									name="USER_PASSWORD_CONFIRM" class="form-control" value=""
+									type="password">
+							</div>
+
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="col-md-6">
+				<!--  -->
+				<div class="panel panel-default">
+					<div class="panel-body">
+						<div class="form-body">
+
+
+							<div class="form-group has-success">
+								<label class="control-label">Fonction : </label> <input
+									name="USER_FONCTION" class="form-control"
+									value="<?=($user==null)?'':$user->getFonction ();?>"
+									type="text">
+							</div>
+							<div class="form-group has-success">
+								<label class="control-label">Téléphone : </label> <input
+									name="USER_PHONE" class="form-control"
+									value="<?=($user==null)?'':$user->getTelephone ();?>"
+									type="text">
+							</div>
+							<div class="form-group has-success">
+								<label class="control-label">Portable : </label> <input
+									name="USER_PORTABLE" class="form-control"
+									value="<?=($user==null)?'':$user->getPortable ();?>"
+									type="text">
+							</div>
+							<div class="form-group has-success">
+								<label class="control-label">Adresse 1 : </label> <input
+									name="USER_ADRESSE_UNE" class="form-control"
+									value="<?=($user==null)?'':$user->getAdresse1 ();?>"
+									type="text">
+							</div>
+							<div class="form-group has-success">
+								<label class="control-label">Adresse 2 : </label> <input
+									name="USER_ADRESSE_DEUX" class="form-control"
+									value="<?=($user==null)?'':$user->getAdresse2 ();?>"
+									type="text">
+							</div>
+							<div class="form-group has-success">
+								<label class="control-label">Adresse 3 : </label> <input
+									name="USER_ADRESSE_TROIS" class="form-control"
+									value="<?=($user==null)?'':$user->getAdresse3 ();?>"
+									type="text">
+							</div>
+							<div class="form-group has-success">
+								<label class="control-label">Code Postal : </label>
+
+								<div class="form-group has-success">
+									<input name="USER_CODE_POSTAL" class="form-control"
+										placeholder="Code Postal"
+										value="<?=($user==null)?'':$user->getCodePostal ();?>"
+										type="text">
+								</div>
+
+							</div>
+							<div class="form-group has-success">
+								<label class="control-label">Ville : </label>
+								<div class="form-group has-success">
+									<input name="USER_VILLE" class="form-control"
+										placeholder="Ville"
+										value="<?=($user==null)?'':$user->getVille ();?>" type="text">
+								</div>
+							</div>
+							<div class="form-group has-success">
+								<label class="control-label">Pays : </label> <input
+									name="USER_PAYS" class="form-control"
+									value="<?=($user==null)?'':$user->getPays ();?>" type="text">
+							</div>
+							<input type="hidden" name="USER_duplicate"
+								value="<?=($user==null)?0:$user->getId();?>">
+						</div>
+					</div>
+				</div>
+				<!--  -->
+			</div>
+
+		</div>
+
+
+	</div>
+	<div class="modal-footer">
+		<button type="button" class="btn default" data-dismiss="modal">Fermer</button>
+		<button type="submit" class="btn blue">Enregistrer <span id="SPAN_BTN_SUBMIT" class="tab-loader"></span></button>
+	</div>
+</div>
+<!-- /.modal-content -->
+
+<script type="text/javascript">
+	var loader_btn='<i style="font-size: 20px;" class="fa fa-spinner fa-spin"></i>';
+	//JQUERY VALIDATE
+	var form1 = $('#FORM_ADD_USER');
+
+	var error1 = $('.alert-danger', form1);
+	var success1 = $('.alert-success', form1);
+
+
+	form1.validate({
+		errorElement: 'span', //default input error message container
+		errorClass: 'help-block help-block-error', // default input error message class
+		focusInvalid: true, // do not focus the last invalid input
+		ignore: ".ignore :input",  // validate all fields including form hidden input
+		messages: {
+		},
+
+		rules: {
+			'USER_EMAIL':{
+				required: true,
+				email: true,
+			},
+			'USER_GENDER' : {
+				required: true
+			},
+			'USER_NOM' : {
+				required: true
+			},
+			'USER_PRENOM' : {
+				required: true
+			},
+			'USER_LOGIN' : {
+				<?php if($user==null):?>
+					required: true,
+				<?php endif;?>
+			},
+			'USER_PASSWORD' : {
+				<?php if($user==null):?>
+					required: true,
+				<?php endif;?>
+				minlength : 3
+			},
+			'USER_PASSWORD_CONFIRM' : {
+					minlength : 3,
+					equalTo : "#USER_PASSWORD"
+			}
+				
+		},
+
+		invalidHandler: function (event, validator) { //display error alert on form submit              
+			success1.hide();
+			error1.show();
+		},
+
+		highlight: function (element) { // hightlight error inputs
+			$(element).closest('.form-group').addClass('has-error'); // set error class to the control group
+			//$(element).closest('.form-group').next().find('.error_label').html(error);
+		},
+
+		unhighlight: function (element) { // revert the change done by hightlight
+			$(element).closest('.form-group').removeClass('has-error'); // set error class to the control group
+		},
+
+		success: function (label) {
+			label.closest('.form-group').removeClass('has-error'); // set success class to the control group
+		},
+
+		submitHandler: function (form) {
+			error1.hide();
+			$(form).attr('action', "/add_user_bo");	
+			//$('#modal_loading_body').html(loader_modal_html);
+			//$('#modal_loading').modal('show');
+			$('#SPAN_BTN_SUBMIT').html(loader_btn);
+			
+			
+			var formData = $(form).serializeArray();
+			
+			$.ajax({			
+				url: $(form).attr("action"),          
+				type : "POST",
+				data:  formData,
+				success : function(response) {
+					if(response.success==true){
+						//$('#modal_loading').modal('hide');
+						toastr.success('Succès'); 
+						$('#SPAN_BTN_SUBMIT').html('');
+						$('#modal_form_admin_user').modal('hide');
+						reload_users_datatable(0);
+					}else{
+						//$('#modal_loading').modal('hide');
+						toastr.success('Erreur');
+						$('#SPAN_BTN_SUBMIT').html('');
+					}
+				}
+			});         			
+			return false;
+		}
+	});
+	
+</script>

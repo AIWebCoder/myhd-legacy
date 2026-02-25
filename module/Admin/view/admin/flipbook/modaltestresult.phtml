@@ -1,0 +1,108 @@
+<link
+	href="<?php echo $this->basePath('ressources_myhd/assets/global/plugins/bootstrap/css/bootstrap.min.css') ?>"
+	rel="stylesheet" type="text/css" media="print" />
+<style>
+.panel-title {
+	font-weight: bold !important;
+}
+
+.class_normal{
+font-weight: bold;
+}
+.class_italic{
+font-style: italic;
+}
+
+@media print {
+	body * {
+		visibility: hidden;
+	}
+	#printSection, #printSection * {
+		visibility: visible;
+	}
+	#printSection {
+		position: absolute;
+		left: 0;
+		top: 0;
+	}
+}
+
+.btn-app-1{
+	background-color: #cf0505 !important;
+}
+.btn-app-2{
+	background-color: #e6b01d !important;
+}
+.btn-app-3{
+	background-color: #a3d552 !important;
+}
+.btn-app-4{
+	background-color: #138f53 !important;
+}
+</style>
+<div class="modal-header">
+	<button type="button" class="close" data-dismiss="modal"
+		aria-hidden="true"></button>
+	<h4 class="modal-title">
+		<i class="fa fa-file-text-o"></i> Réponses individuelles : <?=($test!=null)?'#'.$test->getIdtest():''?> 
+	</h4>
+</div>
+<div id="printThis" class="modal-body alert-info" style="margin-bottom: 0px;">
+	<div id="printSection" class="invoice">
+		
+		<div class="row">
+			<div class="col-md-4">
+				<p>Date : <?=($test!=null)?'<span class="badge badge-info">'.$test->getCreationdate()->format ( 'd-m-Y H:i:s' ).'</span>':''?></p>
+			</div>
+			<div class="col-md-4">
+				<p>Client : <?=$tabInfos['namecustomer'].' ('.$tabInfos['intraprintcode'].')';?></p>
+			</div>
+			<div class="col-md-4">
+				<p>Contact : <?=$tabInfos['firstname'].' '.$tabInfos['lastname'];?></p> 
+			</div>
+		</div>	
+	
+		<div class="well">
+			<?php if (count($tabQuestionsAnswers)>0):?>
+				<?php foreach ($tabQuestionsAnswers as $TB):?>
+					<?php foreach ($TB as $T):?>
+						
+						<?php if ($T['CLASS_QUESTION']=='class_italic'):?>
+							<ul>
+								<li class="list-unstyled <?=$T['CLASS_QUESTION'];?>">(<?=$T['ID_QUESTION'];?>) <?=$T['CONTENT_QUESTION'];?> 
+								<?php if ($T['ANSWERS']>0):?>
+									<?php foreach ($T['ANSWERS'] as $A):?>
+										<span class="badge badge-success <?=$A['CLASS_ANSWER'];?>"><?=$A['CONTENT_ANSWER'];?></span>		
+									<?php endforeach;?>
+								<?php endif;?>
+								</li>
+							</ul>
+						<?php else :?>
+						<p class="<?=$T['CLASS_QUESTION'];?>">(<?=$T['ID_QUESTION'];?>) <?=$T['CONTENT_QUESTION'];?> 
+								<?php if ($T['ANSWERS']>0):?>
+									<?php foreach ($T['ANSWERS'] as $A):?>
+										<span class="badge badge-success <?=$A['CLASS_ANSWER'];?>"><?=$A['CONTENT_ANSWER'];?></span>		
+									<?php endforeach;?>
+								<?php endif;?>
+						</p>
+						
+							<?php if (count($T['DATAS_AVIS'])>0):?>
+								<ul>
+									<li class="list-unstyled">Message : <?=$T['DATAS_AVIS']['MSG'];?></li>
+									<li class="list-unstyled">Acceptation de publication : <?=($T['DATAS_AVIS']['ACCEPT']==1)?'<span class="badge badge-success">Oui</span>':'<span class="badge badge-danger">Non</span>';?></li>
+								</ul>
+							<?php endif;?>
+						
+						<?php endif;?>
+						
+					<?php endforeach;?>
+				<?php endforeach;?>
+			<?php endif;?>
+		</div>
+	</div>
+</div>
+<div class="modal-footer">
+	<button type="button" class="btn default btn-sm" data-dismiss="modal">
+		<i class="fa fa-times"></i> Fermer
+	</button>
+</div>

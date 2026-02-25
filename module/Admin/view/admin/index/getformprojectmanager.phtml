@@ -1,0 +1,152 @@
+<div class="modal-header">
+	<h4 class="modal-title">
+		<i class="fa fa-plus-circle"></i> <?=($c==null)?'Nouvel':'Edition';?> entité manager
+	</h4>
+</div>
+<form id="FORM_PROJECT_MANAGER">
+	<div class="modal-body form">
+		<div class="form-body">
+			
+			<div class="row">
+				<div class="col-md-12" id="BLOCK_MSG_FORM">
+				</div>
+			</div>
+			<input type="hidden" name="id"
+				value="<?=($c==null)?0:$c->getId();?>">
+			
+			<div class="form-group">
+				<label>Code <span style="color: red;"> * </span>:
+				</label> <input type="text" <?=($c!=null)?'readonly="readonly"':'';?> name="code"
+					class="form-control input-sm"
+					value="<?=($c==null)?'':$c->getCode();?>">
+			</div>
+
+			<div class="form-group">
+				<label>Nom <span style="color: red;"> * </span>:
+				</label> <input type="text" name="name"
+					class="form-control input-sm"
+					value="<?=($c==null)?'':$c->getName();?>">
+			</div>
+
+			<div class="form-group">
+				<label>Gérant <span style="color: red;"> * </span>:
+				</label> <input type="text" name="manager_name"
+					class="form-control input-sm"
+					value="<?=($c==null)?'':$c->getManagerName();?>">
+			</div>
+
+			<div class="form-group">
+				<label>Téléphone :
+				</label> <input type="text" name="phone_number"
+					class="form-control input-sm"
+					value="<?=($c==null)?'':$c->getPhoneNumber();?>">
+			</div>
+
+			<div class="form-group">
+					<label>Adresse 1: </label>
+					<textarea name="adress_one" class="form-control" rows="3"><?=($c==null)?'':$c->getAdressOne();?></textarea>
+			</div>
+			<div class="form-group">
+					<label>Adresse 2: </label>
+					<textarea name="adress_two" class="form-control" rows="3"><?=($c==null)?'':$c->getAdressTwo();?></textarea>
+			</div>
+
+			<div class="form-group">
+				<label>Pays :
+				</label> <input type="text" name="country"
+					class="form-control input-sm"
+					value="<?=($c==null)?'':$c->getCountry();?>">
+			</div>
+
+		</div>
+	</div>
+	<div class="modal-footer">
+		<button type="button" id="BTN_CLOSE_MODAL" class="btn default btn-sm"
+			data-dismiss="modal">
+			<i class="fa fa-times"></i> Fermer
+		</button>
+		<button type="submit" id="BTN_SUBMIT_FORM_PROJECT_MANAGER"
+			class="btn blue btn-sm">
+			<i class="fa fa-save"></i> Valider
+		</button>
+	</div>
+</form>
+
+<script>
+//VALIDATION FORM CONTACT
+var form3 = $('#FORM_PROJECT_MANAGER');
+var error3 = $('.alert-danger', form3);
+var success3 = $('.alert-success', form3);
+	
+form3.validate({
+    errorElement: 'span', //default input error message container
+    errorClass: 'help-block help-block-error', // default input error message class
+    focusInvalid: false, // do not focus the last invalid input
+    ignore: "",  // validate all fields including form hidden input
+    messages: {
+    },
+    rules: {
+    	code:{
+            required: true,
+        },
+        name:{
+            required: true,
+        },
+    },
+
+    invalidHandler: function (event, validator) { //display error alert on form submit              
+        success3.hide();
+        error3.show();
+        Metronic.scrollTo(error3, -200);
+    },
+
+    highlight: function (element) { // hightlight error inputs
+        $(element)
+            .closest('.form-group').addClass('has-error'); // set error class to the control group
+    },
+
+    unhighlight: function (element) { // revert the change done by hightlight
+        $(element)
+            .closest('.form-group').removeClass('has-error'); // set error class to the control group
+    },
+
+    success: function (label) {
+        label
+            .closest('.form-group').removeClass('has-error'); // set success class to the control group
+    },
+
+    submitHandler: function (form) {
+        //success1.show();
+        error3.hide();
+       $(form).attr('action', "/form_project_manager_processing");
+			$('#BTN_SUBMIT_FORM_PROJECT_MANAGER,#BTN_CLOSE_MODAL').attr("disabled", true);
+			$('#BLOCK_MSG_FORM').html(loader_modal_html);
+			var formData = $(form).serializeArray();
+			$.ajax({			
+		        url: $(form).attr("action"),          
+		        type : "POST",
+		        dataType:'json',
+		        data:  formData,
+		        success : function(data) {
+					$('#BLOCK_MSG_FORM').html('');
+		        	if(data.success==true){
+		        		$('#BTN_SUBMIT_FORM_PROJECT_MANAGER,#BTN_CLOSE_MODAL').attr("disabled", false);
+		        		reload_table_project_managers();
+	        			toastr.success('La ligne a été ajoutée avec succès', 'Succès');
+	        			$('#BTN_CLOSE_MODAL').click();
+		        	}else{
+		        		toastr.error(data.message, 'Erreur');
+		        		$('#BTN_SUBMIT_FORM_PROJECT_MANAGER,#BTN_CLOSE_MODAL').attr("disabled", false);
+		        	}
+		         },
+		        error:function(err){
+		        	toastr.error('Erreur...', 'Erreur');
+		        	$('#BTN_SUBMIT_FORM_PROJECT_MANAGER,#BTN_CLOSE_MODAL').attr("disabled", false);
+		        	$('#BLOCK_MSG_FORM').html('');
+			    }
+				});     			
+			return false;
+        
+    }
+});
+</script>

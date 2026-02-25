@@ -1,0 +1,477 @@
+<?php
+$this->headTitle ( 'Gestion des utilisateurs' );
+
+echo $this->headLink ()->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2.css' ) )
+->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jstree/dist/themes/default/style.min.css' ) )
+->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.css' ) )
+->prependStylesheet ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.css' ) );
+?>
+
+<form id="FORM_USER">
+	<div class="row">
+		<div class="col-md-12">
+			<div class="panel panel-default">
+				<div class="panel-heading">
+					<h3 class="panel-title">
+						<i class="fa fa-chevron-right"></i> <?=($user==null)?'Création':'Edition';?> utilisateur 
+						<?php if ($user !=null):?>: 
+							<span class="label label-danger"> <b><?=$user->getFirstnameuser();?> <?=$user->getLastnameuser();?></b></span>
+							<span class="label label-warning"> <b><?=$user->getEmailuser();?></b></span>
+							<?=($user->getIsactiveuser() == 1) ? '<span class=" label label-success"> Actif </span>' : '<span class="label label-danger"> Bloqué </span>';?>
+						<?php endif;?>
+					
+					</h3>
+				</div>
+				<div class="panel-body">
+					<div class="row">
+						<div class="col-md-12">
+							<div class="panel panel-default">
+								<div class="panel-body">
+									<div class="tabbable-custom">
+										<div class="pull-right">
+											<a href="/users" class="btn btn-default"> <i
+												class="fa fa-chevron-circle-left"></i> Retour
+											</a>
+											<button type="button" id="BTN_SAVE" class="btn btn-success">
+												<i class="fa fa-save"></i> Enregistrer
+											</button>
+										</div>
+										<ul class="nav nav-tabs">
+											<li class="active"><a href="#tab_1_1_1" data-toggle="tab"
+												aria-expanded="true"> <span
+													class="tab_errors" id="span_errors_tab_1_1_1"
+													style="color: #a94442"></span> Informations </a></li>
+<!-- 											<li class=""><a href="#tab_1_1_2" data-toggle="tab" -->
+<!-- 												aria-expanded="false"> <span -->
+<!-- 													class="tab_errors" id="span_errors_tab_1_1_2" -->
+<!--													style="color: #a94442"></span> Accès catalogue <i style='font-size:20px;' class='fa fa-spinner fa-spin tab-loader'></i></a></li>
+<!-- 											<li class=""><a href="#tab_1_1_3" data-toggle="tab" -->
+<!-- 												aria-expanded="false"> <span -->
+<!-- 													class="tab_errors" id="span_errors_tab_1_1_3" -->
+<!--													style="color: #a94442"></span> Codes imputation <i style='font-size:20px;' class='fa fa-spinner fa-spin tab-loader'></i></a></li>
+<!-- 											<li class=""><a href="#tab_1_1_4" data-toggle="tab" -->
+<!-- 												aria-expanded="false"> <span -->
+<!-- 													class="tab_errors" id="span_errors_tab_1_1_4" -->
+<!--													style="color: #a94442"></span> Adresses de livraison & facturation<i style='font-size:20px;' class='fa fa-spinner fa-spin tab-loader'></i></a></li>
+	 -->										
+										</ul>
+										<div class="tab-content">
+											<div class="tab-pane active" id="tab_1_1_1">
+												<!--  -->
+
+												<div class="row">
+													<div class="col-md-6">
+														<div class="panel panel-default">
+															<div class="panel-body">
+																<div class="form-body">
+																	<input type="hidden" name="USER_ID"
+																		value="<?=($user==null)?0:(($duplicate=='duplicate')?0:$user->getIduser());?>">
+																	
+																	<div class="form-group has-success">
+																		<div class="btn-group"
+																			id="toggle_event_editing">
+																			<button type="button"
+																				class="btn btn-sm locked_<?=($user==null)?'inactive  btn-success':(($user->getIsactiveuser()==1)?'inactive  btn-success':'active  btn-default');?>">Actif</button>
+																			<button type="button"
+																				class="btn btn-sm unlocked_<?=($user==null)?'active  btn-default':(($user->getIsactiveuser()==1)?'active  btn-default':'inactive  btn-danger');?>">Inactif</button>
+																			<input name="USER_ACTIF" id="USER_ACTIF"
+																				class="form-control" type="hidden" value="<?=($user!=null)?$user->getIsactiveuser():'1';?>">
+																		</div>
+																	
+																		<br />
+																		<!-- 	<div class="md-checkbox-list">
+																			<div class="md-checkbox">
+																				<input value="1" name="USER_ACTIF"
+																					?=($user==null)?'':($user->getEtat()==1)?'checked="checked"':'';?>
+																					class="md-check" id="actif_checkbox_user"
+																					type="checkbox"> <label
+																					for="actif_checkbox_user"> <span class="inc"></span>
+																					<span class="check"></span> <span class="box"></span>
+																					Actif
+																				</label>
+																			</div>
+																		</div>
+																		 -->
+																	</div>
+
+
+																	<div class="form-group has-success">
+																		<label class="control-label">Login : </label>
+																		<input name="USER_LOGIN" class="form-control"
+																			value="<?=($user==null)?'':(($duplicate=='duplicate')?'':$user->getLoginuser());?>"
+																			type="text">
+																			<input type="hidden" name="USER_OLD_LOGIN" id="" value="<?=($user==null)?'':(($duplicate=='duplicate')?'':$user->getLoginuser ());?>" />
+																	
+																	</div>
+																	<div class="form-group has-success">
+																		<label class="control-label">Mot de passe : </label> <input
+																			name="USER_PASSWORD" id="USER_PASSWORD" class="form-control" value=""
+																			type="password">
+																	</div>
+																	<div class="form-group has-success">
+																		<label class="control-label">Confirmation : </label> <input
+																			name="USER_PASSWORD_CONFIRM" class="form-control" value="" type="password">
+																	</div>
+																	<div class="form-group has-success">
+																		<label class="control-label">Profil :</label>
+																		<select id="USER_PROFIL" class="form-control" name="USER_PROFIL">
+																			<option value="">Veuillez sélectionner un profil</option>
+																			
+																		</select>
+																	</div>
+																
+
+																</div>
+
+															</div>
+														</div>
+
+													</div>
+													<div class="col-md-6">
+														<!--  -->
+														<div class="panel panel-default">
+															<div class="panel-body">
+																<div class="form-body">
+
+																	<div class="form-group has-success">
+																		<label class="control-label">Civilité - Prénom - Nom :
+																		</label>
+																		<div class="form-inline">
+																			<div class="form-group">
+																				<select class="form-control"
+																					name="USER_GENDER">
+																					<option value="">-----</option>
+																				<?php if (isset ($user) && $user!=null):?>
+																					<option value="M"
+																					<?php if (strtolower($user->getGenderuser ())=="m"):?>
+																						selected="selected" <?php endif;?>>M.</option>
+																					<option value="Mme"
+																					<?php if (strtolower($user->getGenderuser ())=="mme"):?>
+																						selected="selected" <?php endif;?>>Mme.</option>
+																					<option value="Melle"
+																					<?php if (strtolower($user->getGenderuser ())=="melle"):?>
+																						selected="selected" <?php endif;?>>Melle.</option>
+																				<?php else:?>
+																					<option value="M">M.</option>
+																					<option value="Mme">Mme.</option>
+																					<option value="Melle">Melle.</option>
+																				<?php endif;?>
+																				</select>
+
+																			</div>
+																			<div id="" class="form-group">
+																				<input type="text" class="form-control"
+																					placeholder="Prénom" name="USER_PRENOM"
+																					id="USER_PRENOM"
+																					value="<?=(isset ($user) && $user!=null) ? $user->getFirstnameuser() : null;?>">
+																			</div>
+																			<div id="" class="form-group">
+																				<input type="text" class="form-control"
+																					placeholder="Nom" name="USER_NOM" id="USER_NOM"
+																					value="<?=(isset ($user) && $user!=null) ? $user->getLastnameuser() : null;?>">
+																			</div>
+
+																		</div>
+																	</div>
+																	<div class="form-group has-success">
+																		<label class="control-label">Email : </label>
+																		<input name="USER_EMAIL" class="form-control"
+																			value="<?=($user==null)?'':(($duplicate=='duplicate')?'':$user->getEmailuser ());?>"
+																			type="text">
+																			<input type="hidden" name="USER_OLD_EMAIL" id="" value="<?=($user==null)?'':(($duplicate=='duplicate')?'':$user->getEmailuser ());?>" />
+																	</div>
+																
+																	
+																	<input type="hidden" name="USER_duplicate"
+																		value="<?=($user==null)?0:(($duplicate=='duplicate')?$user->getIduser():0);?>">
+																</div>
+															</div>
+														</div>
+														<!--  -->
+													</div>
+												</div>
+												<!--  -->
+											</div>
+						
+												
+											</div>
+											
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- BOUTON SUBMIT FORM -->
+	<input type="submit" id="BTN_SUBMIT_FORM" value="ENREGISTRER"
+		style="display: none;">
+	<!-- BOUTON SUBMIT FORM -->
+</form>
+
+<div class="modal fade bs-modal-sm" id="modal_loading" tabindex="-1"
+	data-backdrop="static" role="basic" aria-hidden="true">
+	<div class="modal-dialog modal-sm">
+		<div id="modal_loading_body"
+			class="modal-content loading-message loading-message-boxed"></div>
+	</div>
+</div>
+<!-- La modale d'information -->
+<div class="modal fade" id="modal_transmission" tabindex="-1" data-backdrop="static"
+	role="basic" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-body" id="modal_transmission_body">
+				<div class="">
+					<h4 id="title_message" class="block"></h4>
+					<span id="details_message"> </span>
+				</div>
+			</div>
+			<div class="modal-footer">
+				<button type="button" id="btn_close_modal_transmission" class="btn default" data-dismiss="modal"><i class="fa fa-times"></i> Fermer</button>
+			</div>
+		</div>
+		<!-- /.modal-content -->
+	</div>
+	<!-- /.modal-dialog -->
+</div>
+
+<?php
+echo $this->headScript ()
+->prependFile ( $this->basePath ( 'js/localization_js_validation/messages_fr.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jquery-validation/js/jquery.validate.min.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/datatables/media/js/jquery.dataTables.min.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/select2/select2.min.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/jstree/dist/jstree.min.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/admin/pages/scripts/ui-tree.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.js' ) )
+->prependFile ( $this->basePath ( 'ressources_myhd/scripts/jquery.md5.js' ) )
+;
+?>
+<script type="text/javascript">
+
+$(document).ready(function() {
+	UITree.init();
+	$('li').removeClass('open');
+	$('#menu_admin_utilisateurs').addClass('active-wtp');
+	$('#sub_menu_utilisateurs').attr('style','background-color:#faebcc');
+	//Charger la sélection boutique enseigne
+	 //getBoutiquesEnseigne();
+	/*
+	//a remplacer par clien fornisseur
+	  getBoutiquesEnseigne();
+	  function getBoutiquesEnseigne(){
+			var $enseigne_boutique = $('#BOUTIQUES_ENSEIGNES');
+			$.ajax({
+		        url: '/getenseigneboutique',
+		        dataType: 'json',
+		        success: function(json) {
+		        	$enseigne_boutique.html('<option value="">Veuillez sélectionner une boutique</option>');
+		            $.each(json, function(index, value) {
+		            	$enseigne_boutique.append('<option value='+ index +'>'+ value +'</option>');
+		            });
+		        }
+		    });
+		}
+	  $('.tab-loader').hide();
+	  var $enseigne_boutique = $('#BOUTIQUES_ENSEIGNES');
+     $enseigne_boutique.on('change', function() {
+	        var idEnseigne = $(this).val(); // on récupère l'Id de l'enseigne
+	        var contenu = $('#BOUTIQUES_ENSEIGNES :selected').text(); // on récupère la valeur de la boutique/enseigne
+
+	        if(idEnseigne > 0){
+	        	$('.tab-loader').show();
+		        //alert(contenu);
+		        $('#id_user_boutique_enseigne').html('<b>'+contenu+'</b>');
+
+		        getBoutiqueProfils(idEnseigne);
+		        getBoutiqueGroupes(idEnseigne);
+		        getCatalogue(idEnseigne);
+		        getImputation(idEnseigne);
+		        getAdresseFacturation(idEnseigne);
+		        getAdresseLivraison(idEnseigne);
+	        }
+	        
+	        
+	 });
+	 */
+	$('#toggle_event_editing button').click(function(){
+		if($(this).hasClass('locked_active') || $(this).hasClass('unlocked_inactive')){
+			/* code to do when unlocking */
+	        $('#USER_ACTIF').val('1');
+		}else{
+			/* code to do when locking */
+	        $('#USER_ACTIF').val('0');
+		}
+		
+		/* reverse locking status */
+		$('#toggle_event_editing button').eq(0).toggleClass('locked_inactive locked_active btn-default btn-success');
+		$('#toggle_event_editing button').eq(1).toggleClass('unlocked_inactive unlocked_active btn-danger btn-default');
+	});
+	$('#toggle_admin_editing button').click(function(){
+		if($(this).hasClass('locked_active') || $(this).hasClass('unlocked_inactive')){
+			/* code to do when unlocking */
+	        $('#USER_ADMIN').val('1');
+		}else{
+			/* code to do when locking */
+	        $('#USER_ADMIN').val('0');
+		}
+		
+		/* reverse locking status */
+		$('#toggle_admin_editing button').eq(0).toggleClass('locked_inactive locked_active btn-default btn-success');
+		$('#toggle_admin_editing button').eq(1).toggleClass('unlocked_inactive unlocked_active btn-danger btn-default');
+	});
+
+	 /**
+	 * Envoi du Formulaire 
+	 **/
+	 $( "#BTN_SAVE").click(function() {
+		 
+		 	$('#span_errors_tab_1_1_1').html('<span class="label label-success"><i class="fa fa-check"></i></span>');
+			$('#span_errors_tab_1_1_2').html('<span class="label label-success"><i class="fa fa-check"></i></span>');
+			$('#span_errors_tab_1_1_3').html('<span class="label label-success"><i class="fa fa-check"></i></span>');
+			$('#span_errors_tab_1_1_4').html('<span class="label label-success"><i class="fa fa-check"></i></span>');
+			
+			//$('.alert-danger').hide();
+			$( "#BTN_SUBMIT_FORM").click();
+	});
+	 var loader_html = "<div class='loading-message loading-message-boxed'><center><i style='font-size:20px;color:#444868' class='fa fa-spinner fa-spin'></i> Traitement en cours ...veuillez patientez</center></div>";
+	 var loader_modal_html = "<center style='color:#444868;'><i style='font-size:20px;' class='fa fa-spinner fa-spin'></i> Traitement en cours ...</center>";
+     var form1 = $('#FORM_USER');
+   
+    var error1 = $('.alert-danger', form1);
+    var success1 = $('.alert-success', form1);
+    var TableauIdAction = new Array();
+   
+//    $('#user_catalogue').val(TableauIdAction);
+    form1.validate({
+        errorElement: 'span', //default input error message container
+        errorClass: 'help-block help-block-error', // default input error message class
+        focusInvalid: true, // do not focus the last invalid input
+        ignore: ".ignore :input",  // validate all fields including form hidden input
+        messages: {
+        	//"USER_CATALOGUE[]": 'Aucun catalogue est sélectionné. Cochez au moins une case.',
+        },
+        rules: {
+
+	        'USER_EMAIL':{
+                required: true,
+                email: true,
+            },
+            'USER_GENDER' : {
+           	 	required: true
+	        },
+            'USER_NOM' : {
+            	 required: true
+	        },
+            'USER_PRENOM' : {
+            	 required: true
+	        },
+
+//             'USER_PROFIL' : {
+//            	 	required: true
+// 	        },
+	        'USER_LOGIN' : {
+            	<?php if($user==null || $duplicate=='duplicate'):?>
+//              		required: true
+            	<?php endif;?>
+	        },
+            'USER_PASSWORD' : {
+            	<?php if($user==null || $duplicate=='duplicate'):?>
+//             		required: true,
+            	<?php endif;?>
+                 minlength : 3
+	        },
+	        'USER_PASSWORD_CONFIRM' : {
+	                 minlength : 3,
+	                 equalTo : "#USER_PASSWORD"
+	         }
+            	
+        },
+
+        invalidHandler: function (event, validator) { //display error alert on form submit              
+            success1.hide();
+            error1.show();
+            Metronic.scrollTo(error1, -200);
+            for (var i=0;i<validator.errorList.length;i++){
+            	$(validator.errorList[i].element).parents('.tab-pane').each( function(){
+            		var id = $(this).attr('id');
+            		
+            		$("#span_errors_"+id).html('<span class="label label-danger"><i class="fa fa-warning"></i></span>');//<i class="fa fa-times alert-danger"></i>
+            		
+            	});
+            }
+	       // $(event).closest('.form-group').next().find('.has-error');
+        },
+
+        highlight: function (element) { // hightlight error inputs
+            $(element)
+                .closest('.form-group').addClass('has-error'); // set error class to the control group
+            //$(element).closest('.form-group').next().find('.error_label').html(error);
+        },
+
+        unhighlight: function (element) { // revert the change done by hightlight
+            $(element)
+                .closest('.form-group').removeClass('has-error'); // set error class to the control group
+        },
+
+        success: function (label) {
+            label
+                .closest('.form-group').removeClass('has-error'); // set success class to the control group
+        },
+
+        submitHandler: function (form) {
+	            	error1.hide();
+        			$(form).attr('action', "/manage_user");	
+        			$('#modal_loading_body').html(loader_modal_html);
+        			$('#modal_loading').modal('show');
+
+          			var formData = $(form).serializeArray();
+
+          				formData[3].value=$.md5(formData[3].value);
+          				formData[4].value=$.md5(formData[4].value);
+
+          			$.ajax({			
+	          	        url: $(form).attr("action"),          
+	          	        type : "POST",
+	          	        data:  formData,
+	          	        success : function(response) {
+	          	        	if(response.success==true){
+		       	        		$('#modal_loading').modal('hide'); 
+		       	        		$('#modal_transmission_body').addClass('note note-success note-bordered');
+		       	        		$('#title_message').html(response.title);
+	       	   	        		$('#details_message').html(response.message);
+	       	   	        		$('#modal_transmission').modal('show');
+	       	   	        		$( "#btn_close_modal_transmission").click(function() {
+	       	   	        			window.location.href = "/manage_user/"+response.iduser;
+	       	   	  				});
+		 		        	}else if(response.success=="warning"){
+		       	        		$('#modal_loading').modal('hide'); 
+		       	        		$('#modal_transmission_body').addClass('note note-warning note-bordered');
+		       	        		$('#title_message').html(response.title);
+	       	   	        		$('#details_message').html(response.message);
+	       	   	        		$('#modal_transmission').modal('show');
+	       	   	        		
+		 		        	}else{
+		 		        		$('#modal_loading').modal('hide');
+		 		        		$('#modal_transmission_body').addClass('note note-danger note-bordered');
+		       	        		$('#title_message').html(response.title);
+	       	   	        		$('#details_message').html(response.message);
+	       	   	        		$('#modal_transmission').modal('show');
+		 		        	}
+	          	        }
+          			});         			
+          			return false;
+        }
+    });
+
+	
+     
+});
+
+
+</script>

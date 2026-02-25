@@ -1,0 +1,1 @@
+C:/xampp/apache/bin/curl http://my.havetdigital.fr/send_mail_notifications_offres_prix_frs

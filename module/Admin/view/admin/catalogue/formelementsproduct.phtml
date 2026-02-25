@@ -1,0 +1,717 @@
+<div class="panel-group accordion" id="accordion3">
+	<?php if (count($elements)>0):?>
+	<?php foreach ($elements as $k=>$e):?>
+	<div class="panel panel-ehcg" style="margin-bottom: 5px;">
+		<div class="panel-heading">
+			<h4 class="panel-title">
+				<a
+					class="accordion-toggle accordion-toggle-styled <?=($k==0)?'':'collapsed';?>"
+					data-toggle="collapse" data-parent="#accordion3"
+					href="#collapse_3_<?=$e->getIdproductelement();?>"><?=$e->getNumelem();?> - <?=$e->getTitleelement();?> </a>
+				<a style="cursor: pointer;margin-left: 15px !important;" title="Editer l'élement" class="btn btn-primary btn-xs tooltips"
+					onclick="FORM_NEW_ELEMENT(<?=$idProduct;?>,<?=$e->getIdproductelement();?>);"><i
+					class="fa fa-edit"></i></a>
+				<a style="cursor: pointer;" title="Supprimer l'élement" class="btn btn-danger btn-xs tooltips"
+					onclick="DELETE_ELEMENT(<?=$e->getIdproductelement();?>);"><i
+					class="fa fa-trash"></i></a>	
+			</h4>
+		</div>
+		<div id="collapse_3_<?=$e->getIdproductelement();?>"
+			class="panel-collapse <?=($k==0)?'in':'collapse';?>">
+			<div class="panel-body">
+
+				<div class="row">
+					<div class="col-md-4">
+						
+						<div style="margin-bottom: 5px;" class="alert alert-warning"
+							id="BLOCK_FORMATS_<?=$e->getIdproductelement();?>">
+							<div class="table-toolbar">
+								<div class="row">
+									<div class="col-md-8">
+										<p>
+											<strong><i class="fa fa-angle-right"></i> Paramétrages des
+												formats : </strong>
+										</p>
+									</div>
+									<div class="col-md-4">
+										<div class="btn-group pull-right">
+											<a style="cursor: pointer;" title="Ajouter un format"  onclick="GET_FORM_GROUPES_TECHNIQUES(0,1);" class="btn btn-default btn-sm tooltips"><i class="fa fa-plus"></i></a>
+											<button type="button" title="Sélectionner un ou plusieurs format(s) parmi la liste"
+												onclick="ADD_OPTIONS_LINES_ELEMENT(<?=$e->getIdproductelement();?>,1);"
+												class="btn btn-default btn-sm tooltips">
+												<i class="fa fa-check-square-o"></i>
+											</button>
+											<button type="button" title="Actualiser la table des formats"
+												id="BTN_REFRESH_TFORMAT_<?=$e->getIdproductelement();?>"
+												onclick="reload_table_formats_<?=$e->getIdproductelement();?>();"
+												class="btn btn-default btn-sm tooltips">
+												<i class="fa fa-refresh"></i>
+											</button>
+										</div>
+									</div>
+								</div>
+							</div>
+							<table class="table table-striped table-bordered table-hover"
+								id="table_formats_<?=$e->getIdproductelement();?>">
+								<thead>
+									<tr style="">
+										<th>Ordre</th>
+										<th>Format</th>
+										<th>Actions</th>
+									</tr>
+								</thead>
+								<tbody>
+								</tbody>
+							</table>
+						</div>
+						
+						<!-- format ouvert -->
+						<div style="margin-bottom: 0px;<?=($manageformatouvert==0)?'display:none;':'';?>" class="alert alert-warning"
+							id="BLOCK_FORMATS_OUVERT_<?=$e->getIdproductelement();?>">
+							<div class="table-toolbar">
+								<div class="row">
+									<div class="col-md-8">
+										<p>
+											<strong><i class="fa fa-angle-right"></i> Paramétrages des
+												formats ouvert : </strong>
+										</p>
+									</div>
+									<div class="col-md-4">
+										<div class="btn-group pull-right">
+											<a style="cursor: pointer;" title="Ajouter un format ouvert"  onclick="GET_FORM_GROUPES_TECHNIQUES(0,11);" class="btn btn-default btn-sm tooltips"><i class="fa fa-plus"></i></a>
+											<button type="button" title="Sélectionner un ou plusieurs format(s) ouvert parmi la liste"
+												onclick="ADD_OPTIONS_LINES_ELEMENT(<?=$e->getIdproductelement();?>,6);"
+												class="btn btn-default btn-sm tooltips">
+												<i class="fa fa-check-square-o"></i>
+											</button>
+											<button type="button" title="Actualiser la table des formats ouvert"
+												id="BTN_REFRESH_TFORMAT_OUVERT_<?=$e->getIdproductelement();?>"
+												onclick="reload_table_formats_ouvert_<?=$e->getIdproductelement();?>();"
+												class="btn btn-default btn-sm tooltips">
+												<i class="fa fa-refresh"></i>
+											</button>
+										</div>
+									</div>
+								</div>
+							</div>
+							<table class="table table-striped table-bordered table-hover"
+								id="table_formats_ouvert_<?=$e->getIdproductelement();?>">
+								<thead>
+									<tr style="">
+										<th>Ordre</th>
+										<th>Format (ouvert)</th>
+										<th>Actions</th>
+									</tr>
+								</thead>
+								<tbody>
+								</tbody>
+							</table>
+						</div>
+						
+					</div>
+					<div class="col-md-4">
+						<div style="margin-bottom: 0px;" class="alert alert-warning"
+							id="BLOCK_PAGES_<?=$e->getIdproductelement();?>">
+							<div class="table-toolbar">
+								<div class="row">
+									<div class="col-md-12">
+										<div class="form-group">
+											<div class="md-checkbox">
+												<input type="checkbox"
+													<?=($e==null)?'':($e->getIsactivenbpage()==1)?'checked="checked"':'';?>
+													name="" value="1"
+													id="checkbox_nb_pages_<?=$e->getIdproductelement();?>" class="md-check"> <label
+													for="checkbox_nb_pages_<?=$e->getIdproductelement();?>"> <span></span> <span class="check"></span>
+													<span class="box"></span> Activer le groupe nombre de
+													pages sur l'élement
+												</label>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-md-8">
+										<p>
+											<strong><i class="fa fa-angle-right"></i> Paramétrages des
+												pages : </strong>
+										</p>
+									</div>
+									<div class="col-md-4">
+										<div class="btn-group pull-right">
+										<a style="cursor: pointer;" title="Ajouter un nb de pages"  onclick="GET_FORM_GROUPES_TECHNIQUES(0,8);" class="btn btn-default btn-sm tooltips"><i class="fa fa-plus"></i></a>
+											<button type="button" title="Sélectionner un ou plusieurs page(s) parmi la liste"
+												onclick="ADD_OPTIONS_LINES_ELEMENT(<?=$e->getIdproductelement();?>,3);"
+												class="btn btn-default btn-sm tooltips">
+												<i class="fa fa-check-square-o"></i>
+											</button>
+											<button type="button" title="Actualiser la table des pages"
+												id="BTN_REFRESH_TPAGES_<?=$e->getIdproductelement();?>"
+												onclick="reload_table_pages_<?=$e->getIdproductelement();?>();"
+												class="btn btn-default btn-sm tooltips">
+												<i class="fa fa-refresh"></i>
+											</button>
+										</div>
+									</div>
+								</div>
+							</div>
+							<table class="table table-striped table-bordered table-hover"
+								id="table_pages_<?=$e->getIdproductelement();?>">
+								<thead>
+									<tr style="">
+										<th>Ordre</th>
+										<th>Page</th>
+										<th>Actions</th>
+									</tr>
+								</thead>
+								<tbody>
+								</tbody>
+							</table>
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div style="margin-bottom: 0px;" class="alert alert-warning"
+							id="BLOCK_PRINTS_<?=$e->getIdproductelement();?>">
+							<div class="table-toolbar">
+								<div class="row">
+									<div class="col-md-8">
+										<p>
+											<strong><i class="fa fa-angle-right"></i> Paramétrages des
+												impressions : </strong>
+										</p>
+									</div>
+									<div class="col-md-4">
+										<div class="btn-group pull-right">
+										<a style="cursor: pointer;" title="Ajouter un type d'impression"  onclick="GET_FORM_GROUPES_TECHNIQUES(0,3);" class="btn btn-default btn-sm tooltips"><i class="fa fa-plus"></i></a>
+											<button type="button" title="Sélectionner un ou plusieurs type d'impression(s) parmi la liste"
+												onclick="ADD_OPTIONS_LINES_ELEMENT(<?=$e->getIdproductelement();?>,2);"
+												class="btn btn-default btn-sm tooltips">
+												<i class="fa fa-check-square-o"></i>
+											</button>
+											<button type="button" title="Actualiser la table des types d'impressions"
+												id="BTN_REFRESH_TPRINT_<?=$e->getIdproductelement();?>"
+												onclick="reload_table_prints_<?=$e->getIdproductelement();?>();"
+												class="btn btn-default btn-sm tooltips">
+												<i class="fa fa-refresh"></i>
+											</button>
+										</div>
+									</div>
+								</div>
+							</div>
+							<table class="table table-striped table-bordered table-hover"
+								id="table_prints_<?=$e->getIdproductelement();?>">
+								<thead>
+									<tr style="">
+										<th>Ordre</th>
+										<th>Impression</th>
+										<th>Actions</th>
+									</tr>
+								</thead>
+								<tbody>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-md-4">
+						<div style="margin-bottom: 0px; margin-top: 10px;"
+							id="BLOCK_PAPERS_<?=$e->getIdproductelement();?>"
+							class="alert alert-warning">
+							<div class="table-toolbar">
+								<div class="row">
+									<div class="col-md-8">
+										<p>
+											<strong><i class="fa fa-angle-right"></i> Paramétrages des
+												papiers : </strong>
+										</p>
+									</div>
+									<div class="col-md-4">
+										<div class="btn-group pull-right">
+											<button type="button" title="Sélectionner un ou plusieurs papier(s) parmi la liste"
+												onclick="ADD_OPTIONS_LINES_PAPERS(<?=$e->getIdproductelement();?>);"
+												class="btn btn-default btn-sm tooltips">
+												<i class="fa fa-check-square-o"></i>
+											</button>
+											<button type="button" title="Actualiser la table des papiers"
+												id="BTN_REFRESH_TPAPERS_<?=$e->getIdproductelement();?>"
+												onclick="reload_table_papers_<?=$e->getIdproductelement();?>();"
+												class="btn btn-default btn-sm tooltips">
+												<i class="fa fa-refresh"></i>
+											</button>
+										</div>
+									</div>
+								</div>
+							</div>
+							<table class="table table-striped table-bordered table-hover"
+								id="table_papers_<?=$e->getIdproductelement();?>">
+								<thead>
+									<tr style="">
+										<th>Ordre</th>
+										<th>Papier</th>
+										<th>Grammage</th>
+										<th>Actions</th>
+									</tr>
+								</thead>
+								<tbody>
+								</tbody>
+							</table>
+						</div>
+					</div>
+					<div class="col-md-4">
+						<div style="margin-bottom: 0px; margin-top: 10px;"
+							id="BLOCK_FINITIONS_<?=$e->getIdproductelement();?>"
+							class="alert alert-warning">
+							<div class="table-toolbar">
+								<div class="row">
+									<div class="col-md-8">
+										<p>
+											<strong><i class="fa fa-angle-right"></i> Paramétrages des
+												finitions : </strong>
+										</p>
+									</div>
+									<div class="col-md-4">
+										<div class="btn-group pull-right">
+											<a style="cursor: pointer;" title="Ajouter un type de finition"  onclick="GET_FORM_GROUPES_TECHNIQUES(0,4);" class="btn btn-default btn-sm tooltips"><i class="fa fa-plus"></i></a>
+											<button type="button" title="Sélectionner un ou plusieurs type de finition(s) parmi la liste"
+												onclick="ADD_OPTIONS_LINES_ELEMENT(<?=$e->getIdproductelement();?>,4);"
+												class="btn btn-default btn-sm tooltips">
+												<i class="fa fa-check-square-o"></i>
+											</button>
+											<button type="button" title="Actualiser la table des finitions"
+												id="BTN_REFRESH_TFINITIONS_<?=$e->getIdproductelement();?>"
+												onclick="reload_table_finitions_<?=$e->getIdproductelement();?>();"
+												class="btn btn-default btn-sm tooltips">
+												<i class="fa fa-refresh"></i>
+											</button>
+										</div>
+									</div>
+								</div>
+							</div>
+							<table class="table table-striped table-bordered table-hover"
+								id="table_finitions_<?=$e->getIdproductelement();?>">
+								<thead>
+									<tr style="">
+										<th>Ordre</th>
+										<th>Type finition</th>
+										<th>Actions</th>
+									</tr>
+								</thead>
+								<tbody>
+								</tbody>
+							</table>
+						</div>
+					</div>
+					<div class="col-md-4">
+
+						<div style="margin-bottom: 0px; margin-top: 10px;"
+							id="BLOCK_FACONNAGES_<?=$e->getIdproductelement();?>"
+							class="alert alert-warning">
+							<div class="table-toolbar">
+								<div class="row">
+									<div class="col-md-8">
+										<p>
+											<strong><i class="fa fa-angle-right"></i> Paramétrages des assemblages et
+												façonnages : </strong>
+										</p>
+									</div>
+									<div class="col-md-4">
+										<div class="btn-group pull-right">
+										<a style="cursor: pointer;" title="Ajouter un type de façonnage"  onclick="GET_FORM_GROUPES_TECHNIQUES(0,5);" class="btn btn-default btn-sm tooltips"><i class="fa fa-plus"></i></a>
+											<button type="button" title="Sélectionner un ou plusieurs type de façonnage(s) parmi la liste"
+												onclick="ADD_OPTIONS_LINES_ELEMENT(<?=$e->getIdproductelement();?>,5);"
+												class="btn btn-default btn-sm tooltips">
+												<i class="fa fa-check-square-o"></i>
+											</button>
+											<button type="button" title="Actualiser la table des façonnages"
+												id="BTN_REFRESH_TFACONNAGES_<?=$e->getIdproductelement();?>"
+												onclick="reload_table_faconnages_<?=$e->getIdproductelement();?>();"
+												class="btn btn-default btn-sm tooltips">
+												<i class="fa fa-refresh"></i>
+											</button>
+										</div>
+									</div>
+								</div>
+							</div>
+							<table class="table table-striped table-bordered table-hover"
+								id="table_faconnages_<?=$e->getIdproductelement();?>">
+								<thead>
+									<tr style="">
+										<th>Ordre</th>
+										<th>Valeur</th>
+										<th>Actions</th>
+									</tr>
+								</thead>
+								<tbody>
+								</tbody>
+							</table>
+						</div>
+
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<script type="text/javascript">
+	$('.tooltips').tooltip();
+	/**
+	* FORMATS
+	*/
+	var table_formats_<?=$e->getIdproductelement();?> = $('#table_formats_<?=$e->getIdproductelement();?>');
+	var url_<?=$e->getIdproductelement();?>="/sdt_Configured_Options_Element/<?=$e->getIdproductelement();?>/1";
+	//begin first table
+	table_formats_<?=$e->getIdproductelement();?>.dataTable({
+		//Internationalisation. For more info refer to http://datatables.net/manual/i18n
+		"language": {
+	             "processing":"Traitement en cours...",
+	             "aria": {
+	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+	             },
+	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+	             "infoPostFix":    "",
+	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+	             "search": "Filtrer&nbsp;:",
+	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+	             "paginate": {
+	                 "previous":"Pr&eacute;c&eacute;dent",
+	                 "next": "Suivant",
+	                 "last": "Dernier",
+	                 "first": "Premier"
+	             }
+			},
+	    "ajax": {
+			"url": url_<?=$e->getIdproductelement();?>, // ajax source
+	     },		
+	  	"processing": true,
+	  	"ordering":false,
+	  	"paging":false,
+	  	"info":false,
+	  	"searching":false,
+		"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+		"drawCallback": function( settings ) {
+  			$('[data-toggle="tooltip"]').tooltip();       	
+		},
+		"fnInitComplete" : function(settings, json){ 
+  		$('[data-toggle="tooltip"]').tooltip();        
+		}
+	});
+	function reload_table_formats_<?=$e->getIdproductelement();?>(){
+		//alert(<?=$e->getIdproductelement();?>);
+		table_formats_<?=$e->getIdproductelement();?>.api().ajax.url(url_<?=$e->getIdproductelement();?>).load();
+	}
+	/**
+	* FORMAT OUVERT
+	*/
+	var table_formats_ouvert_<?=$e->getIdproductelement();?> = $('#table_formats_ouvert_<?=$e->getIdproductelement();?>');
+	var url_fo_<?=$e->getIdproductelement();?>="/sdt_Configured_Options_Element/<?=$e->getIdproductelement();?>/6";
+	//begin first table
+	table_formats_ouvert_<?=$e->getIdproductelement();?>.dataTable({
+		//Internationalisation. For more info refer to http://datatables.net/manual/i18n
+		"language": {
+	             "processing":"Traitement en cours...",
+	             "aria": {
+	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+	             },
+	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+	             "infoPostFix":    "",
+	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+	             "search": "Filtrer&nbsp;:",
+	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+	             "paginate": {
+	                 "previous":"Pr&eacute;c&eacute;dent",
+	                 "next": "Suivant",
+	                 "last": "Dernier",
+	                 "first": "Premier"
+	             }
+			},
+	    "ajax": {
+			"url": url_fo_<?=$e->getIdproductelement();?>, // ajax source
+	     },		
+	  	"processing": true,
+	  	"ordering":false,
+	  	"paging":false,
+	  	"info":false,
+	  	"searching":false,
+		"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+		"drawCallback": function( settings ) {
+  			$('[data-toggle="tooltip"]').tooltip();       	
+		},
+		"fnInitComplete" : function(settings, json){ 
+  		$('[data-toggle="tooltip"]').tooltip();        
+		}
+	});
+	function reload_table_formats_ouvert_<?=$e->getIdproductelement();?>(){
+		table_formats_ouvert_<?=$e->getIdproductelement();?>.api().ajax.url(url_fo_<?=$e->getIdproductelement();?>).load();
+	}
+	/**
+	* IMPRESSION
+	*/
+	var table_prints_<?=$e->getIdproductelement();?> = $('#table_prints_<?=$e->getIdproductelement();?>');
+	var url_2_<?=$e->getIdproductelement();?>="/sdt_Configured_Options_Element/<?=$e->getIdproductelement();?>/2";
+	//begin first table
+	table_prints_<?=$e->getIdproductelement();?>.dataTable({
+		//Internationalisation. For more info refer to http://datatables.net/manual/i18n
+		"language": {
+	             "processing":"Traitement en cours...",
+	             "aria": {
+	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+	             },
+	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+	             "infoPostFix":    "",
+	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+	             "search": "Filtrer&nbsp;:",
+	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+	             "paginate": {
+	                 "previous":"Pr&eacute;c&eacute;dent",
+	                 "next": "Suivant",
+	                 "last": "Dernier",
+	                 "first": "Premier"
+	             }
+			},
+	    "ajax": {
+			"url": url_2_<?=$e->getIdproductelement();?>, // ajax source
+	     },		
+	  	"processing": true,
+	  	"ordering":false,
+	  	"paging":false,
+	  	"info":false,
+	  	"searching":false,
+		"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+		"drawCallback": function( settings ) {
+  			$('[data-toggle="tooltip"]').tooltip();       	
+		},
+		"fnInitComplete" : function(settings, json){ 
+  		$('[data-toggle="tooltip"]').tooltip();        
+		}
+	});
+	function reload_table_prints_<?=$e->getIdproductelement();?>(){
+		table_prints_<?=$e->getIdproductelement();?>.api().ajax.url(url_2_<?=$e->getIdproductelement();?>).load();
+	}
+	/**
+	* PAGES ET MODELES
+	*/
+	var table_pages_<?=$e->getIdproductelement();?> = $('#table_pages_<?=$e->getIdproductelement();?>');
+	var url_3_<?=$e->getIdproductelement();?>="/sdt_Configured_Options_Element/<?=$e->getIdproductelement();?>/3";
+	//begin first table
+	table_pages_<?=$e->getIdproductelement();?>.dataTable({
+		//Internationalisation. For more info refer to http://datatables.net/manual/i18n
+		"language": {
+	             "processing":"Traitement en cours...",
+	             "aria": {
+	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+	             },
+	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+	             "infoPostFix":    "",
+	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+	             "search": "Filtrer&nbsp;:",
+	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+	             "paginate": {
+	                 "previous":"Pr&eacute;c&eacute;dent",
+	                 "next": "Suivant",
+	                 "last": "Dernier",
+	                 "first": "Premier"
+	             }
+			},
+	    "ajax": {
+			"url": url_3_<?=$e->getIdproductelement();?>, // ajax source
+	     },		
+	  	"processing": true,
+	  	"ordering":false,
+	  	"paging":false,
+	  	"info":false,
+	  	"searching":false,
+		"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+		"drawCallback": function( settings ) {
+  			$('[data-toggle="tooltip"]').tooltip();       	
+		},
+		"fnInitComplete" : function(settings, json){ 
+  		$('[data-toggle="tooltip"]').tooltip();        
+		}
+	});
+	function reload_table_pages_<?=$e->getIdproductelement();?>(){
+		table_pages_<?=$e->getIdproductelement();?>.api().ajax.url(url_3_<?=$e->getIdproductelement();?>).load();
+	}
+	/**
+	* FINITION
+	*/
+	var table_finitions_<?=$e->getIdproductelement();?> = $('#table_finitions_<?=$e->getIdproductelement();?>');
+	var url_4_<?=$e->getIdproductelement();?>="/sdt_Configured_Options_Element/<?=$e->getIdproductelement();?>/4";
+	//begin first table
+	table_finitions_<?=$e->getIdproductelement();?>.dataTable({
+		//Internationalisation. For more info refer to http://datatables.net/manual/i18n
+		"language": {
+	             "processing":"Traitement en cours...",
+	             "aria": {
+	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+	             },
+	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+	             "infoPostFix":    "",
+	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+	             "search": "Filtrer&nbsp;:",
+	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+	             "paginate": {
+	                 "previous":"Pr&eacute;c&eacute;dent",
+	                 "next": "Suivant",
+	                 "last": "Dernier",
+	                 "first": "Premier"
+	             }
+			},
+	    "ajax": {
+			"url": url_4_<?=$e->getIdproductelement();?>, // ajax source
+	     },		
+	  	"processing": true,
+	  	"ordering":false,
+	  	"paging":false,
+	  	"info":false,
+	  	"searching":false,
+		"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+		"drawCallback": function( settings ) {
+  			$('[data-toggle="tooltip"]').tooltip();       	
+		},
+		"fnInitComplete" : function(settings, json){ 
+  		$('[data-toggle="tooltip"]').tooltip();        
+		}
+	});
+	function reload_table_finitions_<?=$e->getIdproductelement();?>(){
+		table_finitions_<?=$e->getIdproductelement();?>.api().ajax.url(url_4_<?=$e->getIdproductelement();?>).load();
+	}
+	/**
+	* FACONNAGES
+	*/
+	var table_faconnages_<?=$e->getIdproductelement();?> = $('#table_faconnages_<?=$e->getIdproductelement();?>');
+	var url_5_<?=$e->getIdproductelement();?>="/sdt_Configured_Options_Element/<?=$e->getIdproductelement();?>/5";
+	//begin first table
+	table_faconnages_<?=$e->getIdproductelement();?>.dataTable({
+		//Internationalisation. For more info refer to http://datatables.net/manual/i18n
+		"language": {
+	             "processing":"Traitement en cours...",
+	             "aria": {
+	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+	             },
+	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+	             "infoPostFix":    "",
+	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+	             "search": "Filtrer&nbsp;:",
+	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+	             "paginate": {
+	                 "previous":"Pr&eacute;c&eacute;dent",
+	                 "next": "Suivant",
+	                 "last": "Dernier",
+	                 "first": "Premier"
+	             }
+			},
+	    "ajax": {
+			"url": url_5_<?=$e->getIdproductelement();?>, // ajax source
+	     },		
+	  	"processing": true,
+	  	"ordering":false,
+	  	"paging":false,
+	  	"info":false,
+	  	"searching":false,
+		"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+		"drawCallback": function( settings ) {
+  			$('[data-toggle="tooltip"]').tooltip();       	
+		},
+		"fnInitComplete" : function(settings, json){ 
+  		$('[data-toggle="tooltip"]').tooltip();        
+		}
+	});
+	function reload_table_faconnages_<?=$e->getIdproductelement();?>(){
+		table_faconnages_<?=$e->getIdproductelement();?>.api().ajax.url(url_5_<?=$e->getIdproductelement();?>).load();
+	}
+	/**
+	* PAPERS
+	*/
+	var table_papers_<?=$e->getIdproductelement();?> = $('#table_papers_<?=$e->getIdproductelement();?>');
+	var url_paper_<?=$e->getIdproductelement();?>="/sdt_Configured_Papers_Element/<?=$e->getIdproductelement();?>";
+	//begin first table
+	table_papers_<?=$e->getIdproductelement();?>.dataTable({
+		//Internationalisation. For more info refer to http://datatables.net/manual/i18n
+		"language": {
+	             "processing":"Traitement en cours...",
+	             "aria": {
+	                 "sortAscending": ": activer pour trier la colonne par ordre croissant",
+	                 "sortDescending": ": activer pour trier la colonne par ordre d&eacute;croissant"
+	             },
+	             "emptyTable": "Aucune donn&eacute;e disponible dans le tableau",
+	             "info": "Affichage de l'&eacute;lement _START_ &agrave; _END_ sur _TOTAL_ &eacute;l&eacute;ments",
+	             "infoEmpty": "Affichage de l'&eacute;lement 0 &agrave; 0 sur 0 &eacute;l&eacute;ments",
+	             "infoFiltered": "(filtr&eacute; de _MAX_ &eacute;l&eacute;ments au total)",
+	             "infoPostFix":    "",
+	             "loadingRecords": "<i class='fa fa-spinner fa-spin'></i> Chargement en cours...",
+	             "lengthMenu": "Afficher _MENU_ &eacute;l&eacute;ments",
+	             "search": "Filtrer&nbsp;:",
+	             "zeroRecords": "Aucun &eacute;l&eacute;ment &agrave; afficher",
+	             "paginate": {
+	                 "previous":"Pr&eacute;c&eacute;dent",
+	                 "next": "Suivant",
+	                 "last": "Dernier",
+	                 "first": "Premier"
+	             }
+			},
+	    "ajax": {
+			"url": url_paper_<?=$e->getIdproductelement();?>, // ajax source
+	     },	
+	  	"processing": true,
+	  	"ordering":false,
+	  	"paging":false,
+	  	"info":false,
+	  	"searching":false,
+		"bStateSave": false, // save datatable state(pagination, sort, etc) in cookie.
+		"drawCallback": function( settings ) {
+  			$('[data-toggle="tooltip"]').tooltip();       	
+		},
+		"fnInitComplete" : function(settings, json){ 
+  		$('[data-toggle="tooltip"]').tooltip();        
+		}
+	});
+	function reload_table_papers_<?=$e->getIdproductelement();?>(){
+		table_papers_<?=$e->getIdproductelement();?>.api().ajax.url(url_paper_<?=$e->getIdproductelement();?>).load();
+	}
+	$('#checkbox_nb_pages_<?=$e->getIdproductelement();?>').change(function () {
+        var param = 0;
+		if($(this).is(":checked")) {
+			param = 1;
+		}
+		var block_id='BLOCK_PAGES_<?=$e->getIdproductelement();?>';
+		var idProduct=<?=$idProduct;?>;
+		var idElement=<?=$e->getIdproductelement();?>;
+		if(idProduct>0 && idElement>0){
+			ActivateNbPagesElements(idProduct,idElement,param,block_id);
+		}
+    });
+	</script>	
+	<?php endforeach;?>
+	<?php else:?>
+	<p>Pas d'élement. Cliquer sur le bouton d'ajout des élements.</p>
+	<?php endif;?>
+</div>

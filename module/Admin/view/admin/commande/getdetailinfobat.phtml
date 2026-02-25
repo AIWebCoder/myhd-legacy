@@ -1,0 +1,180 @@
+<h4><i style="color: #fdc300;" class="fa fa-chevron-right"></i> Commande :</h4>
+<input type="hidden" value="<?=($job==null)?0:$job->getIdjob();?>">
+
+<ul class="list-group">
+	<li class="list-group-item"><div class="row">
+			<div class="col-md-4">N° de commande :</div>
+			<div class="col-md-8">
+				<span class="label label-success"><?=($job==null)?'--':$job->getJobnumber();?></span>
+			</div>
+		</div></li>
+	<li class="list-group-item"><div class="row">
+			<div class="col-md-4">Référence :</div>
+			<div class="col-md-8">
+				<span class="label label-success"><?=($ref_frs=='')?'--':$ref_frs;?></span>
+			</div>
+		</div></li>
+	<li class="list-group-item">
+		<div class="row">
+			<div class="col-md-4">Fournisseur :</div>
+			<div class="col-md-8">
+		<?=($job->getIdfksupplier()==null)?'--':(($job->getIdfksupplier()->getName())?$job->getIdfksupplier()->getName()."(".$job->getIdfksupplier()->getCode().")":'');?>
+		</div>
+		</div>
+	</li>
+	<li class="list-group-item">
+		<div class="row">
+			<div class="col-md-4">Libellé :</div>
+			<div class="col-md-8"> 
+	<?=($job==null)?'--':$job->getTitle ();?>
+	</div>
+		</div>
+	</li>
+	<li class="list-group-item">
+		<div class="row">
+			<div class="col-md-4">Type de produit :</div>
+			<div class="col-md-8"> 
+				<?=($job==null)?'--':$job->getProduct();?>
+			</div>
+		</div>
+	</li>
+
+	<li class="list-group-item">
+		<div class="row">
+			<div class="col-md-4">Client :</div> 
+			<div class="col-md-8"><?=($nomclient==null)?'--':$nomclient;?> <?php if (in_array ( $loggedUser->getRankuser (), array (3,5,6 ) )):?> <a href="/fiche_client/<?=($job==null)?0:$job->getCustomerid();?>" class="btn btn-primary btn-xs" target="_blank"><i class="fa fa-external-link"></i> Fiche</a><?php endif;?><span class="badge pull-right"><?=($job!=null&&$job->getCommercialname()!=null)?explode(' ',$job->getCommercialname())[0]:'';?></span></div>
+		</div>
+	</li>
+
+	<li class="list-group-item">
+		<div class="row">
+			<div class="col-md-4">Contact :</div>
+			<div class="col-md-8"> 
+				<?=($job==null)?'--':(($job->getIdjob()!=null && $contact!=null)?$contact->getFirstname().' '.$contact->getLastname():'--');?>
+			</div>
+		</div>
+	</li>
+	
+	<li class="list-group-item">
+		<div class="row">
+			<div class="col-md-4">Contact mail :</div>
+			<div class="col-md-8"> 
+			<?=($job==null)?'--':(($job->getIdjob()!=null && $contact!=null)?('<a style="color:#337ab7;" href="mailto:'.$contact->getEmailcontact().'">'.$contact->getEmailcontact().'</a>'):'--');?>
+			</div>
+		</div>
+	</li>
+	
+	<li class="list-group-item">
+		<div class="row">
+			<div class="col-md-4">Contact tél :</div>
+			<div class="col-md-8"> 
+				<?php
+				$strTel = '--';
+				if ($job != null) {
+					if (($job->getIdjob () != null && $contact != null)) {
+						if ($contact->getPhone () != '') {
+							$strTel = '<a style="color:#337ab7;" href="tel:' . $contact->getPhone () . '">' . $contact->getPhone () . '</a>';
+						}
+					}
+				}
+				echo $strTel;
+				?>
+			</div>
+		</div>
+	</li>
+
+
+	<li class="list-group-item">
+		<div class="row">
+			<div class="col-md-4">Date de commande :</div> 
+			<div class="col-md-8">
+				<?=($job==null)?'--':(($job->getDate () != null) ? $job->getDate ()->format ( 'd-m-Y' ) : '--');?>
+			</div>
+		</div>
+	</li>
+	
+	<li class="list-group-item">
+		<div class="row">
+			<div class="col-md-4">Quantite de commande :</div> 
+			<div class="col-md-8">
+			<span class="label label-success"><?=($job==null)?'--':(($job->getQuantity () != null) ? $job->getQuantity() : '--');?></span>
+			</div>
+		</div>
+	</li>
+			
+	<li class="list-group-item">
+		<div class="row">
+			<div class="col-md-4">Prix de commande :</div>
+			<div class="col-md-8">
+				<span class="label label-success"><?=($job==null)?'--':(($job->getPrice () != null) ? $job->getPrice() : '--');?> <?=$currency;?></span>
+			</div>
+		</div>	
+	</li>
+
+	<li class="list-group-item">
+		<div class="row">
+			<div class="col-md-4">Date envoi du BAT :</div> 
+			<div class="col-md-8">
+			<?=($job==null)?'--':(($job->getBatdate () != null) ? $job->getBatdate ()->format ( 'd-m-Y' ) : '--');?>
+			</div>
+		</div>
+	</li>
+	
+	<li class="list-group-item">
+		<div class="row">
+			<div class="col-md-4">Statut :</div>
+			<div class="col-md-8">
+			 <?php if($job->getJobstatusid() != null) :?>
+		        <?php if($job->getJobstatusid()->getCode()=='WORK_IN_PROGRESS') :?>
+		                <span class="badge badge-success"><?=$job->getJobstatusid()->getNamestatus()?></span>
+		        <?php elseif($job->getJobstatusid()->getCode()=='DELIVERED_NOT_INVOICED'):?>
+		                <span class="badge badge-default"><?=$job->getJobstatusid()->getNamestatus()?></span>
+		        <?php elseif($job->getJobstatusid()->getCode() =='INVOICED'):?>
+		                <span class="badge badge-danger"><?=$job->getJobstatusid()->getNamestatus()?></span>
+		        <?php elseif($job->getJobstatusid()->getCode() =='DISPATCH'):?>
+		                <span class="badge badge-warning"><?=$job->getJobstatusid()->getNamestatus()?></span>
+		        
+		        <?php elseif($job->getJobstatusid()->getCode() =='PRE_IN_PROGRESS'):?>
+					<span class="badge badge-primary"><?=$job->getJobstatusid()->getNamestatus()?></span>
+				<?php elseif($job->getJobstatusid()->getCode() =='CANCELLED'):?>
+					<span class="badge badge-danger"><?=$job->getJobstatusid()->getNamestatus()?></span>	
+		        <?php else:?>
+		            <span class="badge badge-info"><?=$job->getJobstatusid()->getNamestatus()?></span>
+		        <?php endif;?> 
+		       <!--  ($job->getJobstatusid()->getCode() =="IN_PRODUCTION")      -->                                           				  
+		       <?php else :?>
+		       <span>--</span>
+		        <?php endif;?>
+		      </div>
+	     </div>   
+    </li>
+    
+	<li class="list-group-item">
+		<div class="row">
+			<div class="col-md-4">Etat du BAT :</div>
+			<div class="col-md-8">
+			<?php if($job->getJobstatesid() != null) :?>
+		    																        <?php if($job->getJobstatesid()->getCode()=='BAT_AEL') :?>
+		                                                        				        <span
+						class="badge badge-primary"><?=$job->getJobstatesid()->getNamestate()?></span>
+		                                                        				    <?php elseif($job->getJobstatesid()->getCode()=='BAT_VAL'):?>
+		                                                        				        <span
+						class="badge badge-success"><?=$job->getJobstatesid()->getNamestate()?></span>
+		                                                        				  	<?php elseif($job->getJobstatesid()->getCode() =='BAT_ENV'):?>
+		                                                        				        <span
+						class="badge badge-warning"><?=$job->getJobstatesid()->getNamestate()?></span>
+		                                                        				    <?php elseif($job->getJobstatesid()->getCode() =='BAT_RET'):?>
+		                                                        				        <span
+						class="badge badge-danger"><?=$job->getJobstatesid()->getNamestate()?></span>
+		                                                        				     <?php elseif($job->getJobstatesid()->getCode() =='BAT_TRT'):?>
+		                                                        				        <span
+						class="label label-end"><?=$job->getJobstatesid()->getNamestate()?></span>
+		                                                        				    <?php endif;?>
+		     <?php else :?>
+		       --  <?php endif;?>
+		       
+		     </div>
+	     </div>
+    </li>
+      
+</ul>

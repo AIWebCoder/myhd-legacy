@@ -1,0 +1,187 @@
+<div class="modal-header">
+	<h4 class="modal-title">
+		<i class="fa fa-plus-circle"></i> <?=($conf==null)?'Création':'Edition';?> de la configuration
+	</h4>
+</div>
+<form id="FORM_CONF_COMMISSION">
+	<div class="modal-body form">
+		<div class="form-body">
+			
+			<div class="row">
+				<div class="col-md-12" id="BLOCK_MSG_FORM">
+				</div>
+			</div>
+			<input type="hidden" name="ID_CONF"
+				value="<?=($conf==null)?0:$conf->getId();?>">
+			
+			<div class="form-group">
+				
+					<select class="bs-select form-control" name="FOURNISSEUR" id="" <?=($conf==null)?'':'readonly';?>>
+						<option value="">--- Fournisseur ---</option>
+						<?php foreach ($fournisseurs as $f):?>
+							<option value="<?=$f->getId();?>" <?= (($conf != null && $f->getId() == $conf->getIdsupplier()->getId()) ? 'selected':'') ?>>
+								<?=$f->getCode().' - '.$f->getName();?>
+							</option>
+						<?php endforeach;?>	
+					</select>
+			</div>
+			<div class="form-group">
+				<label>Taux sur vente (<span style="color: red;"> % </span>):
+				</label> <input type="text" name="T_VENTE"
+					class="form-control input-sm"
+					value="<?=($conf==null)?'':$conf->getTauxvente();?>">
+			</div>
+			<div class="form-group">
+				<label>Taux sur vente hors PAO (<span style="color: red;"> % </span>):
+				</label> <input type="text" name="T_VENTE_PAO"
+					class="form-control input-sm"
+					value="<?=($conf==null)?'':$conf->getTauxventehorspao();?>">
+			</div>
+			<div class="form-group">
+				<label>Taux sur achat (<span style="color: red;"> % </span>):
+				</label> <input type="text" name="T_ACHAT"
+					class="form-control input-sm"
+					value="<?=($conf==null)?'':$conf->getTauxachat();?>">
+			</div>
+			<div class="form-group">
+				<label>Taux sur marge (<span style="color: red;"> % </span>):
+				</label> <input type="text" name="T_MARGE"
+					class="form-control input-sm"
+					value="<?=($conf==null)?'':$conf->getTauxmarge();?>">
+			</div>
+			<div class="form-group">
+				<label>Taux sur marge hors PAO (<span style="color: red;"> % </span>):
+				</label> <input type="text" name="T_MARGE_PAO"
+					class="form-control input-sm"
+					value="<?=($conf==null)?'':$conf->getTauxmargehorspao();?>">
+			</div>
+			<div class="form-group">
+				<label>Fixe :
+				</label> <input type="text" name="FIXE"
+					class="form-control input-sm"
+					value="<?=($conf==null)?'':$conf->getFixe();?>">
+			</div>
+			<div class="form-group">
+				<label>Délai de paiement :</label> <br>
+				<div class="col-md-3">
+					<div class="md-radio md-checkbox-inline pull-right">
+						<input type="radio" name="DELAI" id="box1" class="md-check" value="0" checked="">
+						<label for="box1"><span class="inc"></span><span class="check"></span>
+						<span class="box"></span>Sans escompte</label>
+					</div> 
+				</div>
+				<div class="col-md-2">
+					<div class="md-radio md-checkbox-inline pull-right">
+						<input type="radio" name="DELAI" id="box2" value="30" class="md-check" <?=($conf!=null && $conf->getDelaipaiement() == 30)?'checked':'';?>>
+						<label for="box2"><span class="inc"></span><span class="check"></span>
+						<span class="box"></span>30 jours</label>
+					</div> 
+				</div>
+				<div class="col-md-2">
+					<div class="md-radio md-checkbox-inline pull-right">
+						<input type="radio" name="DELAI" id="box4" value="45" class="md-check" <?=($conf!=null && $conf->getDelaipaiement() == 30)?'checked':'';?>>
+						<label for="box4"><span class="inc"></span><span class="check"></span>
+						<span class="box"></span>45 jours</label>
+					</div> 
+				</div>
+				<div class="col-md-2">
+					<div class="md-radio md-checkbox-inline pull-right">
+						<input type="radio" name="DELAI" id="box3" value="60" class="md-check" <?=($conf!=null && $conf->getDelaipaiement() == 60)?'checked':'';?>>
+						<label for="box3"><span class="inc"></span><span class="check"></span>
+						<span class="box"></span>60 jours</label>
+					</div> 
+				</div><br>
+			</div>
+		</div>
+	</div>
+	<div class="modal-footer">
+		<button type="button" id="BTN_CLOSE_MODAL" class="btn default btn-sm"
+			data-dismiss="modal">
+			<i class="fa fa-times"></i> Fermer
+		</button>
+		<button type="submit" id="BTN_SUBMIT_FORM_CONF_COMMISSION"
+			class="btn blue btn-sm">
+			<i class="fa fa-save"></i> Valider
+		</button>
+	</div>
+</form>
+
+<script>
+//VALIDATION FORM CONTACT
+var form4 = $('#FORM_CONF_COMMISSION');
+var error4 = $('.alert-danger', form4);
+var success4 = $('.alert-success', form4);
+	
+form4.validate({
+    errorElement: 'span', //default input error message container
+    errorClass: 'help-block help-block-error', // default input error message class
+    focusInvalid: false, // do not focus the last invalid input
+    ignore: "",  // validate all fields including form hidden input
+    messages: {
+    },
+    rules: {
+//     	CODE_TYPE:{
+//             required: true,
+//         },
+//         LABEL_TYPE:{
+//             required: true,
+//         },
+    },
+
+    invalidHandler: function (event, validator) { //display error alert on form submit              
+        success4.hide();
+        error4.show();
+        Metronic.scrollTo(error4, -200);
+    },
+
+    highlight: function (element) { // hightlight error inputs
+        $(element)
+            .closest('.form-group').addClass('has-error'); // set error class to the control group
+    },
+
+    unhighlight: function (element) { // revert the change done by hightlight
+        $(element)
+            .closest('.form-group').removeClass('has-error'); // set error class to the control group
+    },
+
+    success: function (label) {
+        label
+            .closest('.form-group').removeClass('has-error'); // set success class to the control group
+    },
+
+    submitHandler: function (form) {
+        //success1.show();
+        error4.hide();
+       $(form).attr('action', "/getform_config_commission");
+			$('#BTN_SUBMIT_FORM_CONF_COMMISSION,#BTN_CLOSE_MODAL').attr("disabled", true);
+			$('#BLOCK_MSG_FORM').html(loader_modal_html);
+			var formData = $(form).serializeArray();
+			$.ajax({			
+		        url: $(form).attr("action"),          
+		        type : "POST",
+		        dataType:'json',
+		        data:  formData,
+		        success : function(data) {
+		        	if(data.success==true){
+		        		$('#BTN_SUBMIT_FORM_CONF_COMMISSION,#BTN_CLOSE_MODAL').attr("disabled", false);
+		        		reload_datatable_config_commission();
+		        		$('#BLOCK_MSG_FORM').html('<div class="alert alert-success">'+data.message+'</div>');
+	        			toastr.success(data.message, 'Succès');
+	        			$('#BTN_CLOSE_MODAL').click();
+		        	}else{
+		        		toastr.error(data.message, 'Erreur');
+		        		$('#BTN_SUBMIT_FORM_CONF_COMMISSION,#BTN_CLOSE_MODAL').attr("disabled", false);
+		        		$('#BLOCK_MSG_FORM').html('<div class="alert alert-danger">'+data.message+'</div>');
+		        	}
+		         },
+		        error:function(err){
+		        	toastr.error('Erreur...', 'Erreur');
+		        	$('#BTN_SUBMIT_FORM_CONF_COMMISSION,#BTN_CLOSE_MODAL').attr("disabled", false);
+		        	$('#BLOCK_MSG_FORM').html('<div class="alert alert-danger">Erreur ...</div>');
+			    }
+				});     			
+			return false;
+        
+    }
+});
+</script>

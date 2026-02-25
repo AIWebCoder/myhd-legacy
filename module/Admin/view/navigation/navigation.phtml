@@ -1,0 +1,171 @@
+<?php
+echo $this->headLink ()
+	->prependStylesheet ( $this->basePath ( 'ressources_myhd/css/myhdstyle.css' ) )
+?>
+
+<ul class="nav navbar-nav text-uppercase list-items">
+
+	<?php if (isset($this->loggedUser)):?>
+		<li class="dropdown dropdown-fw open selected"><a
+			class="text-uppercase" href="/index"> <i class="icon-home"></i>
+				Tableau de bord
+		</a></li>
+		<!-- 
+			PROFIL CLIENT = 0 
+			PROFIL PAO = 1
+			PROFIL ADMINISTRATEUR = 3
+			PROFIL COMMERCIAL NORMAL = 5 
+			PROFIL COMMERCIAL ADMIN = 6 
+			PROFIL DEVISEUR = 7 
+			PROFIL FOURNISSEUR =11
+		-->
+	<?php endif; ?>
+	
+    <?php if (isset($this->loggedUser) && in_array($this->loggedUser->getRankuser (), array(0,3,5,6,7,11))):?>	
+    	<li id="menu_admin_devis" class="dropdown more-dropdown devis_menu"><a
+    		class="text-uppercase" href="<?php if ($this->loggedUser->getRankuser ()==0):?>/cdevis<?php elseif ($this->loggedUser->getRankuser ()==11):?>/fdevis<?php else:?>/devis<?php endif;?>" data-close-others="true"><i class="fa fa-list-ul"></i> Devis </a>
+    		<ul class="dropdown-menu">
+    		<?php if(in_array($this->loggedUser->getRankuser (), array(0))):?>
+    			<li><a href="/cdevis">Mes devis</a></li>
+    		<?php endif;?>
+    		<?php if(in_array($this->loggedUser->getRankuser (), array(11))):?>
+    		<li><a href="/fdevis">Liste des demandes de prix</a></li>
+    		<?php endif;?>
+    		<?php if(in_array($this->loggedUser->getRankuser (), array(3,5,6))):?>
+    			<li><a href="/devis">Liste des devis</a></li>
+    			<li><a href="/demandes">Demandes de prix fournisseurs</a></li>
+    			<li><a href="/clients_devis">Liste Clients/Devis</a></li>
+    			<li><a href="/edit_devis/0">Nouveau devis</a></li>
+    		<?php endif;?>
+    		<?php if (in_array($this->loggedUser->getRankuser (), array(3,5,6))):?>
+    			<li><a href="/index_catalogue">Catalogue de produits</a></li>
+    		<?php endif;?>
+    		</ul></li>
+    <?php endif;?>	
+
+	<?php if (isset($this->loggedUser) && in_array($this->loggedUser->getRankuser (), array(11,3,0,5,6,1))):?>
+		<li id="menu_admin_commandes" class="dropdown more-dropdown"><a
+			class="text-uppercase" href="/commandes" data-close-others="true"><i class="fa fa-shopping-cart"></i> Commandes</a>
+			<ul class="dropdown-menu">
+				<li><a href="/commandes">Gestion des commandes</a></li>
+				<?php if(!in_array($this->loggedUser->getRankuser (), array(0,1))):?>
+				
+					<!--  <li><a href="/livraisons">Adresses expédition</a></li>-->
+					<!--<li><a href="/bons_preparations">Bon de préparation</a></li>-->
+				<?php endif;?>
+				
+				<?php if(in_array($this->loggedUser->getRankuser (), array(3))):?>
+					<li><a href="/agenda_commandes">Planning des expéditions</a></li>
+				<?php endif;?>
+				
+			</ul></li>
+		
+		
+	<?php endif;?>
+
+	<?php if (isset($this->loggedUser) && $this->loggedUser->getProfileid()->getNameprofile()=='admin' && $this->loggedUser->getIdUser() != 25030): //in_array($this->loggedUser->getRankuser (), array(3))?>
+	<li id="menu_admin_facturation_frs" class="dropdown more-dropdown"><a
+			class="text-uppercase" href="/facture_frs"><i class="fa fa-files-o"></i> Facturation Frs </a>
+			<ul class="dropdown-menu">
+				<li><a href="/commande_frs">Liste des commandes</a></li>
+				<li><a href="/commande_frs/pre">Liste des présélections</a></li> 
+				<li><a href="/facture_frs">Liste des factures</a></li>
+			</ul></li>
+	<?php endif;?>
+
+	<?php if (isset($this->loggedUser) && (in_array($this->loggedUser->getRankuser (), array(6)) || $this->loggedUser->getProfileid()->getNameprofile()=='admin')): //3,?>
+		<li id="menu_admin_fournisseurs" class="dropdown more-dropdown"><a
+				class="text-uppercase" href="/fournisseurs" data-close-others="true">
+					<i class="fa fa-users"></i> Fournisseurs </a>
+				<ul class="dropdown-menu">
+					<li><a href="/fournisseurs">Gestion des fournisseurs</a></li>
+					<li><a href="/fournisseur/0">Nouveau fournisseur</a></li>
+				</ul>
+		</li>
+	<?php endif;?>	
+
+	<?php if (isset($this->loggedUser) && in_array($this->loggedUser->getRankuser (), array(3,6))):?>
+		<li id="menu_admin_clients" class="dropdown more-dropdown client_menu">
+			<a class="text-uppercase" href="/clients" data-close-others="true">
+				<i class="fa fa-users"></i> Clients 
+			</a>
+			<ul class="dropdown-menu">
+				<li><a href="/clients_commande">Clients commandes</a></li>
+				<li><a href="/clients">Gestion des clients</a></li>
+				<li><a href="/contacts">Gestion des contacts</a></li>
+				<li><a href="/users">Gestion des comptes</a></li>
+			</ul>
+		</li>	
+	<?php endif;?>
+
+	<?php if (isset($this->loggedUser) && in_array($this->loggedUser->getRankuser (), array(1,3,5,6))):?>
+
+			<li id="menu_admin_news_letter" class="dropdown more-dropdown"><a
+				class="text-uppercase" href="/files" data-close-others="true">
+					<i class="fa fa-external-link"></i> suivi extérieur</a>
+				<ul class="dropdown-menu">
+					<li><a href="/files"><i class="fa fa-envelope-o"></i> Newsletter </a></li>
+					<li><a href="/mobile_apps"><i class="fa fa-mobile"></i> Application mobile</a></li>
+				</ul>
+			</li>
+			
+	<?php endif;?>
+
+	<?php if (isset($this->loggedUser) && in_array($this->loggedUser->getRankuser (), array(3,6))):?>
+			<li id="menu_admin_statistiques" class="dropdown more-dropdown"><a
+				class="text-uppercase" href="/statistiques" data-close-others="true">
+					<i class="fa fa-bar-chart-o"></i> Statistiques </a>
+				<ul class="dropdown-menu">
+					<li><a href="/statistiques">Statistiques commerciales</a></li>
+					<li><a href="/stats_frs">Statistiques fournisseurs</a></li>
+					<li><a href="/questionnaires">Statistiques questionnaires</a></li>
+				</ul>
+			</li>
+	<?php endif;?>
+
+	<?php if (isset($this->loggedUser) && $this->loggedUser->getProfileid()->getNameprofile()=='admin'):?>
+			<li id="menu_admin_configs" class="dropdown more-dropdown"><a
+				class="text-uppercase" href="/configs" data-close-others="true">
+					<i class="fa fa-wrench"></i> Configurations </a>
+				<ul class="dropdown-menu">
+					<li><a href="/configs">Configurations</a></li>
+					<li style="/*display: none;*/"><a href="/gestion_catalogues">Gestion des catalogues</a></li>
+					<li style="/*display: none;*/"><a href="/gestion_familles">Gestion des familles</a></li>
+					<li style="/*display: none;*/"><a href="/gestion_produits">Gestion des produits</a></li>
+					<li style="/*display: none;*/"><a href="/gestion_groupes_techniques">Gestion des groupes techniques</a></li>
+					<li style="display: none;"><a href="/serveys">Gestion de questionnaires</a></li>
+					<li style="/*display: none;*/"><a href="/representatives">Gestion des commerciaux</a></li>
+					<li style="/*display: none;*/"><a href="/product/0">Nouveau produit</a></li>  
+				</ul>
+			</li>
+	<?php endif;?>
+
+	<?php if (isset($this->loggedUser) && in_array($this->loggedUser->getRankuser (), array(3,6))):?>
+			<li id="menu_admin_electronic_signature" class="dropdown more-dropdown" style="display: none;"><a
+				class="text-uppercase" href="/electronic_signature" data-close-others="true">
+					<i class="fa fa-wrench"></i> electronic-signature </a>
+				<ul class="dropdown-menu">
+					<li><a href="/electronic_signature">Mes collectes</a></li>
+					<li ><a href="/documents_signed">Je fais signer</a></li>
+					<li ><a href="/statistics">statistics</a></li>  
+					<li ><a href="/identity">Identité</a></li>  
+					
+				</ul>
+			</li>
+	<?php endif;?>
+
+	<?php if (isset($this->loggedUser) && in_array($this->loggedUser->getRankuser (), array(1,3,5,6))):?>
+		<li id="menu_admin_crm" class="dropdown more-dropdown" style=""><a
+			class="text-uppercase" target="_blanck" href="/taches" data-close-others="true">
+				<i class="fa fa-google-wallet"></i> Relation client </a>
+			<ul class="dropdown-menu">
+				<li><a href="/taches" target="_blanck"><i class="fa fa-tasks"></i> Taches / RDV</a></li>
+				<li ><a href="/agenda"><i class="fa fa-calendar"></i> Agenda</a></li>
+				<li style=""><a href="/marketing"><i class="fa fa-vk"></i> Marketing</a></li>
+				<li><a href="/clients"><i class="fa fa-building"></i> Liste clients</a></li>
+				<li><a href="/contacts"><i class="fa fa-users"></i> Liste contacts</a></li>
+			</ul>
+		</li>
+	<?php endif;?>
+
+</ul>
